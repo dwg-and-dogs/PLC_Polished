@@ -165,8 +165,33 @@ Minor text, tile, object palette issues.
 * Fix Girafarig typing: Dark-Psychic in regular, Normal-Psychic in Faithful
 * Fix Stadium Prep Room crash 
 
+
+v2.0 Postgame
+
+* Modern maps:
+	-Ice Cave (isolated) 
+	-Blackthorn
+	-Dark Cave
+	-Cherrygrove
+	-New Bark
+	-Mt Silver
+*Historic maps:
+	-Ice Cave
+	-Blackthorn = 
+	-Dark Cave 
+	-Violet
+	-Cherrygrove
+	-New Bark
+	-Mt Silver 
+
+* Forms: Jynx, Ariados, Gyarados, Lugia
+
+* Trainer classes:
+	-Dragon Tamer (historic)
+
+
 vOneDay
 * Remove gender symbol from nickname screen -or- figure out why it's sometimes wrong. Sandbox type giver is OK, gauldenrod + goldenrod are not - why?
 
-Last updated: 08/11/26
+Last updated: 11/24/26
 
