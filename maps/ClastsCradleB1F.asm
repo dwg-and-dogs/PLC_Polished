@@ -552,6 +552,7 @@ Cradle_Scene3Pickup:
 	waitbutton
 	closetext
 	setevent EVENT_BEAT_ADRINNA_MINE
+	levelcap LEVEL_CAP_FINAL
 	applyonemovement CRADLE_ADRINNA_2, teleport_from	
 	disappear CRADLE_ADRINNA_2
 	showemote EMOTE_SHOCK, CRADLE_KURT, 30

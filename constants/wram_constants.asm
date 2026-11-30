@@ -105,7 +105,8 @@ DIFFICULTY_MASK   EQU %00000011
 	const DIFFICULTY_NORMAL ; 0
 	const DIFFICULTY_EASY   ; 1
 	const DIFFICULTY_HARD   ; 2
-; bits 2-6: unused
+LEVEL_CAP_OPT   EQU 2 ; hard level cap off/on
+; bits 3-6: unused
 RESET_INIT_OPTS EQU 7
 
 ; wForgettingMove::

@@ -223,6 +223,7 @@ PickupDocksScene2:
 	; END
 	startbattle
 	reloadmapafterbattle
+	levelcap LEVEL_CAP_CHUCK
 	special RestartMapMusic
 	showtext Docks_Text14
 	applyonemovement LANDING_DOCKS_KENSEY, step_right

@@ -1295,7 +1295,8 @@ wInitialOptions::
 
 wInitialOptions2::
 ; bits 0-1: difficulty (00=easy,01=normal,02=hard)
-; bits 2 - 6: unused 
+; bit 2: hard level cap off/on
+; bits 3 - 6: unused 
 ; bit 7: ask to reset at start
 	db
 wOptionsEnd::

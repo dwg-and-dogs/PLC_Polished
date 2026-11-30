@@ -356,6 +356,7 @@ TinTower3FSamsaraScript:
 	playsound SFX_GET_BADGE
 	waitsfx
 	setflag ENGINE_THUNDERBADGE
+	levelcap LEVEL_CAP_DOCKS
 	promptbutton
 	verbosegivetmhm TM_SHADOW_CLAW
 	jumpopenedtext SamsaraAfterText

@@ -77,6 +77,7 @@ WhitneyScriptRadioTower5F:
 	setevent EVENT_BEAT_WHITNEY
 	clearevent EVENT_WHITNEY_GYM
 	setflag ENGINE_PLAINBADGE
+	levelcap LEVEL_CAP_FALKNER
 	setevent EVENT_RADIO_TOWER_KURT2
 	setscene $1 ; dummy scene 
     end

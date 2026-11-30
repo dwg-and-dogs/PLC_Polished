@@ -897,6 +897,7 @@ endr
 	setflag ENGINE_RAINBOWBADGE
 	setflag ENGINE_MARSHBADGE
 	setflag ENGINE_SOULBADGE
+	levelcap MAX_LEVEL
 	; fly anywhere
 	setflag ENGINE_FLYPOINT_AZALEA
 	setflag ENGINE_FLYPOINT_GOLDENROD

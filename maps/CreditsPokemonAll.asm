@@ -19,6 +19,7 @@ CreditsPokemonAll_MapScriptHeader:
 
 CreditsPokemonAllScene: 
 	setevent EVENT_REACHED_CREDITS_ONCE
+	levelcap MAX_LEVEL ; postgame: lift the hard level cap
 ; reset all legendaries
 	clearevent EVENT_LAKE_URSALUNA_POSTGAME
 ; entei

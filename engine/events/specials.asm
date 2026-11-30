@@ -757,3 +757,24 @@ StadiumRecalcLevelNinety: ;c.f. above
 	ld a, [wPartyMon1MaxHP + 1]
 	ld [wPartyMon1HP + 1], a
 	ret
+
+SetLevelCap:
+; Raise wLevelCap to [hScriptVar]. Never lowers an existing cap, so maps
+; can be visited in any order without dropping the cap below the party.
+; 0 in wLevelCap means "never set" (e.g. a save from before level caps).
+; Use the `levelcap` script macro rather than calling this directly.
+	ldh a, [hScriptVar]
+	cp MAX_LEVEL + 1
+	jr c, .ok
+	ld a, MAX_LEVEL
+.ok
+	ld b, a
+	ld a, [wLevelCap]
+	and a
+	jr z, .write
+	cp b
+	ret nc ; current cap >= new cap
+.write
+	ld a, b
+	ld [wLevelCap], a
+	ret

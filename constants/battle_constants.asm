@@ -4,6 +4,25 @@ MAX_LEVEL EQU 100
 ; wGivingExperienceToExpShareHolders bits (bits 0-5 are party slots)
 EXP_SHARE_PASS_F EQU 6 ; giving the half share to benched mons
 EXP_SHARE_KEY_F  EQU 7 ; Exp. Share key item is on
+
+; hard level caps (see docs/level_caps.md)
+; Each is the cap while working toward that boss. The previous boss's
+; script raises wLevelCap to it with the `levelcap` script macro.
+LEVEL_CAP_SILAS   EQU 16 ; new game (ResetWRAM)
+LEVEL_CAP_SANDRA  EQU 21 ; after Silas, Anarres Tower 3F
+LEVEL_CAP_TYRUS   EQU 24 ; after Sandra, Gauldenrod Tower 4F
+LEVEL_CAP_WHITNEY EQU 29 ; after Tyrus, Stadium Grounds
+LEVEL_CAP_FALKNER EQU 33 ; after Whitney, Radio Tower 5F
+LEVEL_CAP_SYBIL   EQU 36 ; after Falkner, Sprout Tower 3F
+LEVEL_CAP_DOCKS   EQU 40 ; after Sybil, Tin Tower Old 3F (Remy and Nemo next)
+LEVEL_CAP_CHUCK   EQU 43 ; after Nemo, Landing Docks
+LEVEL_CAP_PRYCE   EQU 45 ; after Chuck, Olivine Lighthouse 6F
+LEVEL_CAP_PETRA   EQU 48 ; after Pryce, Mahogany Gym
+LEVEL_CAP_AMOS    EQU 51 ; after Petra, Grottoed Glacier B2F
+LEVEL_CAP_ANDREA  EQU 53 ; after Amos, Rebels' Redoubt B2F
+LEVEL_CAP_FINAL   EQU 60 ; after Andrea, Clast's Cradle; until the credits
+; the credits raise it to MAX_LEVEL
+
 MIN_LEVEL EQU 2
 EGG_LEVEL EQU 1
 

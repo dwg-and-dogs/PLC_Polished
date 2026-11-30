@@ -320,6 +320,8 @@ TrainerCard_PrintTopHalfOfCard:
 	ldh [hGraphicStartTile], a
 	predef PlaceGraphic
 
+	call TrainerCard_PrintLevelCap
+
 	hlcoord 7, 6
 	lb bc, PRINTNUM_MONEY | 3, 7
 	ld a, [wMoney]
@@ -343,6 +345,24 @@ TrainerCard_PrintTopHalfOfCard:
 	db "│└└└└└└└└└└└┘<LNBRK>"
 	db "<LNBRK>"
 	db " Money@"
+
+TrainerCard_PrintLevelCap:
+; On the row above Money, only if the hard level cap option is on.
+	ld a, [wInitialOptions2]
+	bit LEVEL_CAP_OPT, a
+	ret z
+	hlcoord 1, 5
+	ld de, .LevelCapString
+	rst PlaceString
+	call GetLevelCap
+	ld [wTextDecimalByte], a
+	hlcoord 11, 5 ; right-aligned with Money
+	ld de, wTextDecimalByte
+	lb bc, 1, 3
+	jmp PrintNum
+
+.LevelCapString:
+	db " Lv. cap@"
 
 TrainerCardSetup_ClearBottomHalf:
 	hlcoord 1, 10

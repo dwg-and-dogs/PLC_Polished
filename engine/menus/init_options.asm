@@ -1,4 +1,4 @@
-NUM_INITIAL_OPTIONS EQU 8
+NUM_INITIAL_OPTIONS EQU 9
 
 SetInitialOptions:
 	ld a, $10
@@ -139,24 +139,25 @@ endc
 INCBIN "gfx/new_game/init_bg.2bpp"
 
 .InitialOptionsString:
-	db "Natures<LNBRK>"
-	db "            :<LNBRK>"
-	db "Abilities<LNBRK>"
-	db "            :<LNBRK>"
-	db "Phys/Spcl split<LNBRK>"
-	db "            :<LNBRK>"
-	db "Exp. scaling<LNBRK>"
-	db "            :<LNBRK>"
-	db "Perfect stats<LNBRK>"
-	db "            :<LNBRK>"
-	db "Traded #mon<LNBRK>"
-	db "treat you as OT<LNBRK>"
-	db "            :<LNBRK>"
-	db "Nuzlocke mode<LNBRK>"
-	db "            :<LNBRK>"
-	db "Difficulty mode<LNBRK>"
-	db "            :<LNBRK>"
-	db "Done@"
+	; short names share a row with their value to fit Hard level cap
+	db "Natures     :<LNBRK>"      ; row 0
+	db "Abilities   :<LNBRK>"      ; row 1
+	db "Phys/Spcl split<LNBRK>"    ; row 2
+	db "            :<LNBRK>"      ; row 3
+	db "Exp. scaling:<LNBRK>"      ; row 4
+	db "Perfect stats<LNBRK>"      ; row 5
+	db "            :<LNBRK>"      ; row 6
+	db "Traded #mon<LNBRK>"        ; row 7
+	db "treat you as OT<LNBRK>"    ; row 8
+	db "            :<LNBRK>"      ; row 9
+	db "Nuzlocke mode<LNBRK>"      ; row 10
+	db "            :<LNBRK>"      ; row 11
+	db "Hard level cap<LNBRK>"     ; row 12
+	db "            :<LNBRK>"      ; row 13
+	db "Difficulty mode<LNBRK>"    ; row 14
+	db "            :<LNBRK>"      ; row 15
+	db "<LNBRK>"                   ; row 16
+	db "Done@"                     ; row 17
 
 GetInitialOptionPointer:
 	call StandardStackJumpTable
@@ -169,6 +170,7 @@ GetInitialOptionPointer:
 	dw InitialOptions_PerfectIVs
 	dw InitialOptions_TradedMon
 	dw InitialOptions_NuzlockeMode
+	dw InitialOptions_LevelCap
 	dw InitialOptions_Difficulty
 	dw InitialOptions_Done
 
@@ -191,7 +193,7 @@ InitialOptions_Natures:
 	set NATURES_OPT, [hl]
 	ld de, YesString
 .Display:
-	hlcoord 15, 1
+	hlcoord 15, 0
 	rst PlaceString
 	and a
 	ret
@@ -215,7 +217,7 @@ InitialOptions_Abilities:
 	set ABILITIES_OPT, [hl]
 	ld de, YesString
 .Display:
-	hlcoord 15, 3
+	hlcoord 15, 1
 	rst PlaceString
 	and a
 	ret
@@ -239,7 +241,7 @@ InitialOptions_PSS:
 	set PSS_OPT, [hl]
 	ld de, YesString
 .Display:
-	hlcoord 15, 5
+	hlcoord 15, 3
 	rst PlaceString
 	and a
 	ret
@@ -263,7 +265,7 @@ InitialOptions_ExpScaling:
 	set SCALED_EXP, [hl]
 	ld de, YesString
 .Display:
-	hlcoord 15, 7
+	hlcoord 15, 4
 	rst PlaceString
 	and a
 	ret
@@ -310,7 +312,7 @@ InitialOptions_Difficulty:
 	jr z, .Display
 	ld de, HardString
 .Display:
-	hlcoord 12, 16
+	hlcoord 12, 15
 	rst PlaceString
 	and a
 	ret
@@ -346,7 +348,7 @@ InitialOptions_PerfectIVs:
 	set PERFECT_IVS_OPT, [hl]
 	ld de, YesString
 .Display:
-	hlcoord 15, 9
+	hlcoord 15, 6
 	rst PlaceString
 	and a
 	ret
@@ -370,7 +372,7 @@ InitialOptions_TradedMon:
 	set TRADED_AS_OT_OPT, [hl]
 	ld de, YesString
 .Display:
-	hlcoord 15, 12
+	hlcoord 15, 9
 	rst PlaceString
 	and a
 	ret
@@ -394,7 +396,31 @@ InitialOptions_NuzlockeMode:
 	set NUZLOCKE_MODE, [hl]
 	ld de, YesString
 .Display:
-	hlcoord 15, 14
+	hlcoord 15, 11
+	rst PlaceString
+	and a
+	ret
+
+InitialOptions_LevelCap:
+	ld hl, wInitialOptions2
+	ldh a, [hJoyPressed]
+	and D_LEFT | D_RIGHT | A_BUTTON
+	jr nz, .Toggle
+	bit LEVEL_CAP_OPT, [hl]
+	jr z, .SetNo
+	jr .SetYes
+.Toggle
+	bit LEVEL_CAP_OPT, [hl]
+	jr z, .SetYes
+.SetNo:
+	res LEVEL_CAP_OPT, [hl]
+	ld de, NoString
+	jr .Display
+.SetYes:
+	set LEVEL_CAP_OPT, [hl]
+	ld de, YesString
+.Display:
+	hlcoord 15, 13
 	rst PlaceString
 	and a
 	ret
@@ -477,4 +503,4 @@ InitialOptions_UpdateCursorPosition:
 	ret
 
 .InitialOptions_CursorPositions:
-	db 0, 2, 4, 6, 8, 10, 13, 15, 17
+	db 0, 1, 2, 4, 5, 7, 10, 12, 14, 17

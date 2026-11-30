@@ -6472,12 +6472,14 @@ GiveExperiencePoints:
 .participating
 	call GiveBattleEVs
 
-	; No experience at level 100
+	; No experience at or above the level cap (MAX_LEVEL if no hard cap)
+	call GetLevelCap
+	ld d, a
 	ld hl, MON_LEVEL
 	add hl, bc
 	ld a, [hl]
-	cp MAX_LEVEL
-	jmp z, .next_mon
+	cp d
+	jmp nc, .next_mon
 
 	push bc
 	xor a
@@ -6603,7 +6605,8 @@ GiveExperiencePoints:
 	call GetCurPartyMonVariant
 	call GetBaseData
 	push bc
-	ld d, MAX_LEVEL
+	call GetLevelCap ; clamp Exp to the cap level, not just MAX_LEVEL
+	ld d, a
 	farcall CalcExpAtLevel
 	pop bc
 	ld hl, MON_EXP + 2
@@ -7160,7 +7163,8 @@ AnimateExpBar:
 	ld [hl], a
 
 .NoOverflow:
-	ld d, MAX_LEVEL
+	call GetLevelCap ; don't animate past the level cap
+	ld d, a
 	farcall CalcExpAtLevel
 	ldh a, [hProduct + 1]
 	ld b, a

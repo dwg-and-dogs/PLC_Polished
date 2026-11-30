@@ -174,3 +174,4 @@ SpecialsPointers::
 	add_special UpdateStadiumStreak 
 	add_special StadiumRecalcLevelHundred
 	add_special StadiumRecalcLevelNinety
+	add_special SetLevelCap

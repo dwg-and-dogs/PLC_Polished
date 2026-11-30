@@ -206,6 +206,7 @@ RedoubtAmosScript:
 	playsound SFX_GET_BADGE
 	waitsfx
 	setflag ENGINE_SOULBADGE
+	levelcap LEVEL_CAP_ANDREA
 	setevent EVENT_BEAT_AMOS
 .FightDone:
 	setevent EVENT_BEAT_NINJA7

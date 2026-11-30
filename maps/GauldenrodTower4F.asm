@@ -59,6 +59,7 @@ GauldenrodTower4FSandraScript:
 	verbosegivetmhm TM_DAZZLINGLEAM
 	waitbutton
 	setflag ENGINE_CASCADEBADGE
+	levelcap LEVEL_CAP_TYRUS
 	waitbutton
 	closetext
 	applymovement GAULDENRODTOWER4F_BRIGADER, BrigaderApproachMovement

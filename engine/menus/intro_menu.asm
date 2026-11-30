@@ -195,6 +195,11 @@ endr
 	ld [wJohtoBadges], a
 	ld [wKantoBadges], a
 
+	; always tracked; only enforced if LEVEL_CAP_OPT is on
+	ld a, LEVEL_CAP_SILAS
+	ld [wLevelCap], a
+	xor a
+
 	ld [wCoins], a
 	ld [wCoins + 1], a
 

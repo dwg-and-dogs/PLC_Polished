@@ -201,6 +201,7 @@ PickupStadiumScene:
 	ifequal $1, .Continue2
 .Continue2:
 	reloadmapafterbattle
+	levelcap LEVEL_CAP_WHITNEY
 	pause 60
 	changeblock 24, 10, $35
 	changeblock 28, 10, $35

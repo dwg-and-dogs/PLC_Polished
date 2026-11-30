@@ -1161,7 +1161,9 @@ wEventFlags:: flag_array NUM_EVENTS
 
 wCurBox:: db
 
-	ds 126 ; unused
+wLevelCap:: db ; hard level cap; 0 = none. Only enforced if LEVEL_CAP_OPT is set.
+
+	ds 125 ; unused
 
 wCelebiEvent:: db
 

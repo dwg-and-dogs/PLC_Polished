@@ -339,3 +339,18 @@ _GetSpeciesAndFormIndexHelper:
 	ld b, 0
 	scf
 	ret
+
+GetLevelCap::
+; Return the highest level a party mon may reach by Exp or Rare Candy in a.
+; MAX_LEVEL unless the hard level cap option is on and wLevelCap is set.
+	ld a, [wInitialOptions2]
+	bit LEVEL_CAP_OPT, a
+	jr z, .no_cap
+	ld a, [wLevelCap]
+	and a
+	jr z, .no_cap
+	cp MAX_LEVEL + 1
+	ret c
+.no_cap
+	ld a, MAX_LEVEL
+	ret

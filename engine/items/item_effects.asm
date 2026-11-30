@@ -1021,9 +1021,12 @@ RareCandy:
 	ld a, MON_LEVEL
 	call GetPartyParamLocation
 
+	; at MAX_LEVEL (or the hard level cap, if that option is on)?
+	call GetLevelCap
+	dec a
+	cp [hl] ; carry if level > cap - 1
+	jmp c, EvoStoneEffect.force_evolution
 	ld a, [hl]
-	cp MAX_LEVEL
-	jmp nc, EvoStoneEffect.force_evolution
 
 	inc a
 	ld [hl], a

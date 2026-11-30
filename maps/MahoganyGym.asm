@@ -53,6 +53,7 @@ MahoganyGymPryceScript:
 	playsound SFX_GET_BADGE
 	waitsfx
 	setflag ENGINE_GLACIERBADGE
+	levelcap LEVEL_CAP_PETRA
 .FightDone:
 	checkevent EVENT_GOT_TM_CALM_MIND
 	iftrue_jumpopenedtext PryceText_MeetYouAtTheLake

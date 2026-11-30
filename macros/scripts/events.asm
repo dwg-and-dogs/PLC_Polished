@@ -1360,3 +1360,10 @@ checkmove: MACRO
 ENDM
 
 NUM_EVENT_COMMANDS EQU const_value
+
+; Raise the hard level cap (wLevelCap) to \1. Never lowers it.
+; Safe to use even when the option is off; the cap is just not enforced.
+levelcap: MACRO
+	setval \1
+	special SetLevelCap
+ENDM

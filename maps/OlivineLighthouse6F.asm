@@ -155,6 +155,7 @@ Lighthouse6FScene1:
 	playsound SFX_GET_BADGE
 	waitsfx
 	setflag ENGINE_STORMBADGE
+	levelcap LEVEL_CAP_PRYCE
 	promptbutton
 	turnobject LIGHTHOUSE_CHUCK, LEFT
 	opentext

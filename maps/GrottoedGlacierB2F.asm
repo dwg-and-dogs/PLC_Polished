@@ -157,6 +157,7 @@ PickupGlacierScene:
 	playsound SFX_GET_BADGE
 	waitsfx
 	setflag ENGINE_MARSHBADGE
+	levelcap LEVEL_CAP_AMOS
 	verbosegivetmhm HM_WATERFALL	
 	writetext KannaTellAmosText	
 	waitbutton

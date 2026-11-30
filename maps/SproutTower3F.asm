@@ -116,6 +116,7 @@ VioletGymFalknerScript:
 	playsound SFX_GET_BADGE
 	waitsfx
 	setflag ENGINE_ZEPHYRBADGE
+	levelcap LEVEL_CAP_SYBIL
 	promptbutton
 	verbosegivetmhm TM_AERIAL_ACE
 	setscene $1 ; incremented for celebi call , dummy 
