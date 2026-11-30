@@ -49,5 +49,9 @@ _Sine::
 x = 0
 rept $20
 	dw (sin(x) + (sin(x) & $ff)) >> 8 ; round up
-x += DIV(32768, $20) ; a circle has 65536 "degrees"
+if __RGBDS_MAJOR__ == 0 && __RGBDS_MINOR__ < 6
+x += DIV(32768, $20) ; RGBDS < 0.6: a circle has 65536.0 "degrees"
+else
+x += DIV(0.5, 32.0) ; RGBDS 0.6+: a circle is 1.0 turn
+endc
 endr
