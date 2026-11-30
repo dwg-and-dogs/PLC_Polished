@@ -189,9 +189,12 @@ v2.0 Postgame
 * Trainer classes:
 	-Dragon Tamer (historic)
 
+* Fix graphic error for confusion, etc. --> Check fix 
+* Fix gender problem in naming screen --> check fix 
+* Fix Kimono girl palette changing --> in progress 
+* Add Fly as a key item --> in progress 
+* Add nature changer --> in progress 
+* Add 
 
-vOneDay
-* Remove gender symbol from nickname screen -or- figure out why it's sometimes wrong. Sandbox type giver is OK, gauldenrod + goldenrod are not - why?
-
-Last updated: 11/24/26
+Last updated: 11/30/26
 
