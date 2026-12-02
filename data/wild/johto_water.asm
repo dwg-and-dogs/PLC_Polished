@@ -94,8 +94,8 @@
 	def_water_wildmons WHIRL_ISLAND_LUGIA_CHAMBER
 	db 2 percent ; encounter rate
 	wildmon 30, SEADRA
-	wildmon 35, TENTACRUEL
-	wildmon 40, OCTILLERY
+	wildmon 33, TENTACRUEL
+	wildmon 36, OCTILLERY
 	end_water_wildmons
 
 	def_water_wildmons ROUTE_32

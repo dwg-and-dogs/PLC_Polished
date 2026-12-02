@@ -165,6 +165,11 @@ Minor text, tile, object palette issues.
 * Fix Girafarig typing: Dark-Psychic in regular, Normal-Psychic in Faithful
 * Fix Stadium Prep Room crash 
 
+* Release 1.2.0 
+
+* Fix Confusion and Razor Leaf Animations
+* Some dialogue fixes
+* Reduce levels in Lugia's chamber
 
 v2.0 Postgame
 
@@ -189,12 +194,11 @@ v2.0 Postgame
 * Trainer classes:
 	-Dragon Tamer (historic)
 
-* Fix graphic error for confusion, etc. --> Check fix 
 * Fix gender problem in naming screen --> check fix 
 * Fix Kimono girl palette changing --> in progress 
 * Add Fly as a key item --> in progress 
 * Add nature changer --> in progress 
-* Add 
+* event flag audit --> done
 
 Last updated: 11/30/26
 

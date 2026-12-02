@@ -379,6 +379,10 @@ TinTower3FStudyHarderText:
 	
 	para "Can you help us"
 	line "resolve it?"
+	
+	para "Meet with all"
+	line "three, then come"
+	cont "back to me."
 	done
 
 

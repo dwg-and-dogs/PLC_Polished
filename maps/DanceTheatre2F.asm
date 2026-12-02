@@ -25,10 +25,16 @@ DanceTheatre2F_MapScriptHeader:
 	object_const_def
 
 
-TheatreElderScript2F:
+TheatreElderScript2F: ; todo check 
 	faceplayer
 	opentext
+	checkevent EVENT_BEAT_KIMONO_GIRL_AKARI
+	iffalse .NoAkari
+	writetext DanceTheatre2F_EndShowText_BeatAkari
+	sjump .AfterAkari
+.NoAkari:
 	writetext DanceTheatre2F_EndShowText
+.AfterAkari:
 	waitbutton
 	yesorno
 	iffalse_jumpopenedtext DanceTheatre2F_BreakALeg
@@ -43,6 +49,15 @@ TheatreElderScript2F:
 DanceTheatre2F_EndShowText:
 	text "Finished with"
 	line "the show?"
+	done
+
+DanceTheatre2F_EndShowText:
+	text "Finished with"
+	line "the show?"
+
+	para "You can see the"
+	line "next act at the"
+	cont "Tin Tower."
 	done
 
 DanceTheatre2F_BreakALeg:

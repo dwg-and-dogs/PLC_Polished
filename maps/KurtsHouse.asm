@@ -12,8 +12,8 @@ KurtsHouse_MapScriptHeader:
 
 
 	def_bg_events
-	bg_event  6,  1, BGEVENT_JUMPSTD, radio2
-;	bg_event  6,  1, BGEVENT_READ, DebugRadioScriptKurt;	
+;	bg_event  6,  1, BGEVENT_JUMPSTD, radio2
+	bg_event  6,  1, BGEVENT_READ, DebugRadioScriptKurt;	
 ;	bg_event  6,  1, BGEVENT_READ, TimeShiftRadio	
 	bg_event  8,  0, BGEVENT_JUMPTEXT, KurtsHouseOakPhotoText
 	bg_event  9,  0, BGEVENT_JUMPTEXT, KurtsHouseOakPhotoText
@@ -921,8 +921,8 @@ endr
 	; good party
 
 	givepoke SAMUROTT, HISUIAN_FORM, 100
-	loadmem wPartyMon1Moves+0, NIGHT_SLASH
-	loadmem wPartyMon1Moves+1, BULK_UP
+	loadmem wPartyMon1Moves+0, CONFUSION
+	loadmem wPartyMon1Moves+1, RAZOR_LEAF
 	loadmem wPartyMon1Moves+2, CEASELESS_EDGE 
 	loadmem wPartyMon1Moves+3, REST
 	loadmem wPartyMon1EVs+0, 252

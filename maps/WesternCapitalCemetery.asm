@@ -79,7 +79,7 @@ CemeteryNPC2Text:
 	
 
 CemeteryNPC3Text:
-	text "If Urgast goes"
+	text "If Vesper goes"
 	line "through with his"
 	cont "plans for self-"
 	cont "exaltation,"
