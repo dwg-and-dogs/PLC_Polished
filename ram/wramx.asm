@@ -906,10 +906,9 @@ wBattleTowerTopStreak:: dw ; currently used
 wBattleTowerTopStreakExpert:: dw ; to be used  
 wBattleFactoryTopStreak:: dw ; unused 
 wBattleFactorySwapCount:: db ; unused 
-; these are used for palette swaps, and wOriginalDVx is just a placeholder in
-wOriginalDV1:: ds 1 ; Store original DV byte 1 
-wOriginalDV2:: ds 1 ; Store original DV byte 2 
-wOriginalDV3:: ds 1 ; Store original DV byte 3
+; DVs chosen in the Kimono Girl Hidden Power picker, applied on confirm
+; (engine/events/kimono_hidden_power.asm)
+wKimonoDVs:: ds 3
 
 wStadiumFacilityFirstMon:: db ; first pokemon choice
 wStadiumFacilityBestMon:: db ; best mon that gets a streak 

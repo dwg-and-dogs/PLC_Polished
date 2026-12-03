@@ -1,0 +1,5128 @@
+diff --git a/constants/cgb_constants.asm b/constants/cgb_constants.asm
+index bd043d4..73f0d30 100755
+--- a/constants/cgb_constants.asm
++++ b/constants/cgb_constants.asm
+@@ -29,5 +29,6 @@
+ 	const CGB_PLAYER_OR_MON_FRONTPIC_PALS
+ 	const CGB_TRAINER_OR_MON_FRONTPIC_PALS
+ 	const CGB_JUDGE_SYSTEM
++	const CGB_KIMONO_HIDDEN_POWER
+ 	const CGB_PARTY_MENU_HP_PALS
+ NUM_CGB_LAYOUTS EQU const_value
+diff --git a/data/events/special_pointers.asm b/data/events/special_pointers.asm
+index 17135bb..a3be4c6 100644
+--- a/data/events/special_pointers.asm
++++ b/data/events/special_pointers.asm
+@@ -164,6 +164,8 @@ SpecialsPointers::
+ 	add_special GetHiddenGrottoContents
+ 	add_special EmptiedHiddenGrotto
+ 	add_special Special_HiddenPowerGuru
++	add_special Special_KimonoHiddenPowerSelect
++	add_special Special_KimonoApplyHiddenPowerDVs
+ 	add_special Special_GetOvercastIndex
+ 	add_special Special_SetCopycatPalette
+ 	add_special Special_CurBoxFullCheck
+diff --git a/engine/events/kimono_hidden_power.asm b/engine/events/kimono_hidden_power.asm
+new file mode 100644
+index 0000000..82e3f30
+--- /dev/null
++++ b/engine/events/kimono_hidden_power.asm
+@@ -0,0 +1,296 @@
++; Kimono Girl Hidden Power palette selector.
++;
++; Flow (see KimonoHiddenPowerScript):
++;   1. Pick a party Pokémon.
++;   2. A full-screen picker shows its front and back sprites. Left/Right
++;      cycles the Hidden Power type (plus "Max DVs") and recolors the
++;      sprites live. A accepts, B cancels.
++;   3. The script asks for confirmation, then the DVs are written and the
++;      Pokémon's stats are recalculated.
++;
++; Nothing is written to the party until Special_KimonoApplyHiddenPowerDVs.
++
++KIMONO_HP_DEFAULT     EQU 8  ; Fire
++KIMONO_HP_NUM_OPTIONS EQU 17 ; 16 Hidden Power types + Max DVs
++KIMONO_HP_MAX_DVS     EQU -1
++
++KIMONO_HP_BACKPIC_TILE EQU 7 * 7 ; backpic tiles follow the 7x7 frontpic
++
++; Layout (tile coordinates on the 20x18 screen)
++KIMONO_HP_TITLE_X  EQU 1
++KIMONO_HP_TITLE_Y  EQU 1
++KIMONO_HP_TYPE_X   EQU 6 ; 8-tile field between the arrows
++KIMONO_HP_TYPE_Y   EQU 3
++KIMONO_HP_FRONT_X  EQU 11
++KIMONO_HP_FRONT_Y  EQU 5
++KIMONO_HP_BACK_X   EQU 2
++KIMONO_HP_BACK_Y   EQU 11
++KIMONO_HP_HINTS_X  EQU 1
++KIMONO_HP_HINTS_Y  EQU 17
++
++KimonoHiddenPowerScript::
++; Common script for every Kimono Girl.
++; Returns hScriptVar: 0 = cancelled or declined, 1 = egg, 2 = DVs changed.
++	special Special_KimonoHiddenPowerSelect
++	ifequal 0, .done
++	ifequal 1, .done
++	writetext KimonoHiddenPowerConfirmText
++	yesorno
++	iffalse .declined
++	special Special_KimonoApplyHiddenPowerDVs
++	setval 2
++.done
++	end
++
++.declined
++	setval 0
++	end
++
++KimonoHiddenPowerConfirmText:
++	text "So you choose"
++	line "@"
++	text_ram wStringBuffer3
++	text "?"
++
++	para "Are you sure?"
++	done
++
++Special_KimonoHiddenPowerSelect:
++	farcall SelectMonFromParty
++	jr c, .cancel
++	ld a, MON_IS_EGG
++	call GetPartyParamLocation
++	bit MON_IS_EGG_F, [hl]
++	jr nz, .egg
++	call FadeToMenu
++	call KimonoHiddenPowerScreen
++	push af
++	call ExitAllMenus
++	pop af
++	jr c, .cancel
++	ld a, 2
++	jr .done
++
++.egg
++	ld a, 1
++	jr .done
++
++.cancel
++	xor a
++.done
++	ldh [hScriptVar], a
++	ret
++
++Special_KimonoApplyHiddenPowerDVs:
++; Write wKimonoDVs to [wCurPartyMon] and recalculate its stats.
++	ld a, MON_DVS
++	call GetPartyParamLocation
++	ld d, h
++	ld e, l
++	ld hl, wKimonoDVs
++	ld bc, 3
++	rst CopyBytes
++	farjp UpdatePkmnStats
++
++KimonoHiddenPowerScreen:
++; Returns carry if cancelled. Otherwise the chosen DVs are in
++; wKimonoDVs and the option name is in wStringBuffer3.
++	call ClearBGPalettes
++	call ClearTileMap
++	call ClearSprites
++	call DisableLCD
++	xor a
++	ldh [hBGMapMode], a
++
++; Load the party struct into wTempMon (its DVs are used as preview scratch)
++	ld a, [wCurPartyMon]
++	inc a
++	ld c, a
++	ld b, 1
++	farcall CopyBetweenPartyAndTemp
++
++; Load the front and back pics
++	ld hl, wTempMonForm
++	predef GetVariant
++	call GetBaseData
++	ld de, vTiles2
++	predef GetFrontpic
++	ld de, vTiles2 tile KIMONO_HP_BACKPIC_TILE
++	predef GetBackpic
++
++; Place the frontpic (7x7, upper right)
++	hlcoord KIMONO_HP_FRONT_X, KIMONO_HP_FRONT_Y
++	farcall PlaceFrontpicAtHL
++
++; Place the backpic (6x6, lower left)
++	xor a
++	ld [wBoxAlignment], a
++	ld a, KIMONO_HP_BACKPIC_TILE
++	ldh [hGraphicStartTile], a
++	hlcoord KIMONO_HP_BACK_X, KIMONO_HP_BACK_Y
++	lb bc, 6, 6
++	predef PlaceGraphic
++
++; Place the static text
++	hlcoord KIMONO_HP_TITLE_X, KIMONO_HP_TITLE_Y
++	ld de, .TitleString
++	rst PlaceString
++	hlcoord KIMONO_HP_TYPE_X - 1, KIMONO_HP_TYPE_Y
++	ld [hl], "◀"
++	hlcoord KIMONO_HP_TYPE_X + 8, KIMONO_HP_TYPE_Y
++	ld [hl], "▶"
++	hlcoord KIMONO_HP_HINTS_X, KIMONO_HP_HINTS_Y
++	ld de, .HintsString
++	rst PlaceString
++
++; Start on the default option
++	ld a, KIMONO_HP_DEFAULT
++	ldh [hScriptVar], a
++	call .UpdateSelection
++
++; Show the screen
++	call EnableLCD
++	ld a, CGB_KIMONO_HIDDEN_POWER
++	call GetCGBLayout
++	call ApplyAttrAndTilemapInVBlank
++	call SetPalettes
++
++.input_loop
++	call DelayFrame
++	call JoyTextDelay
++	ldh a, [hJoyLast]
++	bit B_BUTTON_F, a
++	jr nz, .cancel
++	bit A_BUTTON_F, a
++	jr nz, .accept
++	bit D_LEFT_F, a
++	jr nz, .left
++	bit D_RIGHT_F, a
++	jr z, .input_loop
++; right
++	ldh a, [hScriptVar]
++	inc a
++	cp KIMONO_HP_NUM_OPTIONS
++	jr c, .changed
++	xor a
++	jr .changed
++
++.left
++	ldh a, [hScriptVar]
++	and a
++	jr nz, .no_wrap
++	ld a, KIMONO_HP_NUM_OPTIONS
++.no_wrap
++	dec a
++.changed
++	ldh [hScriptVar], a
++	call PlayClickSFX
++	call .UpdateSelection
++	ld a, CGB_KIMONO_HIDDEN_POWER
++	call GetCGBLayout
++	call ApplyTilemapInVBlank
++	jr .input_loop
++
++.accept
++	call PlayClickSFX
++	ld hl, wTempMonDVs
++	ld de, wKimonoDVs
++	ld bc, 3
++	rst CopyBytes
++	and a
++	ret
++
++.cancel
++	scf
++	ret
++
++.UpdateSelection:
++; Copy option [hScriptVar]'s name to wStringBuffer3 and its DVs to
++; wTempMonDVs, then redraw the name centered between the arrows.
++	ldh a, [hScriptVar]
++	ld hl, KimonoHiddenPowerOptions
++	ld bc, 4
++	rst AddNTimes
++	ld a, [hli]
++	push hl
++	cp KIMONO_HP_MAX_DVS
++	jr z, .max_dvs
++	ld [wNamedObjectIndex], a
++	farcall GetTypeName
++	ld hl, wStringBuffer1
++	jr .got_name
++.max_dvs
++	ld hl, .MaxDVsString
++.got_name
++	ld de, wStringBuffer3
++	ld bc, 9 ; up to 8 characters + "@"
++	rst CopyBytes
++	pop hl
++	ld de, wTempMonDVs
++	ld bc, 3
++	rst CopyBytes
++
++; Names may contain ngram bytes (e.g. "ng" is one byte but two tiles),
++; so measure the placed width instead of counting bytes.
++	call .ClearNameField
++	hlcoord KIMONO_HP_TYPE_X, KIMONO_HP_TYPE_Y
++	ld de, wStringBuffer3
++	rst PlaceString ; bc = tile after the name
++	ld a, c
++	sub LOW(wTileMap + KIMONO_HP_TYPE_X + KIMONO_HP_TYPE_Y * SCREEN_WIDTH)
++; Center the name in the 8-tile field
++	ld c, a
++	ld a, 8
++	sub c
++	ret c ; too wide to center (shouldn't happen)
++	srl a
++	ret z ; already centered
++	push af
++	call .ClearNameField
++	pop af
++	ld c, a
++	ld b, 0
++	hlcoord KIMONO_HP_TYPE_X, KIMONO_HP_TYPE_Y
++	add hl, bc
++	ld de, wStringBuffer3
++	rst PlaceString
++	ret
++
++.ClearNameField:
++	hlcoord KIMONO_HP_TYPE_X, KIMONO_HP_TYPE_Y
++	ld bc, 8
++	ld a, " "
++	rst ByteFill
++	ret
++
++.TitleString:
++	db "Hidden Power Type@"
++
++.HintsString:
++	db "A: OK   B: Cancel@"
++
++.MaxDVsString:
++	db "Max DVs@"
++
++KimonoHiddenPowerOptions:
++; type (or KIMONO_HP_MAX_DVS), DV bytes
++; These DVs match the Hidden Power patterns in engine/gfx/vary_colors.asm.
++	table_width 4, KimonoHiddenPowerOptions
++	db FIGHTING, $ff, $ee, $ee
++	db FLYING,   $ff, $fe, $ee
++	db POISON,   $ff, $ef, $ee
++	db GROUND,   $ff, $ff, $ee
++	db ROCK,     $ff, $ee, $fe
++	db BUG,      $ff, $fe, $fe
++	db GHOST,    $ff, $ef, $fe
++	db STEEL,    $ff, $ff, $fe
++	db FIRE,     $ff, $ee, $ef
++	db WATER,    $ff, $fe, $ef
++	db GRASS,    $ff, $ef, $ef
++	db ELECTRIC, $ff, $ff, $ef
++	db PSYCHIC,  $ff, $ee, $ff
++	db ICE,      $ff, $fe, $ff
++	db DRAGON,   $ff, $ef, $ff
++	db DARK,     $fe, $ff, $ff
++	db KIMONO_HP_MAX_DVS, $ff, $ff, $ff
++	assert_table_length KIMONO_HP_NUM_OPTIONS
+diff --git a/engine/gfx/cgb_layouts.asm b/engine/gfx/cgb_layouts.asm
+index cce8d2e..1036f4c 100644
+--- a/engine/gfx/cgb_layouts.asm
++++ b/engine/gfx/cgb_layouts.asm
+@@ -39,6 +39,7 @@ LoadCGBLayout::
+ 	dw _CGB_PlayerOrMonFrontpicPals
+ 	dw _CGB_TrainerOrMonFrontpicPals
+ 	dw _CGB_JudgeSystem
++	dw _CGB_KimonoHiddenPower
+ 	assert_table_length NUM_CGB_LAYOUTS - 2 ; discount CGB_RAM and CGB_PARTY_MENU_HP_PALS
+ 
+ _CGB_BattleGrayscale:
+@@ -1346,6 +1347,28 @@ else
+ endc
+ 
+ 
++_CGB_KimonoHiddenPower:
++; Hidden Power palette picker (engine/events/kimono_hidden_power.asm).
++; The front and back pics share BG palette 1, varied by wTempMonDVs.
++	ld de, wBGPals1 palette 1
++	ld a, [wCurPartySpecies]
++	ld bc, wTempMonPersonality
++	call GetFrontpicPalettePointer
++	call LoadPalette_White_Col1_Col2_Black
++	ld hl, wBGPals1 palette 1 + 2
++	call VaryBGPalByTempMonDVs
++
++	call WipeAttrMap
++	hlcoord 11, 5, wAttrMap ; frontpic
++	lb bc, 7, 7
++	ld a, 1
++	call FillBoxWithByte
++	hlcoord 2, 11, wAttrMap ; backpic
++	lb bc, 6, 6
++	ld a, 1
++	call FillBoxWithByte
++	; fallthrough
++
+ _CGB_FinishLayout:
+ 	call ApplyAttrMap
+ 	call ApplyPals
+diff --git a/main.asm b/main.asm
+index 7a24e4a..3ab63cf 100644
+--- a/main.asm
++++ b/main.asm
+@@ -558,3 +558,8 @@ INCLUDE "engine/items/type_chart.asm"
+ SECTION "VWF", ROMX
+ 
+ INCLUDE "engine/gfx/vwf.asm"
++
++
++SECTION "Kimono Hidden Power", ROMX
++
++INCLUDE "engine/events/kimono_hidden_power.asm"
+diff --git a/maps/AzaleaTown.asm b/maps/AzaleaTown.asm
+index af5bc3f..a2f0d1c 100644
+--- a/maps/AzaleaTown.asm
++++ b/maps/AzaleaTown.asm
+@@ -543,524 +543,19 @@ BagFullText:
+ 
+ AzaleaTownKimonoGirlScript:
+ 	faceplayer
+-	; Store the original DVs in temporary memory locations
+-	readmem wPartyMon1DVs+0     ; Reads value into hScriptVar
+-	writemem wOriginalDV1       ; Writes hScriptVar to wOriginalDV1
+-	readmem wPartyMon1DVs+1     ; Reads value into hScriptVar
+-	writemem wOriginalDV2       ; Writes hScriptVar to wOriginalDV1
+-	readmem wPartyMon1DVs+2     ; Reads value into hScriptVar
+-	writemem wOriginalDV3       ; Writes hScriptVar to wOriginalDV1
+ 	opentext
+-	writetext AzaleaTownWhatPotentialText 
++	writetext AzaleaTownWhatPotentialText
+ 	promptbutton
+-	loadmenu .PhysicalOrSpecialMenuHeader
+-	verticalmenu
+-	closewindow
+-	ifequal 1, .PhysicalDVSettingMenus
+-	ifequal 2, .SpecialDVSettingMenus
+-	ifequal 3, .MaximumDVSetting
+-	jumptext AzaleaTownDV_Setting_CancelText 
+-
+-.NoChange:
+-	jumptext AzaleaTownDV_Setting_CancelText
+-
+-.EggChange:
+-	jumptext AzaleaTownDV_Setting_EggText
+-
+-.PhysicalOrSpecialMenuHeader:
+-	db MENU_BACKUP_TILES ; flags
+-	menu_coords 9, 0, SCREEN_WIDTH - 1, SCREEN_HEIGHT - 9 
+-	dw .PhysicalOrSpecialMenuData
+-	db 1 ; default option
+-
+-.PhysicalDVsMenuHeader:
+-	db MENU_BACKUP_TILES ; flags
+-	menu_coords 13, 0, SCREEN_WIDTH - 1, SCREEN_HEIGHT - 1
+-	dw .PhysicalMenuData
+-	db 1 ; default option
+-
+-.PhysicalOrSpecialMenuData:
+-	db STATICMENU_CURSOR | STATICMENU_WRAP
+-	db 4 ; items
+-	db "Types 1@"
+-	db "Types 2@"
+-	db "Maximum@"
+-	db "Cancel@"
+-
+-.PhysicalMenuData:
+-	db STATICMENU_CURSOR | STATICMENU_WRAP
+-	db 8 ; items
+-	db "FGT@"
+-	db "FLY@"
+-	db "PSN@"
+-	db "GND@"
+-	db "RCK@"
+-	db "BUG@"
+-	db "GHT@"
+-	db "STL@"
+-	
+-.SpecialDVsMenuHeader:
+-	db MENU_BACKUP_TILES ; flags
+-	menu_coords 13, 0, SCREEN_WIDTH - 1, SCREEN_HEIGHT - 1
+-	dw .SpecialMenuData
+-	db 1 ; default option
+-
+-.SpecialMenuData:
+-	db STATICMENU_CURSOR | STATICMENU_WRAP
+-	db 8 ; items
+-	db "FIR@"
+-	db "WTR@"
+-	db "GRS@"
+-	db "ELE@"
+-	db "PSY@"
+-	db "ICE@"
+-	db "DGN@"
+-	db "DRK@"
+-
+-.MaximumDVSetting:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ff
+-	loadmem wPartyMon1DVs+2, $ff
+-	opentext
+-	writetext GaveMaximumDVsText_TTTown
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeTextAzalea
+-	yesorno
+-	iffalse .UndoChanges
+-	; Player confirms - make it permanent
+-	writetext DVChangeConfirmedTextAzalea
+-	waitbutton
+-	closetext
+-	end
+-
+-.PhysicalDVSettingMenus:	
+-	loadmenu .PhysicalDVsMenuHeader
+-	verticalmenu
+-	closewindow
+-	ifequal 1, .GiveFightingDVs
+-	ifequal 2, .GiveFlyingDVs
+-	ifequal 3, .GivePoisonDVs
+-	ifequal 4, .GiveGroundDVs
+-	ifequal 5, .GiveRockDVs
+-	ifequal 6, .GiveBugDVs
+-	ifequal 7, .GiveGhostDVs
+-	ifequal 8, .GiveSteelDVs
+-	jumptext AzaleaTownDV_Setting_CancelText 
+-
+-.SpecialDVSettingMenus:	
+-	loadmenu .SpecialDVsMenuHeader
+-	verticalmenu
+-	closewindow
+-	ifequal 1, .GiveFireDVs
+-	ifequal 2, .GiveWaterDVs
+-	ifequal 3, .GiveGrassDVs
+-	ifequal 4, .GiveElectricDVs
+-	ifequal 5, .GivePsychicDVs
+-	ifequal 6, .GiveIceDVs
+-	ifequal 7, .GiveDragonDVs
+-	ifequal 8, .GiveDarkDVs
+-	jumptext AzaleaTownDV_Setting_CancelText
+-
+-.GiveFightingDVs:	
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ee
+-	loadmem wPartyMon1DVs+2, $ee
+-; begin section to copy throughout 
+-	opentext
+-	writetext GaveDVsText_Azalea_Fighting ; make new writetxt for ..._Flying, _Dark, etc 
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeTextAzalea
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-; end 
+-
+-.GiveFlyingDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $fe
+-	loadmem wPartyMon1DVs+2, $ee
+-	opentext
+-	writetext GaveDVsText_Azalea_Flying
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeTextAzalea
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GivePoisonDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ef
+-	loadmem wPartyMon1DVs+2, $ee
+-	opentext
+-	writetext GaveDVsText_Azalea_Poison
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeTextAzalea
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveGroundDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ff
+-	loadmem wPartyMon1DVs+2, $ee
+-	opentext
+-	writetext GaveDVsText_Azalea_Ground
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeTextAzalea
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveRockDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ee
+-	loadmem wPartyMon1DVs+2, $fe
+-	opentext
+-	writetext GaveDVsText_Azalea_Rock
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeTextAzalea
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveBugDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $fe
+-	loadmem wPartyMon1DVs+2, $fe
+-	opentext
+-	writetext GaveDVsText_Azalea_Bug
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeTextAzalea
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveGhostDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ef
+-	loadmem wPartyMon1DVs+2, $fe
+-	opentext
+-	writetext GaveDVsText_Azalea_Ghost
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeTextAzalea
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveSteelDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ff
+-	loadmem wPartyMon1DVs+2, $fe
+-	opentext
+-	writetext GaveDVsText_Azalea_Steel
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeTextAzalea
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveFireDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ee
+-	loadmem wPartyMon1DVs+2, $ef
+-	opentext
+-	writetext GaveDVsText_Azalea_Fire
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeTextAzalea
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveWaterDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $fe
+-	loadmem wPartyMon1DVs+2, $ef
+-	opentext
+-	writetext GaveDVsText_Azalea_Water
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeTextAzalea
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveGrassDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ef
+-	loadmem wPartyMon1DVs+2, $ef
+-	opentext
+-	writetext GaveDVsText_Azalea_Grass
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeTextAzalea
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveElectricDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ff
+-	loadmem wPartyMon1DVs+2, $ef
+-	opentext
+-	writetext GaveDVsText_Azalea_Electric
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeTextAzalea
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GivePsychicDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ee
+-	loadmem wPartyMon1DVs+2, $ff
+-	opentext
+-	writetext GaveDVsText_Azalea_Psychic
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeTextAzalea
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveIceDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $fe
+-	loadmem wPartyMon1DVs+2, $ff
+-	opentext
+-	writetext GaveDVsText_Azalea_Ice
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeTextAzalea
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveDragonDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ef
+-	loadmem wPartyMon1DVs+2, $ff
+-	opentext
+-	writetext GaveDVsText_Azalea_Dragon
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-
+-	opentext
+-	writetext ConfirmDVChangeTextAzalea
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveDarkDVs:
+-	loadmem wPartyMon1DVs+0, $fe
+-	loadmem wPartyMon1DVs+1, $ff
+-	loadmem wPartyMon1DVs+2, $ff
+-	opentext
+-	writetext GaveDVsText_Azalea_Dark
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeTextAzalea
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.ConfirmChanges:
++	farscall KimonoHiddenPowerScript
++	iffalse_jumptext AzaleaTownDV_Setting_CancelText
++	ifequal 1, .Egg
+ 	writetext DVChangeConfirmedTextAzalea
+ 	waitbutton
+ 	closetext
+ 	end
+ 
+-.UndoChanges:
+-	; Store the original DVs in temporary memory locations
+-	readmem wOriginalDV1       ; Writes hScriptVar to wOriginalDV1
+-	writemem wPartyMon1DVs+0     ; Reads value into hScriptVar
+-	readmem wOriginalDV2       ; Writes hScriptVar to wOriginalDV1
+-	writemem wPartyMon1DVs+1     ; Reads value into hScriptVar
+-	readmem wOriginalDV3       ; Writes hScriptVar to wOriginalDV1
+-	writemem wPartyMon1DVs+2     ; Reads value into hScriptVar
+-	writetext DVChangeUndoneTextAzalea
+-	waitbutton
+-	closetext
+-	end
++.Egg:
++	jumptext AzaleaTownDV_Setting_EggText
+ 
+ AzaleaTownWhatPotentialText:
+ 	text "I heard that a"
+@@ -1074,113 +569,13 @@ AzaleaTownWhatPotentialText:
+ 	cont "way I can."
+ 	
+ 	para "For instance, I"
+-	line "can help the 1st"
+-	cont "#mon in your"
+-	para "party express a"
++	line "can help one of"
++	cont "your #mon"
++	para "express a"
+ 	line "different part of"
+ 	cont "its lineage."
+ 	done
+ 
+-GaveMaximumDVsText_TTTown:
+-	text "Intrinsic power"
+-	line "maximized!"
+-	done
+-
+-GaveDVsText_Azalea:
+-	text "DVs are set."
+-	done
+-
+-
+-GaveDVsText_Azalea_Fighting:
+-	text "Maximized DVs for"
+-	line "HP Fighting!"
+-	done
+-
+-GaveDVsText_Azalea_Flying:
+-	text "Maximized DVs for"
+-	line "HP Flying!"
+-	done
+-
+-GaveDVsText_Azalea_Poison:
+-	text "Maximized DVs for"
+-	line "HP Poison!"
+-	done
+-
+-GaveDVsText_Azalea_Ground:
+-	text "Maximized DVs for"
+-	line "HP Ground!"
+-	done
+-
+-GaveDVsText_Azalea_Rock:
+-	text "Maximized DVs for"
+-	line "HP Rock!"
+-	done
+-
+-GaveDVsText_Azalea_Bug:
+-	text "Maximized DVs for"
+-	line "HP Bug!"
+-	done
+-
+-GaveDVsText_Azalea_Ghost:
+-	text "Maximized DVs for"
+-	line "HP Ghost!"
+-	done
+-
+-GaveDVsText_Azalea_Steel:
+-	text "Maximized DVs for"
+-	line "HP Steel!"
+-	done
+-
+-GaveDVsText_Azalea_Fire:
+-	text "Maximized DVs for"
+-	line "HP Fire!"
+-	done
+-
+-GaveDVsText_Azalea_Water:
+-	text "Maximized DVs for"
+-	line "HP Water!"
+-	done
+-
+-GaveDVsText_Azalea_Grass:
+-	text "Maximized DVs for"
+-	line "HP Grass!"
+-	done
+-
+-GaveDVsText_Azalea_Electric:
+-	text "Maximized DVs for"
+-	line "HP Electric!"
+-	done
+-
+-GaveDVsText_Azalea_Psychic:
+-	text "Maximized DVs for"
+-	line "HP Psychic!"
+-	done
+-
+-GaveDVsText_Azalea_Ice:
+-	text "Maximized DVs for"
+-	line "HP Ice!"
+-	done
+-
+-GaveDVsText_Azalea_Dragon:
+-	text "Maximized DVs for"
+-	line "HP Dragon!"
+-	done
+-
+-GaveDVsText_Azalea_Dark:
+-	text "Maximized DVs for"
+-	line "HP Dark!"
+-	done
+-
+-ConfirmDVChangeTextAzalea:
+-	text "This is how your"
+-	line "#mon will"
+-	cont "appear."
+-	
+-	para "Do you wish to"
+-	line "make this change"
+-	cont "permanent?"
+-	done
+-
+ DVChangeConfirmedTextAzalea:
+ 	text "The transformation"
+ 	line "is complete!"
+@@ -1190,16 +585,6 @@ DVChangeConfirmedTextAzalea:
+ 	cont "potential!"
+ 	done
+ 
+-DVChangeUndoneTextAzalea:
+-	text "Your #mon has"
+-	line "returned to its"
+-	cont "original form."
+-	
+-	para "The potential"
+-	line "remains dormant"
+-	cont "for now."
+-	done
+-
+ AzaleaTownDV_Setting_CancelText:
+ 	text "Greatness lies"
+ 	line "within - if you"
+diff --git a/maps/LakeOfRage.asm b/maps/LakeOfRage.asm
+index dc46f2a..70a5d72 100644
+--- a/maps/LakeOfRage.asm
++++ b/maps/LakeOfRage.asm
+@@ -761,632 +761,24 @@ LakeOfRageScientistText:
+ 	done
+ 
+ 
+-LakeOfRageKimonoGirlScript: 
++LakeOfRageKimonoGirlScript:
+ 	faceplayer
+-	; Store the original DVs in temporary memory locations
+-	readmem wPartyMon1DVs+0     ; Reads value into hScriptVar
+-	writemem wOriginalDV1       ; Writes hScriptVar to wOriginalDV1
+-	readmem wPartyMon1DVs+1     ; Reads value into hScriptVar
+-	writemem wOriginalDV2       ; Writes hScriptVar to wOriginalDV1
+-	readmem wPartyMon1DVs+2     ; Reads value into hScriptVar
+-	writemem wOriginalDV3       ; Writes hScriptVar to wOriginalDV1
+ 	opentext
+ 	checkevent EVENT_SET_DVS_6
+-	iftrue_jumptext LakeOfRageGreatnessLiesWithinText 
++	iftrue_jumptext LakeOfRageGreatnessLiesWithinText
+ 	writetext LakeOfRageWhatPotentialText
+ 	promptbutton
+-	loadmenu .PhysicalOrSpecialMenuHeader
+-	verticalmenu
+-	closewindow
+-	ifequal 1, .PhysicalDVSettingMenus
+-	ifequal 2, .SpecialDVSettingMenus
+-	ifequal 3, .MaximumDVSetting
+-	jumptext LakeOfRageDV_Setting_CancelText 
+-
+-.NoChange:
+-	jumptext LakeOfRageDV_Setting_CancelText
+-
+-.EggChange:
+-	jumptext LakeOfRageDV_Setting_EggText
+-
+-.PhysicalOrSpecialMenuHeader:
+-	db MENU_BACKUP_TILES ; flags
+-	menu_coords 9, 0, SCREEN_WIDTH - 1, SCREEN_HEIGHT - 9 
+-	dw .PhysicalOrSpecialMenuData
+-	db 1 ; default option
+-
+-.PhysicalDVsMenuHeader:
+-	db MENU_BACKUP_TILES ; flags
+-	menu_coords 13, 0, SCREEN_WIDTH - 1, SCREEN_HEIGHT - 1
+-	dw .PhysicalMenuData
+-	db 1 ; default option
+-
+-.PhysicalOrSpecialMenuData:
+-	db STATICMENU_CURSOR | STATICMENU_WRAP
+-	db 4 ; items
+-	db "Types 1@"
+-	db "Types 2@"
+-	db "Maximum@"
+-	db "Cancel@"
+-
+-.PhysicalMenuData:
+-	db STATICMENU_CURSOR | STATICMENU_WRAP
+-	db 8 ; items
+-	db "FGT@"
+-	db "FLY@"
+-	db "PSN@"
+-	db "GND@"
+-	db "RCK@"
+-	db "BUG@"
+-	db "GHT@"
+-	db "STL@"
+-	
+-.SpecialDVsMenuHeader:
+-	db MENU_BACKUP_TILES ; flags
+-	menu_coords 13, 0, SCREEN_WIDTH - 1, SCREEN_HEIGHT - 1
+-	dw .SpecialMenuData
+-	db 1 ; default option
+-
+-.SpecialMenuData:
+-	db STATICMENU_CURSOR | STATICMENU_WRAP
+-	db 8 ; items
+-	db "FIR@"
+-	db "WTR@"
+-	db "GRS@"
+-	db "ELE@"
+-	db "PSY@"
+-	db "ICE@"
+-	db "DGN@"
+-	db "DRK@"
+-
+-.MaximumDVSetting:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ff
+-	loadmem wPartyMon1DVs+2, $ff
+-	opentext
+-	writetext GaveMaximumDVsText_LakeOfRage
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_LakeOfRage
+-	yesorno
+-	iffalse .UndoChanges
+-	; Player confirms - make it permanent
++	farscall KimonoHiddenPowerScript
++	iffalse_jumptext LakeOfRageDV_Setting_CancelText
++	ifequal 1, .Egg
+ 	setevent EVENT_SET_DVS_6
+ 	writetext DVChangeConfirmedText_LakeOfRage
+ 	waitbutton
+ 	closetext
+ 	end
+ 
+-.PhysicalDVSettingMenus:	
+-	loadmenu .PhysicalDVsMenuHeader
+-	verticalmenu
+-	closewindow
+-	ifequal 1, .GiveFightingDVs
+-	ifequal 2, .GiveFlyingDVs
+-	ifequal 3, .GivePoisonDVs
+-	ifequal 4, .GiveGroundDVs
+-	ifequal 5, .GiveRockDVs
+-	ifequal 6, .GiveBugDVs
+-	ifequal 7, .GiveGhostDVs
+-	ifequal 8, .GiveSteelDVs
+-	jumptext LakeOfRageDV_Setting_CancelText 
+-
+-.SpecialDVSettingMenus:	
+-	loadmenu .SpecialDVsMenuHeader
+-	verticalmenu
+-	closewindow
+-	ifequal 1, .GiveFireDVs
+-	ifequal 2, .GiveWaterDVs
+-	ifequal 3, .GiveGrassDVs
+-	ifequal 4, .GiveElectricDVs
+-	ifequal 5, .GivePsychicDVs
+-	ifequal 6, .GiveIceDVs
+-	ifequal 7, .GiveDragonDVs
+-	ifequal 8, .GiveDarkDVs
+-	jumptext LakeOfRageDV_Setting_CancelText
+-
+-.GiveFightingDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ee
+-	loadmem wPartyMon1DVs+2, $ee
+-; begin section to copy throughout 
+-	opentext
+-	writetext GaveDVsText_LakeOfRage_Fighting 
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_LakeOfRage
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-; end 
+-
+-.GiveFlyingDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $fe
+-	loadmem wPartyMon1DVs+2, $ee
+-	opentext
+-	writetext GaveDVsText_LakeOfRage_Flying
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_LakeOfRage
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GivePoisonDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ef
+-	loadmem wPartyMon1DVs+2, $ee
+-	opentext
+-	writetext GaveDVsText_LakeOfRage_Poison
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_LakeOfRage
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveGroundDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ff
+-	loadmem wPartyMon1DVs+2, $ee
+-	opentext
+-	writetext GaveDVsText_LakeOfRage_Ground
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_LakeOfRage
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveRockDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ee
+-	loadmem wPartyMon1DVs+2, $fe
+-	opentext
+-	writetext GaveDVsText_LakeOfRage_Rock
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_LakeOfRage
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveBugDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $fe
+-	loadmem wPartyMon1DVs+2, $fe
+-	opentext
+-	writetext GaveDVsText_LakeOfRage_Bug
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_LakeOfRage
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveGhostDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ef
+-	loadmem wPartyMon1DVs+2, $fe
+-	opentext
+-	writetext GaveDVsText_LakeOfRage_Ghost
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_LakeOfRage
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveSteelDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ff
+-	loadmem wPartyMon1DVs+2, $fe
+-	opentext
+-	writetext GaveDVsText_LakeOfRage_Steel
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_LakeOfRage
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveFireDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ee
+-	loadmem wPartyMon1DVs+2, $ef
+-	opentext
+-	writetext GaveDVsText_LakeOfRage_Fire
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_LakeOfRage
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveWaterDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $fe
+-	loadmem wPartyMon1DVs+2, $ef
+-	opentext
+-	writetext GaveDVsText_LakeOfRage_Water
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_LakeOfRage
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveGrassDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ef
+-	loadmem wPartyMon1DVs+2, $ef
+-	opentext
+-	writetext GaveDVsText_LakeOfRage_Grass
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_LakeOfRage
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveElectricDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ff
+-	loadmem wPartyMon1DVs+2, $ef
+-	opentext
+-	writetext GaveDVsText_LakeOfRage_Electric
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_LakeOfRage
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GivePsychicDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ee
+-	loadmem wPartyMon1DVs+2, $ff
+-	opentext
+-	writetext GaveDVsText_LakeOfRage_Psychic
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_LakeOfRage
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveIceDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $fe
+-	loadmem wPartyMon1DVs+2, $ff
+-	opentext
+-	writetext GaveDVsText_LakeOfRage_Ice
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_LakeOfRage
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveDragonDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ef
+-	loadmem wPartyMon1DVs+2, $ff
+-	opentext
+-	writetext GaveDVsText_LakeOfRage_Dragon
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_LakeOfRage
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveDarkDVs:
+-	loadmem wPartyMon1DVs+0, $fe
+-	loadmem wPartyMon1DVs+1, $ff
+-	loadmem wPartyMon1DVs+2, $ff
+-	opentext
+-	writetext GaveDVsText_LakeOfRage_Dark
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_LakeOfRage
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.ConfirmChanges:
+-	setevent EVENT_SET_DVS_6
+-	opentext
+-	writetext DVChangeConfirmedText_LakeOfRage
+-	waitbutton
+-	closetext
+-	end
+-
+-.UndoChanges:
+-;	writetext DebugStoringText
+-;	waitbutton
+-	; Store the original DVs in temporary memory locations
+-	readmem wOriginalDV1       ; Writes hScriptVar to wOriginalDV1
+-	writemem wPartyMon1DVs+0     ; Reads value into hScriptVar
+-	readmem wOriginalDV2       ; Writes hScriptVar to wOriginalDV1
+-	writemem wPartyMon1DVs+1     ; Reads value into hScriptVar
+-	readmem wOriginalDV3       ; Writes hScriptVar to wOriginalDV1
+-	writemem wPartyMon1DVs+2     ; Reads value into hScriptVar
+-	writetext DVChangeUndoneText_LakeOfRage
+-	waitbutton
+-	closetext
+-	end
+-
+-GaveMaximumDVsText_LakeOfRage:
+-	text "Intrinsic power"
+-	line "maximized!"
+-	done
+-
+-GaveDVsText_LakeOfRage:
+-	text "DVs are set."
+-	done
+-
+-
+-GaveDVsText_LakeOfRage_Fighting:
+-	text "Maximized DVs for"
+-	line "HP Fighting!"
+-	done
+-
+-GaveDVsText_LakeOfRage_Flying:
+-	text "Maximized DVs for"
+-	line "HP Flying!"
+-	done
+-
+-GaveDVsText_LakeOfRage_Poison:
+-	text "Maximized DVs for"
+-	line "HP Poison!"
+-	done
+-
+-GaveDVsText_LakeOfRage_Ground:
+-	text "Maximized DVs for"
+-	line "HP Ground!"
+-	done
+-
+-GaveDVsText_LakeOfRage_Rock:
+-	text "Maximized DVs for"
+-	line "HP Rock!"
+-	done
+-
+-GaveDVsText_LakeOfRage_Bug:
+-	text "Maximized DVs for"
+-	line "HP Bug!"
+-	done
+-
+-GaveDVsText_LakeOfRage_Ghost:
+-	text "Maximized DVs for"
+-	line "HP Ghost!"
+-	done
+-
+-GaveDVsText_LakeOfRage_Steel:
+-	text "Maximized DVs for"
+-	line "HP Steel!"
+-	done
+-
+-GaveDVsText_LakeOfRage_Fire:
+-	text "Maximized DVs for"
+-	line "HP Fire!"
+-	done
+-
+-GaveDVsText_LakeOfRage_Water:
+-	text "Maximized DVs for"
+-	line "HP Water!"
+-	done
+-
+-GaveDVsText_LakeOfRage_Grass:
+-	text "Maximized DVs for"
+-	line "HP Grass!"
+-	done
+-
+-GaveDVsText_LakeOfRage_Electric:
+-	text "Maximized DVs for"
+-	line "HP Electric!"
+-	done
+-
+-GaveDVsText_LakeOfRage_Psychic:
+-	text "Maximized DVs for"
+-	line "HP Psychic!"
+-	done
+-
+-GaveDVsText_LakeOfRage_Ice:
+-	text "Maximized DVs for"
+-	line "HP Ice!"
+-	done
+-
+-GaveDVsText_LakeOfRage_Dragon:
+-	text "Maximized DVs for"
+-	line "HP Dragon!"
+-	done
+-
+-GaveDVsText_LakeOfRage_Dark:
+-	text "Maximized DVs for"
+-	line "HP Dark!"
+-	done
+-
+-ConfirmDVChangeText_LakeOfRage:
+-	text "This is how your"
+-	line "#mon will"
+-	cont "appear."
+-	
+-	para "Do you wish to"
+-	line "make this change"
+-	cont "permanent?"
+-	done
++.Egg:
++	jumptext LakeOfRageDV_Setting_EggText
+ 
+ DVChangeConfirmedText_LakeOfRage:
+ 	text "The transformation"
+@@ -1397,16 +789,6 @@ DVChangeConfirmedText_LakeOfRage:
+ 	cont "potential!"
+ 	done
+ 
+-DVChangeUndoneText_LakeOfRage:
+-	text "Your #mon has"
+-	line "returned to its"
+-	cont "original form."
+-	
+-	para "The potential"
+-	line "remains dormant"
+-	cont "for now."
+-	done
+-
+ LakeOfRageDV_Setting_CancelText:
+ 	text "Greatness lies"
+ 	line "within - if you"
+@@ -1443,15 +825,10 @@ LakeOfRageWhatPotentialText:
+ 	para "one contains"
+ 	line "multitudes."
+ 	
+-	para "What potential"
+-	line "would you like to"
+-	para "express within"
+-	line "the first #mon"
+-	cont "in your party?"
+-	
+-	para "Reorganize your"
+-	line "party, if you"
+-	cont "need to."
++	para "Which #mon's"
++	line "potential would"
++	cont "you like to"
++	cont "express?"
+ 	done
+ 
+ LakeKurtScript:
+diff --git a/maps/Route35.asm b/maps/Route35.asm
+index f970d4a..3158389 100644
+--- a/maps/Route35.asm
++++ b/maps/Route35.asm
+@@ -251,627 +251,22 @@ Text_ROUTE35_TutorTaught:
+ 
+ Route35KimonoGirlScript:
+ 	faceplayer
+-	; Store the original DVs in temporary memory locations
+-	readmem wPartyMon1DVs+0     ; Reads value into hScriptVar
+-	writemem wOriginalDV1       ; Writes hScriptVar to wOriginalDV1
+-	readmem wPartyMon1DVs+1     ; Reads value into hScriptVar
+-	writemem wOriginalDV2       ; Writes hScriptVar to wOriginalDV1
+-	readmem wPartyMon1DVs+2     ; Reads value into hScriptVar
+-	writemem wOriginalDV3       ; Writes hScriptVar to wOriginalDV1
+ 	opentext
+ 	checkevent EVENT_SET_DVS_2
+-	iftrue_jumptext Route35GreatnessLiesWithinText 
++	iftrue_jumptext Route35GreatnessLiesWithinText
+ 	writetext Route35WhatPotentialText
+ 	promptbutton
+-	loadmenu .PhysicalOrSpecialMenuHeader
+-	verticalmenu
+-	closewindow
+-	ifequal 1, .PhysicalDVSettingMenus
+-	ifequal 2, .SpecialDVSettingMenus
+-	ifequal 3, .MaximumDVSetting
+-	jumptext Route35DV_Setting_CancelText 
+-
+-.NoChange:
+-	jumptext Route35DV_Setting_CancelText
+-
+-.EggChange:
+-	jumptext Route35DV_Setting_EggText
+-
+-.PhysicalOrSpecialMenuHeader:
+-	db MENU_BACKUP_TILES ; flags
+-	menu_coords 9, 0, SCREEN_WIDTH - 1, SCREEN_HEIGHT - 9
+-	dw .PhysicalOrSpecialMenuData
+-	db 1 ; default option
+-
+-.PhysicalDVsMenuHeader:
+-	db MENU_BACKUP_TILES ; flags
+-	menu_coords 13, 0, SCREEN_WIDTH - 1, SCREEN_HEIGHT - 1
+-	dw .PhysicalMenuData
+-	db 1 ; default option
+-
+-.PhysicalOrSpecialMenuData:
+-	db STATICMENU_CURSOR | STATICMENU_WRAP
+-	db 4 ; items
+-	db "Types 1@"
+-	db "Types 2@"
+-	db "Maximum@"
+-	db "Cancel@"
+-
+-.PhysicalMenuData:
+-	db STATICMENU_CURSOR | STATICMENU_WRAP
+-	db 8 ; items
+-	db "FGT@"
+-	db "FLY@"
+-	db "PSN@"
+-	db "GND@"
+-	db "RCK@"
+-	db "BUG@"
+-	db "GHT@"
+-	db "STL@"
+-	
+-.SpecialDVsMenuHeader:
+-	db MENU_BACKUP_TILES ; flags
+-	menu_coords 13, 0, SCREEN_WIDTH - 1, SCREEN_HEIGHT - 1
+-	dw .SpecialMenuData
+-	db 1 ; default option
+-
+-.SpecialMenuData:
+-	db STATICMENU_CURSOR | STATICMENU_WRAP
+-	db 8 ; items
+-	db "FIR@"
+-	db "WTR@"
+-	db "GRS@"
+-	db "ELE@"
+-	db "PSY@"
+-	db "ICE@"
+-	db "DGN@"
+-	db "DRK@"
+-
+-.MaximumDVSetting:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ff
+-	loadmem wPartyMon1DVs+2, $ff
+-	opentext
+-	writetext GaveMaximumDVsText_Route35
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_Route35
+-	yesorno
+-	iffalse .UndoChanges
+-	; Player confirms - make it permanent
+-	setevent EVENT_SET_DVS_2
+-	writetext DVChangeConfirmedText_Route35
+-	waitbutton
+-	closetext
+-	end
+-
+-.PhysicalDVSettingMenus:	
+-	loadmenu .PhysicalDVsMenuHeader
+-	verticalmenu
+-	closewindow
+-	ifequal 1, .GiveFightingDVs
+-	ifequal 2, .GiveFlyingDVs
+-	ifequal 3, .GivePoisonDVs
+-	ifequal 4, .GiveGroundDVs
+-	ifequal 5, .GiveRockDVs
+-	ifequal 6, .GiveBugDVs
+-	ifequal 7, .GiveGhostDVs
+-	ifequal 8, .GiveSteelDVs
+-	jumptext Route35DV_Setting_CancelText 
+-
+-.SpecialDVSettingMenus:	
+-	loadmenu .SpecialDVsMenuHeader
+-	verticalmenu
+-	closewindow
+-	ifequal 1, .GiveFireDVs
+-	ifequal 2, .GiveWaterDVs
+-	ifequal 3, .GiveGrassDVs
+-	ifequal 4, .GiveElectricDVs
+-	ifequal 5, .GivePsychicDVs
+-	ifequal 6, .GiveIceDVs
+-	ifequal 7, .GiveDragonDVs
+-	ifequal 8, .GiveDarkDVs
+-	jumptext Route35DV_Setting_CancelText
+-
+-.GiveFightingDVs:	
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ee
+-	loadmem wPartyMon1DVs+2, $ee
+-; begin section to copy throughout 
+-	opentext
+-	writetext GaveDVsText_Route35_Fighting ; make new writetxt for ..._Flying, _Dark, etc 
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_Route35
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-; end 
+-
+-.GiveFlyingDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $fe
+-	loadmem wPartyMon1DVs+2, $ee
+-	opentext
+-	writetext GaveDVsText_Route35_Flying
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_Route35
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GivePoisonDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ef
+-	loadmem wPartyMon1DVs+2, $ee
+-	opentext
+-	writetext GaveDVsText_Route35_Poison
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_Route35
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveGroundDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ff
+-	loadmem wPartyMon1DVs+2, $ee
+-	opentext
+-	writetext GaveDVsText_Route35_Ground
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_Route35
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveRockDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ee
+-	loadmem wPartyMon1DVs+2, $fe
+-	opentext
+-	writetext GaveDVsText_Route35_Rock
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_Route35
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveBugDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $fe
+-	loadmem wPartyMon1DVs+2, $fe
+-	opentext
+-	writetext GaveDVsText_Route35_Bug
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_Route35
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveGhostDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ef
+-	loadmem wPartyMon1DVs+2, $fe
+-	opentext
+-	writetext GaveDVsText_Route35_Ghost
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_Route35
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveSteelDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ff
+-	loadmem wPartyMon1DVs+2, $fe
+-	opentext
+-	writetext GaveDVsText_Route35_Steel
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_Route35
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveFireDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ee
+-	loadmem wPartyMon1DVs+2, $ef
+-	opentext
+-	writetext GaveDVsText_Route35_Fire
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_Route35
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveWaterDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $fe
+-	loadmem wPartyMon1DVs+2, $ef
+-	opentext
+-	writetext GaveDVsText_Route35_Water
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_Route35
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveGrassDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ef
+-	loadmem wPartyMon1DVs+2, $ef
+-	opentext
+-	writetext GaveDVsText_Route35_Grass
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_Route35
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveElectricDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ff
+-	loadmem wPartyMon1DVs+2, $ef
+-	opentext
+-	writetext GaveDVsText_Route35_Electric
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_Route35
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GivePsychicDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ee
+-	loadmem wPartyMon1DVs+2, $ff
+-	opentext
+-	writetext GaveDVsText_Route35_Psychic
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_Route35
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveIceDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $fe
+-	loadmem wPartyMon1DVs+2, $ff
+-	opentext
+-	writetext GaveDVsText_Route35_Ice
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_Route35
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveDragonDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ef
+-	loadmem wPartyMon1DVs+2, $ff
+-	opentext
+-	writetext GaveDVsText_Route35_Dragon
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_Route35
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveDarkDVs:
+-	loadmem wPartyMon1DVs+0, $fe
+-	loadmem wPartyMon1DVs+1, $ff
+-	loadmem wPartyMon1DVs+2, $ff
+-	opentext
+-	writetext GaveDVsText_Route35_Dark
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_Route35
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.ConfirmChanges:
++	farscall KimonoHiddenPowerScript
++	iffalse_jumptext Route35DV_Setting_CancelText
++	ifequal 1, .Egg
+ 	setevent EVENT_SET_DVS_2
+ 	writetext DVChangeConfirmedText_Route35
+ 	waitbutton
+ 	closetext
+ 	end
+ 
+-.UndoChanges:
+-; Store the original DVs in temporary memory locations
+-	readmem wOriginalDV1       ; Writes hScriptVar to wOriginalDV1
+-	writemem wPartyMon1DVs+0     ; Reads value into hScriptVar
+-	readmem wOriginalDV2       ; Writes hScriptVar to wOriginalDV1
+-	writemem wPartyMon1DVs+1     ; Reads value into hScriptVar
+-	readmem wOriginalDV3       ; Writes hScriptVar to wOriginalDV1
+-	writemem wPartyMon1DVs+2     ; Reads value into hScriptVar
+-	writetext DVChangeUndoneText_Route35
+-	waitbutton
+-	closetext
+-	end
+-
+-GaveMaximumDVsText_Route35:
+-	text "Intrinsic power"
+-	line "maximized!"
+-	done
+-
+-GaveDVsText_Route35:
+-	text "DVs are set."
+-	done
+-
+-
+-GaveDVsText_Route35_Fighting:
+-	text "Maximized DVs for"
+-	line "HP Fighting!"
+-	done
+-
+-GaveDVsText_Route35_Flying:
+-	text "Maximized DVs for"
+-	line "HP Flying!"
+-	done
+-
+-GaveDVsText_Route35_Poison:
+-	text "Maximized DVs for"
+-	line "HP Poison!"
+-	done
+-
+-GaveDVsText_Route35_Ground:
+-	text "Maximized DVs for"
+-	line "HP Ground!"
+-	done
+-
+-GaveDVsText_Route35_Rock:
+-	text "Maximized DVs for"
+-	line "HP Rock!"
+-	done
+-
+-GaveDVsText_Route35_Bug:
+-	text "Maximized DVs for"
+-	line "HP Bug!"
+-	done
+-
+-GaveDVsText_Route35_Ghost:
+-	text "Maximized DVs for"
+-	line "HP Ghost!"
+-	done
+-
+-GaveDVsText_Route35_Steel:
+-	text "Maximized DVs for"
+-	line "HP Steel!"
+-	done
+-
+-GaveDVsText_Route35_Fire:
+-	text "Maximized DVs for"
+-	line "HP Fire!"
+-	done
+-
+-GaveDVsText_Route35_Water:
+-	text "Maximized DVs for"
+-	line "HP Water!"
+-	done
+-
+-GaveDVsText_Route35_Grass:
+-	text "Maximized DVs for"
+-	line "HP Grass!"
+-	done
+-
+-GaveDVsText_Route35_Electric:
+-	text "Maximized DVs for"
+-	line "HP Electric!"
+-	done
+-
+-GaveDVsText_Route35_Psychic:
+-	text "Maximized DVs for"
+-	line "HP Psychic!"
+-	done
+-
+-GaveDVsText_Route35_Ice:
+-	text "Maximized DVs for"
+-	line "HP Ice!"
+-	done
+-
+-GaveDVsText_Route35_Dragon:
+-	text "Maximized DVs for"
+-	line "HP Dragon!"
+-	done
+-
+-GaveDVsText_Route35_Dark:
+-	text "Maximized DVs for"
+-	line "HP Dark!"
+-	done
+-
+-ConfirmDVChangeText_Route35:
+-	text "This is how your"
+-	line "#mon will"
+-	cont "appear."
+-	
+-	para "Do you wish to"
+-	line "make this change"
+-	cont "permanent?"
+-	done
++.Egg:
++	jumptext Route35DV_Setting_EggText
+ 
+ DVChangeConfirmedText_Route35:
+ 	text "The transformation"
+@@ -882,16 +277,6 @@ DVChangeConfirmedText_Route35:
+ 	cont "potential!"
+ 	done
+ 
+-DVChangeUndoneText_Route35:
+-	text "Your #mon has"
+-	line "returned to its"
+-	cont "original form."
+-	
+-	para "The potential"
+-	line "remains dormant"
+-	cont "for now."
+-	done
+-
+ Route35DV_Setting_CancelText:
+ 	text "Greatness lies"
+ 	line "within - if you"
+@@ -926,13 +311,8 @@ Route35WhatPotentialText:
+ 	para "one contains"
+ 	line "multitudes."
+ 	
+-	para "What potential"
+-	line "would you like to"
+-	para "express within"
+-	line "the first #mon"
+-	cont "in your party?"
+-	
+-	para "Reorganize your"
+-	line "party, if you"
+-	cont "need to."
++	para "Which #mon's"
++	line "potential would"
++	cont "you like to"
++	cont "express?"
+ 	done
+diff --git a/maps/RuinsOfAlphKabutoWordRoom.asm b/maps/RuinsOfAlphKabutoWordRoom.asm
+index b0f931a..7e5c8a1 100644
+--- a/maps/RuinsOfAlphKabutoWordRoom.asm
++++ b/maps/RuinsOfAlphKabutoWordRoom.asm
+@@ -41,624 +41,22 @@ KabutoWordKimonoGirlScript:
+ 
+ 
+ .SettingDVsOptions:
+-	; Store the original DVs in temporary memory locations
+-	readmem wPartyMon1DVs+0     ; Reads value into hScriptVar
+-	writemem wOriginalDV1       ; Writes hScriptVar to wOriginalDV1
+-	readmem wPartyMon1DVs+1     ; Reads value into hScriptVar
+-	writemem wOriginalDV2       ; Writes hScriptVar to wOriginalDV1
+-	readmem wPartyMon1DVs+2     ; Reads value into hScriptVar
+-	writemem wOriginalDV3       ; Writes hScriptVar to wOriginalDV1
+ 	opentext
+ 	checkevent EVENT_SET_DVS_1
+-	iftrue_jumptext AlphRuinsGreatnessLiesWithinText 
++	iftrue_jumptext AlphRuinsGreatnessLiesWithinText
+ 	writetext AlphRuinsWhatPotentialText
+ 	promptbutton
+-	loadmenu .PhysicalOrSpecialMenuHeader
+-	verticalmenu
+-	closewindow
+-	ifequal 1, .PhysicalDVSettingMenus
+-	ifequal 2, .SpecialDVSettingMenus
+-	ifequal 3, .MaximumDVSetting
+-	jumptext AlphRuinsDV_Setting_CancelText 
+-
+-.NoChange:
+-	jumptext AlphRuinsDV_Setting_CancelText
+-
+-.EggChange:
+-	jumptext AlphRuinsDV_Setting_EggText
+-
+-.PhysicalOrSpecialMenuHeader:
+-	db MENU_BACKUP_TILES ; flags
+-	menu_coords 9, 0, SCREEN_WIDTH - 1, SCREEN_HEIGHT - 9 
+-	dw .PhysicalOrSpecialMenuData
+-	db 1 ; default option
+-
+-.PhysicalDVsMenuHeader:
+-	db MENU_BACKUP_TILES ; flags
+-	menu_coords 13, 0, SCREEN_WIDTH - 1, SCREEN_HEIGHT - 1
+-	dw .PhysicalMenuData
+-	db 1 ; default option
+-
+-.PhysicalOrSpecialMenuData:
+-	db STATICMENU_CURSOR | STATICMENU_WRAP
+-	db 4 ; items
+-	db "Types 1@"
+-	db "Types 2@"
+-	db "Maximum@"
+-	db "Cancel@"
+-
+-.PhysicalMenuData:
+-	db STATICMENU_CURSOR | STATICMENU_WRAP
+-	db 8 ; items
+-	db "FGT@"
+-	db "FLY@"
+-	db "PSN@"
+-	db "GND@"
+-	db "RCK@"
+-	db "BUG@"
+-	db "GHT@"
+-	db "STL@"
+-	
+-.SpecialDVsMenuHeader:
+-	db MENU_BACKUP_TILES ; flags
+-	menu_coords 13, 0, SCREEN_WIDTH - 1, SCREEN_HEIGHT - 1
+-	dw .SpecialMenuData
+-	db 1 ; default option
+-
+-.SpecialMenuData:
+-	db STATICMENU_CURSOR | STATICMENU_WRAP
+-	db 8 ; items
+-	db "FIR@"
+-	db "WTR@"
+-	db "GRS@"
+-	db "ELE@"
+-	db "PSY@"
+-	db "ICE@"
+-	db "DGN@"
+-	db "DRK@"
+-
+-.MaximumDVSetting:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ff
+-	loadmem wPartyMon1DVs+2, $ff
+-	opentext
+-	writetext GaveMaximumDVsText_AlphRuins
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs
+-	readmem wPartyMon1Species
+-	pokepic 0
+-	cry 0
+-	waitsfx
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_AlphRuins
+-	yesorno
+-	iffalse .UndoChanges
+-	; Player confirms - make it permanent
++	farscall KimonoHiddenPowerScript
++	iffalse_jumptext AlphRuinsDV_Setting_CancelText
++	ifequal 1, .Egg
+ 	setevent EVENT_SET_DVS_1
+ 	writetext DVChangeConfirmedText_AlphRuins
+ 	waitbutton
+ 	closetext
+ 	end
+ 
+-.PhysicalDVSettingMenus:	
+-	loadmenu .PhysicalDVsMenuHeader
+-	verticalmenu
+-	closewindow
+-	ifequal 1, .GiveFightingDVs
+-	ifequal 2, .GiveFlyingDVs
+-	ifequal 3, .GivePoisonDVs
+-	ifequal 4, .GiveGroundDVs
+-	ifequal 5, .GiveRockDVs
+-	ifequal 6, .GiveBugDVs
+-	ifequal 7, .GiveGhostDVs
+-	ifequal 8, .GiveSteelDVs
+-	jumptext AlphRuinsDV_Setting_CancelText 
+-
+-.SpecialDVSettingMenus:	
+-	loadmenu .SpecialDVsMenuHeader
+-	verticalmenu
+-	closewindow
+-	ifequal 1, .GiveFireDVs
+-	ifequal 2, .GiveWaterDVs
+-	ifequal 3, .GiveGrassDVs
+-	ifequal 4, .GiveElectricDVs
+-	ifequal 5, .GivePsychicDVs
+-	ifequal 6, .GiveIceDVs
+-	ifequal 7, .GiveDragonDVs
+-	ifequal 8, .GiveDarkDVs
+-	jumptext AlphRuinsDV_Setting_CancelText
+-
+-.GiveFightingDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ee
+-	loadmem wPartyMon1DVs+2, $ee
+-; begin section to copy throughout 
+-	opentext
+-	writetext GaveDVsText_AlphRuins_Fighting ; make new writetxt for ..._Flying, _Dark, etc 
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_AlphRuins
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-; end 
+-
+-.GiveFlyingDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $fe
+-	loadmem wPartyMon1DVs+2, $ee
+-	opentext
+-	writetext GaveDVsText_AlphRuins_Flying
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_AlphRuins
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GivePoisonDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ef
+-	loadmem wPartyMon1DVs+2, $ee
+-	opentext
+-	writetext GaveDVsText_AlphRuins_Poison
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_AlphRuins
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveGroundDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ff
+-	loadmem wPartyMon1DVs+2, $ee
+-	opentext
+-	writetext GaveDVsText_AlphRuins_Ground
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_AlphRuins
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveRockDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ee
+-	loadmem wPartyMon1DVs+2, $fe
+-	opentext
+-	writetext GaveDVsText_AlphRuins_Rock
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_AlphRuins
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveBugDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $fe
+-	loadmem wPartyMon1DVs+2, $fe
+-	opentext
+-	writetext GaveDVsText_AlphRuins_Bug
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_AlphRuins
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveGhostDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ef
+-	loadmem wPartyMon1DVs+2, $fe
+-	opentext
+-	writetext GaveDVsText_AlphRuins_Ghost
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_AlphRuins
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveSteelDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ff
+-	loadmem wPartyMon1DVs+2, $fe
+-	opentext
+-	writetext GaveDVsText_AlphRuins_Steel
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_AlphRuins
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveFireDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ee
+-	loadmem wPartyMon1DVs+2, $ef
+-	opentext
+-	writetext GaveDVsText_AlphRuins_Fire
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_AlphRuins
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveWaterDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $fe
+-	loadmem wPartyMon1DVs+2, $ef
+-	opentext
+-	writetext GaveDVsText_AlphRuins_Water
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_AlphRuins
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveGrassDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ef
+-	loadmem wPartyMon1DVs+2, $ef
+-	opentext
+-	writetext GaveDVsText_AlphRuins_Grass
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_AlphRuins
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveElectricDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ff
+-	loadmem wPartyMon1DVs+2, $ef
+-	opentext
+-	writetext GaveDVsText_AlphRuins_Electric
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_AlphRuins
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GivePsychicDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ee
+-	loadmem wPartyMon1DVs+2, $ff
+-	opentext
+-	writetext GaveDVsText_AlphRuins_Psychic
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_AlphRuins
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveIceDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $fe
+-	loadmem wPartyMon1DVs+2, $ff
+-	opentext
+-	writetext GaveDVsText_AlphRuins_Ice
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_AlphRuins
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveDragonDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ef
+-	loadmem wPartyMon1DVs+2, $ff
+-	opentext
+-	writetext GaveDVsText_AlphRuins_Dragon
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_AlphRuins
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveDarkDVs:
+-	loadmem wPartyMon1DVs+0, $fe
+-	loadmem wPartyMon1DVs+1, $ff
+-	loadmem wPartyMon1DVs+2, $ff
+-	opentext
+-	writetext GaveDVsText_AlphRuins_Dark
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_AlphRuins
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.ConfirmChanges:
+-	setevent EVENT_SET_DVS_1
+-	writetext DVChangeConfirmedText_AlphRuins
+-	waitbutton
+-	closetext
+-	end
+-
+-.UndoChanges:
+-	; Store the original DVs in temporary memory locations
+-	readmem wOriginalDV1       ; Writes hScriptVar to wOriginalDV1
+-	writemem wPartyMon1DVs+0     ; Reads value into hScriptVar
+-	readmem wOriginalDV2       ; Writes hScriptVar to wOriginalDV1
+-	writemem wPartyMon1DVs+1     ; Reads value into hScriptVar
+-	readmem wOriginalDV3       ; Writes hScriptVar to wOriginalDV1
+-	writemem wPartyMon1DVs+2     ; Reads value into hScriptVar
+-	writetext DVChangeUndoneText_AlphRuins
+-	waitbutton
+-	closetext
+-	end
+-
+-GaveMaximumDVsText_AlphRuins:
+-	text "Intrinsic power"
+-	line "maximized!"
+-	done
+-
+-GaveDVsText_AlphRuins:
+-	text "DVs are set."
+-	done
+-
+-
+-GaveDVsText_AlphRuins_Fighting:
+-	text "Maximized DVs for"
+-	line "HP Fighting!"
+-	done
+-
+-GaveDVsText_AlphRuins_Flying:
+-	text "Maximized DVs for"
+-	line "HP Flying!"
+-	done
+-
+-GaveDVsText_AlphRuins_Poison:
+-	text "Maximized DVs for"
+-	line "HP Poison!"
+-	done
+-
+-GaveDVsText_AlphRuins_Ground:
+-	text "Maximized DVs for"
+-	line "HP Ground!"
+-	done
+-
+-GaveDVsText_AlphRuins_Rock:
+-	text "Maximized DVs for"
+-	line "HP Rock!"
+-	done
+-
+-GaveDVsText_AlphRuins_Bug:
+-	text "Maximized DVs for"
+-	line "HP Bug!"
+-	done
+-
+-GaveDVsText_AlphRuins_Ghost:
+-	text "Maximized DVs for"
+-	line "HP Ghost!"
+-	done
+-
+-GaveDVsText_AlphRuins_Steel:
+-	text "Maximized DVs for"
+-	line "HP Steel!"
+-	done
+-
+-GaveDVsText_AlphRuins_Fire:
+-	text "Maximized DVs for"
+-	line "HP Fire!"
+-	done
+-
+-GaveDVsText_AlphRuins_Water:
+-	text "Maximized DVs for"
+-	line "HP Water!"
+-	done
+-
+-GaveDVsText_AlphRuins_Grass:
+-	text "Maximized DVs for"
+-	line "HP Grass!"
+-	done
+-
+-GaveDVsText_AlphRuins_Electric:
+-	text "Maximized DVs for"
+-	line "HP Electric!"
+-	done
+-
+-GaveDVsText_AlphRuins_Psychic:
+-	text "Maximized DVs for"
+-	line "HP Psychic!"
+-	done
+-
+-GaveDVsText_AlphRuins_Ice:
+-	text "Maximized DVs for"
+-	line "HP Ice!"
+-	done
+-
+-GaveDVsText_AlphRuins_Dragon:
+-	text "Maximized DVs for"
+-	line "HP Dragon!"
+-	done
+-
+-GaveDVsText_AlphRuins_Dark:
+-	text "Maximized DVs for"
+-	line "HP Dark!"
+-	done
+-
+-ConfirmDVChangeText_AlphRuins:
+-	text "This is how your"
+-	line "#mon will"
+-	cont "appear."
+-	
+-	para "Do you wish to"
+-	line "make this change"
+-	cont "permanent?"
+-	done
++.Egg:
++	jumptext AlphRuinsDV_Setting_EggText
+ 
+ DVChangeConfirmedText_AlphRuins:
+ 	text "The transformation"
+@@ -669,16 +67,6 @@ DVChangeConfirmedText_AlphRuins:
+ 	cont "potential!"
+ 	done
+ 
+-DVChangeUndoneText_AlphRuins:
+-	text "Your #mon has"
+-	line "returned to its"
+-	cont "original form."
+-	
+-	para "The potential"
+-	line "remains dormant"
+-	cont "for now."
+-	done
+-
+ AlphRuinsDV_Setting_CancelText:
+ 	text "Greatness lies"
+ 	line "within - if you"
+@@ -738,13 +126,8 @@ KromaBattleText:
+ 	done
+ 
+ AlphRuinsWhatPotentialText:
+-	text "What potential"
+-	line "would you like to"
+-	para "express within"
+-	line "the first #mon"
+-	cont "in your party?"
+-	
+-	para "Reorganize your"
+-	line "party, if you"
+-	cont "need to."
++	text "Which #mon's"
++	line "potential would"
++	cont "you like to"
++	cont "express?"
+ 	done
+diff --git a/maps/TinTower5F.asm b/maps/TinTower5F.asm
+index e5c1d2b..d01e638 100644
+--- a/maps/TinTower5F.asm
++++ b/maps/TinTower5F.asm
+@@ -21,532 +21,25 @@ TinTower5F_MapScriptHeader:
+ 
+ 
+ 
+-TinTower5FKimonoGirlScript: 
++TinTower5FKimonoGirlScript:
+ 	faceplayer
+-	; Store the original DVs in temporary memory locations
+-	readmem wPartyMon1DVs+0     ; Reads value into hScriptVar
+-	writemem wOriginalDV1       ; Writes hScriptVar to wOriginalDV1
+-	readmem wPartyMon1DVs+1     ; Reads value into hScriptVar
+-	writemem wOriginalDV2       ; Writes hScriptVar to wOriginalDV1
+-	readmem wPartyMon1DVs+2     ; Reads value into hScriptVar
+-	writemem wOriginalDV3       ; Writes hScriptVar to wOriginalDV1
+ 	opentext
+ 	checkevent EVENT_SET_DVS_5
+-	iftrue_jumptext TinTower5FGreatnessLiesWithinText 
++	iftrue_jumptext TinTower5FGreatnessLiesWithinText
+ 	writetext TinTower5FWhatPotentialText
+ 	promptbutton
+-	loadmenu .PhysicalOrSpecialMenuHeader
+-	verticalmenu
+-	closewindow
+-	ifequal 1, .PhysicalDVSettingMenus
+-	ifequal 2, .SpecialDVSettingMenus
+-	ifequal 3, .MaximumDVSetting
+-	jumptext TinTower5FDV_Setting_CancelText 
+-
+-.NoChange:
+-	jumptext TinTower5FDV_Setting_CancelText
+-
+-.EggChange:
+-	jumptext TinTower5FDV_Setting_EggText
+-
+-.PhysicalOrSpecialMenuHeader:
+-	db MENU_BACKUP_TILES ; flags
+-	menu_coords 9, 0, SCREEN_WIDTH - 1, SCREEN_HEIGHT - 9 
+-	dw .PhysicalOrSpecialMenuData
+-	db 1 ; default option
+-
+-.PhysicalDVsMenuHeader:
+-	db MENU_BACKUP_TILES ; flags
+-	menu_coords 13, 0, SCREEN_WIDTH - 1, SCREEN_HEIGHT - 1
+-	dw .PhysicalMenuData
+-	db 1 ; default option
+-
+-.PhysicalOrSpecialMenuData:
+-	db STATICMENU_CURSOR | STATICMENU_WRAP
+-	db 4 ; items
+-	db "Types 1@"
+-	db "Types 2@"
+-	db "Maximum@"
+-	db "Cancel@"
+-
+-.PhysicalMenuData:
+-	db STATICMENU_CURSOR | STATICMENU_WRAP
+-	db 8 ; items
+-	db "FGT@"
+-	db "FLY@"
+-	db "PSN@"
+-	db "GND@"
+-	db "RCK@"
+-	db "BUG@"
+-	db "GHT@"
+-	db "STL@"
+-	
+-.SpecialDVsMenuHeader:
+-	db MENU_BACKUP_TILES ; flags
+-	menu_coords 13, 0, SCREEN_WIDTH - 1, SCREEN_HEIGHT - 1
+-	dw .SpecialMenuData
+-	db 1 ; default option
+-
+-.SpecialMenuData:
+-	db STATICMENU_CURSOR | STATICMENU_WRAP
+-	db 8 ; items
+-	db "FIR@"
+-	db "WTR@"
+-	db "GRS@"
+-	db "ELE@"
+-	db "PSY@"
+-	db "ICE@"
+-	db "DGN@"
+-	db "DRK@"
+-
+-.MaximumDVSetting:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ff
+-	loadmem wPartyMon1DVs+2, $ff
+-	opentext
+-	writetext GaveMaximumDVsText_TT5F
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText
+-	yesorno
+-	iffalse .UndoChanges
+-	; Player confirms - make it permanent
+-	setevent EVENT_SET_DVS_5
+-	writetext DVChangeConfirmedText
+-	waitbutton
+-	closetext
+-	end
+-
+-.PhysicalDVSettingMenus:	
+-	loadmenu .PhysicalDVsMenuHeader
+-	verticalmenu
+-	closewindow
+-	ifequal 1, .GiveFightingDVs
+-	ifequal 2, .GiveFlyingDVs
+-	ifequal 3, .GivePoisonDVs
+-	ifequal 4, .GiveGroundDVs
+-	ifequal 5, .GiveRockDVs
+-	ifequal 6, .GiveBugDVs
+-	ifequal 7, .GiveGhostDVs
+-	ifequal 8, .GiveSteelDVs
+-	jumptext TinTower5FDV_Setting_CancelText 
+-
+-.SpecialDVSettingMenus:	
+-	loadmenu .SpecialDVsMenuHeader
+-	verticalmenu
+-	closewindow
+-	ifequal 1, .GiveFireDVs
+-	ifequal 2, .GiveWaterDVs
+-	ifequal 3, .GiveGrassDVs
+-	ifequal 4, .GiveElectricDVs
+-	ifequal 5, .GivePsychicDVs
+-	ifequal 6, .GiveIceDVs
+-	ifequal 7, .GiveDragonDVs
+-	ifequal 8, .GiveDarkDVs
+-	jumptext TinTower5FDV_Setting_CancelText
+-
+-.GiveFightingDVs:	
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ee
+-	loadmem wPartyMon1DVs+2, $ee
+-; begin section to copy throughout 
+-	opentext
+-	writetext GaveDVsText_TinTower_Fighting ; make new writetxt for ..._Flying, _Dark, etc 
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-; end 
+-
+-.GiveFlyingDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $fe
+-	loadmem wPartyMon1DVs+2, $ee
+-	opentext
+-	writetext GaveDVsText_TinTower_Flying
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GivePoisonDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ef
+-	loadmem wPartyMon1DVs+2, $ee
+-	opentext
+-	writetext GaveDVsText_TinTower_Poison
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveGroundDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ff
+-	loadmem wPartyMon1DVs+2, $ee
+-	opentext
+-	writetext GaveDVsText_TinTower_Ground
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveRockDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ee
+-	loadmem wPartyMon1DVs+2, $fe
+-	opentext
+-	writetext GaveDVsText_TinTower_Rock
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveBugDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $fe
+-	loadmem wPartyMon1DVs+2, $fe
+-	opentext
+-	writetext GaveDVsText_TinTower_Bug
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveGhostDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ef
+-	loadmem wPartyMon1DVs+2, $fe
+-	opentext
+-	writetext GaveDVsText_TinTower_Ghost
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveSteelDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ff
+-	loadmem wPartyMon1DVs+2, $fe
+-	opentext
+-	writetext GaveDVsText_TinTower_Steel
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveFireDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ee
+-	loadmem wPartyMon1DVs+2, $ef
+-	opentext
+-	writetext GaveDVsText_TinTower_Fire
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveWaterDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $fe
+-	loadmem wPartyMon1DVs+2, $ef
+-	opentext
+-	writetext GaveDVsText_TinTower_Water
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveGrassDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ef
+-	loadmem wPartyMon1DVs+2, $ef
+-	opentext
+-	writetext GaveDVsText_TinTower_Grass
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveElectricDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ff
+-	loadmem wPartyMon1DVs+2, $ef
+-	opentext
+-	writetext GaveDVsText_TinTower_Electric
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GivePsychicDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ee
+-	loadmem wPartyMon1DVs+2, $ff
+-	opentext
+-	writetext GaveDVsText_TinTower_Psychic
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveIceDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $fe
+-	loadmem wPartyMon1DVs+2, $ff
+-	opentext
+-	writetext GaveDVsText_TinTower_Ice
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveDragonDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ef
+-	loadmem wPartyMon1DVs+2, $ff
+-	opentext
+-	writetext GaveDVsText_TinTower_Dragon
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-
+-	opentext
+-	writetext ConfirmDVChangeText
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveDarkDVs:
+-	loadmem wPartyMon1DVs+0, $fe
+-	loadmem wPartyMon1DVs+1, $ff
+-	loadmem wPartyMon1DVs+2, $ff
+-	opentext
+-	writetext GaveDVsText_TinTower_Dark
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.ConfirmChanges:
++	farscall KimonoHiddenPowerScript
++	iffalse_jumptext TinTower5FDV_Setting_CancelText
++	ifequal 1, .Egg
+ 	setevent EVENT_SET_DVS_5
+ 	writetext DVChangeConfirmedText
+ 	waitbutton
+ 	closetext
+ 	end
+ 
+-.UndoChanges:
+-	; Store the original DVs in temporary memory locations
+-	readmem wOriginalDV1       ; Writes hScriptVar to wOriginalDV1
+-	writemem wPartyMon1DVs+0     ; Reads value into hScriptVar
+-	readmem wOriginalDV2       ; Writes hScriptVar to wOriginalDV1
+-	writemem wPartyMon1DVs+1     ; Reads value into hScriptVar
+-	readmem wOriginalDV3       ; Writes hScriptVar to wOriginalDV1
+-	writemem wPartyMon1DVs+2     ; Reads value into hScriptVar
+-	writetext DVChangeUndoneText
+-	waitbutton
+-	closetext
+-	end
++.Egg:
++	jumptext TinTower5FDV_Setting_EggText
+ 
+-; Text strings
+ TinTower5FWhatPotentialText:
+ 	text "A strong founda-"
+ 	line "tion withstands"
+@@ -562,115 +55,10 @@ TinTower5FWhatPotentialText:
+ 	para "one contains"
+ 	line "multitudes."
+ 	
+-	para "What potential"
+-	line "would you like to"
+-	para "express within"
+-	line "the first #mon"
+-	cont "in your party?"
+-	
+-	para "Reorganize your"
+-	line "party, if you"
+-	cont "need to."
+-	done
+-
+-GaveMaximumDVsText_TT5F:
+-	text "Intrinsic power"
+-	line "maximized!"
+-	done
+-
+-GaveDVsText_TinTower:
+-	text "DVs are set."
+-	done
+-
+-
+-GaveDVsText_TinTower_Fighting:
+-	text "Maximized DVs for"
+-	line "HP Fighting!"
+-	done
+-
+-GaveDVsText_TinTower_Flying:
+-	text "Maximized DVs for"
+-	line "HP Flying!"
+-	done
+-
+-GaveDVsText_TinTower_Poison:
+-	text "Maximized DVs for"
+-	line "HP Poison!"
+-	done
+-
+-GaveDVsText_TinTower_Ground:
+-	text "Maximized DVs for"
+-	line "HP Ground!"
+-	done
+-
+-GaveDVsText_TinTower_Rock:
+-	text "Maximized DVs for"
+-	line "HP Rock!"
+-	done
+-
+-GaveDVsText_TinTower_Bug:
+-	text "Maximized DVs for"
+-	line "HP Bug!"
+-	done
+-
+-GaveDVsText_TinTower_Ghost:
+-	text "Maximized DVs for"
+-	line "HP Ghost!"
+-	done
+-
+-GaveDVsText_TinTower_Steel:
+-	text "Maximized DVs for"
+-	line "HP Steel!"
+-	done
+-
+-GaveDVsText_TinTower_Fire:
+-	text "Maximized DVs for"
+-	line "HP Fire!"
+-	done
+-
+-GaveDVsText_TinTower_Water:
+-	text "Maximized DVs for"
+-	line "HP Water!"
+-	done
+-
+-GaveDVsText_TinTower_Grass:
+-	text "Maximized DVs for"
+-	line "HP Grass!"
+-	done
+-
+-GaveDVsText_TinTower_Electric:
+-	text "Maximized DVs for"
+-	line "HP Electric!"
+-	done
+-
+-GaveDVsText_TinTower_Psychic:
+-	text "Maximized DVs for"
+-	line "HP Psychic!"
+-	done
+-
+-GaveDVsText_TinTower_Ice:
+-	text "Maximized DVs for"
+-	line "HP Ice!"
+-	done
+-
+-GaveDVsText_TinTower_Dragon:
+-	text "Maximized DVs for"
+-	line "HP Dragon!"
+-	done
+-
+-GaveDVsText_TinTower_Dark:
+-	text "Maximized DVs for"
+-	line "HP Dark!"
+-	done
+-
+-ConfirmDVChangeText:
+-	text "This is how your"
+-	line "#mon will"
+-	cont "appear."
+-	
+-	para "Do you wish to"
+-	line "make this change"
+-	cont "permanent?"
++	para "Which #mon's"
++	line "potential would"
++	cont "you like to"
++	cont "express?"
+ 	done
+ 
+ DVChangeConfirmedText:
+@@ -682,16 +70,6 @@ DVChangeConfirmedText:
+ 	cont "potential!"
+ 	done
+ 
+-DVChangeUndoneText:
+-	text "Your #mon has"
+-	line "returned to its"
+-	cont "original form."
+-	
+-	para "The potential"
+-	line "remains dormant"
+-	cont "for now."
+-	done
+-
+ TinTower5FDV_Setting_CancelText:
+ 	text "Greatness lies"
+ 	line "within - if you"
+diff --git a/maps/VioletCity.asm b/maps/VioletCity.asm
+index 3b69d40..6309407 100644
+--- a/maps/VioletCity.asm
++++ b/maps/VioletCity.asm
+@@ -214,631 +214,24 @@ VenturingText:
+ 	text "Who wouldn't?"
+ 	done
+ 
+-VioletKimonoGirlScript: 
++VioletKimonoGirlScript:
+ 	faceplayer
+-	; Store the original DVs in temporary memory locations
+-	readmem wPartyMon1DVs+0     ; Reads value into hScriptVar
+-	writemem wOriginalDV1       ; Writes hScriptVar to wOriginalDV1
+-	readmem wPartyMon1DVs+1     ; Reads value into hScriptVar
+-	writemem wOriginalDV2       ; Writes hScriptVar to wOriginalDV1
+-	readmem wPartyMon1DVs+2     ; Reads value into hScriptVar
+-	writemem wOriginalDV3       ; Writes hScriptVar to wOriginalDV1
+ 	opentext
+ 	checkevent EVENT_SET_DVS_3
+-	iftrue_jumptext VioletCityGreatnessLiesWithinText 
++	iftrue_jumptext VioletCityGreatnessLiesWithinText
+ 	writetext VioletCityWhatPotentialText
+ 	promptbutton
+-	loadmenu .PhysicalOrSpecialMenuHeader
+-	verticalmenu
+-	closewindow
+-	ifequal 1, .PhysicalDVSettingMenus
+-	ifequal 2, .SpecialDVSettingMenus
+-	ifequal 3, .MaximumDVSetting
+-	jumptext VioletCityDV_Setting_CancelText 
+-
+-.NoChange:
+-	jumptext VioletCityDV_Setting_CancelText
+-
+-.EggChange:
+-	jumptext VioletCityDV_Setting_EggText
+-
+-.PhysicalOrSpecialMenuHeader:
+-	db MENU_BACKUP_TILES ; flags
+-	menu_coords 9, 0, SCREEN_WIDTH - 1, SCREEN_HEIGHT - 9 
+-	dw .PhysicalOrSpecialMenuData
+-	db 1 ; default option
+-
+-.PhysicalDVsMenuHeader:
+-	db MENU_BACKUP_TILES ; flags
+-	menu_coords 13, 0, SCREEN_WIDTH - 1, SCREEN_HEIGHT - 1
+-	dw .PhysicalMenuData
+-	db 1 ; default option
+-
+-.PhysicalOrSpecialMenuData:
+-	db STATICMENU_CURSOR | STATICMENU_WRAP
+-	db 4 ; items
+-	db "Types 1@"
+-	db "Types 2@"
+-	db "Maximum@"
+-	db "Cancel@"
+-
+-.PhysicalMenuData:
+-	db STATICMENU_CURSOR | STATICMENU_WRAP
+-	db 8 ; items
+-	db "FGT@"
+-	db "FLY@"
+-	db "PSN@"
+-	db "GND@"
+-	db "RCK@"
+-	db "BUG@"
+-	db "GHT@"
+-	db "STL@"
+-	
+-.SpecialDVsMenuHeader:
+-	db MENU_BACKUP_TILES ; flags
+-	menu_coords 13, 0, SCREEN_WIDTH - 1, SCREEN_HEIGHT - 1
+-	dw .SpecialMenuData
+-	db 1 ; default option
+-
+-.SpecialMenuData:
+-	db STATICMENU_CURSOR | STATICMENU_WRAP
+-	db 8 ; items
+-	db "FIR@"
+-	db "WTR@"
+-	db "GRS@"
+-	db "ELE@"
+-	db "PSY@"
+-	db "ICE@"
+-	db "DGN@"
+-	db "DRK@"
+-
+-.MaximumDVSetting:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ff
+-	loadmem wPartyMon1DVs+2, $ff
+-	opentext
+-	writetext GaveMaximumDVsText_VioletCity
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_VioletCity
+-	yesorno
+-	iffalse .UndoChanges
+-	; Player confirms - make it permanent
+-	setevent EVENT_SET_DVS_3
+-	writetext DVChangeConfirmedText_VioletCity
+-	waitbutton
+-	closetext
+-	end
+-
+-.PhysicalDVSettingMenus:	
+-	loadmenu .PhysicalDVsMenuHeader
+-	verticalmenu
+-	closewindow
+-	ifequal 1, .GiveFightingDVs
+-	ifequal 2, .GiveFlyingDVs
+-	ifequal 3, .GivePoisonDVs
+-	ifequal 4, .GiveGroundDVs
+-	ifequal 5, .GiveRockDVs
+-	ifequal 6, .GiveBugDVs
+-	ifequal 7, .GiveGhostDVs
+-	ifequal 8, .GiveSteelDVs
+-	jumptext VioletCityDV_Setting_CancelText 
+-
+-.SpecialDVSettingMenus:	
+-	loadmenu .SpecialDVsMenuHeader
+-	verticalmenu
+-	closewindow
+-	ifequal 1, .GiveFireDVs
+-	ifequal 2, .GiveWaterDVs
+-	ifequal 3, .GiveGrassDVs
+-	ifequal 4, .GiveElectricDVs
+-	ifequal 5, .GivePsychicDVs
+-	ifequal 6, .GiveIceDVs
+-	ifequal 7, .GiveDragonDVs
+-	ifequal 8, .GiveDarkDVs
+-	jumptext VioletCityDV_Setting_CancelText
+-
+-.GiveFightingDVs:	
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ee
+-	loadmem wPartyMon1DVs+2, $ee
+-; begin section to copy throughout 
+-	opentext
+-	writetext GaveDVsText_VioletCity_Fighting ; make new writetxt for ..._Flying, _Dark, etc 
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_VioletCity
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-; end 
+-
+-.GiveFlyingDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $fe
+-	loadmem wPartyMon1DVs+2, $ee
+-	opentext
+-	writetext GaveDVsText_VioletCity_Flying
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_VioletCity
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GivePoisonDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ef
+-	loadmem wPartyMon1DVs+2, $ee
+-	opentext
+-	writetext GaveDVsText_VioletCity_Poison
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_VioletCity
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveGroundDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ff
+-	loadmem wPartyMon1DVs+2, $ee
+-	opentext
+-	writetext GaveDVsText_VioletCity_Ground
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_VioletCity
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveRockDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ee
+-	loadmem wPartyMon1DVs+2, $fe
+-	opentext
+-	writetext GaveDVsText_VioletCity_Rock
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_VioletCity
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveBugDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $fe
+-	loadmem wPartyMon1DVs+2, $fe
+-	opentext
+-	writetext GaveDVsText_VioletCity_Bug
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_VioletCity
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveGhostDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ef
+-	loadmem wPartyMon1DVs+2, $fe
+-	opentext
+-	writetext GaveDVsText_VioletCity_Ghost
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_VioletCity
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveSteelDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ff
+-	loadmem wPartyMon1DVs+2, $fe
+-	opentext
+-	writetext GaveDVsText_VioletCity_Steel
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_VioletCity
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveFireDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ee
+-	loadmem wPartyMon1DVs+2, $ef
+-	opentext
+-	writetext GaveDVsText_VioletCity_Fire
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_VioletCity
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveWaterDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $fe
+-	loadmem wPartyMon1DVs+2, $ef
+-	opentext
+-	writetext GaveDVsText_VioletCity_Water
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_VioletCity
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveGrassDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ef
+-	loadmem wPartyMon1DVs+2, $ef
+-	opentext
+-	writetext GaveDVsText_VioletCity_Grass
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_VioletCity
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveElectricDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ff
+-	loadmem wPartyMon1DVs+2, $ef
+-	opentext
+-	writetext GaveDVsText_VioletCity_Electric
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_VioletCity
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GivePsychicDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ee
+-	loadmem wPartyMon1DVs+2, $ff
+-	opentext
+-	writetext GaveDVsText_VioletCity_Psychic
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_VioletCity
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveIceDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $fe
+-	loadmem wPartyMon1DVs+2, $ff
+-	opentext
+-	writetext GaveDVsText_VioletCity_Ice
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_VioletCity
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveDragonDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ef
+-	loadmem wPartyMon1DVs+2, $ff
+-	opentext
+-	writetext GaveDVsText_VioletCity_Dragon
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_VioletCity
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveDarkDVs:
+-	loadmem wPartyMon1DVs+0, $fe
+-	loadmem wPartyMon1DVs+1, $ff
+-	loadmem wPartyMon1DVs+2, $ff
+-	opentext
+-	writetext GaveDVsText_VioletCity_Dark
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_VioletCity
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.ConfirmChanges:
++	farscall KimonoHiddenPowerScript
++	iffalse_jumptext VioletCityDV_Setting_CancelText
++	ifequal 1, .Egg
+ 	setevent EVENT_SET_DVS_3
+ 	writetext DVChangeConfirmedText_VioletCity
+ 	waitbutton
+ 	closetext
+ 	end
+ 
+-.UndoChanges:
+-;	writetext DebugStoringText
+-;	waitbutton
+-	; Store the original DVs in temporary memory locations
+-	readmem wOriginalDV1       ; Writes hScriptVar to wOriginalDV1
+-	writemem wPartyMon1DVs+0     ; Reads value into hScriptVar
+-	readmem wOriginalDV2       ; Writes hScriptVar to wOriginalDV1
+-	writemem wPartyMon1DVs+1     ; Reads value into hScriptVar
+-	readmem wOriginalDV3       ; Writes hScriptVar to wOriginalDV1
+-	writemem wPartyMon1DVs+2     ; Reads value into hScriptVar
+-	writetext DVChangeUndoneText_VioletCity
+-	waitbutton
+-	closetext
+-	end
+-
+-GaveMaximumDVsText_VioletCity:
+-	text "Intrinsic power"
+-	line "maximized!"
+-	done
+-
+-GaveDVsText_VioletCity:
+-	text "DVs are set."
+-	done
+-
+-
+-GaveDVsText_VioletCity_Fighting:
+-	text "Maximized DVs for"
+-	line "HP Fighting!"
+-	done
+-
+-GaveDVsText_VioletCity_Flying:
+-	text "Maximized DVs for"
+-	line "HP Flying!"
+-	done
+-
+-GaveDVsText_VioletCity_Poison:
+-	text "Maximized DVs for"
+-	line "HP Poison!"
+-	done
+-
+-GaveDVsText_VioletCity_Ground:
+-	text "Maximized DVs for"
+-	line "HP Ground!"
+-	done
+-
+-GaveDVsText_VioletCity_Rock:
+-	text "Maximized DVs for"
+-	line "HP Rock!"
+-	done
+-
+-GaveDVsText_VioletCity_Bug:
+-	text "Maximized DVs for"
+-	line "HP Bug!"
+-	done
+-
+-GaveDVsText_VioletCity_Ghost:
+-	text "Maximized DVs for"
+-	line "HP Ghost!"
+-	done
+-
+-GaveDVsText_VioletCity_Steel:
+-	text "Maximized DVs for"
+-	line "HP Steel!"
+-	done
+-
+-GaveDVsText_VioletCity_Fire:
+-	text "Maximized DVs for"
+-	line "HP Fire!"
+-	done
+-
+-GaveDVsText_VioletCity_Water:
+-	text "Maximized DVs for"
+-	line "HP Water!"
+-	done
+-
+-GaveDVsText_VioletCity_Grass:
+-	text "Maximized DVs for"
+-	line "HP Grass!"
+-	done
+-
+-GaveDVsText_VioletCity_Electric:
+-	text "Maximized DVs for"
+-	line "HP Electric!"
+-	done
+-
+-GaveDVsText_VioletCity_Psychic:
+-	text "Maximized DVs for"
+-	line "HP Psychic!"
+-	done
+-
+-GaveDVsText_VioletCity_Ice:
+-	text "Maximized DVs for"
+-	line "HP Ice!"
+-	done
+-
+-GaveDVsText_VioletCity_Dragon:
+-	text "Maximized DVs for"
+-	line "HP Dragon!"
+-	done
+-
+-GaveDVsText_VioletCity_Dark:
+-	text "Maximized DVs for"
+-	line "HP Dark!"
+-	done
+-
+-ConfirmDVChangeText_VioletCity:
+-	text "This is how your"
+-	line "#mon will"
+-	cont "appear."
+-	
+-	para "Do you wish to"
+-	line "make this change"
+-	cont "permanent?"
+-	done
++.Egg:
++	jumptext VioletCityDV_Setting_EggText
+ 
+ DVChangeConfirmedText_VioletCity:
+ 	text "The transformation"
+@@ -849,16 +242,6 @@ DVChangeConfirmedText_VioletCity:
+ 	cont "potential!"
+ 	done
+ 
+-DVChangeUndoneText_VioletCity:
+-	text "Your #mon has"
+-	line "returned to its"
+-	cont "original form."
+-	
+-	para "The potential"
+-	line "remains dormant"
+-	cont "for now."
+-	done
+-
+ VioletCityDV_Setting_CancelText:
+ 	text "Greatness lies"
+ 	line "within - if you"
+@@ -898,13 +281,8 @@ VioletCityWhatPotentialText:
+ 	para "one contains"
+ 	line "multitudes."
+ 	
+-	para "What potential"
+-	line "would you like to"
+-	para "express within"
+-	line "the first #mon"
+-	cont "in your party?"
+-	
+-	para "Reorganize your"
+-	line "party, if you"
+-	cont "need to."
++	para "Which #mon's"
++	line "potential would"
++	cont "you like to"
++	cont "express?"
+ 	done
+diff --git a/maps/WhirlIsland1F.asm b/maps/WhirlIsland1F.asm
+index 35c54ca..283c20d 100644
+--- a/maps/WhirlIsland1F.asm
++++ b/maps/WhirlIsland1F.asm
+@@ -29,628 +29,24 @@ WhirlIsland1F_MapScriptHeader:
+ ;	strengthboulder_event 23, 26
+ 	object_event 16, 3, SPRITE_KIMONO_GIRL, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, WhirlIsland1FKimonoGirlScript, EVENT_SET_DVS_4
+ 
+-WhirlIsland1FKimonoGirlScript: 
++WhirlIsland1FKimonoGirlScript:
+ 	faceplayer
+-	; Store the original DVs in temporary memory locations
+-	readmem wPartyMon1DVs+0     ; Reads value into hScriptVar
+-	writemem wOriginalDV1       ; Writes hScriptVar to wOriginalDV1
+-	readmem wPartyMon1DVs+1     ; Reads value into hScriptVar
+-	writemem wOriginalDV2       ; Writes hScriptVar to wOriginalDV1
+-	readmem wPartyMon1DVs+2     ; Reads value into hScriptVar
+-	writemem wOriginalDV3       ; Writes hScriptVar to wOriginalDV1
+ 	opentext
+ 	checkevent EVENT_SET_DVS_4
+-	iftrue_jumptext WhirlIslandGreatnessLiesWithinText 
++	iftrue_jumptext WhirlIslandGreatnessLiesWithinText
+ 	writetext WhirlIslandWhatPotentialText
+ 	promptbutton
+-	loadmenu .PhysicalOrSpecialMenuHeader
+-	verticalmenu
+-	closewindow
+-	ifequal 1, .PhysicalDVSettingMenus
+-	ifequal 2, .SpecialDVSettingMenus
+-	ifequal 3, .MaximumDVSetting
+-	jumptext WhirlIslandDV_Setting_CancelText 
+-
+-.NoChange:
+-	jumptext WhirlIslandDV_Setting_CancelText
+-
+-.EggChange:
+-	jumptext WhirlIslandDV_Setting_EggText
+-
+-.PhysicalOrSpecialMenuHeader:
+-	db MENU_BACKUP_TILES ; flags
+-	menu_coords 9, 0, SCREEN_WIDTH - 1, SCREEN_HEIGHT - 9 
+-	dw .PhysicalOrSpecialMenuData
+-	db 1 ; default option
+-
+-.PhysicalDVsMenuHeader:
+-	db MENU_BACKUP_TILES ; flags
+-	menu_coords 13, 0, SCREEN_WIDTH - 1, SCREEN_HEIGHT - 1
+-	dw .PhysicalMenuData
+-	db 1 ; default option
+-
+-.PhysicalOrSpecialMenuData:
+-	db STATICMENU_CURSOR | STATICMENU_WRAP
+-	db 4 ; items
+-	db "Types 1@"
+-	db "Types 2@"
+-	db "Maximum@"
+-	db "Cancel@"
+-
+-.PhysicalMenuData:
+-	db STATICMENU_CURSOR | STATICMENU_WRAP
+-	db 8 ; items
+-	db "FGT@"
+-	db "FLY@"
+-	db "PSN@"
+-	db "GND@"
+-	db "RCK@"
+-	db "BUG@"
+-	db "GHT@"
+-	db "STL@"
+-	
+-.SpecialDVsMenuHeader:
+-	db MENU_BACKUP_TILES ; flags
+-	menu_coords 13, 0, SCREEN_WIDTH - 1, SCREEN_HEIGHT - 1
+-	dw .SpecialMenuData
+-	db 1 ; default option
+-
+-.SpecialMenuData:
+-	db STATICMENU_CURSOR | STATICMENU_WRAP
+-	db 8 ; items
+-	db "FIR@"
+-	db "WTR@"
+-	db "GRS@"
+-	db "ELE@"
+-	db "PSY@"
+-	db "ICE@"
+-	db "DGN@"
+-	db "DRK@"
+-
+-.MaximumDVSetting:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ff
+-	loadmem wPartyMon1DVs+2, $ff
+-	opentext
+-	writetext GaveMaximumDVsText_WhirlIsland
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs
+-	readmem wPartyMon1Species
+-	pokepic 0
+-	cry 0
+-	waitsfx
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_WhirlIsland
+-	yesorno
+-	iffalse .UndoChanges
+-	; Player confirms - make it permanent
+-	setevent EVENT_SET_DVS_4
+-	writetext DVChangeConfirmedText_WhirlIsland
+-	waitbutton
+-	closetext
+-	end
+-
+-.PhysicalDVSettingMenus:	
+-	loadmenu .PhysicalDVsMenuHeader
+-	verticalmenu
+-	closewindow
+-	ifequal 1, .GiveFightingDVs
+-	ifequal 2, .GiveFlyingDVs
+-	ifequal 3, .GivePoisonDVs
+-	ifequal 4, .GiveGroundDVs
+-	ifequal 5, .GiveRockDVs
+-	ifequal 6, .GiveBugDVs
+-	ifequal 7, .GiveGhostDVs
+-	ifequal 8, .GiveSteelDVs
+-	jumptext WhirlIslandDV_Setting_CancelText 
+-
+-.SpecialDVSettingMenus:	
+-	loadmenu .SpecialDVsMenuHeader
+-	verticalmenu
+-	closewindow
+-	ifequal 1, .GiveFireDVs
+-	ifequal 2, .GiveWaterDVs
+-	ifequal 3, .GiveGrassDVs
+-	ifequal 4, .GiveElectricDVs
+-	ifequal 5, .GivePsychicDVs
+-	ifequal 6, .GiveIceDVs
+-	ifequal 7, .GiveDragonDVs
+-	ifequal 8, .GiveDarkDVs
+-	jumptext WhirlIslandDV_Setting_CancelText
+-
+-.GiveFightingDVs:	
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ee
+-	loadmem wPartyMon1DVs+2, $ee
+-; begin section to copy throughout 
+-	opentext
+-	writetext GaveDVsText_WhirlIsland_Fighting ; make new writetxt for ..._Flying, _Dark, etc 
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_WhirlIsland
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-; end 
+-
+-.GiveFlyingDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $fe
+-	loadmem wPartyMon1DVs+2, $ee
+-	opentext
+-	writetext GaveDVsText_WhirlIsland_Flying
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_WhirlIsland
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GivePoisonDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ef
+-	loadmem wPartyMon1DVs+2, $ee
+-	opentext
+-	writetext GaveDVsText_WhirlIsland_Poison
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_WhirlIsland
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveGroundDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ff
+-	loadmem wPartyMon1DVs+2, $ee
+-	opentext
+-	writetext GaveDVsText_WhirlIsland_Ground
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_WhirlIsland
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveRockDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ee
+-	loadmem wPartyMon1DVs+2, $fe
+-	opentext
+-	writetext GaveDVsText_WhirlIsland_Rock
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_WhirlIsland
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveBugDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $fe
+-	loadmem wPartyMon1DVs+2, $fe
+-	opentext
+-	writetext GaveDVsText_WhirlIsland_Bug
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_WhirlIsland
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveGhostDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ef
+-	loadmem wPartyMon1DVs+2, $fe
+-	opentext
+-	writetext GaveDVsText_WhirlIsland_Ghost
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_WhirlIsland
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveSteelDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ff
+-	loadmem wPartyMon1DVs+2, $fe
+-	opentext
+-	writetext GaveDVsText_WhirlIsland_Steel
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_WhirlIsland
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveFireDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ee
+-	loadmem wPartyMon1DVs+2, $ef
+-	opentext
+-	writetext GaveDVsText_WhirlIsland_Fire
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_WhirlIsland
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveWaterDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $fe
+-	loadmem wPartyMon1DVs+2, $ef
+-	opentext
+-	writetext GaveDVsText_WhirlIsland_Water
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_WhirlIsland
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveGrassDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ef
+-	loadmem wPartyMon1DVs+2, $ef
+-	opentext
+-	writetext GaveDVsText_WhirlIsland_Grass
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_WhirlIsland
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveElectricDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ff
+-	loadmem wPartyMon1DVs+2, $ef
+-	opentext
+-	writetext GaveDVsText_WhirlIsland_Electric
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_WhirlIsland
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GivePsychicDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ee
+-	loadmem wPartyMon1DVs+2, $ff
+-	opentext
+-	writetext GaveDVsText_WhirlIsland_Psychic
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_WhirlIsland
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveIceDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $fe
+-	loadmem wPartyMon1DVs+2, $ff
+-	opentext
+-	writetext GaveDVsText_WhirlIsland_Ice
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_WhirlIsland
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveDragonDVs:
+-	loadmem wPartyMon1DVs+0, $ff
+-	loadmem wPartyMon1DVs+1, $ef
+-	loadmem wPartyMon1DVs+2, $ff
+-	opentext
+-	writetext GaveDVsText_WhirlIsland_Dragon
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_WhirlIsland
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.GiveDarkDVs:
+-	loadmem wPartyMon1DVs+0, $fe
+-	loadmem wPartyMon1DVs+1, $ff
+-	loadmem wPartyMon1DVs+2, $ff
+-	opentext
+-	writetext GaveDVsText_WhirlIsland_Dark
+-	waitbutton
+-	closetext
+-	; Show the pokemon with new DVs/palette
+-	refreshscreen
+-	loadmem wCurForm, -1
+-	loadmem wCurPartyMon, 0    ; Select first party slot
+-	readmem wPartyMon1Species  ; or wCurPartySpecies
+-	pokepic 0	
+-	pause 60
+-	waitbutton
+-	closepokepic
+-	opentext
+-	writetext ConfirmDVChangeText_WhirlIsland
+-	yesorno
+-	iffalse .UndoChanges
+-	sjump .ConfirmChanges
+-
+-.ConfirmChanges:
++	farscall KimonoHiddenPowerScript
++	iffalse_jumptext WhirlIslandDV_Setting_CancelText
++	ifequal 1, .Egg
+ 	setevent EVENT_SET_DVS_4
+ 	writetext DVChangeConfirmedText_WhirlIsland
+ 	waitbutton
+ 	closetext
+ 	end
+ 
+-.UndoChanges:
+-;	writetext DebugStoringText
+-;	waitbutton
+-	; Store the original DVs in temporary memory locations
+-	readmem wOriginalDV1       ; Writes hScriptVar to wOriginalDV1
+-	writemem wPartyMon1DVs+0     ; Reads value into hScriptVar
+-	readmem wOriginalDV2       ; Writes hScriptVar to wOriginalDV1
+-	writemem wPartyMon1DVs+1     ; Reads value into hScriptVar
+-	readmem wOriginalDV3       ; Writes hScriptVar to wOriginalDV1
+-	writemem wPartyMon1DVs+2     ; Reads value into hScriptVar
+-	writetext DVChangeUndoneText_WhirlIsland
+-	waitbutton
+-	closetext
+-	end
+-
+-GaveMaximumDVsText_WhirlIsland:
+-	text "Intrinsic power"
+-	line "maximized!"
+-	done
+-
+-GaveDVsText_WhirlIsland:
+-	text "DVs are set."
+-	done
+-
+-
+-GaveDVsText_WhirlIsland_Fighting:
+-	text "Maximized DVs for"
+-	line "HP Fighting!"
+-	done
+-
+-GaveDVsText_WhirlIsland_Flying:
+-	text "Maximized DVs for"
+-	line "HP Flying!"
+-	done
+-
+-GaveDVsText_WhirlIsland_Poison:
+-	text "Maximized DVs for"
+-	line "HP Poison!"
+-	done
+-
+-GaveDVsText_WhirlIsland_Ground:
+-	text "Maximized DVs for"
+-	line "HP Ground!"
+-	done
+-
+-GaveDVsText_WhirlIsland_Rock:
+-	text "Maximized DVs for"
+-	line "HP Rock!"
+-	done
+-
+-GaveDVsText_WhirlIsland_Bug:
+-	text "Maximized DVs for"
+-	line "HP Bug!"
+-	done
+-
+-GaveDVsText_WhirlIsland_Ghost:
+-	text "Maximized DVs for"
+-	line "HP Ghost!"
+-	done
+-
+-GaveDVsText_WhirlIsland_Steel:
+-	text "Maximized DVs for"
+-	line "HP Steel!"
+-	done
+-
+-GaveDVsText_WhirlIsland_Fire:
+-	text "Maximized DVs for"
+-	line "HP Fire!"
+-	done
+-
+-GaveDVsText_WhirlIsland_Water:
+-	text "Maximized DVs for"
+-	line "HP Water!"
+-	done
+-
+-GaveDVsText_WhirlIsland_Grass:
+-	text "Maximized DVs for"
+-	line "HP Grass!"
+-	done
+-
+-GaveDVsText_WhirlIsland_Electric:
+-	text "Maximized DVs for"
+-	line "HP Electric!"
+-	done
+-
+-GaveDVsText_WhirlIsland_Psychic:
+-	text "Maximized DVs for"
+-	line "HP Psychic!"
+-	done
+-
+-GaveDVsText_WhirlIsland_Ice:
+-	text "Maximized DVs for"
+-	line "HP Ice!"
+-	done
+-
+-GaveDVsText_WhirlIsland_Dragon:
+-	text "Maximized DVs for"
+-	line "HP Dragon!"
+-	done
+-
+-GaveDVsText_WhirlIsland_Dark:
+-	text "Maximized DVs for"
+-	line "HP Dark!"
+-	done
+-
+-ConfirmDVChangeText_WhirlIsland:
+-	text "This is how your"
+-	line "#mon will"
+-	cont "appear."
+-	
+-	para "Do you wish to"
+-	line "make this change"
+-	cont "permanent?"
+-	done
++.Egg:
++	jumptext WhirlIslandDV_Setting_EggText
+ 
+ DVChangeConfirmedText_WhirlIsland:
+ 	text "The transformation"
+@@ -661,16 +57,6 @@ DVChangeConfirmedText_WhirlIsland:
+ 	cont "potential!"
+ 	done
+ 
+-DVChangeUndoneText_WhirlIsland:
+-	text "Your #mon has"
+-	line "returned to its"
+-	cont "original form."
+-	
+-	para "The potential"
+-	line "remains dormant"
+-	cont "for now."
+-	done
+-
+ WhirlIslandDV_Setting_CancelText:
+ 	text "Greatness lies"
+ 	line "within - if you"
+@@ -709,15 +95,10 @@ WhirlIslandWhatPotentialText:
+ 	para "one contains"
+ 	line "multitudes."
+ 	
+-	para "What potential"
+-	line "would you like to"
+-	para "express within"
+-	line "the first #mon"
+-	cont "in your party?"
+-	
+-	para "Reorganize your"
+-	line "party, if you"
+-	cont "need to."
++	para "Which #mon's"
++	line "potential would"
++	cont "you like to"
++	cont "express?"
+ 	done
+ 	
+ 	
+\ No newline at end of file
+diff --git a/ram/wramx.asm b/ram/wramx.asm
+index 0093709..5965e57 100644
+--- a/ram/wramx.asm
++++ b/ram/wramx.asm
+@@ -906,10 +906,9 @@ wBattleTowerTopStreak:: dw ; currently used
+ wBattleTowerTopStreakExpert:: dw ; to be used  
+ wBattleFactoryTopStreak:: dw ; unused 
+ wBattleFactorySwapCount:: db ; unused 
+-; these are used for palette swaps, and wOriginalDVx is just a placeholder in
+-wOriginalDV1:: ds 1 ; Store original DV byte 1 
+-wOriginalDV2:: ds 1 ; Store original DV byte 2 
+-wOriginalDV3:: ds 1 ; Store original DV byte 3
++; DVs chosen in the Kimono Girl Hidden Power picker, applied on confirm
++; (engine/events/kimono_hidden_power.asm)
++wKimonoDVs:: ds 3
+ 
+ wStadiumFacilityFirstMon:: db ; first pokemon choice
+ wStadiumFacilityBestMon:: db ; best mon that gets a streak 

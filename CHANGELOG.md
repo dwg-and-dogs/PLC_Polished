@@ -177,9 +177,10 @@ Minor fixes:
 * Reduce levels in Lugia's chamber
 
 Planned: 
-* Hard level cap 
-* EXP share 
-* Fix Kimono girl palette changing --> in progress 
+* Fix Kimono girl palette changing --> in progress, but may break saves
+* EXP share, but breaks saves
+* Hard level cap, but breaks saves 
+
 
 v2.0 Postgame
 

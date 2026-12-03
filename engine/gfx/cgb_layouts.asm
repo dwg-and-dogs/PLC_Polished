@@ -39,6 +39,7 @@ LoadCGBLayout::
 	dw _CGB_PlayerOrMonFrontpicPals
 	dw _CGB_TrainerOrMonFrontpicPals
 	dw _CGB_JudgeSystem
+	dw _CGB_KimonoHiddenPower
 	assert_table_length NUM_CGB_LAYOUTS - 2 ; discount CGB_RAM and CGB_PARTY_MENU_HP_PALS
 
 _CGB_BattleGrayscale:
@@ -1345,6 +1346,28 @@ else
 	RGB_MONOCHROME_DARK
 endc
 
+
+_CGB_KimonoHiddenPower:
+; Hidden Power palette picker (engine/events/kimono_hidden_power.asm).
+; The front and back pics share BG palette 1, varied by wTempMonDVs.
+	ld de, wBGPals1 palette 1
+	ld a, [wCurPartySpecies]
+	ld bc, wTempMonPersonality
+	call GetFrontpicPalettePointer
+	call LoadPalette_White_Col1_Col2_Black
+	ld hl, wBGPals1 palette 1 + 2
+	call VaryBGPalByTempMonDVs
+
+	call WipeAttrMap
+	hlcoord 11, 5, wAttrMap ; frontpic
+	lb bc, 7, 7
+	ld a, 1
+	call FillBoxWithByte
+	hlcoord 2, 11, wAttrMap ; backpic
+	lb bc, 6, 6
+	ld a, 1
+	call FillBoxWithByte
+	; fallthrough
 
 _CGB_FinishLayout:
 	call ApplyAttrMap

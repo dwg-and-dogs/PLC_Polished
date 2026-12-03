@@ -164,6 +164,8 @@ SpecialsPointers::
 	add_special GetHiddenGrottoContents
 	add_special EmptiedHiddenGrotto
 	add_special Special_HiddenPowerGuru
+	add_special Special_KimonoHiddenPowerSelect
+	add_special Special_KimonoApplyHiddenPowerDVs
 	add_special Special_GetOvercastIndex
 	add_special Special_SetCopycatPalette
 	add_special Special_CurBoxFullCheck

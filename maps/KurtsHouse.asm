@@ -1019,8 +1019,8 @@ endr
 ; debug only
 ; debug 
 ;	clearevent EVENT_FACILITY_SILVER_TROPHY
-
-	warp DANCE_THEATRE, 8, 8
+	clearevent EVENT_AZALEA_KIMONO_GIRL
+;	warp DANCE_THEATRE, 8, 8
 	end
 
 JournalBookScript:

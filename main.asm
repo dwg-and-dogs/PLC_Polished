@@ -558,3 +558,8 @@ INCLUDE "engine/items/type_chart.asm"
 SECTION "VWF", ROMX
 
 INCLUDE "engine/gfx/vwf.asm"
+
+
+SECTION "Kimono Hidden Power", ROMX
+
+INCLUDE "engine/events/kimono_hidden_power.asm"
