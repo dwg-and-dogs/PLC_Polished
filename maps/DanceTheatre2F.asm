@@ -51,7 +51,7 @@ DanceTheatre2F_EndShowText:
 	line "the show?"
 	done
 
-DanceTheatre2F_EndShowText:
+DanceTheatre2F_EndShowText_BeatAkari:
 	text "Finished with"
 	line "the show?"
 

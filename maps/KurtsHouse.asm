@@ -1019,7 +1019,8 @@ endr
 ; debug only
 ; debug 
 ;	clearevent EVENT_FACILITY_SILVER_TROPHY
-	warp STADIUM_GROUNDS_FACILITY_PREP, 14, 12
+
+	warp GOLDENROD_GAME_CORNER, 4, 8
 	end
 
 JournalBookScript:

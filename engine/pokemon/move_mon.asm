@@ -1515,11 +1515,20 @@ GivePoke::
 	pop bc
 	jr nz, .skip_nickname
 	push bc
+
 	farcall GiveANickname_YesNo
 	pop bc
 	jr c, .skip_nickname
 	push bc
+	ld a, TEMPMON          ; added
+	ld [wMonType], a       ; added
 	ld de, wTempMonNickname
+
+;	farcall GiveANickname_YesNo
+;	pop bc
+;	jr c, .skip_nickname
+;	push bc
+;	ld de, wTempMonNickname
 	ld a, b
 	and a
 	jr nz, .got_nick

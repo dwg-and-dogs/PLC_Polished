@@ -167,9 +167,14 @@ Minor text, tile, object palette issues.
 
 * Release 1.2.0 
 
+Major fixes: 
 * Fix Confusion and Razor Leaf Animations
+* Fix nickname screen sometimes showing wrong gender in gift Pokemon
+
+Minor fixes: 
 * Some dialogue fixes
 * Reduce levels in Lugia's chamber
+
 
 v2.0 Postgame
 
@@ -188,6 +193,8 @@ v2.0 Postgame
 	-Cherrygrove
 	-New Bark
 	-Mt Silver 
+
+* New Tileset 
 
 * Forms: Jynx, Ariados, Gyarados, Lugia
 
