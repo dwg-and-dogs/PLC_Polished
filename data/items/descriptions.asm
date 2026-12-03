@@ -266,7 +266,7 @@ KeyItemDescriptions:
 	dw UnownReportDesc
 	dw RainbowWingDesc
 	dw SilverWingDesc
-	dw ClearBellDesc
+	dw FlyCallDesc
 	dw GSBallDesc
 	dw PumiceHarpDesc
 	dw ShinyCharmDesc
@@ -1339,9 +1339,9 @@ SilverWingDesc:
 	db   "A strange, silver-"
 	next "colored feather.@"
 
-ClearBellDesc:
-	db   "Makes a gentle"
-	next "ringing.@"
+FlyCallDesc:
+	db   "Calls Kurt's Natu"
+	next "to Fly around.@"
 
 GSBallDesc:
 	db   "Needs text from"

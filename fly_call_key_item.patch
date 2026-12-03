@@ -1,0 +1,342 @@
+diff --git a/constants/item_constants.asm b/constants/item_constants.asm
+index 84d38b729..ea12631c1 100644
+--- a/constants/item_constants.asm
++++ b/constants/item_constants.asm
+@@ -600,7 +600,7 @@ NUM_APRICORNS EQU const_value - 1
+ 	const UNOWNREPORT ; 06
+ 	const RAINBOW_WING ; 07
+ 	const SILVER_WING  ; 08
+-	const CLEAR_BELL   ; 09
++	const FLY_CALL     ; 09 (reuses the unused CLEAR_BELL slot so wKeyItems/save layout doesn't change)
+ 	const GS_BALL      ; 0a
+ 	const PUMICE_HARP  ; 0b
+ 	const SHINY_CHARM  ; 0c
+@@ -624,3 +624,10 @@ NUM_APRICORNS EQU const_value - 1
+ 	const TYPE_CHART   ; 1e-->not needed
+ 	const MACHINE_PART  ; 1F 
+ NUM_KEY_ITEMS EQU const_value
++
++; wItemEffectSucceeded value for a field key item that the player backed out of
++; after it already restored the pack screen (see UseKeyItem.Field)
++DEF ITEM_EFFECT_CANCELLED EQU $ff
++
++; species shown (fly map icon, pokepic, cry, fly animation) when flying with FLY_CALL
++DEF FLY_CALL_MON EQUS "NATU" ; EQUS because pokemon constants are defined after this file
+diff --git a/data/items/attributes.asm b/data/items/attributes.asm
+index 892c5dce0..9a4fd379d 100644
+--- a/data/items/attributes.asm
++++ b/data/items/attributes.asm
+@@ -543,8 +543,8 @@ KeyItemAttributes: ; ; Return 1 in wItemAttributeParamBuffer and carry if wCurKe
+ 	key_item_attribute 0, ITEMMENU_NOUSE, ITEMMENU_NOUSE
+ ; SILVER WING
+ 	key_item_attribute 0, ITEMMENU_NOUSE, ITEMMENU_NOUSE
+-; CLEAR BELL
+-	key_item_attribute 0, ITEMMENU_NOUSE, ITEMMENU_NOUSE
++; FLY CALL (was CLEAR BELL)
++	key_item_attribute 0, ITEMMENU_CLOSE, ITEMMENU_NOUSE
+ ; GS BALL
+ 	key_item_attribute 0, ITEMMENU_NOUSE, ITEMMENU_NOUSE
+ ; PUMICE_HARP
+diff --git a/data/items/descriptions.asm b/data/items/descriptions.asm
+index 4d593b74b..ed346bda8 100644
+--- a/data/items/descriptions.asm
++++ b/data/items/descriptions.asm
+@@ -266,7 +266,7 @@ KeyItemDescriptions:
+ 	dw UnownReportDesc
+ 	dw RainbowWingDesc
+ 	dw SilverWingDesc
+-	dw ClearBellDesc
++	dw FlyCallDesc
+ 	dw GSBallDesc
+ 	dw PumiceHarpDesc
+ 	dw ShinyCharmDesc
+@@ -1339,9 +1339,9 @@ SilverWingDesc:
+ 	db   "A strange, silver-"
+ 	next "colored feather.@"
+ 
+-ClearBellDesc:
+-	db   "Makes a gentle"
+-	next "ringing.@"
++FlyCallDesc:
++	db   "Calls a bird to"
++	next "FLY you to a town.@"
+ 
+ GSBallDesc:
+ 	db   "Needs text from"
+diff --git a/data/items/icon_pointers.asm b/data/items/icon_pointers.asm
+index c9b007530..5f633884a 100644
+--- a/data/items/icon_pointers.asm
++++ b/data/items/icon_pointers.asm
+@@ -267,7 +267,7 @@ KeyItemIconPointers:
+ 	dba UnownReportIcon
+ 	dba RainbowWingIcon
+ 	dba SilverWingIcon
+-	dba ClearBellIcon
++	dba SilverWingIcon ; FLY_CALL (placeholder icon; was ClearBellIcon)
+ 	dba GSBallIcon
+ 	dba PumiceHarpIcon
+ 	dba ShinyCharmIcon
+diff --git a/data/items/key_names.asm b/data/items/key_names.asm
+index 30b83e259..0a54fce67 100644
+--- a/data/items/key_names.asm
++++ b/data/items/key_names.asm
+@@ -10,7 +10,7 @@ KeyItemNames::
+ 	li "Unown Report" 
+ 	li "Rainbow Wing"
+ 	li "Silver Wing"
+-	li "Clear Bell" ; UNUSED 
++	li "Fly Call" ; FLY_CALL (was the unused Clear Bell)
+ 	li "GS Ball"
+ 	li "Pumice Harp" 
+ 	li "Shiny Charm"
+diff --git a/engine/events/overworld.asm b/engine/events/overworld.asm
+index 2de0edd4c..31401b868 100755
+--- a/engine/events/overworld.asm
++++ b/engine/events/overworld.asm
+@@ -688,6 +688,8 @@ CheckFlyAllowedOnMap:
+ 	ret
+ 
+ FlyFunction:
++	xor a
++	ld [wUsingFlyCall], a ; flying with a party mon, not the FLY_CALL key item
+ 	call FieldMoveJumptableReset
+ .loop
+ 	ld hl, .Jumptable
+@@ -774,6 +776,87 @@ FlyFunction:
+ 	call DelayFrame
+ 	jmp UpdatePlayerSprite
+ 
++FlyCallFunction::
++; FLY_CALL key item, used from the Pack (key item attribute ITEMMENU_CLOSE).
++; Unlike FlyFunction (called from the party menu), this runs on top of the
++; Pack, doesn't depend on wCurPartyMon, and has to put the Pack screen back
++; itself if the player backs out of the fly map.
++; Sets wItemEffectSucceeded to:
++;   1                      - destination picked, FlyCallScript queued (Pack closes)
++;   0                      - can't fly here ("This isn't the time..." in the Pack)
++;   ITEM_EFFECT_CANCELLED  - B pressed on the map, Pack already redrawn
++	call CheckFlyAllowedOnMap
++	jr nz, .cant_fly
++
++	ld a, TRUE
++	ld [wUsingFlyCall], a ; FLY_CALL_MON icon/colors on the map and in the animations
++
++	xor a
++	ldh [hMapAnims], a
++	call LoadStandardMenuHeader
++	call ClearSprites
++	farcall _FlyMap
++	ld a, e
++	cp -1
++	jr z, .cancel
++	cp NUM_SPAWNS
++	jr nc, .cancel
++
++	ld [wDefaultSpawnpoint], a
++	call CloseWindow
++	ld hl, FlyCallScript
++	call QueueScript
++	ld a, 1
++	ld [wItemEffectSucceeded], a
++	ret
++
++.cancel
++	xor a
++	ld [wUsingFlyCall], a
++	call CloseWindow
++; _FlyMap replaced the Pack's tiles, palettes and sprites with the town map's,
++; so rebuild the Pack screen (same as KurtsMapKeyItem does after the town map).
++	xor a
++	ldh [hBGMapMode], a
++	farcall Pack_InitGFX
++	farcall WaitBGMap_DrawPackGFX
++	farcall Pack_InitColors
++	ld a, ITEM_EFFECT_CANCELLED
++	ld [wItemEffectSucceeded], a
++	ret
++
++.cant_fly
++	xor a
++	ld [wItemEffectSucceeded], a
++	ret
++
++FlyCallScript:
++; Same as FlyFunction.FlyScript, but shows FLY_CALL_MON instead of a party mon.
++	reloadmappart
++	callasm HideSprites
++	special UpdateTimePals
++	refreshscreen
++	pokepic FLY_CALL_MON
++	cry FLY_CALL_MON
++	waitsfx
++	closepokepic
++	reloadmappart
++	callasm FlyFromAnim ; engine/events/field_moves.asm
++	farscall Script_AbortBugContest
++	special WarpToSpawnPoint
++	callasm SkipUpdateMapSprites
++	loadvar VAR_MOVEMENT, PLAYER_NORMAL
++	newloadmap MAPSETUP_FLY
++	callasm FlyToAnim
++	special WaitSFX
++	callasm .ReturnFromFlyCall
++	end
++
++.ReturnFromFlyCall:
++	xor a
++	ld [wUsingFlyCall], a
++	jmp FlyFunction.ReturnFromFly
++
+ WaterfallFunction:
+ 	call .TryWaterfall
+ 	and $7f
+diff --git a/engine/gfx/mon_icons.asm b/engine/gfx/mon_icons.asm
+index a94a86a42..100545699 100644
+--- a/engine/gfx/mon_icons.asm
++++ b/engine/gfx/mon_icons.asm
+@@ -33,7 +33,7 @@ SetMenuMonIconColor:
+ 	ld a, [wTempIconSpecies]
+ 	ld [wCurPartySpecies], a
+ 	call GetMenuMonIconPalette
+-	jr ProcessMenuMonIconColor
++	jmp ProcessMenuMonIconColor ; jmp: LoadFlyMonColor grew past jr range
+ 
+ LoadFlyMonColor:
+ 	push hl
+@@ -41,6 +41,20 @@ LoadFlyMonColor:
+ 	push bc
+ 	push af
+ 
++	ld a, [wUsingFlyCall]
++	and a
++	jr z, .party_mon
++; FLY_CALL key item: fixed species, normal (non-shiny) colors
++	ld a, FLY_CALL_MON
++	ld [wCurPartySpecies], a
++	ld hl, .NoShinyNoForm
++	call GetMenuMonIconPalette
++	jr ProcessMenuMonIconColor
++
++.NoShinyNoForm:
++	db 0, 0 ; shiny byte, form byte (read by GetMenuMonIconPalette)
++
++.party_mon
+ 	ld a, MON_SPECIES
+ 	call GetPartyParamLocation
+ 	ld a, [hl]
+@@ -353,11 +367,17 @@ Fly_PrepMonIcon_Original:
+ 	ld a, e                    ; Copy E register value to A (return value)
+ 	ret                        ; Return from subroutine
+ 	
++Fly_PrepMonIcon_Dispatch:
++; FLY_CALL key item uses FLY_CALL_MON; party-menu Fly uses wCurPartyMon
++	ld a, [wUsingFlyCall]
++	and a
++	jr z, Fly_PrepMonIcon_Original
++	; fallthrough
+ Fly_PrepMonIcon:
+ 	push de                     ; Save DE register pair onto the stack for later use
+ 	ld a, 0                     ; Load 0 for default form (or specific form number if needed)
+ 	ld [wCurIconForm], a       ; Store the form value in wCurIconForm variable
+-	ld a, NATU                  ; Load NATU species constant directly into A
++	ld a, FLY_CALL_MON          ; Load the FLY_CALL species constant directly into A
+ 	ld [wTempIconSpecies], a   ; Store species value in wTempIconSpecies variable
+ 	ld [wCurIcon], a           ; Also store species value in wCurIcon variable
+ 	pop de                     ; Restore the original DE register pair from the stack
+@@ -366,11 +386,11 @@ Fly_PrepMonIcon:
+ 
+ PokegearFlyMap_GetMonIcon:
+ ; Load species icon into VRAM at tile a
+-	call Fly_PrepMonIcon_Original
++	call Fly_PrepMonIcon_Dispatch
+ 	jr GetIconGFX
+ 
+ FlyFunction_GetMonIcon:
+-	call Fly_PrepMonIcon_Original
++	call Fly_PrepMonIcon_Dispatch
+ 	jr GetIcon_a
+ 
+ LoadTradeAnimationMonIcon:
+diff --git a/engine/gfx/palettes.asm b/engine/gfx/palettes.asm
+index 2ccf4e727..ee26e09f3 100644
+--- a/engine/gfx/palettes.asm
++++ b/engine/gfx/palettes.asm
+@@ -1084,9 +1084,9 @@ if !DEF(MONOCHROME)
+ ; SILVER WING
+ 	RGB 21, 24, 30
+ 	RGB 16, 19, 24
+-; CLEAR BELL
+-	RGB 29, 21, 13
+-	RGB 23, 17, 08
++; FLY CALL (was CLEAR BELL)
++	RGB 22, 29, 12
++	RGB 27, 10, 08
+ ; GS BALL
+ 	RGB 28, 19, 05
+ 	RGB 15, 14, 16
+diff --git a/engine/items/item_effects.asm b/engine/items/item_effects.asm
+index 76a06289f..936d830f3 100644
+--- a/engine/items/item_effects.asm
++++ b/engine/items/item_effects.asm
+@@ -294,7 +294,7 @@ KeyItemEffects:
+ 	dw IsntTheTimeMessage ; UNOWN REPORT
+ 	dw IsntTheTimeMessage ; RAINBOW_WING
+ 	dw IsntTheTimeMessage ; SILVER_WING
+-	dw IsntTheTimeMessage ; CLEAR_BELL
++	dw FlyCallKeyItem     ; FLY_CALL
+ 	dw IsntTheTimeMessage ; GS_BALL
+ 	dw IsntTheTimeMessage ; PUMICE_HARP
+ 	dw IsntTheTimeMessage ; SHINY_CHARM
+@@ -2051,6 +2051,9 @@ UseRod:
+ Itemfinder:
+ 	farjp ItemFinder
+ 
++FlyCallKeyItem:
++	farjp FlyCallFunction
++
+ KurtsMapKeyItem: ; c.f. typechart 
+ 	call FadeToMenu
+ 	farcall _TownMap ; this is in pokegear 
+diff --git a/engine/items/pack.asm b/engine/items/pack.asm
+index 4051da68b..7d3bb72fa 100644
+--- a/engine/items/pack.asm
++++ b/engine/items/pack.asm
+@@ -309,6 +309,8 @@ UseKeyItem:
+ .Field:
+ 	predef DoKeyItemEffect
+ 	ld a, [wItemEffectSucceeded]
++	cp ITEM_EFFECT_CANCELLED
++	ret z ; e.g. B pressed on the Fly Call map: pack is already redrawn, stay in it silently
+ 	and a
+ 	jr z, .Oak
+ 	ld a, $e ; QuitRunScript
+diff --git a/engine/pokegear/pokegear.asm b/engine/pokegear/pokegear.asm
+index 8436fdccb..f4452f76e 100755
+--- a/engine/pokegear/pokegear.asm
++++ b/engine/pokegear/pokegear.asm
+@@ -1895,6 +1895,12 @@ _FlyMap:
+ 	call FlyMap
+ 	ld a, CGB_POKEGEAR_PALS
+ 	call GetCGBLayout
++; CGB_POKEGEAR_PALS only loads BG palettes. The fly mon icon's OAM attribute
++; (set by LoadFlyMonColor) is an index into PartyMenuOBPals, which used to work
++; only because the party menu had already loaded them. (The player icon's
++; palette is hard-coded in OAMData_RedWalk/BlueWalk, also into these.) Load them here so the
++; map looks right no matter what opened it (party menu or the FLY_CALL key item).
++	farcall InitPartyMenuOBPals
+ 	call SetPalettes
+ .loop
+ 	call JoyTextDelay
+diff --git a/ram/wramx.asm b/ram/wramx.asm
+index 00937094a..8fd217b42 100644
+--- a/ram/wramx.asm
++++ b/ram/wramx.asm
+@@ -319,7 +319,7 @@ wBattleMenuCursorBuffer:: dw
+ wCurBattleMon:: db
+ wCurMoveNum:: db
+ 
+-	ds 1 ; unused
++wUsingFlyCall:: db ; nonzero while Fly is being used from the FLY_CALL key item (was unused)
+ 
+ wPCItemsCursor:: db
+ wPartyMenuCursor:: db

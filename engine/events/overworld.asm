@@ -688,6 +688,8 @@ CheckFlyAllowedOnMap:
 	ret
 
 FlyFunction:
+	xor a
+	ld [wUsingFlyCall], a ; flying with a party mon, not the FLY_CALL key item
 	call FieldMoveJumptableReset
 .loop
 	ld hl, .Jumptable
@@ -773,6 +775,87 @@ FlyFunction:
 	farcall ReturnFromFly_SpawnOnlyPlayer
 	call DelayFrame
 	jmp UpdatePlayerSprite
+
+FlyCallFunction::
+; FLY_CALL key item, used from the Pack (key item attribute ITEMMENU_CLOSE).
+; Unlike FlyFunction (called from the party menu), this runs on top of the
+; Pack, doesn't depend on wCurPartyMon, and has to put the Pack screen back
+; itself if the player backs out of the fly map.
+; Sets wItemEffectSucceeded to:
+;   1                      - destination picked, FlyCallScript queued (Pack closes)
+;   0                      - can't fly here ("This isn't the time..." in the Pack)
+;   ITEM_EFFECT_CANCELLED  - B pressed on the map, Pack already redrawn
+	call CheckFlyAllowedOnMap
+	jr nz, .cant_fly
+
+	ld a, TRUE
+	ld [wUsingFlyCall], a ; FLY_CALL_MON icon/colors on the map and in the animations
+
+	xor a
+	ldh [hMapAnims], a
+	call LoadStandardMenuHeader
+	call ClearSprites
+	farcall _FlyMap
+	ld a, e
+	cp -1
+	jr z, .cancel
+	cp NUM_SPAWNS
+	jr nc, .cancel
+
+	ld [wDefaultSpawnpoint], a
+	call CloseWindow
+	ld hl, FlyCallScript
+	call QueueScript
+	ld a, 1
+	ld [wItemEffectSucceeded], a
+	ret
+
+.cancel
+	xor a
+	ld [wUsingFlyCall], a
+	call CloseWindow
+; _FlyMap replaced the Pack's tiles, palettes and sprites with the town map's,
+; so rebuild the Pack screen (same as KurtsMapKeyItem does after the town map).
+	xor a
+	ldh [hBGMapMode], a
+	farcall Pack_InitGFX
+	farcall WaitBGMap_DrawPackGFX
+	farcall Pack_InitColors
+	ld a, ITEM_EFFECT_CANCELLED
+	ld [wItemEffectSucceeded], a
+	ret
+
+.cant_fly
+	xor a
+	ld [wItemEffectSucceeded], a
+	ret
+
+FlyCallScript:
+; Same as FlyFunction.FlyScript, but shows FLY_CALL_MON instead of a party mon.
+	reloadmappart
+	callasm HideSprites
+	special UpdateTimePals
+	refreshscreen
+	pokepic FLY_CALL_MON
+	cry FLY_CALL_MON
+	waitsfx
+	closepokepic
+	reloadmappart
+	callasm FlyFromAnim ; engine/events/field_moves.asm
+	farscall Script_AbortBugContest
+	special WarpToSpawnPoint
+	callasm SkipUpdateMapSprites
+	loadvar VAR_MOVEMENT, PLAYER_NORMAL
+	newloadmap MAPSETUP_FLY
+	callasm FlyToAnim
+	special WaitSFX
+	callasm .ReturnFromFlyCall
+	end
+
+.ReturnFromFlyCall:
+	xor a
+	ld [wUsingFlyCall], a
+	jmp FlyFunction.ReturnFromFly
 
 WaterfallFunction:
 	call .TryWaterfall

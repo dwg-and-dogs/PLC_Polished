@@ -170,11 +170,16 @@ Minor text, tile, object palette issues.
 Major fixes: 
 * Fix Confusion and Razor Leaf Animations
 * Fix nickname screen sometimes showing wrong gender in gift Pokemon
+* Fly as a Key Item and an HM
 
 Minor fixes: 
 * Some dialogue fixes
 * Reduce levels in Lugia's chamber
 
+Planned: 
+* Hard level cap 
+* EXP share 
+* Fix Kimono girl palette changing --> in progress 
 
 v2.0 Postgame
 
@@ -201,11 +206,12 @@ v2.0 Postgame
 * Trainer classes:
 	-Dragon Tamer (historic)
 
-* Fix gender problem in naming screen --> check fix 
-* Fix Kimono girl palette changing --> in progress 
-* Add Fly as a key item --> in progress 
+
+
+* Add an apricorn 
 * Add nature changer --> in progress 
-* event flag audit --> done
+* Basilisk wild battle 
+* EV maximizers
 
 Last updated: 11/30/26
 

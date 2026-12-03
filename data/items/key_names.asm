@@ -10,7 +10,7 @@ KeyItemNames::
 	li "Unown Report" 
 	li "Rainbow Wing"
 	li "Silver Wing"
-	li "Clear Bell" ; UNUSED 
+	li "Natu Call" ; FLY_CALL (was the unused Clear Bell)
 	li "GS Ball"
 	li "Pumice Harp" 
 	li "Shiny Charm"

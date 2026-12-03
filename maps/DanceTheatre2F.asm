@@ -25,7 +25,7 @@ DanceTheatre2F_MapScriptHeader:
 	object_const_def
 
 
-TheatreElderScript2F: ; todo check 
+TheatreElderScript2F:  
 	faceplayer
 	opentext
 	checkevent EVENT_BEAT_KIMONO_GIRL_AKARI

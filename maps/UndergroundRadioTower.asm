@@ -80,12 +80,18 @@ UndergroundRadioTowerKurtScript:
     iffalse .NotReady
     writetext KurtReadyText
     waitbutton
-;    writetext KurtAfterFlyText
-;    promptbutton
-;    verbosegivetmhm HM_FLY
-;	waitbutton
-;	verbosegivekeyitem NATU_CALL 
-;    setevent EVENT_GOT_FLY_KURT
+
+	pause 10
+	cry NATU
+	waitsfx
+
+    writetext KurtAfterFlyText
+	waitbutton
+	verbosegivekeyitem FLY_CALL 
+    promptbutton
+    verbosegivetmhm HM_FLY
+
+    setevent EVENT_GOT_FLY_KURT
 	setevent EVENT_RIVAL_RADIO_TOWER
 ;	waitbutton
     closetext
@@ -208,7 +214,7 @@ KurtAfterHealText:
    	para "Whitney's show"
 	line "gets listeners"
 	cont "so riled up… "
-	para "yet another vile"
+	para "Yet another vile"
 	line "Silph technology."
 
     para "Are you ready?"
@@ -231,7 +237,15 @@ KurtReadyText:
 
 KurtAfterFlyText:
 	text "Oh, you should"
-	line "have this HM."
+	line "have these. It's"
+	
+	para "a Key Item that"
+	line "calls my Natu to"
+	cont "fly you around."
+	
+	para "I'll also give"
+	line "you the Fly HM."
+		
     done
 
 UndergroundKurtMoves:

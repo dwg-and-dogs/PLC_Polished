@@ -543,8 +543,8 @@ KeyItemAttributes: ; ; Return 1 in wItemAttributeParamBuffer and carry if wCurKe
 	key_item_attribute 0, ITEMMENU_NOUSE, ITEMMENU_NOUSE
 ; SILVER WING
 	key_item_attribute 0, ITEMMENU_NOUSE, ITEMMENU_NOUSE
-; CLEAR BELL
-	key_item_attribute 0, ITEMMENU_NOUSE, ITEMMENU_NOUSE
+; FLY CALL (was CLEAR BELL)
+	key_item_attribute 0, ITEMMENU_CLOSE, ITEMMENU_NOUSE
 ; GS BALL
 	key_item_attribute 0, ITEMMENU_NOUSE, ITEMMENU_NOUSE
 ; PUMICE_HARP

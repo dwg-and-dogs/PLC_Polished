@@ -600,7 +600,7 @@ NUM_APRICORNS EQU const_value - 1
 	const UNOWNREPORT ; 06
 	const RAINBOW_WING ; 07
 	const SILVER_WING  ; 08
-	const CLEAR_BELL   ; 09
+	const FLY_CALL     ; 09 (reuses the unused CLEAR_BELL slot so wKeyItems/save layout doesn't change)
 	const GS_BALL      ; 0a
 	const PUMICE_HARP  ; 0b
 	const SHINY_CHARM  ; 0c
@@ -624,3 +624,10 @@ NUM_APRICORNS EQU const_value - 1
 	const TYPE_CHART   ; 1e-->not needed
 	const MACHINE_PART  ; 1F 
 NUM_KEY_ITEMS EQU const_value
+
+; wItemEffectSucceeded value for a field key item that the player backed out of
+; after it already restored the pack screen (see UseKeyItem.Field)
+DEF ITEM_EFFECT_CANCELLED EQU $ff
+
+; species shown (fly map icon, pokepic, cry, fly animation) when flying with FLY_CALL
+DEF FLY_CALL_MON EQUS "NATU" ; EQUS because pokemon constants are defined after this file

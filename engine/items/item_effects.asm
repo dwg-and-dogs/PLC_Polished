@@ -294,7 +294,7 @@ KeyItemEffects:
 	dw IsntTheTimeMessage ; UNOWN REPORT
 	dw IsntTheTimeMessage ; RAINBOW_WING
 	dw IsntTheTimeMessage ; SILVER_WING
-	dw IsntTheTimeMessage ; CLEAR_BELL
+	dw FlyCallKeyItem     ; FLY_CALL
 	dw IsntTheTimeMessage ; GS_BALL
 	dw IsntTheTimeMessage ; PUMICE_HARP
 	dw IsntTheTimeMessage ; SHINY_CHARM
@@ -2050,6 +2050,9 @@ UseRod:
 
 Itemfinder:
 	farjp ItemFinder
+
+FlyCallKeyItem:
+	farjp FlyCallFunction
 
 KurtsMapKeyItem: ; c.f. typechart 
 	call FadeToMenu

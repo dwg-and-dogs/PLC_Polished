@@ -824,14 +824,14 @@ DebugRadioScriptKurt: ; TODO ALWAYS CHECK BEFORE SUBMITTING
 	setflag ENGINE_JUDGE_MACHINE
 	; all key items
 for x, NUM_KEY_ITEMS
-;if x != NATU_CALL
-	givekeyitem x
+;if x != FLY_CALL
+;	givekeyitem x
 ;endc
 endr
 	; all tms+hms
-for x, NUM_TMS + NUM_HMS
-	givetmhm x
-endr
+;for x, NUM_TMS + NUM_HMS
+;	givetmhm x
+;endr
 	; useful items
 for x, POKE_BALL, CHERISH_BALL + 1
 if x != PARK_BALL && x != SAFARI_BALL && x != MASTER_BALL
@@ -1020,7 +1020,7 @@ endr
 ; debug 
 ;	clearevent EVENT_FACILITY_SILVER_TROPHY
 
-	warp GOLDENROD_GAME_CORNER, 4, 8
+	warp DANCE_THEATRE, 8, 8
 	end
 
 JournalBookScript:

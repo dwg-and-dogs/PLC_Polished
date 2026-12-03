@@ -267,7 +267,7 @@ KeyItemIconPointers:
 	dba UnownReportIcon
 	dba RainbowWingIcon
 	dba SilverWingIcon
-	dba ClearBellIcon
+	dba SilverWingIcon ; FLY_CALL (placeholder icon; was ClearBellIcon)
 	dba GSBallIcon
 	dba PumiceHarpIcon
 	dba ShinyCharmIcon

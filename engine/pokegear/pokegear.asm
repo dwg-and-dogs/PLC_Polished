@@ -1895,6 +1895,12 @@ _FlyMap:
 	call FlyMap
 	ld a, CGB_POKEGEAR_PALS
 	call GetCGBLayout
+; CGB_POKEGEAR_PALS only loads BG palettes. The fly mon icon's OAM attribute
+; (set by LoadFlyMonColor) is an index into PartyMenuOBPals, which used to work
+; only because the party menu had already loaded them. (The player icon's
+; palette is hard-coded in OAMData_RedWalk/BlueWalk, also into these.) Load them here so the
+; map looks right no matter what opened it (party menu or the FLY_CALL key item).
+	farcall InitPartyMenuOBPals
 	call SetPalettes
 .loop
 	call JoyTextDelay

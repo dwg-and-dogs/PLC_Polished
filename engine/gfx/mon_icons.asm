@@ -33,7 +33,7 @@ SetMenuMonIconColor:
 	ld a, [wTempIconSpecies]
 	ld [wCurPartySpecies], a
 	call GetMenuMonIconPalette
-	jr ProcessMenuMonIconColor
+	jmp ProcessMenuMonIconColor ; jmp: LoadFlyMonColor grew past jr range
 
 LoadFlyMonColor:
 	push hl
@@ -41,6 +41,20 @@ LoadFlyMonColor:
 	push bc
 	push af
 
+	ld a, [wUsingFlyCall]
+	and a
+	jr z, .party_mon
+; FLY_CALL key item: fixed species, normal (non-shiny) colors
+	ld a, FLY_CALL_MON
+	ld [wCurPartySpecies], a
+	ld hl, .NoShinyNoForm
+	call GetMenuMonIconPalette
+	jr ProcessMenuMonIconColor
+
+.NoShinyNoForm:
+	db 0, 0 ; shiny byte, form byte (read by GetMenuMonIconPalette)
+
+.party_mon
 	ld a, MON_SPECIES
 	call GetPartyParamLocation
 	ld a, [hl]
@@ -353,11 +367,17 @@ Fly_PrepMonIcon_Original:
 	ld a, e                    ; Copy E register value to A (return value)
 	ret                        ; Return from subroutine
 	
+Fly_PrepMonIcon_Dispatch:
+; FLY_CALL key item uses FLY_CALL_MON; party-menu Fly uses wCurPartyMon
+	ld a, [wUsingFlyCall]
+	and a
+	jr z, Fly_PrepMonIcon_Original
+	; fallthrough
 Fly_PrepMonIcon:
 	push de                     ; Save DE register pair onto the stack for later use
 	ld a, 0                     ; Load 0 for default form (or specific form number if needed)
 	ld [wCurIconForm], a       ; Store the form value in wCurIconForm variable
-	ld a, NATU                  ; Load NATU species constant directly into A
+	ld a, FLY_CALL_MON          ; Load the FLY_CALL species constant directly into A
 	ld [wTempIconSpecies], a   ; Store species value in wTempIconSpecies variable
 	ld [wCurIcon], a           ; Also store species value in wCurIcon variable
 	pop de                     ; Restore the original DE register pair from the stack
@@ -366,11 +386,11 @@ Fly_PrepMonIcon:
 
 PokegearFlyMap_GetMonIcon:
 ; Load species icon into VRAM at tile a
-	call Fly_PrepMonIcon_Original
+	call Fly_PrepMonIcon_Dispatch
 	jr GetIconGFX
 
 FlyFunction_GetMonIcon:
-	call Fly_PrepMonIcon_Original
+	call Fly_PrepMonIcon_Dispatch
 	jr GetIcon_a
 
 LoadTradeAnimationMonIcon:

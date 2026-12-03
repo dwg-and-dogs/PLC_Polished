@@ -319,7 +319,7 @@ wBattleMenuCursorBuffer:: dw
 wCurBattleMon:: db
 wCurMoveNum:: db
 
-	ds 1 ; unused
+wUsingFlyCall:: db ; nonzero while Fly is being used from the FLY_CALL key item (was unused)
 
 wPCItemsCursor:: db
 wPartyMenuCursor:: db

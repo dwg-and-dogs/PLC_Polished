@@ -309,6 +309,8 @@ UseKeyItem:
 .Field:
 	predef DoKeyItemEffect
 	ld a, [wItemEffectSucceeded]
+	cp ITEM_EFFECT_CANCELLED
+	ret z ; e.g. B pressed on the Fly Call map: pack is already redrawn, stay in it silently
 	and a
 	jr z, .Oak
 	ld a, $e ; QuitRunScript
