@@ -287,7 +287,7 @@ KeyItemDescriptions:
 	dw OldAmberDesc
 	dw SweetHoneyDesc
 	dw ApricornBoxDesc
-	dw TypeChartDesc
+	dw ExpShareKeyDesc
 	dw MachinePartDesc
 
 
@@ -1383,6 +1383,10 @@ ApricornBoxDesc:
 TypeChartDesc:
 	db   "Summarizes all"
 	next "type advantages.@"
+
+ExpShareKeyDesc:
+	db   "Shares Exp. with"
+	next "party. Use: ON/OFF@"
 
 RadiantOpalDesc:
 	db   "Mesmerizing"

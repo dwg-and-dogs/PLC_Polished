@@ -288,7 +288,7 @@ KeyItemIconPointers:
 	dba OldAmberKIcon
 	dba SweetHoneyKIcon
 	dba ApricornBoxIcon
-	dba TypeChartIcon
+	dba ExpShareIcon ; EXP_SHARE_K
 	dba MachinePartIcon
 ;	assert_table_length NUM_KEY_ITEMS
 

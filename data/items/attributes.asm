@@ -586,8 +586,8 @@ KeyItemAttributes: ; ; Return 1 in wItemAttributeParamBuffer and carry if wCurKe
 
 ; APRICORN BOX
 	key_item_attribute 0, ITEMMENU_CURRENT, ITEMMENU_NOUSE
-; TYPE CHART
-	key_item_attribute 0, ITEMMENU_CURRENT, ITEMMENU_CURRENT
+; EXP SHARE (key item, toggles on/off)
+	key_item_attribute 1, ITEMMENU_CURRENT, ITEMMENU_NOUSE
 ; MACHINE PART
 	key_item_attribute 0, ITEMMENU_NOUSE, ITEMMENU_NOUSE
 	assert_table_length NUM_KEY_ITEMS

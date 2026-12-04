@@ -177,6 +177,9 @@ PLAYERSPRITESETUP_RESET_ACTION_F    EQU 7
 ; wPlayerGender::
 PLAYERGENDER_FEMALE_F EQU 0
 
+; wStatusFlags3::
+EXP_SHARE_OFF_F   EQU 1
+
 ; wMapStatus::
 	const_def
 	const MAPSTATUS_START  ; 0

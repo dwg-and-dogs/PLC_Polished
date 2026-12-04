@@ -23,7 +23,7 @@ ProfOaksAide1Script:
 	faceplayer
 	opentext
 	checkevent EVENT_GOT_NEST_BALLS_FROM_PROF_OAKS_AIDE
-	iftrue .Explain
+	iftrue .GotItBefore
 	writetext ProfOaksAide1HiText
 	waitbutton
 	countseencaught
@@ -35,18 +35,21 @@ ProfOaksAide1Script:
 .HereYouGo
 	writetext ProfOaksAide1HereYouGoText
 	waitbutton
-	giveitem EXP_SHARE
-	iffalse .NoRoom
-	writetext ProfOaksAide1NestBallText
-	playsound SFX_ITEM
-	waitsfx
-	itemnotify
+.GiveExpShare
+	verbosegivekeyitem EXP_SHARE_K
 	setevent EVENT_GOT_NEST_BALLS_FROM_PROF_OAKS_AIDE
-.Explain
 	jumpopenedtext ProfOaksAide1ExplainText
 
-.NoRoom
-	jumpopenedtext ProfOaksAide1NoRoomText
+.GotItBefore
+	; saves from before the key item version got the held Exp. Share
+	checkkeyitem EXP_SHARE_K
+	iftrue .Explain
+	writetext ProfOaksAide1UpgradeText
+	waitbutton
+	sjump .GiveExpShare
+
+.Explain
+	jumpopenedtext ProfOaksAide1ExplainText
 
 ProfOaksAide1HiText:
 	text "Hello there! I'm"
@@ -92,21 +95,27 @@ ProfOaksAide1HereYouGoText:
 	line "Here you go!"
 	done
 
-ProfOaksAide1NoRoomText:
-	text "Oh! I see you"
-	line "don't have any"
-	cont "room for this."
-	done
+ProfOaksAide1UpgradeText:
+	text "Oh, <PLAYER>!"
+	line "Prof.Oak improved"
+	cont "the Exp. Share."
 
-ProfOaksAide1NestBallText:
-	text "<PLAYER> received"
-	line "Exp. Share."
+	para "Now it works for"
+	line "your whole team."
+	cont "Here, take this!"
 	done
 
 ProfOaksAide1ExplainText:
-	text "Use that Exp."
-	line "share to level"
-	cont "up weak #mon."
+	text "The Exp. Share"
+	line "gives Exp. to your"
+
+	para "whole team, even"
+	line "#mon that don't"
+	cont "battle."
+
+	para "Use it from your"
+	line "Key Items to turn"
+	cont "it on or off."
 	done
 
 IlexForestAzaleaGateGrannyScript: ;CF THE ROUTE34GATE TEACHER

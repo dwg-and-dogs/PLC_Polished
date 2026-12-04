@@ -621,7 +621,7 @@ NUM_APRICORNS EQU const_value - 1
 	const OLD_AMBER_K; 1b
 	const SWEET_HONEY_K; 1c
 	const APRICORN_BOX ; 1d
-	const TYPE_CHART   ; 1e-->not needed
+	const EXP_SHARE_K  ; 1e (was TYPE_CHART, never given out)
 	const MACHINE_PART  ; 1F 
 NUM_KEY_ITEMS EQU const_value
 

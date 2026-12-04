@@ -31,7 +31,7 @@ KeyItemNames::
 	li "Old Amber"
 	li "Sweet Honey"
 	li "Apricorn Box"
-	li "Type Chart"
+	li "Exp. Share"
 	li "Machine Part"
 	assert_list_length NUM_KEY_ITEMS + 1
 	

@@ -257,4 +257,5 @@
 	const ENGINE_READ_MR_FUJI_JOURNAL
 ; wStatusFlags3
 	const ENGINE_JUDGE_MACHINE
+	const ENGINE_EXP_SHARE_OFF ; Exp. Share key item turned off
 NUM_ENGINE_FLAGS EQU const_value

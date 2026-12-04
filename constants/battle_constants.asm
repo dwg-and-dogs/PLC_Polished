@@ -1,5 +1,9 @@
 ; significant level values
 MAX_LEVEL EQU 100
+
+; wGivingExperienceToExpShareHolders bits (bits 0-5 are party slots)
+EXP_SHARE_PASS_F EQU 6 ; giving the half share to benched mons
+EXP_SHARE_KEY_F  EQU 7 ; Exp. Share key item is on
 MIN_LEVEL EQU 2
 EGG_LEVEL EQU 1
 

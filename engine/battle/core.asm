@@ -1982,12 +1982,42 @@ GiveExperiencePointsAfterCatch:
 	call GetExpShareParticipants
 	ld a, d
 	ld [wGivingExperienceToExpShareHolders], a
+	; Pass 1: battle participants (and held Exp. Share holders if the key item is off)
 	call GiveExperiencePoints
+	; Pass 2: if the Exp. Share key item is on, the rest of the party gets half Exp.
+	ld hl, wGivingExperienceToExpShareHolders
+	bit EXP_SHARE_KEY_F, [hl]
+	jr z, .done
+	set EXP_SHARE_PASS_F, [hl]
+	call GiveExperiencePoints
+.done
 	xor a
 	ld [wGivingExperienceToExpShareHolders], a
 	ret
 
+CheckExpShareKeyItemOn:
+; Returns a = 1 << EXP_SHARE_KEY_F if the player has the Exp. Share
+; key item and it is turned on, otherwise a = 0.
+	ld hl, wKeyItems
+	ld de, EXP_SHARE_K
+	ld b, CHECK_FLAG
+	call FlagAction
+	jr z, .off
+	ld hl, wStatusFlags3
+	bit EXP_SHARE_OFF_F, [hl]
+	jr nz, .off
+	ld a, 1 << EXP_SHARE_KEY_F
+	ret
+.off
+	xor a
+	ret
+
 GetExpShareParticipants:
+; Returns d = bitmask of party mons that get a share of Exp.
+; If the Exp. Share key item is on, that is every non-fainted mon, and
+; bit EXP_SHARE_KEY_F is also set. Otherwise it is the held Exp. Share holders.
+	call CheckExpShareKeyItemOn
+	ld e, a
 	ld a, [wPartyCount]
 	ld b, a
 	ld hl, wPartyMon1
@@ -2004,6 +2034,9 @@ GetExpShareParticipants:
 	pop hl
 	jr z, .next
 
+	bit EXP_SHARE_KEY_F, e
+	jr nz, .add
+
 	push hl
 	push bc
 	ld bc, MON_ITEM
@@ -2014,6 +2047,7 @@ GetExpShareParticipants:
 
 	cp EXP_SHARE
 	jr nz, .next
+.add
 	ld a, d
 	or c
 	ld d, a
@@ -2028,6 +2062,8 @@ GetExpShareParticipants:
 	jr nz, .loop
 
 	ld a, d
+	or e ; EXP_SHARE_KEY_F
+	ld d, a
 	ld e, 0
 	ld b, PARTY_LENGTH
 .loop2
@@ -6387,6 +6423,11 @@ GiveExperiencePoints:
 	and a
 	ret nz
 
+	; Exp. Share key item, pass 2: one message for the benched mons
+	ld a, [wGivingExperienceToExpShareHolders]
+	bit EXP_SHARE_PASS_F, a
+	call nz, .PrintExpShareText
+
 	xor a
 	ld [wCurPartyMon], a
 	ld bc, wPartyMon1Species
@@ -6398,6 +6439,25 @@ GiveExperiencePoints:
 	or [hl]
 	jmp z, .next_mon ; fainted
 
+	ld a, [wGivingExperienceToExpShareHolders]
+	bit EXP_SHARE_KEY_F, a
+	jr z, .held_exp_share
+	; Exp. Share key item: participants in pass 1, everyone else in pass 2
+	push bc
+	call GetParticipantVar
+	call .CheckParticipation
+	pop bc
+	ld a, [wGivingExperienceToExpShareHolders]
+	jr z, .benched
+	bit EXP_SHARE_PASS_F, a
+	jmp nz, .next_mon
+	jr .participating
+.benched
+	bit EXP_SHARE_PASS_F, a
+	jmp z, .next_mon
+	jr .participating
+
+.held_exp_share
 	ld hl, wGivingExperienceToExpShareHolders
 	push bc
 	call .CheckParticipation
@@ -6496,8 +6556,12 @@ GiveExperiencePoints:
 	ld a, [wCurPartyMon]
 	ld hl, wPartyMonNicknames
 	call GetNickname
+	ld a, [wGivingExperienceToExpShareHolders]
+	bit EXP_SHARE_PASS_F, a
+	jr nz, .skip_gained_text
 	ld hl, Text_PkmnGainedExpPoint
 	call BattleTextbox
+.skip_gained_text
 	ld a, [wStringBuffer2 + 2]
 	ldh [hQuotient + 2], a
 	ld a, [wStringBuffer2 + 1]
@@ -6701,6 +6765,18 @@ GiveExperiencePoints:
 	ld c, l
 	jmp .loop
 
+.PrintExpShareText:
+; Print the Exp. Share message if any non-fainted mon did not battle.
+	and %00111111 ; non-fainted party mons
+	ld d, a ; GetParticipantVar clobbers bc
+	call GetParticipantVar
+	ld a, [hl]
+	cpl
+	and d
+	ret z
+	ld hl, BattleText_ExpShareTeamGainedExp
+	jmp StdBattleTextbox
+
 .CheckParticipation:
 	ld a, [wCurPartyMon]
 	ld c, a
@@ -6714,6 +6790,18 @@ GiveExperiencePoints:
 .MaybeScaleExp:
 ; Distribute Exp Points evenly among participants, and maybe scale Exp on level
 	push bc
+
+	; Exp. Share key item: participants get full Exp., benched mons get half.
+	ld a, [wGivingExperienceToExpShareHolders]
+	bit EXP_SHARE_KEY_F, a
+	jr z, .no_exp_share_key
+	bit EXP_SHARE_PASS_F, a
+	jr z, .done_sharing_exp
+	ln a, 1, 2 ; x0.5
+	call MultiplyAndDivide
+	jr .done_sharing_exp
+
+.no_exp_share_key
 
 	; Distribute among participants as follows:
 	; p=participats e=exp share holders
@@ -6888,9 +6976,17 @@ GiveBattleEVs:
 	jr z, .check_item
 	set 0, d
 .check_item
-	; check held item
+	; check held item (the active mon's battle item, or the party mon's own item)
 	push bc
+	ld hl, MON_ITEM
+	add hl, bc
+	ld a, [wCurBattleMon]
+	ld b, a
+	ld a, [wCurPartyMon]
+	cp b
+	jr nz, .got_item
 	ld hl, wBattleMonItem
+.got_item
 	ld b, [hl]
 	farcall GetItemHeldEffect
 	ld a, b

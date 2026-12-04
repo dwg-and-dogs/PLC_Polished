@@ -546,6 +546,11 @@ BattleText_UserEncoreEnded:
 	line "encore ended!"
 	prompt
 
+BattleText_ExpShareTeamGainedExp:
+	text "The rest of your"
+	line "team gained Exp.!"
+	prompt
+
 BattleText_StringBuffer1GrewToLevel:
 	text_ram wStringBuffer1
 	text " grew to"

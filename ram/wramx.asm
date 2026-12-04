@@ -934,6 +934,7 @@ wEnteredMapFromContinue:: db
 
 wStatusFlags3::
 	; 0 - judge machine
+	; 1 - exp share key item off (EXP_SHARE_OFF_F)
 	db
 
 	ds 1

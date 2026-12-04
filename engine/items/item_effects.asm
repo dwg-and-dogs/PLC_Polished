@@ -315,7 +315,7 @@ KeyItemEffects:
 	dw IsntTheTimeMessage ; OldAmberKIcon
 	dw IsntTheTimeMessage ; SweetHoneyKIcon		
 	dw ApricornBox        ; APRICORN_BOX
-	dw TypeChart          ; TYPE_CHART
+	dw ExpShareKeyItem    ; EXP_SHARE_K
 	dw IsntTheTimeMessage ; MACHINE_PART
 	assert_table_length NUM_KEY_ITEMS
 
@@ -2053,6 +2053,30 @@ Itemfinder:
 
 FlyCallKeyItem:
 	farjp FlyCallFunction
+
+ExpShareKeyItem:
+; Toggle the Exp. Share key item on or off.
+	ld hl, wStatusFlags3
+	bit EXP_SHARE_OFF_F, [hl]
+	jr z, .turn_off
+	res EXP_SHARE_OFF_F, [hl]
+	ld hl, .OnText
+	jmp MenuTextboxWaitButton
+
+.turn_off
+	set EXP_SHARE_OFF_F, [hl]
+	ld hl, .OffText
+	jmp MenuTextboxWaitButton
+
+.OnText:
+	text "The Exp. Share was"
+	line "turned on."
+	done
+
+.OffText:
+	text "The Exp. Share was"
+	line "turned off."
+	done
 
 KurtsMapKeyItem: ; c.f. typechart 
 	call FadeToMenu

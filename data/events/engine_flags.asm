@@ -273,5 +273,6 @@ EngineFlags:
 	engine_flag wPokemonJournals, 32 ; mr.fuji
 
 	engine_flag wStatusFlags3, 0 ; judge machine
+	engine_flag wStatusFlags3, EXP_SHARE_OFF_F ; exp share key item off
 
 	assert_table_length NUM_ENGINE_FLAGS
