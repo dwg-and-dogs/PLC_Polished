@@ -165,9 +165,6 @@ Minor text, tile, object palette issues.
 * Fix Girafarig typing: Dark-Psychic in regular, Normal-Psychic in Faithful
 * Fix Stadium Prep Room crash 
 
-##########
-# Planned Updates
-##########
 
 * Release 1.2.0 
 
@@ -175,14 +172,15 @@ Major fixes:
 * Fix Confusion and Razor Leaf Animations
 * Fix nickname screen sometimes showing wrong gender in gift Pokemon
 * Fly as a Key Item and an HM. If you already have Fly HM, go to Radio Tower 1F and talk to NPC there. 
+* Revised menu for changing Hidden Power with Kimono Girls 
 
 Minor fixes: 
 * Some dialogue fixes
 * Reduce levels in Lugia's chamber
 
-Planned: 
-* Fix Kimono girl palette changing --> in progress
-
+##########
+# Planned Updates
+##########
 
 * Release 1.3.0: Breaks save compatibility
 

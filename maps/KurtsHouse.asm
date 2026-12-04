@@ -12,8 +12,8 @@ KurtsHouse_MapScriptHeader:
 
 
 	def_bg_events
-;	bg_event  6,  1, BGEVENT_JUMPSTD, radio2
-	bg_event  6,  1, BGEVENT_READ, DebugRadioScriptKurt;	
+	bg_event  6,  1, BGEVENT_JUMPSTD, radio2
+;	bg_event  6,  1, BGEVENT_READ, DebugRadioScriptKurt;	
 ;	bg_event  6,  1, BGEVENT_READ, TimeShiftRadio	
 	bg_event  8,  0, BGEVENT_JUMPTEXT, KurtsHouseOakPhotoText
 	bg_event  9,  0, BGEVENT_JUMPTEXT, KurtsHouseOakPhotoText
@@ -1020,7 +1020,7 @@ endr
 ; debug 
 ;	clearevent EVENT_FACILITY_SILVER_TROPHY
 ;	clearevent EVENT_AZALEA_KIMONO_GIRL
-	warp RADIO_TOWER_1F, 3, 3
+	warp RUINS_OF_ALPH_KABUTO_WORD_ROOM, 3, 3
 	end
 
 JournalBookScript:
