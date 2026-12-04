@@ -25,7 +25,7 @@ GoldenrodMagnetTrainStation_MapScriptHeader:
 
 	itemball_event 11, 10, MAGNET, 1, EVENT_MAGNET_TRAIN_MAGNET
 	object_event  6, 16, SPRITE_SCIENTIST, SPRITEMOVEDATA_WANDER, 2, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, MagnetTrainFixedChargeScript, -1
-
+	object_event  9,  9, SPRITE_BIRD_KEEPER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, GoldenrodMagnetTrainStationOfficerScript, -1
 
 
 GoldenrodMagnetTrainStationOfficerScript:

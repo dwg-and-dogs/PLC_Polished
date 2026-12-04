@@ -17,10 +17,36 @@ RadioTower1F_MapScriptHeader:
 
     def_object_events
     object_event 15,  0, SPRITE_RIVAL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_RIVAL_RADIO_TOWER
+    object_event 3,  2, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, BackupFlyGiverScript, -1;
 
     object_const_def
     const RADIOTOWER_RIVAL
 
+BackupFlyGiverScript:
+	faceplayer
+	checkkeyitem FLY_CALL
+	iftrue_jumptext BackupFlyText0
+	opentext
+	writethistext
+		text "You're supposed to"
+		line "have this. It's"
+		para "an item to call"
+		line "Kurt's Natu to"
+		cont "Fly you."
+		done
+	waitbutton
+	verbosegivekeyitem FLY_CALL 
+    promptbutton
+	closetext
+	end
+
+BackupFlyText0:
+	text "What happened to"
+	line "the lights? They"
+	para "were on just a"
+	line "minute ago!"
+	done
+	
 RadioTowerRivalTrigger1:
     showemote EMOTE_SHOCK, PLAYER, 15
     special Special_FadeOutMusic
