@@ -190,10 +190,12 @@ Prof. Oak's aide
 Turning the share back on from the bag. I only tested turning it off.
 Registering it to Select and using it on the map.
 Catching a Pokémon with the share on.
+* Hard level cap as an option at the intro menu 
+--Check during a playthrough  
+
+
 
 Todo: 
-
-* Hard level cap, but breaks saves  --> in progress 
 
 * Revise intro cutscene --> to design 
 
