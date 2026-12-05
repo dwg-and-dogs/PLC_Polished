@@ -179,14 +179,27 @@ Minor fixes:
 * Reduce levels in Lugia's chamber
 
 ##########
-# Planned Updates
+# In Progress Updates
 ##########
 
 * Release 1.3.0: Breaks save compatibility
 
-* EXP share, but breaks saves
-* Hard level cap, but breaks saves 
-* Revise intro cutscene 
+* Full party EXP Share 
+--Check:
+Prof. Oak's aide
+Turning the share back on from the bag. I only tested turning it off.
+Registering it to Select and using it on the map.
+Catching a Pokémon with the share on.
+
+Todo: 
+
+* Hard level cap, but breaks saves  --> in progress 
+
+* Revise intro cutscene --> to design 
+
+##########
+# Planned Updates
+##########
 
 v2.0 Postgame
 
