@@ -1,0 +1,231 @@
+diff --git a/constants/tileset_constants.asm b/constants/tileset_constants.asm
+index 7b449aa..72aa58b 100644
+--- a/constants/tileset_constants.asm
++++ b/constants/tileset_constants.asm
+@@ -43,6 +43,7 @@
+ 	const TILESET_ALPH_WORD_ROOM       ; 29
+ 	const TILESET_POKEMON_MANSION      ; 2a
+ 	const TILESET_BATTLE_FACTORY       ; 2b
++	const TILESET_EASTERN_HISTORIC_HOUSE ; 2c
+ NUM_TILESETS EQU const_value - 1
+ 
+ ; wTileset struct size
+diff --git a/data/tilesets.asm b/data/tilesets.asm
+index cb84c65..f05f911 100644
+--- a/data/tilesets.asm
++++ b/data/tilesets.asm
+@@ -55,6 +55,7 @@ Tilesets::
+ 	tileset TilesetAlph
+ 	tileset TilesetPokemonMansion
+ 	tileset TilesetBattleFactory
++	tileset TilesetEasternHistoricHouse
+ 	assert_table_length NUM_TILESETS
+ 
+ 
+@@ -274,6 +275,24 @@ TilesetHouse3Coll::
+ INCBIN "data/tilesets/traditional_house_collision.bin.lz"
+ 
+ 
++SECTION "Tileset Data - eastern_historic_house", ROMX
++
++TilesetEasternHistoricHouseGFX0::
++INCBIN "gfx/tilesets/eastern_historic_house.2bpp.vram0.lz"
++
++TilesetEasternHistoricHouseGFX1::
++INCBIN "gfx/tilesets/eastern_historic_house.2bpp.vram1.lz"
++
++TilesetEasternHistoricHouseMeta::
++INCBIN "data/tilesets/eastern_historic_house_metatiles.bin.lz"
++
++TilesetEasternHistoricHouseAttr::
++INCBIN "data/tilesets/eastern_historic_house_attributes.bin.lz"
++
++TilesetEasternHistoricHouseColl::
++INCBIN "data/tilesets/eastern_historic_house_collision.bin.lz"
++
++
+ SECTION "Tileset Data - pokecenter", ROMX
+ 
+ TilesetPokeCenterGFX0::
+@@ -865,4 +884,5 @@ TilesetRuinsGFX2::
+ TilesetAlphGFX2::
+ TilesetPokemonMansionGFX2::
+ TilesetBattleFactoryGFX2::
++TilesetEasternHistoricHouseGFX2::
+ 	db $ff ; Compressed data is terminated with $ff.
+diff --git a/data/tilesets/eastern_historic_house_attributes.bin b/data/tilesets/eastern_historic_house_attributes.bin
+new file mode 100644
+index 0000000000000000000000000000000000000000..b5e0ead98347d5a81cd52c28fdc27043e2c5107b
+GIT binary patch
+literal 1152
+zcmbW00S?0;2t`rgAdB@N%TBWF{&!d?{iD*(Eq#rl9|0{|q7h9nGmD6nQi?^UX|0Jo
+zzoV;)KzCCM)ETu}b<Bjq8|(<Yu-s~Wyke8%*Amq_M);Z$4;^-;Z)URr)<uPwIp-M9
+zO*M9`-Ph_HsOwR-D+l`vvd1+*{)8{*l{3ptKjZ$K)LTLSCvo=0{#<|?H@mYr6@7vK
+zmk#`dK=|k6E?ouvBGOJI0^Ln5=2eYu9q(fX`KtCWA4b`G${I1}pVPO~uzuKZ!t(}H
+C3LS3%
+
+literal 0
+HcmV?d00001
+
+diff --git a/data/tilesets/eastern_historic_house_collision.asm b/data/tilesets/eastern_historic_house_collision.asm
+new file mode 100644
+index 0000000..cdfe54c
+--- /dev/null
++++ b/data/tilesets/eastern_historic_house_collision.asm
+@@ -0,0 +1,72 @@
++	tilecoll VOID, VOID, VOID, VOID ; 00
++	tilecoll WALL, WALL, FLOOR, FLOOR ; 01 (wall clock; was radio)
++	tilecoll WALL, WALL, MART_SHELF, MART_SHELF ; 02
++	tilecoll WALL, WALL, FLOOR, FLOOR ; 03
++	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 04
++	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 05
++	tilecoll FLOOR, FLOOR, FLOOR, WARP_CARPET_DOWN ; 06
++	tilecoll FLOOR, FLOOR, WARP_CARPET_DOWN, FLOOR ; 07
++	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 08
++	tilecoll WALL, WALL, COUNTER, FLOOR ; 09
++	tilecoll WALL, WALL, TV, COUNTER ; 0a
++	tilecoll COUNTER, FLOOR, COUNTER, FLOOR ; 0b
++	tilecoll WALL, WALL, WALL, COUNTER ; 0c
++	tilecoll FLOOR, COUNTER, FLOOR, COUNTER ; 0d
++	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 0e
++	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 0f
++	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 10
++	tilecoll WALL, FLOOR, FLOOR, FLOOR ; 11
++	tilecoll COUNTER, FLOOR, COUNTER, FLOOR ; 12
++	tilecoll WALL, WALL, INCENSE, WALL ; 13
++	tilecoll WALL, WALL, FLOOR, FLOOR ; 14
++	tilecoll FLOOR, WALL, FLOOR, FLOOR ; 15
++	tilecoll WALL, COUNTER, FLOOR, FLOOR ; 16
++	tilecoll COUNTER, WALL, FLOOR, FLOOR ; 17
++	tilecoll FLOOR, WALL, FLOOR, FLOOR ; 18
++	tilecoll WALL, FLOOR, FLOOR, FLOOR ; 19
++	tilecoll WALL, WALL, BOOKSHELF, BOOKSHELF ; 1a
++	tilecoll FLOOR, FLOOR, FLOOR, WALL ; 1b
++	tilecoll FLOOR, FLOOR, WALL, FLOOR ; 1c
++	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 1d
++	tilecoll FLOOR, FLOOR, FLOOR, LADDER ; 1e
++	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 1f
++	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 20
++	tilecoll FLOOR, FLOOR, FLOOR, WARP_CARPET_DOWN ; 21
++	tilecoll FLOOR, FLOOR, WARP_CARPET_DOWN, FLOOR ; 22
++	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 23
++	tilecoll FLOOR, WARP_CARPET_RIGHT, FLOOR, WARP_CARPET_RIGHT ; 24
++	tilecoll WALL, WALL, FLOOR, FLOOR ; 25
++	tilecoll FLOOR, FLOOR, WALL, WALL ; 26
++	tilecoll WALL, WALL, WALL, WALL ; 27
++	tilecoll WALL, WALL, FLOOR, FLOOR ; 28
++	tilecoll WALL, WALL, WALL, WALL ; 29
++	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 2a
++	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 2b
++	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 2c
++	tilecoll WALL, WALL, FLOOR, FLOOR ; 2d
++	tilecoll WALL, FLOOR, FLOOR, FLOOR ; 2e
++	tilecoll FLOOR, WALL, FLOOR, FLOOR ; 2f
++	tilecoll WALL, WALL, FLOOR, FLOOR ; 30
++	tilecoll WALL, WALL, WALL, WALL ; 31
++	tilecoll WALL, FLOOR, FLOOR, FLOOR ; 32
++	tilecoll WALL, WALL, WALL, FLOOR ; 33
++	tilecoll WALL, FLOOR, FLOOR, FLOOR ; 34
++	tilecoll WALL, WALL, FLOOR, FLOOR ; 35
++	tilecoll WALL, WALL, WALL, WALL ; 36
++	tilecoll WALL, WALL, FLOOR, WALL ; 37
++	tilecoll FLOOR, FLOOR, FLOOR, WALL ; 38
++	tilecoll FLOOR, LADDER, FLOOR, FLOOR ; 39
++	tilecoll FLOOR, FLOOR, FLOOR, WARP_CARPET_DOWN ; 3a
++	tilecoll FLOOR, FLOOR, WARP_CARPET_DOWN, FLOOR ; 3b
++	tilecoll WALL, WALL, WALL, BOOKSHELF ; 3c
++	tilecoll WALL, WALL, WALL, WALL ; 3d
++	tilecoll WALL, WALL, WALL, FLOOR ; 3e
++	tilecoll FLOOR, FLOOR, WALL, FLOOR ; 3f
++	tilecoll WALL, WALL, WALL, WALL ; 40
++	tilecoll WALL, WALL, WALL, WALL ; 41
++	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 42
++	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; 43
++	tilecoll WARP_CARPET_LEFT, FLOOR, WARP_CARPET_LEFT, FLOOR ; 44
++	tilecoll COUNTER, COUNTER, FLOOR, FLOOR ; 45
++	tilecoll WALL, FLOOR, WALL, FLOOR ; 46 (bed, left)
++	tilecoll FLOOR, WALL, FLOOR, WALL ; 47 (bed, right)
+diff --git a/data/tilesets/eastern_historic_house_metatiles.bin b/data/tilesets/eastern_historic_house_metatiles.bin
+new file mode 100644
+index 0000000000000000000000000000000000000000..c2da803c9fe6287bf6f56d8f39223c9b46dbee25
+GIT binary patch
+literal 1152
+zcmah{`*YGj5Uz=}aHpj9Qj2%mXrNSufF^;eO?b3-^+Ah`7JQ)G4EWaiL+jgr-Z?W%
+zA~TLRnc4ZWd;5KR`_0Y$ea@cH^z$b(S%eX$jIvV;3zyEVtX#jmzJBG##>P!e*Yr#_
+z$#cPl;DY}@*0JD?MW{n{E|waC0}n*izfjC%J)aBD7d+-G6l3K1@E;=RDcE+=n~zFR
+z2aymi2ubwGnG<JKRXm5&<suv=^$By_u~5|XtJh5P*6n8N;Uh-x+`V`I@sp>|KtC5{
+zNAS%M`js8W*$l%F@{Z$l!!R5I=3+UYuFtO$5)KnRrfHhZR<qS=wwjDG3VjJFJA^Ff
+z0W014)kHTJ2n$YA``O(S{P_#uB?MtY()rmv{%c?AmbxAL17XXetWrU^QlZSUU>~3h
+zV!PdLcRHO8xDD#yKlIb|YSlD@U~4M~D2wOG<<fI;k^A$-df^_#Ua!|1jYcEDDjG(u
+z209e3)eIwz4I{yzt6<x<=ennr&(=x_zvsHHHy=fwkFe)crs7(OPWjyn7yT%TO7OnW
+z&$jL28TWyo%-e2L)|t+Yrg(RcvSd$*UF%rN#v));mvX5gWwom5L7-l&*%F*l-~-<Q
+zcDe|MLptp@o=ACgETyKue3i+5{xY7teRp*H{m1J!n*Q}$Cj0)wc=Gd?s`z*aoa!8Y
+qN+T&PE8e_vfO5jDzxTHh-Z`MG-$!^bQ17(AP1()?!u>vFgTZgZ*4g|3
+
+literal 0
+HcmV?d00001
+
+diff --git a/engine/tilesets/tileset_anims.asm b/engine/tilesets/tileset_anims.asm
+index 190971e..f329eca 100644
+--- a/engine/tilesets/tileset_anims.asm
++++ b/engine/tilesets/tileset_anims.asm
+@@ -353,6 +353,7 @@ TilesetMartAnim::
+ TilesetMansionAnim::
+ TilesetGameCornerAnim::
+ TilesetHouse3Anim::
++TilesetEasternHistoricHouseAnim::
+ TilesetGym2Anim::
+ TilesetGym3Anim::
+ TilesetLighthouseAnim::
+diff --git a/gfx/tilesets/eastern_historic_house.png b/gfx/tilesets/eastern_historic_house.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..b09b0dd695f5101468941749baf4ec581665eafb
+GIT binary patch
+literal 2204
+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
+
+literal 0
+HcmV?d00001
+
