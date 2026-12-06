@@ -23,7 +23,7 @@ BattleTowerTrainers:
 	rawchar "Wilder@@@@", COWGIRL
 	rawchar "Dennett@@@", GENTLEMAN
 	rawchar "Vi@@@@@@@@", OFFICERF
-	rawchar "Hiroto@@@@", WAITER
+	rawchar "Hiroto@@@@", MOUNTAINEER
 	rawchar "Satoshi@@@", BUG_MANIAC
 	rawchar "Adam@@@@@@", YOUNGSTER
 	rawchar "Oakley@@@@", COWGIRL
@@ -33,12 +33,12 @@ BattleTowerTrainers:
 	rawchar "Rajan@@@@@", PICNICKER
 	rawchar "Diaz@@@@@@", PICNICKER
 	rawchar "Mozi@@@@@@", SAGE
-	rawchar "Adrián@@@@", WAITER
+	rawchar "Adrián@@@@", MOUNTAINEER
 	rawchar "Tomoyo@@@@", COSPLAYER
 	rawchar "Ebony@@@@@", COOLTRAINERF
 	rawchar "Pirsig@@@@", SAGE
 	rawchar "Corey@@@@@", OFFICERM
-	rawchar "Syd@@@@@@@", GUITARISTM
+	rawchar "Syd@@@@@@@", DRAGON_RIDER_M
 	rawchar "Ethel@@@@@", MEDIUM
 	rawchar "Sagan@@@@@", SCIENTIST
 	rawchar "Lenie@@@@@", SWIMMERF
@@ -72,7 +72,7 @@ BattleTowerTrainers:
 	rawchar "Kubrick@@@", HEX_MANIAC
 	rawchar "Alisha@@@@", LASS
 	rawchar "Sunni@@@@@", KIMONO_GIRL_1
-	rawchar "Andre@@@@@", ROUGHNECK
+	rawchar "Andre@@@@@", MYSTIC_F
 	rawchar "Hill@@@@@@", COOLTRAINERM
 	rawchar "Tara@@@@@@", SWIMMERF
 	rawchar "Morse@@@@@", SUPER_NERD
@@ -88,7 +88,7 @@ BattleTowerTrainers:
 	rawchar "Uri@@@@@@@", PSYCHIC_T
 	rawchar "Wong@@@@@@", FIREBREATHER
 	rawchar "Chiyo@@@@@", KIMONO_GIRL_1
-	rawchar "Sidney@@@@", BIKER
+	rawchar "Sidney@@@@", MYSTIC_M
 	rawchar "Nerai@@@@@", HIKER
 	rawchar "Gwen@@@@@@", AROMA_LADY
 	rawchar "Axl@@@@@@@", SUPER_NERD
@@ -105,25 +105,25 @@ BattleTowerTrainers:
 	rawchar "Hughes@@@@", FISHER
 	rawchar "Kirby@@@@@", BUG_MANIAC
 	rawchar "Ricky@@@@@", BIRD_KEEPER
-	rawchar "Joan@@@@@@", GUITARISTF
+	rawchar "Joan@@@@@@", DRAGON_RIDER_F
 	rawchar "Abed@@@@@@", POKEFANM
 	rawchar "Amelia@@@@", SIGHTSEERF
-	rawchar "Deedee@@@@", GUITARISTF
+	rawchar "Deedee@@@@", DRAGON_RIDER_F
 	rawchar "Garrett@@@", JUGGLER
 	rawchar "Molly@@@@@", BAKER
-	rawchar "Salim@@@@@", ROUGHNECK
+	rawchar "Salim@@@@@", MYSTIC_F
 	rawchar "Dijkstra@@", VETERANM
 	rawchar "Raine@@@@@", COOLTRAINERF
 	rawchar "Dorothy@@@", SKIER
 	rawchar "Shirley@@@", POKEFANF
 	rawchar "Douglas@@@", SIGHTSEERM
-	rawchar "Armstrong@", BIKER
+	rawchar "Armstrong@", MYSTIC_M
 	rawchar "Remy@@@@@@", VETERANF
 	rawchar "Drake@@@@@", RICH_BOY
 	rawchar "Mori@@@@@@", POKEFANF
 	rawchar "Jorge@@@@@", DRAGON_TAMER
 	rawchar "Lavigne@@@", SCHOOLGIRL
-	rawchar "Paul@@@@@@", GUITARISTM
+	rawchar "Paul@@@@@@", DRAGON_RIDER_M
 	rawchar "Holmes@@@@", PI
 	rawchar "Cramer@@@@", NURSE
 	rawchar "Mako@@@@@@", BREEDER

@@ -6,7 +6,11 @@ BattleMusic_Trainers: ;SOME OF THESE MIGHT BE DUPLICATE?...
 	dbw SANDRA,           MUSIC_KANTO_GYM_LEADER_BATTLE
 	dbw RIVAL0,           MUSIC_RIVAL_BATTLE
 	dbw RIVAL1,           MUSIC_RIVAL_BATTLE
-	dbw RIVAL2,           MUSIC_RIVAL_BATTLE
+	dbw RIVAL_FINAL,      MUSIC_ELITE_FOUR_BATTLE_SM ; todo check - E4 music assumed
+	dbw GOLD,             MUSIC_ELITE_FOUR_BATTLE_SM ; todo check - E4 music assumed
+	dbw WILL,             MUSIC_ELITE_FOUR_BATTLE_SM ; todo check - E4 music assumed
+	dbw KAREN,            MUSIC_ELITE_FOUR_BATTLE_SM ; todo check - E4 music assumed
+	dbw CAITLIN,          MUSIC_ELITE_FOUR_BATTLE_SM ; todo check - E4 music assumed
 	dbw BRIGADER,         MUSIC_TRAINER_BATTLE_SM 
 	dbw KANNA,            MUSIC_GYM_LEADER_BATTLE_DPPT ;OK
 	dbw BOBESH,           MUSIC_ELITE_FOUR_BATTLE_SM

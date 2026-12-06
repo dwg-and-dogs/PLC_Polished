@@ -1295,9 +1295,43 @@ RedGroup:
 ; ================
 ; ================================
 
-LeafGroup:
+GoldGroup:
 ; ================================
 ; ================
+
+	; GOLD_EASY ; DUMMY TEAM, replace ; todo check
+	db "Gold@"
+	db TRAINERTYPE_NORMAL
+	; party
+	db 70, AMPHAROS
+	db 71, HERACROSS
+	db 72, TOGEKISS
+	db 75, TYPHLOSION
+	db -1 ; end
+
+	; GOLD_NORMAL ; DUMMY TEAM, replace ; todo check
+	db "Gold@"
+	db TRAINERTYPE_ITEM
+	; party
+	db 74, AMPHAROS, NO_ITEM
+	db 75, HERACROSS, NO_ITEM
+	db 76, TOGEKISS, NO_ITEM
+	db 77, SNORLAX, NO_ITEM
+	db 80, TYPHLOSION, SITRUS_BERRY
+	db -1 ; end
+
+	; GOLD_HARD ; DUMMY TEAM, replace ; todo check
+	db "Gold@"
+	db TRAINERTYPE_ITEM | TRAINERTYPE_DVS
+	; party
+	db 76, AMPHAROS, SITRUS_BERRY, FAKE_PERFECT_DVS
+	db 77, HERACROSS, SITRUS_BERRY, FAKE_PERFECT_DVS
+	db 78, TOGEKISS, SITRUS_BERRY, FAKE_PERFECT_DVS
+	db 79, SNORLAX, SITRUS_BERRY, FAKE_PERFECT_DVS
+	db 80, DRAGONITE, SITRUS_BERRY, FAKE_PERFECT_DVS
+	db 83, TYPHLOSION, LEFTOVERS, FAKE_PERFECT_DVS
+	db -1 ; end
+
 
 
 ; ================
@@ -2091,9 +2125,43 @@ Rival1Group:
 ; ================
 ; ================================
 
-Rival2Group:
+RivalFinalGroup:
 ; ================================
 ; ================
+
+	; RIVAL_FINAL_EASY ; DUMMY TEAM, replace; team based on RIVAL1_15 ; todo check
+	db "<RIVAL>@"
+	db TRAINERTYPE_NORMAL
+	; party
+	db 66, TANGROWTH
+	db 67, MAMOSWINE
+	db 68, TOGEKISS
+	db 71, SAMUROTT
+	db -1 ; end
+
+	; RIVAL_FINAL_NORMAL ; DUMMY TEAM, replace; team based on RIVAL1_15 ; todo check
+	db "<RIVAL>@"
+	db TRAINERTYPE_ITEM
+	; party
+	db 70, TANGROWTH, NO_ITEM
+	db 71, MAMOSWINE, NO_ITEM
+	db 72, TOGEKISS, NO_ITEM
+	db 73, ESPEON, NO_ITEM
+	db 76, SAMUROTT, SITRUS_BERRY
+	db -1 ; end
+
+	; RIVAL_FINAL_HARD ; DUMMY TEAM, replace; team based on RIVAL1_15 ; todo check
+	db "<RIVAL>@"
+	db TRAINERTYPE_ITEM | TRAINERTYPE_DVS
+	; party
+	db 72, TANGROWTH, SITRUS_BERRY, FAKE_PERFECT_DVS
+	db 73, MAMOSWINE, SITRUS_BERRY, FAKE_PERFECT_DVS
+	db 74, TOGEKISS, SITRUS_BERRY, FAKE_PERFECT_DVS
+	db 75, ESPEON, SITRUS_BERRY, FAKE_PERFECT_DVS
+	db 76, ARCANINE, SITRUS_BERRY, FAKE_PERFECT_DVS
+	db 79, SAMUROTT, LEFTOVERS, FAKE_PERFECT_DVS
+	db -1 ; end
+
 
 
 
@@ -5518,29 +5586,140 @@ TeacherGroup:
 
 ; ================================
 
-GuitaristMGroup:
+DragonRiderMGroup:
 ; ================================
 ; ================ unused 
 
+	; ROWAN ; copied from DRAGON_TAMER Paul ; todo check - names invented, team copied
+	db "Rowan@"
+	db TRAINERTYPE_NORMAL
+	; party
+	db 38, DRAGONAIR
+	db 42, SEADRA
+	db 43, YANMEGA
+	db -1 ; end
+
+	; BRANT ; copied from DRAGON_TAMER Hank ; todo check - names invented, team copied
+	db "Brant@"
+	db TRAINERTYPE_NORMAL
+	; party
+	db 44, STARAVIA
+	db 50, DRAGONAIR
+	db -1 ; end
+
+	; CADE ; copied from DRAGON_TAMER Aegon ; todo check - names invented, team copied
+	db "Cade@"
+	db TRAINERTYPE_NORMAL
+	; party
+	db 47, GABITE
+	db -1 ; end
+
+
 
 ; ================================
 
-GuitaristFGroup:
+DragonRiderFGroup:
 ; ================================
 ; ================ unused 
 
+	; WREN ; copied from DRAGON_TAMER Darin ; todo check - names invented, team copied
+	db "Wren@"
+	db TRAINERTYPE_NORMAL
+	; party
+	db 37, YANMA
+	db 38, SEADRA
+	db 39, DRATINI
+	db -1 ; end
+
+	; ILSA ; copied from DRAGON_TAMER Jones ; todo check - names invented, team copied
+	db "Ilsa@"
+	db TRAINERTYPE_NORMAL
+	; party
+	db 44, BRONZONG
+	db 50, GOODRA
+	db -1 ; end
+
+	; FREYA ; copied from DRAGON_TAMER Lloyd ; todo check - names invented, team copied
+	db "Freya@"
+	db TRAINERTYPE_NORMAL
+	; party
+	db 47, HIPPOWDON
+	db 47, GABITE
+	db -1 ; end
+
+
 ; ================================
 
-BikerGroup:
+MysticMGroup:
 ; ================================
 ; ================ unused 
 
+	; HIKARU ; copied from ELDER Gaku ; todo check - names invented, team copied
+	db "Hikaru@"
+	db TRAINERTYPE_NORMAL
+	; party
+	db 37, NOCTOWL
+	db 38, FLAREON
+	db 38, WEEPINBELL
+	db -1 ; end
+
+	; DAICHI ; copied from ELDER Masa ; todo check - names invented, team copied
+	db "Daichi@"
+	db TRAINERTYPE_NORMAL
+	; party
+	db 37, NOCTOWL
+	db 38, JOLTEON
+	db 38, POLIWHIRL
+	db -1 ; end
+
+	; SHIN ; copied from ELDER Koji ; todo check - names invented, team copied
+	db "Shin@"
+	db TRAINERTYPE_NORMAL
+	; party
+	db 37, NOCTOWL
+	db 38, VAPOREON
+	db 38, NINETALES
+	db -1 ; end
+
+
 
 ; ================================
 
-RoughneckGroup:
+MysticFGroup:
 ; ================================
 ; ================ unused 
+
+	; AIKO ; copied from ELDER Akira ; todo check - names invented, team copied
+	db "Aiko@"
+	db TRAINERTYPE_PERSONALITY
+	; party
+	db 44, BRAVIARY, ABILITY_1 | NAT_NEUTRAL, FEMALE
+	db 45, DRIFBLIM, ABILITY_1 | NAT_NEUTRAL, FEMALE
+	db 45, AMPHAROS, ABILITY_1 | NAT_NEUTRAL, FEMALE
+	db 47, ELECTRODE, ABILITY_1 | NAT_NEUTRAL, FEMALE | HISUIAN_FORM
+	db -1 ; end
+
+	; YUME ; copied from ELDER Tadao ; todo check - names invented, team copied
+	db "Yume@"
+	db TRAINERTYPE_NORMAL
+	; party
+	db 44, TOGEKISS
+	db 46, UMBREON
+	db 45, BLISSEY
+	db 46, CROBAT
+	db -1 ; end
+
+	; SAKURA ; copied from ELDER Kaito ; todo check - names invented, team copied
+	db "Sakura@"
+	db TRAINERTYPE_NORMAL
+	; party
+	db 44, LAPRAS
+	db 45, QUAGSIRE
+	db 45, AZUMARILL
+	db 45, TENTACRUEL
+	db 46, LANTURN
+	db -1 ; end
+
 
 ; ================================
 
@@ -5716,11 +5895,38 @@ AromaLadyGroup:
 ; ================
 ; ================================
 
-WaiterGroup:
+MountaineerGroup:
 ; ================================
 ; ================
 ; ================
 ; ================================
+
+	; EDMUND ; copied from HIKER Erik ; todo check - names invented; Hiker levels are low (18-40)
+	db "Edmund@"
+	db TRAINERTYPE_NORMAL
+	; party
+	db 18, HITMONTOP
+	db 18, DONPHAN
+	db 23, GLIGAR
+	db -1 ; end
+
+	; REINER ; copied from HIKER Michael ; todo check - names invented; Hiker levels are low (18-40)
+	db "Reiner@"
+	db TRAINERTYPE_PERSONALITY
+	; party
+	db 22, GEODUDE, ABILITY_1 | NAT_NEUTRAL, MALE | ALOLAN_FORM
+	db 25, GRAVELER, ABILITY_1 | NAT_NEUTRAL, MALE | ALOLAN_FORM
+	db 25, GOLEM, ABILITY_1 | NAT_NEUTRAL, MALE | ALOLAN_FORM
+	db -1 ; end
+
+	; TENZIN ; copied from HIKER Leonard rematch ; todo check - names invented; Hiker levels are low (18-40)
+	db "Tenzin@"
+	db TRAINERTYPE_NORMAL
+	; party
+	db 37, RHYHORN
+	db 40, DONPHAN
+	db -1 ; end
+
 
 WaitressGroup:
 ; ================================
@@ -6463,25 +6669,127 @@ AmosGroup:
 ; ================
 ; ================================
 
-CherylGroup:
+WillGroup:
 ; ================================
 ; ================
 
+	; WILL_EASY ; DUMMY TEAM, replace ; todo check
+	db "Will@"
+	db TRAINERTYPE_NORMAL
+	; party
+	db 62, JYNX
+	db 63, EXEGGUTOR
+	db 64, SLOWBRO
+	db 67, XATU
+	db -1 ; end
+
+	; WILL_NORMAL ; DUMMY TEAM, replace ; todo check
+	db "Will@"
+	db TRAINERTYPE_ITEM
+	; party
+	db 66, JYNX, NO_ITEM
+	db 67, EXEGGUTOR, NO_ITEM
+	db 68, SLOWBRO, NO_ITEM
+	db 69, GIRAFARIG, NO_ITEM
+	db 72, XATU, SITRUS_BERRY
+	db -1 ; end
+
+	; WILL_HARD ; DUMMY TEAM, replace ; todo check
+	db "Will@"
+	db TRAINERTYPE_ITEM | TRAINERTYPE_DVS
+	; party
+	db 68, JYNX, SITRUS_BERRY, FAKE_PERFECT_DVS
+	db 69, EXEGGUTOR, SITRUS_BERRY, FAKE_PERFECT_DVS
+	db 70, SLOWBRO, SITRUS_BERRY, FAKE_PERFECT_DVS
+	db 71, GIRAFARIG, SITRUS_BERRY, FAKE_PERFECT_DVS
+	db 72, XATU, SITRUS_BERRY, FAKE_PERFECT_DVS
+	db 75, XATU, LEFTOVERS, FAKE_PERFECT_DVS
+	db -1 ; end
+
+
 
 ; ================================
 
-RileyGroup:
+KarenGroup:
 ; ================================
 ; ================
 
+	; KAREN_EASY ; DUMMY TEAM, replace ; todo check
+	db "Karen@"
+	db TRAINERTYPE_NORMAL
+	; party
+	db 63, VILEPLUME
+	db 64, GENGAR
+	db 65, HONCHKROW
+	db 68, UMBREON
+	db -1 ; end
+
+	; KAREN_NORMAL ; DUMMY TEAM, replace ; todo check
+	db "Karen@"
+	db TRAINERTYPE_ITEM
+	; party
+	db 67, VILEPLUME, NO_ITEM
+	db 68, GENGAR, NO_ITEM
+	db 69, HONCHKROW, NO_ITEM
+	db 70, HOUNDOOM, NO_ITEM
+	db 73, UMBREON, SITRUS_BERRY
+	db -1 ; end
+
+	; KAREN_HARD ; DUMMY TEAM, replace ; todo check
+	db "Karen@"
+	db TRAINERTYPE_ITEM | TRAINERTYPE_DVS
+	; party
+	db 69, VILEPLUME, SITRUS_BERRY, FAKE_PERFECT_DVS
+	db 70, GENGAR, SITRUS_BERRY, FAKE_PERFECT_DVS
+	db 71, HONCHKROW, SITRUS_BERRY, FAKE_PERFECT_DVS
+	db 72, HOUNDOOM, SITRUS_BERRY, FAKE_PERFECT_DVS
+	db 73, TYRANITAR, SITRUS_BERRY, FAKE_PERFECT_DVS
+	db 76, UMBREON, LEFTOVERS, FAKE_PERFECT_DVS
+	db -1 ; end
+
+
 
 ; ================
 ; ================================
 
 
-MarleyGroup:
+CaitlinGroup:
 ; ================================
 ; ================
+
+	; CAITLIN_EASY ; DUMMY TEAM, replace ; todo check
+	db "Caitlin@"
+	db TRAINERTYPE_NORMAL
+	; party
+	db 64, BRONZONG
+	db 65, SLOWKING
+	db 66, GALLADE
+	db 69, GARDEVOIR
+	db -1 ; end
+
+	; CAITLIN_NORMAL ; DUMMY TEAM, replace ; todo check
+	db "Caitlin@"
+	db TRAINERTYPE_ITEM
+	; party
+	db 68, BRONZONG, NO_ITEM
+	db 69, SLOWKING, NO_ITEM
+	db 70, GALLADE, NO_ITEM
+	db 71, ESPEON, NO_ITEM
+	db 74, GARDEVOIR, SITRUS_BERRY
+	db -1 ; end
+
+	; CAITLIN_HARD ; DUMMY TEAM, replace ; todo check
+	db "Caitlin@"
+	db TRAINERTYPE_ITEM | TRAINERTYPE_DVS
+	; party
+	db 70, BRONZONG, SITRUS_BERRY, FAKE_PERFECT_DVS
+	db 71, SLOWKING, SITRUS_BERRY, FAKE_PERFECT_DVS
+	db 72, GALLADE, SITRUS_BERRY, FAKE_PERFECT_DVS
+	db 73, ESPEON, SITRUS_BERRY, FAKE_PERFECT_DVS
+	db 74, ALAKAZAM, SITRUS_BERRY, FAKE_PERFECT_DVS
+	db 77, GARDEVOIR, LEFTOVERS, FAKE_PERFECT_DVS
+	db -1 ; end
+
 
 
 ; ================================
@@ -9132,9 +9440,43 @@ SilverGroup:
 ; ================
 ; ================================
 
-ImakuniGroup:
+RootabegaGroup:
 ; ================================
 ; ================
+
+	; ROOTABEGA_EASY ; DUMMY TEAM, replace ; todo check
+	db "Rootabega@"
+	db TRAINERTYPE_NORMAL
+	; party
+	db 58, SUDOWOODO
+	db 59, GLISCOR
+	db 60, LEAFEON
+	db 63, TANGROWTH
+	db -1 ; end
+
+	; ROOTABEGA_NORMAL ; DUMMY TEAM, replace ; todo check
+	db "Rootabega@"
+	db TRAINERTYPE_ITEM
+	; party
+	db 62, SUDOWOODO, NO_ITEM
+	db 63, GLISCOR, NO_ITEM
+	db 64, LEAFEON, NO_ITEM
+	db 65, ABOMASNOW, NO_ITEM
+	db 68, TANGROWTH, SITRUS_BERRY
+	db -1 ; end
+
+	; ROOTABEGA_HARD ; DUMMY TEAM, replace ; todo check
+	db "Rootabega@"
+	db TRAINERTYPE_ITEM | TRAINERTYPE_DVS
+	; party
+	db 64, SUDOWOODO, SITRUS_BERRY, FAKE_PERFECT_DVS
+	db 65, GLISCOR, SITRUS_BERRY, FAKE_PERFECT_DVS
+	db 66, LEAFEON, SITRUS_BERRY, FAKE_PERFECT_DVS
+	db 67, ABOMASNOW, SITRUS_BERRY, FAKE_PERFECT_DVS
+	db 68, DONPHAN, SITRUS_BERRY, FAKE_PERFECT_DVS
+	db 71, TANGROWTH, LEFTOVERS, FAKE_PERFECT_DVS
+	db -1 ; end
+
 
 
 ; ================

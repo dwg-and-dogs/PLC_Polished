@@ -29,10 +29,10 @@ SabrinaPalette:          INCLUDE "gfx/trainers/sabrina.pal"
 HollisPalette:           INCLUDE "gfx/trainers/hollis.pal" ; match bugsy
 BluePalette:             INCLUDE "gfx/trainers/blue.pal"
 RedPalette:              INCLUDE "gfx/trainers/red.pal"
-LeafPalette:             INCLUDE "gfx/trainers/leaf.pal"
+GoldPalette:             INCLUDE "gfx/trainers/cal.pal" ; placeholder until gold.png/gold.pal ; todo check - placeholder/shared palette
 Rival0Palette:           INCLUDE "gfx/trainers/walker.pal" ;done
 Rival1Palette:           INCLUDE "gfx/trainers/walker.pal" ;done
-Rival2Palette:           INCLUDE "gfx/trainers/walker.pal" ;done
+RivalFinalPalette:       INCLUDE "gfx/trainers/walker.pal" ; same as Rival1 ; todo check - placeholder/shared palette
 NinjaPalette:            INCLUDE "gfx/trainers/ninja.pal"
 Lyra2Palette:            INCLUDE "gfx/trainers/lyra2.pal"
 YoungsterPalette:        INCLUDE "gfx/trainers/youngster.pal"
@@ -93,14 +93,14 @@ BattleGirlPalette:       INCLUDE "gfx/trainers/battle_girl.pal"
 DragonTamerPalette:      INCLUDE "gfx/trainers/dragon_tamer.pal"
 EngineerPalette:         INCLUDE "gfx/trainers/engineer.pal"
 TeacherPalette:          INCLUDE "gfx/trainers/teacher.pal"
-GuitaristmPalette:       INCLUDE "gfx/trainers/guitarist_m.pal"
-GuitaristfPalette:       INCLUDE "gfx/trainers/guitarist_f.pal"
-BikerPalette:            INCLUDE "gfx/trainers/biker.pal"
-RoughneckPalette:        INCLUDE "gfx/trainers/roughneck.pal"
+DragonRiderMPalette:     INCLUDE "gfx/trainers/dragon_rider_m.pal" ; todo check - colors extracted from the attached PNGs
+DragonRiderFPalette:     INCLUDE "gfx/trainers/dragon_rider_f.pal" ; todo check - colors extracted from the attached PNGs
+MysticMPalette:          INCLUDE "gfx/trainers/mystic_m.pal" ; todo check - colors extracted from the attached PNGs
+MysticFPalette:          INCLUDE "gfx/trainers/mystic_f.pal" ; todo check - colors extracted from the attached PNGs
 TamerPalette:            INCLUDE "gfx/trainers/tamer.pal"
 ArtistPalette:           INCLUDE "gfx/trainers/artist.pal"
 AromaLadyPalette:        INCLUDE "gfx/trainers/aroma_lady.pal"
-WaiterPalette:           INCLUDE "gfx/trainers/waiter.pal"
+MountaineerPalette:      INCLUDE "gfx/trainers/mountaineer.pal" ; todo check - colors extracted from the attached PNGs
 WaitressPalette:         INCLUDE "gfx/trainers/waitress.pal"
 SightseermPalette:       INCLUDE "gfx/trainers/sightseer_m.pal"
 SightseerfPalette:       INCLUDE "gfx/trainers/sightseer_f.pal"
@@ -129,9 +129,9 @@ AgathaPalette:           INCLUDE "gfx/trainers/agatha.pal"
 StevenPalette:           INCLUDE "gfx/trainers/steven.pal"
 CynthiaPalette:          INCLUDE "gfx/trainers/cynthia.pal"
 AmosPalette:             INCLUDE "gfx/trainers/amos.pal" ; plum?
-CherylPalette:           INCLUDE "gfx/trainers/cheryl.pal"
-RileyPalette:            INCLUDE "gfx/trainers/riley.pal"
-MarleyPalette:           INCLUDE "gfx/trainers/marley.pal"
+WillPalette:             INCLUDE "gfx/trainers/will.pal"
+KarenPalette:            INCLUDE "gfx/trainers/karen.pal" ; copy of sandra.pal for now ; todo check - placeholder/shared palette
+CaitlinPalette:          INCLUDE "gfx/trainers/caitlin.pal"
 FacilityNomadFPalette:             INCLUDE "gfx/trainers/nomad_f.pal"
 FacilityBrigaderPalette:            INCLUDE "gfx/trainers/brigader.pal" 
 FacilityNinjaPalette:           INCLUDE "gfx/trainers/ninja.pal"
@@ -147,7 +147,7 @@ PKMNTrainerHMPalette:           INCLUDE "gfx/trainers/cooltrainer_m.pal"
 TraineePalette:             INCLUDE "gfx/trainers/youngster.pal"
 TammyPalette:            INCLUDE "gfx/trainers/tammy.pal" ; yellow
 SilverPalette:           INCLUDE "gfx/trainers/rival2.pal" ; done
-ImakuniPalette:          INCLUDE "gfx/trainers/imakuni.pal"
+RootabegaPalette:        INCLUDE "gfx/trainers/rootabega.pal" ; todo check - colors extracted from the attached PNGs
 KenseyPalette:           INCLUDE "gfx/trainers/kensey.pal" ; should be blue
 ReiPalette:              INCLUDE "gfx/trainers/rei.pal"
 OmastarFossilPalette:    INCLUDE "gfx/trainers/omastar_fossil.pal"

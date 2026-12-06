@@ -27,10 +27,10 @@ TrainerGroups:
 	dba HollisGroup
 	dba BlueGroup
 	dba RedGroup
-	dba LeafGroup
+	dba GoldGroup
 	dba Rival0Group
 	dba Rival1Group
-	dba Rival2Group
+	dba RivalFinalGroup
 	dba NinjaGroup
 	dba Lyra2Group
 	dba YoungsterGroup
@@ -91,14 +91,14 @@ TrainerGroups:
 	dba DragonTamerGroup
 	dba EngineerGroup
 	dba TeacherGroup
-	dba GuitaristMGroup
-	dba GuitaristFGroup
-	dba BikerGroup
-	dba RoughneckGroup
+	dba DragonRiderMGroup
+	dba DragonRiderFGroup
+	dba MysticMGroup
+	dba MysticFGroup
 	dba TamerGroup
 	dba ArtistGroup
 	dba AromaLadyGroup
-	dba WaiterGroup
+	dba MountaineerGroup
 	dba WaitressGroup
 	dba SightseerMGroup
 	dba SightseerFGroup
@@ -127,9 +127,9 @@ TrainerGroups:
 	dba StevenGroup
 	dba CynthiaGroup
 	dba AmosGroup
-	dba CherylGroup
-	dba RileyGroup
-	dba MarleyGroup
+	dba WillGroup
+	dba KarenGroup
+	dba CaitlinGroup
 	dba FacilityNomadFGroup
 	dba FacilityBrigaderGroup
 	dba FacilityNinjaGroup
@@ -145,7 +145,7 @@ TrainerGroups:
 	dba TraineeGroup
 	dba TammyGroup
 	dba SilverGroup
-	dba ImakuniGroup
+	dba RootabegaGroup
 	dba KenseyGroup
 	dba ReiGroup
 	assert_table_length NUM_TRAINER_CLASSES

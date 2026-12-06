@@ -146,7 +146,10 @@ KRIS EQU __trainer_class__ ;
 
 	trainerclass RED ; 18
 
-	trainerclass LEAF ; 19
+	trainerclass GOLD ; 19 was LEAF
+	const GOLD_EASY
+	const GOLD_NORMAL
+	const GOLD_HARD
 
 	trainerclass RIVAL0 ; 1a
 	; THREE PARTIES 
@@ -198,7 +201,10 @@ KRIS EQU __trainer_class__ ;
 	const RIVAL1_15_NORMAL
 	const RIVAL1_15_HARD
 
-	trainerclass RIVAL2 ; 1c UNUSED 
+	trainerclass RIVAL_FINAL ; 1c was RIVAL2. Elite Four rival, uses rival1 assets
+	const RIVAL_FINAL_EASY
+	const RIVAL_FINAL_NORMAL
+	const RIVAL_FINAL_HARD
 
 	trainerclass NINJA ; 1d 
 	const NINJA1
@@ -613,17 +619,29 @@ KRIS EQU __trainer_class__ ;
 	trainerclass TEACHER ; 58
 
 
-	trainerclass GUITARISTM ; 59
+	trainerclass DRAGON_RIDER_M ; 59 was GUITARISTM
+	const ROWAN
+	const BRANT
+	const CADE
 
 
 
-	trainerclass GUITARISTF ; 5a
+	trainerclass DRAGON_RIDER_F ; 5a was GUITARISTF
+	const WREN
+	const ILSA
+	const FREYA
 
 
-	trainerclass BIKER ; 5b
+	trainerclass MYSTIC_M ; 5b was BIKER
+	const HIKARU
+	const DAICHI
+	const SHIN
 
 
-	trainerclass ROUGHNECK ; 5c
+	trainerclass MYSTIC_F ; 5c was ROUGHNECK
+	const AIKO
+	const YUME
+	const SAKURA
 
 
 	trainerclass TAMER ; 5d
@@ -647,7 +665,10 @@ KRIS EQU __trainer_class__ ;
 	const HOLLY
 
 
-	trainerclass WAITER ; 60
+	trainerclass MOUNTAINEER ; 60 was WAITER
+	const EDMUND
+	const REINER
+	const TENZIN
 
 	trainerclass WAITRESS ; 61
 
@@ -752,11 +773,20 @@ KRIS EQU __trainer_class__ ;
 	const AMOS_STADIUM
 	const AMOS_STADIUM_FINAL
 
-	trainerclass CHERYL ; 7b CHECKED
+	trainerclass WILL ; 7d was CHERYL
+	const WILL_EASY
+	const WILL_NORMAL
+	const WILL_HARD
 
-	trainerclass RILEY ; 7c CHECKED
+	trainerclass KAREN ; 7e was RILEY
+	const KAREN_EASY
+	const KAREN_NORMAL
+	const KAREN_HARD
 
-	trainerclass MARLEY ; 7e CHECKED
+	trainerclass CAITLIN ; 7f was MARLEY
+	const CAITLIN_EASY
+	const CAITLIN_NORMAL
+	const CAITLIN_HARD
 
 	trainerclass NOMAD_F_FACILITY ; 7f CHECKED
 
@@ -848,7 +878,10 @@ KRIS EQU __trainer_class__ ;
 	const SILVER_NORMAL
 	const SILVER_HARD 
 
-	trainerclass IMAKUNI ; 8f checked 
+	trainerclass ROOTABEGA ; 8f was IMAKUNI. Working name; gym-leader style boss
+	const ROOTABEGA_EASY
+	const ROOTABEGA_NORMAL
+	const ROOTABEGA_HARD
 
 	trainerclass KENSEY ; 90 CHECKED 
 	const KENSEY1_EASY

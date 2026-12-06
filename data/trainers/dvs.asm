@@ -27,10 +27,10 @@ TrainerClassDVsAndPersonality_Easy:
 	db  0, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, MALE   ; Hollis
 	db  0, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, MALE   ; blue
 	db  0, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, MALE   ; red
-	db  0, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, FEMALE ; leaf
+	db  0, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, MALE    ; gold
 	db  0, $66, $66, $66, ABILITY_1 | QUIRKY, MALE   ; rival0
 	db  0, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, MALE   ; rival1
-	db  0, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, MALE   ; rival2
+	db  0, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, MALE    ; rival_final
 	db  0, $BB, $BB, $BB, ABILITY_1 | QUIRKY, FEMALE ; lyra1
 	db  0, $BB, $BB, $BB, ABILITY_1 | QUIRKY, FEMALE ; lyra2
 	db  0, $66, $66, $66, ABILITY_1 | QUIRKY, MALE   ; youngster
@@ -91,14 +91,14 @@ TrainerClassDVsAndPersonality_Easy:
 	db  0, $DF, $DF, $DD, ABILITY_1 | QUIRKY, MALE   ; dragon tamer
 	db  0, $DD, $DD, $DD, ABILITY_1 | QUIRKY, MALE   ; engineer
 	db  0, $DD, $DD, $DD, ABILITY_1 | QUIRKY, FEMALE ; teacher
-	db  0, $DD, $DD, $DD, ABILITY_1 | QUIRKY, MALE   ; guitaristm
-	db  0, $DD, $DD, $DD, ABILITY_1 | QUIRKY, FEMALE ; guitaristf
-	db  0, $DD, $DD, $DD, ABILITY_1 | QUIRKY, MALE   ; biker
-	db  0, $DD, $DD, $DD, ABILITY_1 | QUIRKY, MALE   ; roughneck
+	db  0, $DF, $DF, $DD, ABILITY_1 | QUIRKY, MALE     ; dragon_rider_m
+	db  0, $DF, $DF, $DD, ABILITY_1 | QUIRKY, FEMALE   ; dragon_rider_f
+	db  0, $DD, $DD, $DD, ABILITY_1 | QUIRKY, MALE     ; mystic_m
+	db  0, $DD, $DD, $DD, ABILITY_1 | QUIRKY, FEMALE   ; mystic_f
 	db  0, $DD, $DD, $DD, ABILITY_1 | QUIRKY, MALE   ; tamer
 	db  0, $DD, $DD, $DD, ABILITY_1 | QUIRKY, FEMALE ; artist
 	db  0, $DD, $DD, $DD, ABILITY_1 | QUIRKY, FEMALE ; aroma lady
-	db  0, $DD, $DD, $DD, ABILITY_1 | QUIRKY, MALE   ; waiter
+	db  0, $99, $99, $99, ABILITY_1 | QUIRKY, MALE     ; mountaineer
 	db  0, $DD, $DD, $DD, ABILITY_1 | QUIRKY, FEMALE ; waitress
 	db  0, $DD, $DD, $DD, ABILITY_1 | QUIRKY, MALE   ; sightseerm
 	db  0, $DD, $DD, $DD, ABILITY_1 | QUIRKY, FEMALE ; sightseerf
@@ -127,9 +127,9 @@ TrainerClassDVsAndPersonality_Easy:
 	db  0, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, MALE   ; steven
 	db  0, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, FEMALE ; cynthia
 	db  0, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, MALE   ; inver/AMOS
-	db  0, $DD, $DD, $DD, ABILITY_1 | QUIRKY, FEMALE ; cheryl
-	db  0, $DD, $DD, $DD, ABILITY_1 | QUIRKY, MALE   ; riley
-	db  0, $DD, $DD, $DD, ABILITY_1 | QUIRKY, FEMALE ; marley
+	db  0, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, MALE    ; will
+	db  0, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, FEMALE  ; karen
+	db  0, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, FEMALE  ; caitlin
 	db  0, $DD, $DD, $DD, ABILITY_1 | QUIRKY, FEMALE ; mira-->nomadf facility 
 	db  0, $DD, $DD, $DD, ABILITY_1 | QUIRKY, MALE ; anabel-LANNA--> Brigader facility  
 	db  0, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, MALE   ; darach--> Ninja Facility  
@@ -145,7 +145,7 @@ TrainerClassDVsAndPersonality_Easy:
 	db  0, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, MALE   ; bill-->trainee
 	db  0, $DD, $DD, $DD, ABILITY_1 | QUIRKY, FEMALE ; yellow/TAMMY
 	db  0, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, MALE   ; silver
-	db  0, $DD, $DD, $DD, ABILITY_1 | QUIRKY, MALE   ; imakuni
+	db  0, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, MALE    ; rootabega
 	db  0, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, MALE   ; lawrence/KENSEY
 	db  0, $DD, $DD, $DD, ABILITY_1 | QUIRKY, FEMALE ; rei
 	assert_table_length NUM_TRAINER_CLASSES
@@ -180,10 +180,10 @@ TrainerClassDVsAndPersonality_Normal:
 	db 30, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, MALE   ; Hollis
 	db  0, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, MALE   ; blue
 	db  0, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, MALE   ; red
-	db  0, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, FEMALE ; leaf
+	db 28, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, MALE    ; gold
 	db  0, $66, $66, $66, ABILITY_1 | QUIRKY, MALE   ; rival0
 	db 30, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, MALE   ; rival1
-	db 60, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, MALE   ; rival2
+	db 28, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, MALE    ; rival_final
 	db  0, $BB, $BB, $BB, ABILITY_1 | QUIRKY, FEMALE ; lyra1
 	db  0, $BB, $BB, $BB, ABILITY_1 | QUIRKY, FEMALE ; lyra2
 	db  10, $66, $66, $66, ABILITY_1 | QUIRKY, MALE   ; youngster
@@ -244,14 +244,14 @@ TrainerClassDVsAndPersonality_Normal:
 	db 40, $DF, $DF, $DD, ABILITY_1 | QUIRKY, MALE   ; dragon tamer
 	db 20, $DD, $DD, $DD, ABILITY_1 | QUIRKY, MALE   ; engineer
 	db  0, $DD, $DD, $DD, ABILITY_1 | QUIRKY, FEMALE ; teacher
-	db  0, $DD, $DD, $DD, ABILITY_1 | QUIRKY, MALE   ; guitaristm
-	db  0, $DD, $DD, $DD, ABILITY_1 | QUIRKY, FEMALE ; guitaristf
-	db  0, $DD, $DD, $DD, ABILITY_1 | QUIRKY, MALE   ; biker
-	db  0, $DD, $DD, $DD, ABILITY_1 | QUIRKY, MALE   ; roughneck
+	db 40, $DF, $DF, $DD, ABILITY_1 | QUIRKY, MALE     ; dragon_rider_m
+	db 40, $DF, $DF, $DD, ABILITY_1 | QUIRKY, FEMALE   ; dragon_rider_f
+	db 50, $DD, $DD, $DD, ABILITY_1 | QUIRKY, MALE     ; mystic_m
+	db 50, $DD, $DD, $DD, ABILITY_1 | QUIRKY, FEMALE   ; mystic_f
 	db  0, $DD, $DD, $DD, ABILITY_1 | QUIRKY, MALE   ; tamer
 	db  0, $DD, $DD, $DD, ABILITY_1 | QUIRKY, FEMALE ; artist
 	db  0, $DD, $DD, $DD, ABILITY_1 | QUIRKY, FEMALE ; aroma lady
-	db  0, $DD, $DD, $DD, ABILITY_1 | QUIRKY, MALE   ; waiter
+	db  0, $99, $99, $99, ABILITY_1 | QUIRKY, MALE     ; mountaineer
 	db  0, $DD, $DD, $DD, ABILITY_1 | QUIRKY, FEMALE ; waitress
 	db  0, $DD, $DD, $DD, ABILITY_1 | QUIRKY, MALE   ; sightseerm
 	db  0, $DD, $DD, $DD, ABILITY_1 | QUIRKY, FEMALE ; sightseerf
@@ -280,9 +280,9 @@ TrainerClassDVsAndPersonality_Normal:
 	db  0, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, MALE   ; steven
 	db  0, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, FEMALE ; cynthia
 	db 100, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, MALE   ; inver/AMOS
-	db  0, $DD, $DD, $DD, ABILITY_1 | QUIRKY, FEMALE ; cheryl
-	db  0, $DD, $DD, $DD, ABILITY_1 | QUIRKY, MALE   ; riley
-	db  0, $DD, $DD, $DD, ABILITY_1 | QUIRKY, FEMALE ; marley
+	db 28, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, MALE    ; will
+	db 28, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, FEMALE  ; karen
+	db 28, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, FEMALE  ; caitlin
 	db  0, $DD, $DD, $DD, ABILITY_1 | QUIRKY, FEMALE ; mira--facility nomadf 
 	db  0, $DD, $DD, $DD, ABILITY_1 | QUIRKY, MALE ; anabel-LANNA--facility brigader
 	db  0, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, MALE   ; darach--FACILITY Ninja
@@ -298,7 +298,7 @@ TrainerClassDVsAndPersonality_Normal:
 	db 10, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, MALE   ; bill-->TRAINEE
 	db 12, $DD, $DD, $DD, ABILITY_1 | QUIRKY, FEMALE ; yellow/TAMMY
 	db  0, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, MALE   ; silver
-	db  0, $DD, $DD, $DD, ABILITY_1 | QUIRKY, MALE   ; imakuni
+	db 30, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, MALE    ; rootabega
 	db 75, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, MALE   ; lawrence/KENSEY
 	db 50, $DD, $DD, $DD, ABILITY_1 | QUIRKY, FEMALE ; rei
 	assert_table_length NUM_TRAINER_CLASSES
@@ -332,10 +332,10 @@ TrainerClassDVsAndPersonality_Hard:
 	db  60, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, MALE   ; Hollis
 	db  50, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, MALE   ; blue
 	db  50, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, MALE   ; red
-	db  50, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, FEMALE ; leaf
+	db 150, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, MALE   ; gold
 	db   0, $DD, $DD, $DD, ABILITY_1 | QUIRKY, MALE   ; rival0
 	db  50, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, MALE   ; rival1
-	db  80, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, MALE   ; rival2
+	db 150, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, MALE   ; rival_final
 	db  50, $DD, $DD, $DD, ABILITY_1 | QUIRKY, FEMALE ; lyra1
 	db  50, $DD, $DD, $DD, ABILITY_1 | QUIRKY, FEMALE ; lyra2
 	db  50, $DD, $DD, $DD, ABILITY_1 | QUIRKY, MALE   ; youngster
@@ -396,14 +396,14 @@ TrainerClassDVsAndPersonality_Hard:
 	db 100, $DF, $DF, $DD, ABILITY_1 | QUIRKY, MALE   ; dragon tamer
 	db  80, $DD, $DD, $DD, ABILITY_1 | QUIRKY, MALE   ; engineer
 	db  80, $DD, $DD, $DD, ABILITY_1 | QUIRKY, FEMALE ; teacher
-	db  80, $DD, $DD, $DD, ABILITY_1 | QUIRKY, MALE   ; guitaristm
-	db  80, $DD, $DD, $DD, ABILITY_1 | QUIRKY, FEMALE ; guitaristf
-	db  80, $DD, $DD, $DD, ABILITY_1 | QUIRKY, MALE   ; biker
-	db  80, $DD, $DD, $DD, ABILITY_1 | QUIRKY, MALE   ; roughneck
+	db 100, $DF, $DF, $DD, ABILITY_1 | QUIRKY, MALE    ; dragon_rider_m
+	db 100, $DF, $DF, $DD, ABILITY_1 | QUIRKY, FEMALE  ; dragon_rider_f
+	db 100, $DD, $DD, $DD, ABILITY_1 | QUIRKY, MALE    ; mystic_m
+	db 100, $DD, $DD, $DD, ABILITY_1 | QUIRKY, FEMALE  ; mystic_f
 	db  80, $DD, $DD, $DD, ABILITY_1 | QUIRKY, MALE   ; tamer
 	db  60, $DD, $DD, $DD, ABILITY_1 | QUIRKY, FEMALE ; artist
 	db  60, $DD, $DD, $DD, ABILITY_1 | QUIRKY, FEMALE ; aroma lady
-	db  80, $DD, $DD, $DD, ABILITY_1 | QUIRKY, MALE   ; waiter
+	db  50, $DD, $DD, $DD, ABILITY_1 | QUIRKY, MALE    ; mountaineer
 	db  80, $DD, $DD, $DD, ABILITY_1 | QUIRKY, FEMALE ; waitress
 	db  80, $DD, $DD, $DD, ABILITY_1 | QUIRKY, MALE   ; sightseerm
 	db  80, $DD, $DD, $DD, ABILITY_1 | QUIRKY, FEMALE ; sightseerf
@@ -432,9 +432,9 @@ TrainerClassDVsAndPersonality_Hard:
 	db 100, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, MALE   ; steven
 	db 100, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, FEMALE ; cynthia
 	db 100, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, MALE   ; inver/AMOS
-	db 100, $DD, $DD, $DD, ABILITY_1 | QUIRKY, FEMALE ; cheryl
-	db 100, $DD, $DD, $DD, ABILITY_1 | QUIRKY, MALE   ; riley
-	db 100, $DD, $DD, $DD, ABILITY_1 | QUIRKY, FEMALE ; marley
+	db 150, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, MALE   ; will
+	db 150, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, FEMALE ; karen
+	db 150, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, FEMALE ; caitlin
 	db  30, $DD, $DD, $DD, ABILITY_1 | QUIRKY, FEMALE ; mira--FACILITY NOMADF 
 	db  50, $DD, $DD, $DD, ABILITY_1 | QUIRKY, MALE ; anabel-LANNA--FACILITY BRIGADER 
 	db  40, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, MALE   ; darach--FACILITY NINJA 
@@ -450,7 +450,7 @@ TrainerClassDVsAndPersonality_Hard:
 	db  50, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, MALE   ; bill--TRAINEE
 	db  50, $DD, $DD, $DD, ABILITY_1 | QUIRKY, FEMALE ; yellow/TAMMY
 	db 100, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, MALE   ; silver
-	db 100, $DD, $DD, $DD, ABILITY_1 | QUIRKY, MALE   ; imakuni
+	db  60, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, MALE   ; rootabega
 	db 160, $DD, $DD, $DD,  ABILITY_1 | QUIRKY, MALE   ; lawrence/KENSEY
 	db 100, $DD, $DD, $DD, ABILITY_1 | QUIRKY, FEMALE ; rei
 	assert_table_length NUM_TRAINER_CLASSES

@@ -26,10 +26,10 @@ TrainerEncounterMusic:
 	db MUSIC_OFFICER_ENCOUNTER ; HOLLIS
 	db MUSIC_RIVAL_ENCOUNTER ; blue
 	db MUSIC_HIKER_ENCOUNTER ; red
-	db MUSIC_HIKER_ENCOUNTER ; leaf
+	db MUSIC_HIKER_ENCOUNTER ; gold ; todo check - encounter music guessed
 	db MUSIC_RIVAL_ENCOUNTER ; rival0
 	db MUSIC_RIVAL_ENCOUNTER ; rival1
-	db MUSIC_RIVAL_ENCOUNTER ; rival2
+	db MUSIC_RIVAL_ENCOUNTER ; rival_final ; todo check - encounter music guessed
 	db MUSIC_OFFICER_ENCOUNTER ; ninja
 	db MUSIC_LYRA_ENCOUNTER_HGSS ; lyra2
 	db MUSIC_YOUNGSTER_ENCOUNTER ; youngster
@@ -90,14 +90,14 @@ TrainerEncounterMusic:
 	db MUSIC_HIKER_ENCOUNTER ; dragon_tamer
 	db MUSIC_HIKER_ENCOUNTER ; engineer
 	db MUSIC_BEAUTY_ENCOUNTER ; teacher
-	db MUSIC_HIKER_ENCOUNTER ; guitaristm
-	db MUSIC_BEAUTY_ENCOUNTER ; guitaristf
-	db MUSIC_HIKER_ENCOUNTER ; biker
-	db MUSIC_HIKER_ENCOUNTER ; roughneck
+	db MUSIC_HIKER_ENCOUNTER ; dragon_rider_m ; todo check - encounter music guessed
+	db MUSIC_BEAUTY_ENCOUNTER ; dragon_rider_f ; todo check - encounter music guessed
+	db MUSIC_SAGE_ENCOUNTER ; mystic_m ; todo check - encounter music guessed
+	db MUSIC_SAGE_ENCOUNTER ; mystic_f ; todo check - encounter music guessed
 	db MUSIC_HIKER_ENCOUNTER ; tamer
 	db MUSIC_BEAUTY_ENCOUNTER ; artist
 	db MUSIC_BEAUTY_ENCOUNTER ; aroma_lady
-	db MUSIC_HIKER_ENCOUNTER ; waiter
+	db MUSIC_HIKER_ENCOUNTER ; mountaineer ; todo check - encounter music guessed
 	db MUSIC_BEAUTY_ENCOUNTER ; waitress
 	db MUSIC_HIKER_ENCOUNTER ; sightseerm
 	db MUSIC_BEAUTY_ENCOUNTER ; sightseerf
@@ -127,9 +127,9 @@ TrainerEncounterMusic:
 	db MUSIC_HIKER_ENCOUNTER ; steven
 	db MUSIC_HIKER_ENCOUNTER ; cynthia
 	db MUSIC_HIKER_ENCOUNTER ; inver
-	db MUSIC_BEAUTY_ENCOUNTER ; cheryl
-	db MUSIC_HIKER_ENCOUNTER ; riley
-	db MUSIC_LASS_ENCOUNTER ; marley
+	db MUSIC_HIKER_ENCOUNTER ; will ; todo check - encounter music guessed
+	db MUSIC_BEAUTY_ENCOUNTER ; karen ; todo check - encounter music guessed
+	db MUSIC_LASS_ENCOUNTER ; caitlin ; todo check - encounter music guessed
 	db MUSIC_BEAUTY_ENCOUNTER ; mira--facility nomadf 
 	db MUSIC_OFFICER_ENCOUNTER ; anabel--facility brigader
 	db MUSIC_OFFICER_ENCOUNTER ; darach--facility ninja 
@@ -145,7 +145,7 @@ TrainerEncounterMusic:
 	db MUSIC_YOUNGSTER_ENCOUNTER ; bill_t--trainee 
 	db MUSIC_LASS_ENCOUNTER ; yellow
 	db MUSIC_HIKER_ENCOUNTER ; walker
-	db MUSIC_HIKER_ENCOUNTER ; imakuni
+	db MUSIC_OFFICER_ENCOUNTER ; rootabega (same as Hollis) ; todo check - encounter music guessed
 	db MUSIC_HIKER_ENCOUNTER ; lawrence
 	db MUSIC_KIMONO_ENCOUNTER ; rei
 	assert_table_length NUM_TRAINER_CLASSES + 1

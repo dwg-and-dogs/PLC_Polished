@@ -4,6 +4,12 @@ PnP_HiddenPeople:
 	db KURT
 	db MEJIMI
 	db SANDRA
+	db WILL
+	db KAREN
+	db CAITLIN
+	db ROOTABEGA
+	db RIVAL_FINAL
+	db GOLD
 	; fallthrough
 PnP_HiddenPeople_BeatE4:
 	db SAMSARA
@@ -12,11 +18,9 @@ PnP_HiddenPeople_BeatE4:
 PnP_HiddenPeople_BeatKanto:
 	db RIVAL0
 	db RIVAL1
-	db RIVAL2
 	db PROF_OAK
 	db PROF_ELM
 	db CAL
 	db CARRIE
 	db RED
-	db LEAF
 	db -1

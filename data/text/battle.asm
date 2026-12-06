@@ -1729,8 +1729,29 @@ BlueFinalPkmnText:
 	prompt
 
 RedFinalPkmnText:
-LeafFinalPkmnText:
+GoldFinalPkmnText: ; was Leaf ; todo check - shared with RedFinalPkmnText; give Gold his own label if his line should differ
 	text "………………"
+	prompt
+
+; PLACEHOLDER final-Pokémon lines for the new bosses. Replace with real dialogue.
+WillFinalPkmnText: ; todo check - placeholder line
+	text "I can see it…"
+	line "This is my last!"
+	prompt
+
+KarenFinalPkmnText: ; todo check - placeholder line
+	text "Strong #mon…"
+	line "Weak #mon…"
+
+	para "My last one will"
+	line "settle it!"
+	prompt
+
+; Caitlin uses the existing CaitlinFinalPkmnText further down.
+
+RootabegaFinalPkmnText: ; todo check - placeholder line
+	text "My roots run"
+	line "deep. One more!"
 	prompt
 
 Rival1_1FinalPkmnText: ; new
@@ -1764,7 +1785,7 @@ Rival1_5FinalPkmnText:  ; new
 	line "like you!"
 	prompt
 
-Rival2_1FinalPkmnText: ; DANCE THEATRE 
+Rival2_1FinalPkmnText: ; DANCE THEATRE ; todo check - now used by RIVAL_FINAL (all 3 difficulties)
 	text "Why do you have"
 	line "to ruin it all?"
 	prompt
@@ -1966,7 +1987,7 @@ DarachFinalPkmnText:
 	line "Allez!"
 	prompt
 
-CaitlinFinalPkmnText:
+CaitlinFinalPkmnText: ; todo check - old Polished line, now used by CAITLIN
 	text "Even at this time,"
 	line "I should stay cool"
 	cont "and collected…"

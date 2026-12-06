@@ -25,10 +25,10 @@ TrainerClassNames::
 	li "Elder"            ; HOLLIS replaces blaine
 	li "Leader"           ; BLUE
 	li "<PK><MN> Trainer" ; RED
-	li "<PK><MN> Trainer" ; LEAF
+	li "<PK><MN> Trainer" ; GOLD (was LEAF) ; todo check - class name
 	li "Woodcutter"       ; RIVAL0
 	li "Chemist"       ; RIVAL1
-	li "Chemist"       ; RIVAL2
+	li "Elite Four"       ; RIVAL_FINAL (was RIVAL2) ; todo check - class name
 	li "Ninja"			  ; LYRA1
 	li "<PK><MN> Trainer" ; LYRA2
 	li "Youngster"        ; YOUNGSTER
@@ -89,14 +89,14 @@ TrainerClassNames::
 	li "Dragon Tamer"     ; DRAGON_TAMER
 	li "Engineer"         ; ENGINEER
 	li "Teacher"          ; TEACHER
-	li "Guitarist"        ; GUITARISTM
-	li "Guitarist"        ; GUITARISTF
-	li "Biker"            ; BIKER
-	li "Roughneck"        ; ROUGHNECK
+	li "Dragon Rider"     ; DRAGON_RIDER_M
+	li "Dragon Rider"     ; DRAGON_RIDER_F
+	li "Mystic"           ; MYSTIC_M
+	li "Mystic"           ; MYSTIC_F
 	li "Tamer"            ; TAMER
 	li "Artist"           ; ARTIST
 	li "Aroma Lady"       ; AROMA_LADY
-	li "Waiter"           ; WAITER
+	li "Mountaineer"      ; MOUNTAINEER
 	li "Waitress"         ; WAITRESS
 	li "Sightseer"        ; SIGHTSEERM
 	li "Sightseer"        ; SIGHTSEERF
@@ -125,9 +125,9 @@ TrainerClassNames::
 	li "Rock Hound"       ; STEVEN UNUSED 
 	li "Researcher"       ; CYNTHIA UNUSED 
 	li "Johto"            ; Amos / INVER
-	li "<PK><MN> Trainer" ; CHERYL / unused 
-	li "<PK><MN> Trainer" ; RILEY / unused 
-	li "<PK><MN> Trainer" ; MARLEY / unused 
+	li "Elite Four"       ; WILL
+	li "Elite Four"       ; KAREN
+	li "Elite Four"       ; CAITLIN
 	li "Nomad" ; MIRA / unused -->NOMADF FACILITY 
 	li "Brigader"          ; Lanna / ANABEL --> Brigader facility  
 	li "Ninja"            ; DARACH --> Ninja Facility  
@@ -143,7 +143,7 @@ TrainerClassNames::
 	li "Trainee"          ; BILL_T --> trainee  
 	li "Anarres"          ; Tammy / ursula 
 	li "<PK><MN> Trainer" ; SILVER FROM WALKER rival
-	li "Student"          ; IMAKUNI, UNUSED 
+	li "Leader"           ; ROOTABEGA ; todo check - class name
 	li "General"          ; Kensey  / LAWRENCE
 	li "Chronicler"       ; Emi 
 	assert_list_length NUM_TRAINER_CLASSES + 1

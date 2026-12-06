@@ -1,7 +1,7 @@
 FinalTextList_TriplePhrases:
 	dbw RIVAL0, .FinalText_Rival0 
 	dbw RIVAL1, .FinalText_Rival1
-	dbw RIVAL2, .FinalText_Rival2
+	dbw RIVAL_FINAL, .FinalText_RivalFinal
 	dbw LYRA2,  .FinalText_Lyra2
 	db -1
 
@@ -14,7 +14,7 @@ FinalTextList_TriplePhrases:
 	dw Rival1_4FinalPkmnText
 	dw Rival1_5FinalPkmnText
 
-.FinalText_Rival2:
+.FinalText_RivalFinal: ; was Rival2. IDs 1-3 (easy/normal/hard) all use the first line ; todo check - reuses the Rival2 lines
 	dw Rival2_1FinalPkmnText 
 	dw Rival2_2FinalPkmnText
 
@@ -58,7 +58,7 @@ FinalText_SinglePhrases:
 	dw HollisFinalPkmnText
 	dw BlueFinalPkmnText
 	dw RedFinalPkmnText
-	dw LeafFinalPkmnText
+	dw GoldFinalPkmnText ; GOLD (was LEAF) ; todo check
 	; ...
 	dw ProfOakFinalPkmnText
 	dw ProfElmFinalPkmnText
@@ -72,9 +72,9 @@ FinalText_SinglePhrases:
 	dw StevenFinalPkmnText
 	dw CynthiaFinalPkmnText
 	dw AmosFinalPkmnText ;new
-	dw NULL
-	dw NULL
-	dw NULL
+	dw WillFinalPkmnText ; WILL ; todo check
+	dw KarenFinalPkmnText ; KAREN ; todo check
+	dw CaitlinFinalPkmnText ; CAITLIN ; todo check
 	dw NULL
 	dw NULL ;new
 	dw NULL
@@ -90,7 +90,9 @@ FinalText_SinglePhrases:
 	dw NULL ; trainee 
 	dw TammyFinalPkmnText ;new
 	dw NULL
-	dw NULL
+	dw RootabegaFinalPkmnText ; ROOTABEGA ; todo check
 	dw KenseyFinalPkmnText ;new
 	dw ReiFinalPkmnText 
+	assert @ - FinalText_SinglePhrases == 2 * (GOLD + NUM_TRAINER_CLASSES - PROF_OAK + 1), \
+		"FinalText_SinglePhrases needs one entry for each class up to GOLD and from PROF_OAK on"
 	

@@ -25,10 +25,10 @@ TrainerPicPointers::
 	dba HollisPic
 	dba BluePic
 	dba RedPic
-	dba LeafPic
+	dba CalPic ; GOLD placeholder until gold.png ; todo check
 	dba Rival0Pic ;rival0
 	dba Rival1Pic ;rival1
-	dba Rival2Pic ;rival2
+	dba Rival1Pic ; RIVAL_FINAL
 	dba NinjaPic
 	dba Lyra2Pic
 	dba YoungsterPic
@@ -89,14 +89,14 @@ TrainerPicPointers::
 	dba DragonTamerPic
 	dba EngineerPic
 	dba TeacherPic
-	dba GuitaristmPic
-	dba GuitaristfPic
-	dba BikerPic
-	dba RoughneckPic
+	dba DragonRiderMPic
+	dba DragonRiderFPic
+	dba MysticMPic
+	dba MysticFPic
 	dba TamerPic
 	dba ArtistPic
 	dba AromaLadyPic
-	dba WaiterPic
+	dba MountaineerPic
 	dba WaitressPic
 	dba SightseermPic
 	dba SightseerfPic
@@ -125,9 +125,9 @@ TrainerPicPointers::
 	dba StevenPic
 	dba CynthiaPic
 	dba AmosPic
-	dba CherylPic
-	dba RileyPic
-	dba MarleyPic
+	dba WillPic
+	dba SandraPic ; KAREN shares Sandra's pic ; todo check
+	dba CaitlinPic
 	dba NomadFPic ; facility
 	dba BrigaderPic ; facility 
 	dba NinjaPic ; facility 
@@ -143,7 +143,7 @@ TrainerPicPointers::
 	dba TraineePic
 	dba TammyPic
 	dba SilverPic ;Rival2Pic
-	dba ImakuniPic
+	dba RootabegaPic
 	dba KenseyPic
 	dba ReiPic
 	assert_table_length NUM_TRAINER_CLASSES
