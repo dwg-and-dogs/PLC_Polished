@@ -434,6 +434,11 @@ INCLUDE "engine/games/sliding_noctowl_puzzle.asm"
 INCLUDE "engine/gfx/fade.asm"
 
 
+SECTION "Lava Puzzle", ROMX
+
+INCLUDE "engine/games/lava_puzzle.asm"
+
+
 SECTION "bank39", ROMX
 
 INCLUDE "engine/menus/options_menu.asm"

@@ -177,3 +177,4 @@ SpecialsPointers::
 	add_special SetLevelCap
 	add_special Special_NatureChanger
 	add_special Special_NatureChangerHappy
+	add_special Special_LavaPuzzle

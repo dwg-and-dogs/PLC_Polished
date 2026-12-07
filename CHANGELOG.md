@@ -209,6 +209,8 @@ v2.0 Postgame
 --todo: teams, dialogue, etc.
 * New Tilesets:
 	-Historic Johto 
+* Basilisk wild battle 
+* Magikarp Puzzle: Todo 
 
 TODO 
 
@@ -235,7 +237,6 @@ TODO
 * Forms: Jynx, Ariados, Gyarados, Lugia
 
 * Add an apricorn 
-* Basilisk wild battle 
 * EV maximizers
 
 Last updated: 12/07/26

@@ -791,6 +791,24 @@ wUnownPuzzleEnd::
 
 
 SECTION UNION "Misc 480", WRAM0
+; Lava puzzle (engine/games/lava_puzzle.asm)
+wLavaPuzzleGrid:: ds 10 * 9 ; LAVA_PUZZLE_WIDTH * LAVA_PUZZLE_HEIGHT
+wLavaPuzzleIconGFX:: ds 8 tiles ; both Magikarp frames, column order
+wLavaPuzzleAnimBuffer:: ds 2 tiles
+wLavaPuzzleX:: db
+wLavaPuzzleY:: db
+wLavaPuzzleOffsetX:: db
+wLavaPuzzleOffsetY:: db
+wLavaPuzzleDX:: db
+wLavaPuzzleDY:: db
+wLavaPuzzleRemaining:: db
+wLavaPuzzleFrameCounter:: db
+wLavaPuzzleFacing:: db
+wLavaPuzzleSinking:: db
+wLavaPuzzleBumpCooldown:: db
+
+
+SECTION UNION "Misc 480", WRAM0
 ; Pokedex
 	ds 172
 

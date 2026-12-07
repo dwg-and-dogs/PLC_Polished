@@ -778,3 +778,9 @@ SetLevelCap:
 	ld a, b
 	ld [wLevelCap], a
 	ret
+
+Special_LavaPuzzle:
+; hScriptVar: level number in, TRUE (solved) or FALSE out
+	call FadeToMenu
+	farcall LavaPuzzle
+	jmp ExitAllMenus

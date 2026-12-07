@@ -22,6 +22,7 @@ KurtsHouse_MapScriptHeader:
 ;	bg_event  3,  1, BGEVENT_READ, PokemonJournalProfWestwoodScript
 	bg_event 14,  2, BGEVENT_READ, ApricornBenchScript
 	bg_event  4,  1, BGEVENT_JUMPTEXT, KurtsHouseCelebiStatueText
+	bg_event  3,  1, BGEVENT_READ, KurtsHouseLavaPuzzleScript ; TEMP: lava puzzle test
 
 	def_object_events
 	object_event    6,  3, SPRITE_KURT, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, KurtHouseScript, EVENT_KURTS_HOUSE_KURT_0 ;
@@ -2292,4 +2293,42 @@ EndOfJournalText:
 	line "pages, waiting"
 	cont "for a story to"
 	cont "be written!"
+	done
+
+; TEMP: lava puzzle test (level 0)
+KurtsHouseLavaPuzzleScript:
+	opentext
+	writetext KurtsHouseLavaPuzzleAskText
+	yesorno
+	iffalse .no
+	closetext
+	setval 0
+	special Special_LavaPuzzle
+	iffalse .sank
+	opentext
+	writetext KurtsHouseLavaPuzzleSolvedText
+	waitbutton
+.no
+	closetext
+	end
+
+.sank
+	opentext
+	writetext KurtsHouseLavaPuzzleSankText
+	waitbutton
+	closetext
+	end
+
+KurtsHouseLavaPuzzleAskText:
+	text "Try the lava"
+	line "puzzle?"
+	done
+
+KurtsHouseLavaPuzzleSolvedText:
+	text "Solved!"
+	done
+
+KurtsHouseLavaPuzzleSankText:
+	text "Magikarp sank"
+	line "into the lava…"
 	done
