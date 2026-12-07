@@ -194,13 +194,10 @@ Catching a Pokémon with the share on.
 --Check during a playthrough  
 * New Tileset for Sinjoh Indoor Maps
 --Re-do the data for these maps and check the tiling 
+* Nature-changing NPC at Day-Care: Changes one member's nature if it has maximum happiness 
+--todo check 
+* Revised intro movie 
 
-
-
-
-Todo: 
-
-* Revise intro cutscene --> to design 
 
 ##########
 # Planned Updates
@@ -208,8 +205,12 @@ Todo:
 
 v2.0 Postgame
 
-* Added 5 new trainer classes: Dragon Rider, Mystic, 
+* Added new trainer classes: Dragon Rider, Mystic... 
+--todo: teams, dialogue, etc.
+* New Tilesets:
+	-Historic Johto 
 
+TODO 
 
 * Modern maps:
 	-Ice Cave (isolated) 
@@ -227,17 +228,14 @@ v2.0 Postgame
 	-New Bark
 	-Mt Silver 
 
-* New Tileset 
+* New tilesets todo: 
+	-Historic Johto Caves
+	-Historic Blackthorn 
 
 * Forms: Jynx, Ariados, Gyarados, Lugia
 
-* Trainer classes:
-	-Dragon Tamer (historic)
-
 * Add an apricorn 
-* Add nature changer --> in progress 
 * Basilisk wild battle 
 * EV maximizers
 
-Last updated: 11/30/26
-
+Last updated: 12/07/26

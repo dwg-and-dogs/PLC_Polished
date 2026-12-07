@@ -334,6 +334,10 @@ PokeBallEffect:
 	cp BATTLETYPE_GHOST
 	jmp z, Ball_MonCantBeCaughtMessage
 
+	; Basilisks swat every ball away, Master Ball included
+	cp BATTLETYPE_BASILISK
+	jmp z, UseBallOnBasilisk
+
 	; Everything below this are regular wild battles
 	farcall DoesNuzlockeModePreventCapture
 	jmp c, Ball_NuzlockeFailureMessage
@@ -2633,17 +2637,7 @@ UseDisposableItem:
 	jmp TossItem
 
 UseBallInTrainerBattle:
-	call ReturnToBattle_UseBall
-	ld de, ANIM_THROW_POKE_BALL
-	ld a, e
-	ld [wFXAnimIDLo], a
-	ld a, d
-	ld [wFXAnimIDHi], a
-	ld a, -1 ; trainer blocked the ball
-	ld [wBattleAnimParam], a
-	ldh [hBattleTurn], a
-	ld [wNumHits], a
-	predef PlayBattleAnim
+	call ThrowBlockedBall
 	ld hl, BlockedTheBallText
 	call PrintText
 	ld hl, DontBeAThiefText
@@ -2811,6 +2805,32 @@ Ball_MonIsHiddenText:
 	; The #MON can't be seen!
 	text_far Text_MonIsHiddenFromBall
 	text_end
+
+UseBallOnBasilisk:
+; The ball bounces back to the player: the turn is used, but the ball is not
+; (no TossItem, unlike UseBallInTrainerBattle).
+	call ThrowBlockedBall
+	ld hl, BasiliskBlockedTheBallText
+	jmp PrintText
+
+ThrowBlockedBall:
+	call ReturnToBattle_UseBall
+	ld de, ANIM_THROW_POKE_BALL
+	ld a, e
+	ld [wFXAnimIDLo], a
+	ld a, d
+	ld [wFXAnimIDHi], a
+	ld a, -1 ; ball gets knocked away
+	ld [wBattleAnimParam], a
+	ldh [hBattleTurn], a
+	ld [wNumHits], a
+	predef_jump PlayBattleAnim
+
+BasiliskBlockedTheBallText:
+	text_ram wEnemyMonNickname
+	line "knocked the Ball"
+	cont "back!"
+	prompt
 
 Ball_MonCantBeCaughtText:
 	; The #MON can't be caught!

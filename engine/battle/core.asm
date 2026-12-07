@@ -7948,6 +7948,16 @@ InitEnemyWildmon:
 	ld a, WILD_BATTLE
 	ld [wBattleMode], a
 	call LoadEnemyMon
+	ld a, [wBattleType]
+	cp BATTLETYPE_BASILISK
+	jr nz, .not_basilisk
+	; TryAddMonToParty put the species name here; SendInUserPkmn copies it
+	; to wEnemyMonNickname, so this is what every battle message will use
+	ld hl, wBasiliskNickname
+	ld de, wOTPartyMonNicknames
+	ld bc, MON_NAME_LENGTH
+	rst CopyBytes
+.not_basilisk
 	call SetEnemyTurn
 	ld a, 1
 	ld [wEnemySwitchTarget], a

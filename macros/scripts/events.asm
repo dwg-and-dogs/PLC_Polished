@@ -1359,6 +1359,33 @@ checkmove: MACRO
 	db \1 ; move
 ENDM
 
+	const loadbasilisk_command
+loadbasilisk: MACRO
+; loadbasilisk SPECIES, [FORM,] LEVEL, "Nickname@"
+; Like loadwildmon, but also sets BATTLETYPE_BASILISK: the mon uses the given
+; nickname, every ball fails (even the Master Ball) and the player can't run.
+; The trailing "@" is optional. The name must fit in MON_NAME_LENGTH bytes
+; including the "@" (the charmap packs some letter pairs into one byte, so
+; up to 10 characters always fits and some longer names do too).
+	db loadbasilisk_command
+	db \1 ; pokemon
+	if _NARG == 4
+		db \2 ; form
+		db \3 ; level
+		REDEF _BASILISK_NAME EQUS \4
+	else
+		db 0  ; form
+		db \2 ; level
+		REDEF _BASILISK_NAME EQUS \3
+	endc
+	if STRCMP(STRSUB("{_BASILISK_NAME}", STRLEN("{_BASILISK_NAME}"), 1), "@")
+		REDEF _BASILISK_NAME EQUS "{_BASILISK_NAME}@"
+	endc
+	assert CHARLEN("{_BASILISK_NAME}") <= MON_NAME_LENGTH, \
+		"loadbasilisk: nickname \"{_BASILISK_NAME}\" is too long"
+	db "{_BASILISK_NAME}" ; nickname
+ENDM
+
 NUM_EVENT_COMMANDS EQU const_value
 
 ; Raise the hard level cap (wLevelCap) to \1. Never lowers it.

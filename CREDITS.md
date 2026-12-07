@@ -6,6 +6,8 @@ The most natural base for this was Polished Crystal. This game would not be poss
 
 Credits from Polished Crystal are located at the end of this document. 
 
+AI was used to solve bugs and implement features within the game.
+
 ## Crystal Inheritance Credits
 
 ## Pokémon Front and Back sprites
@@ -14,7 +16,7 @@ Many sprites were adapted to the Gen 2 format. Credits are for the original sour
 
 Front Sprites:
 
-* PeanutellaX: Ancestor Meganium, Ancestor Xatu, Ancestor Magcargo, H__Sliggoo, Goomy, 
+* PeanutellaX: Ancestor Meganium, Ancestor Xatu, Ancestor Magcargo, H__Sliggoo, Goomy, Gyarados, Jynx, Basilisk, Ariados 
 * Azure Keys: Dewott, Samurott, Spiritomb, Glalie, Lucario
 * E-SY (From PiaCRT Deviantart): Monferno, Infernape, Prinplup, Roserade, Hippowdon, Heatran, Grotle, Empoleon, Bronzor, Bronzong, Skuntank, Staraptor, Hippopotas, 
 * Rowlet: Matdemo

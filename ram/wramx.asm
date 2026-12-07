@@ -1598,3 +1598,9 @@ SECTION "Window Stack", WRAMX
 
 wWindowStack:: ds $1000 - 1
 wWindowStackBottom:: db
+
+
+SECTION "Basilisk Nickname", WRAMX, BANK[1]
+
+; set by loadbasilisk, copied over the wild mon's name for BATTLETYPE_BASILISK
+wBasiliskNickname:: ds MON_NAME_LENGTH

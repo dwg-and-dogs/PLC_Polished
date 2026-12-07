@@ -1,0 +1,201 @@
+diff --git a/constants/battle_constants.asm b/constants/battle_constants.asm
+index 4f5aecf..2763e24 100644
+--- a/constants/battle_constants.asm
++++ b/constants/battle_constants.asm
+@@ -107,6 +107,7 @@ STAT_SKIPTEXT  EQU 1 << STAT_SKIPTEXT_F
+ 	const BATTLETYPE_FORCEITEM
+ 	const BATTLETYPE_RED_GYARADOS
+ 	const BATTLETYPE_LEGENDARY
++	const BATTLETYPE_BASILISK ; loadbasilisk: nicknamed wild mon, balls always fail, can't flee
+ 
+ ; BattleVarPairs indexes (see home/battle_vars.asm)
+ 	const_def
+diff --git a/engine/battle/core.asm b/engine/battle/core.asm
+index 46801e8..7811d9f 100644
+--- a/engine/battle/core.asm
++++ b/engine/battle/core.asm
+@@ -7848,6 +7848,16 @@ InitEnemyWildmon:
+ 	ld a, WILD_BATTLE
+ 	ld [wBattleMode], a
+ 	call LoadEnemyMon
++	ld a, [wBattleType]
++	cp BATTLETYPE_BASILISK
++	jr nz, .not_basilisk
++	; TryAddMonToParty put the species name here; SendInUserPkmn copies it
++	; to wEnemyMonNickname, so this is what every battle message will use
++	ld hl, wBasiliskNickname
++	ld de, wOTPartyMonNicknames
++	ld bc, MON_NAME_LENGTH
++	rst CopyBytes
++.not_basilisk
+ 	call SetEnemyTurn
+ 	ld a, 1
+ 	ld [wEnemySwitchTarget], a
+diff --git a/engine/items/item_effects.asm b/engine/items/item_effects.asm
+index 76a0628..e829e1c 100644
+--- a/engine/items/item_effects.asm
++++ b/engine/items/item_effects.asm
+@@ -334,6 +334,10 @@ PokeBallEffect:
+ 	cp BATTLETYPE_GHOST
+ 	jmp z, Ball_MonCantBeCaughtMessage
+ 
++	; Basilisks swat every ball away, Master Ball included
++	cp BATTLETYPE_BASILISK
++	jmp z, UseBallOnBasilisk
++
+ 	; Everything below this are regular wild battles
+ 	farcall DoesNuzlockeModePreventCapture
+ 	jmp c, Ball_NuzlockeFailureMessage
+@@ -2603,17 +2607,7 @@ UseDisposableItem:
+ 	jmp TossItem
+ 
+ UseBallInTrainerBattle:
+-	call ReturnToBattle_UseBall
+-	ld de, ANIM_THROW_POKE_BALL
+-	ld a, e
+-	ld [wFXAnimIDLo], a
+-	ld a, d
+-	ld [wFXAnimIDHi], a
+-	ld a, -1 ; trainer blocked the ball
+-	ld [wBattleAnimParam], a
+-	ldh [hBattleTurn], a
+-	ld [wNumHits], a
+-	predef PlayBattleAnim
++	call ThrowBlockedBall
+ 	ld hl, BlockedTheBallText
+ 	call PrintText
+ 	ld hl, DontBeAThiefText
+@@ -2782,6 +2776,32 @@ Ball_MonIsHiddenText:
+ 	text_far Text_MonIsHiddenFromBall
+ 	text_end
+ 
++UseBallOnBasilisk:
++; The ball bounces back to the player: the turn is used, but the ball is not
++; (no TossItem, unlike UseBallInTrainerBattle).
++	call ThrowBlockedBall
++	ld hl, BasiliskBlockedTheBallText
++	jmp PrintText
++
++ThrowBlockedBall:
++	call ReturnToBattle_UseBall
++	ld de, ANIM_THROW_POKE_BALL
++	ld a, e
++	ld [wFXAnimIDLo], a
++	ld a, d
++	ld [wFXAnimIDHi], a
++	ld a, -1 ; ball gets knocked away
++	ld [wBattleAnimParam], a
++	ldh [hBattleTurn], a
++	ld [wNumHits], a
++	predef_jump PlayBattleAnim
++
++BasiliskBlockedTheBallText:
++	text_ram wEnemyMonNickname
++	line "knocked the Ball"
++	cont "back!"
++	prompt
++
+ Ball_MonCantBeCaughtText:
+ 	; The #MON can't be caught!
+ 	text_far Text_MonCantBeCaught
+diff --git a/engine/overworld/scripting.asm b/engine/overworld/scripting.asm
+index 3a75d92..5ffaf2b 100644
+--- a/engine/overworld/scripting.asm
++++ b/engine/overworld/scripting.asm
+@@ -270,6 +270,7 @@ ScriptCommandTable:
+ 	dw Script_warphide    				; d0
+ 	dw Script_readdifficultymode		; d1 
+ 	dw Script_checkmove					; d2 
++	dw Script_loadbasilisk				; d3
+ 	assert_table_length NUM_EVENT_COMMANDS
+ 
+ StartScript:
+@@ -1222,6 +1223,25 @@ Script_loadwildmon:
+ 	ld [wCurPartyLevel], a
+ 	ret
+ 
++Script_loadbasilisk:
++; loadwildmon + BATTLETYPE_BASILISK + a nickname (an "@"-terminated string)
++	call Script_loadwildmon
++	ld a, BATTLETYPE_BASILISK
++	ld [wBattleType], a
++	ld hl, wBasiliskNickname
++	ld c, MON_NAME_LENGTH
++.loop
++	call GetScriptByte
++	ld [hli], a
++	cp "@"
++	ret z
++	dec c
++	jr nz, .loop
++	; the macro's length check means this can't happen; terminate anyway
++	dec hl
++	ld [hl], "@"
++	ret
++
+ Script_loadtrainer:
+ 	ld a, (1 << 7) | 1
+ 	ld [wBattleScriptFlags], a
+diff --git a/layout.link b/layout.link
+index 2a42b57..107fef5 100644
+--- a/layout.link
++++ b/layout.link
+@@ -237,6 +237,8 @@ WRAMX $1
+ 	"Enemy Party"
+ 	"Game Data"
+ 	"Party"
++	"Game Version"
++	"Basilisk Nickname"
+ 
+ WRAMX $2
+ 	org $d000
+diff --git a/macros/scripts/events.asm b/macros/scripts/events.asm
+index cd0e8a7..3ba6fe3 100644
+--- a/macros/scripts/events.asm
++++ b/macros/scripts/events.asm
+@@ -1359,4 +1359,31 @@ checkmove: MACRO
+ 	db \1 ; move
+ ENDM
+ 
++	const loadbasilisk_command
++loadbasilisk: MACRO
++; loadbasilisk SPECIES, [FORM,] LEVEL, "Nickname@"
++; Like loadwildmon, but also sets BATTLETYPE_BASILISK: the mon uses the given
++; nickname, every ball fails (even the Master Ball) and the player can't run.
++; The trailing "@" is optional. The name must fit in MON_NAME_LENGTH bytes
++; including the "@" (the charmap packs some letter pairs into one byte, so
++; up to 10 characters always fits and some longer names do too).
++	db loadbasilisk_command
++	db \1 ; pokemon
++	if _NARG == 4
++		db \2 ; form
++		db \3 ; level
++		REDEF _BASILISK_NAME EQUS \4
++	else
++		db 0  ; form
++		db \2 ; level
++		REDEF _BASILISK_NAME EQUS \3
++	endc
++	if STRCMP(STRSUB("{_BASILISK_NAME}", STRLEN("{_BASILISK_NAME}"), 1), "@")
++		REDEF _BASILISK_NAME EQUS "{_BASILISK_NAME}@"
++	endc
++	assert CHARLEN("{_BASILISK_NAME}") <= MON_NAME_LENGTH, \
++		"loadbasilisk: nickname \"{_BASILISK_NAME}\" is too long"
++	db "{_BASILISK_NAME}" ; nickname
++ENDM
++
+ NUM_EVENT_COMMANDS EQU const_value
+diff --git a/ram/wramx.asm b/ram/wramx.asm
+index 0093709..197f901 100644
+--- a/ram/wramx.asm
++++ b/ram/wramx.asm
+@@ -1596,3 +1596,9 @@ SECTION "Window Stack", WRAMX
+ 
+ wWindowStack:: ds $1000 - 1
+ wWindowStackBottom:: db
++
++
++SECTION "Basilisk Nickname", WRAMX, BANK[1]
++
++; set by loadbasilisk, copied over the wild mon's name for BATTLETYPE_BASILISK
++wBasiliskNickname:: ds MON_NAME_LENGTH

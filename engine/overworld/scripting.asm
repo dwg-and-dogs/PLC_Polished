@@ -270,6 +270,7 @@ ScriptCommandTable:
 	dw Script_warphide    				; d0
 	dw Script_readdifficultymode		; d1 
 	dw Script_checkmove					; d2 
+	dw Script_loadbasilisk				; d3
 	assert_table_length NUM_EVENT_COMMANDS
 
 StartScript:
@@ -1220,6 +1221,25 @@ Script_loadwildmon:
 	ld [wWildMonForm], a
 	call GetScriptByte
 	ld [wCurPartyLevel], a
+	ret
+
+Script_loadbasilisk:
+; loadwildmon + BATTLETYPE_BASILISK + a nickname (an "@"-terminated string)
+	call Script_loadwildmon
+	ld a, BATTLETYPE_BASILISK
+	ld [wBattleType], a
+	ld hl, wBasiliskNickname
+	ld c, MON_NAME_LENGTH
+.loop
+	call GetScriptByte
+	ld [hli], a
+	cp "@"
+	ret z
+	dec c
+	jr nz, .loop
+	; the macro's length check means this can't happen; terminate anyway
+	dec hl
+	ld [hl], "@"
 	ret
 
 Script_loadtrainer:

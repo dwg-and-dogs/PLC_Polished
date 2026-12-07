@@ -237,6 +237,8 @@ WRAMX $1
 	"Enemy Party"
 	"Game Data"
 	"Party"
+	"Game Version"
+	"Basilisk Nickname"
 
 WRAMX $2
 	org $d000

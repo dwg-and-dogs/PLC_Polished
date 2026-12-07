@@ -1,5 +1,5 @@
 NAME := crystal_inheritance
-VERSION := 1.2.0
+VERSION := 1.3.0
 
 TITLE := PKPCRYSTAL
 MCODE := PKPC

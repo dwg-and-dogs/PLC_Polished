@@ -130,6 +130,7 @@ STAT_SKIPTEXT  EQU 1 << STAT_SKIPTEXT_F
 	const BATTLETYPE_FORCEITEM
 	const BATTLETYPE_RED_GYARADOS
 	const BATTLETYPE_LEGENDARY
+	const BATTLETYPE_BASILISK ; loadbasilisk: nicknamed wild mon, balls always fail, can't flee
 
 ; BattleVarPairs indexes (see home/battle_vars.asm)
 	const_def
