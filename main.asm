@@ -563,3 +563,8 @@ INCLUDE "engine/gfx/vwf.asm"
 SECTION "Kimono Hidden Power", ROMX
 
 INCLUDE "engine/events/kimono_hidden_power.asm"
+
+
+SECTION "Nature Changer", ROMX
+
+INCLUDE "engine/events/nature_changer.asm"

@@ -18,6 +18,7 @@ DayCare_MapScriptHeader: ; expected behavior: no eggs
 	def_object_events
 	object_event  5,  3, SPRITE_GRANNY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, DayCareLadyScript, -1
 	object_event  2,  3, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, DayCareManScript_Inside, EVENT_DAYCARE_MAN_IN_DAYCARE
+	object_event  5,  4, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, DayCareNatureLadyScript, -1
 ;	object_event  2,  4, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, DayCarePokeFanNoEggText, -1
 
 	object_const_def
@@ -64,6 +65,34 @@ DayCareLadyScript2:
 	special Special_DayCareLady
 	waitendtext
 
+DayCareNatureLadyScript:
+; Changes the nature of one party Pokémon with very high happiness, once per save.
+	faceplayer
+	opentext
+	checkevent EVENT_DAYCARE_NATURE_LADY_USED
+	iftrue_jumpopenedtext DayCareNatureLadyAlreadyUsedText
+	writetext DayCareNatureLadyIntroText
+	yesorno
+	iffalse_jumpopenedtext DayCareNatureLadyRudeText
+	writetext DayCareNatureLadyExplainText
+	waitbutton
+	special Special_NatureChangerHappy
+	ifequal NATURECHANGE_DONE, .Done
+	ifequal NATURECHANGE_UNHAPPY, .NotHappyEnough
+	ifequal NATURECHANGE_EGG, .NotHappyEnough
+	ifequal NATURECHANGE_DISABLED, .Disabled
+	jumpopenedtext DayCareNatureLadyCancelText
+
+.Done:
+	setevent EVENT_DAYCARE_NATURE_LADY_USED
+	jumpopenedtext DayCareNatureLadyDoneText
+
+.NotHappyEnough:
+	jumpopenedtext DayCareNatureLadyNotHappyText
+
+.Disabled:
+	jumpopenedtext DayCareNatureLadyDisabledText
+
 DayCareMovementData_LyraApproachesGrandma:
 	step_right
 	step_right
@@ -102,3 +131,74 @@ DayCareText_GotEviolite:
 	para "#mon that can"
 	line "still evolve."
     done
+
+DayCareNatureLadyIntroText: ; todo: dialogue
+	text "Hello! I just love"
+	line "nurturing #mon."
+
+	para "Do you?"
+	done
+
+DayCareNatureLadyRudeText: ; todo: dialogue
+	text "Why, what a"
+	line "terrible thing"
+	cont "to say!"
+	done
+
+DayCareNatureLadyExplainText: ; todo: dialogue
+	text "What a wonderful"
+	line "young person you"
+	cont "are!"
+
+	para "If you show me a"
+	line "#mon you have"
+	cont "truly nurtured,"
+
+	para "I can change its"
+	line "nature."
+
+	para "But I can only do"
+	line "this once, so"
+	cont "choose carefully!"
+	done
+
+DayCareNatureLadyNotHappyText: ; todo: dialogue
+	text "Oh, it still has a"
+	line "way to go."
+
+	para "Come back later."
+	done
+
+DayCareNatureLadyCancelText: ; todo: dialogue
+	text "Take your time."
+	line "Choose carefully!"
+	done
+
+DayCareNatureLadyDoneText: ; todo: dialogue
+	text "With the right"
+	line "nurturing, you can"
+
+	para "change your"
+	line "#mon's nature!"
+
+	para "That was my one"
+	line "favor. Take good"
+	cont "care of it!"
+	done
+
+DayCareNatureLadyAlreadyUsedText: ; todo: dialogue
+	text "How is your"
+	line "#mon doing?"
+
+	para "I hope its new"
+	line "nature suits it."
+
+	para "Keep nurturing"
+	line "your #mon!"
+	done
+
+DayCareNatureLadyDisabledText: ; todo: dialogue
+	text "Hm… Natures don't"
+	line "seem to matter in"
+	cont "this world."
+	done

@@ -175,3 +175,5 @@ SpecialsPointers::
 	add_special StadiumRecalcLevelHundred
 	add_special StadiumRecalcLevelNinety
 	add_special SetLevelCap
+	add_special Special_NatureChanger
+	add_special Special_NatureChangerHappy

@@ -1559,7 +1559,7 @@ TheatreKimonoLines:
 	db "Many know of the@"
 	db "lightning strike.@"
 	db "<PARA>"
-	db "But what about@"
+	db "Few know about@"
 	db "the battle atop it@"
 	db "where a trainer@"
 	db "with hair as green@"

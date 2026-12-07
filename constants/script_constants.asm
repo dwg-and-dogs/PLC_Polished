@@ -368,3 +368,11 @@ NUM_PAINTINGS EQU const_value
 ;	dba AerodactylPuzzlePic
 ;	dba HoOhPuzzlePic
 ;	assert_table_length NUM_PAINTINGS
+
+; Special_NatureChanger return values (see engine/events/nature_changer.asm)
+	const_def
+	const NATURECHANGE_CANCELLED ; 0
+	const NATURECHANGE_EGG       ; 1
+	const NATURECHANGE_DISABLED  ; 2
+	const NATURECHANGE_DONE      ; 3
+	const NATURECHANGE_UNHAPPY   ; 4
