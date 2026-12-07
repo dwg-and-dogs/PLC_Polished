@@ -353,6 +353,7 @@ TilesetMartAnim::
 TilesetMansionAnim::
 TilesetGameCornerAnim::
 TilesetHouse3Anim::
+TilesetEasternHistoricHouseAnim::
 TilesetGym2Anim::
 TilesetGym3Anim::
 TilesetLighthouseAnim::

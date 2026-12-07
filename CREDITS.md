@@ -61,7 +61,9 @@ Back Sprites if different from above, using Deviantart handles:
 * Bronzeswagger: Sybil 
 * Justinnuggets: Scavenger (diver)  
 * Ferropexola: Ninja
-* Carabarabonanza: Trainee-Male, Historic Female Cooltrainer, Historic Mail Cooltrainer, Clair, ... 
+* Carabarabonanza: Trainee-Male, Historic Female Cooltrainer, Historic Mail Cooltrainer, Clair 
+* PeanutellaX: Dragon Riders, Mystics, Violet Historic Elder (name TBD)
+
 
 ## Special Thanks
 

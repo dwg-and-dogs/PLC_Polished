@@ -192,6 +192,9 @@ Registering it to Select and using it on the map.
 Catching a Pokémon with the share on.
 * Hard level cap as an option at the intro menu 
 --Check during a playthrough  
+* New Tileset for Sinjoh Indoor Maps
+--Re-do the data for these maps and check the tiling 
+
 
 
 
@@ -204,6 +207,9 @@ Todo:
 ##########
 
 v2.0 Postgame
+
+* Added 5 new trainer classes: Dragon Rider, Mystic, 
+
 
 * Modern maps:
 	-Ice Cave (isolated) 

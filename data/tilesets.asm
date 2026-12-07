@@ -55,6 +55,7 @@ Tilesets::
 	tileset TilesetAlph
 	tileset TilesetPokemonMansion
 	tileset TilesetBattleFactory
+	tileset TilesetEasternHistoricHouse
 	assert_table_length NUM_TILESETS
 
 
@@ -272,6 +273,24 @@ INCBIN "data/tilesets/traditional_house_attributes.bin.lz"
 
 TilesetHouse3Coll::
 INCBIN "data/tilesets/traditional_house_collision.bin.lz"
+
+
+SECTION "Tileset Data - eastern_historic_house", ROMX
+
+TilesetEasternHistoricHouseGFX0::
+INCBIN "gfx/tilesets/eastern_historic_house.2bpp.vram0.lz"
+
+TilesetEasternHistoricHouseGFX1::
+INCBIN "gfx/tilesets/eastern_historic_house.2bpp.vram1.lz"
+
+TilesetEasternHistoricHouseMeta::
+INCBIN "data/tilesets/eastern_historic_house_metatiles.bin.lz"
+
+TilesetEasternHistoricHouseAttr::
+INCBIN "data/tilesets/eastern_historic_house_attributes.bin.lz"
+
+TilesetEasternHistoricHouseColl::
+INCBIN "data/tilesets/eastern_historic_house_collision.bin.lz"
 
 
 SECTION "Tileset Data - pokecenter", ROMX
@@ -865,4 +884,5 @@ TilesetRuinsGFX2::
 TilesetAlphGFX2::
 TilesetPokemonMansionGFX2::
 TilesetBattleFactoryGFX2::
+TilesetEasternHistoricHouseGFX2::
 	db $ff ; Compressed data is terminated with $ff.
