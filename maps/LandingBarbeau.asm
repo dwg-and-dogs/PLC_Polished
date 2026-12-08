@@ -26,7 +26,7 @@ LandingBarbeau_MapScriptHeader:
 	object_const_def
 
 KenseyOfficeKenseyText:
-	text "Yes, Sir! We are"
+	text "Yes, sir! We are"
 	line "working on a raft"
 	para "to guide the ship"
 	line "to shore!"

@@ -233,7 +233,7 @@ CafeSurfMailScript:
 NeedAPearlText: 
 	text "Before the Desal"
 	line "Plant discharge"
-	para "make it hard for"
+	para "made it hard for"
 	line "Shellder to live"
 	cont "here,"
 	
@@ -362,7 +362,7 @@ OlivineCafe2Text:
 	para "These fish are"
 	line "fighting fit,"
 	
-	para "They've got moves"
+	para "they've got moves"
 	line "unlike any other."
 	
 	para "They cost ¥25000"
@@ -464,7 +464,7 @@ OlivineCafe3Text:
 	
 	para "Speedy Dratini,"
 	line "Jabbing Seadra,"
-	cont "Or a Tentacool"
+	cont "or a Tentacool"
 	cont "with stamina."
 	
 	para "Buy for ¥50000?"

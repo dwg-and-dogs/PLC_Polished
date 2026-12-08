@@ -1,7 +1,7 @@
 	db "BigFish@" ; species name
 	dw 910, 2425 ; height, width
 
-	db   "Clad itself in" 
+	db   "It clads itself in" 
 	next "the souls of its"
 	next "comrades that"
 	page "perished before"

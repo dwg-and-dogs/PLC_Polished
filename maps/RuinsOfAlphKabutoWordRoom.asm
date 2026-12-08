@@ -105,7 +105,7 @@ KromaExplainsHiddenPowerText:
 	line "day and night,"
 	cont "past and future,"
 	
-	para "It's up to you to"
+	para "it's up to you to"
 	line "decide what to"
 	cont "express."
 	

@@ -162,7 +162,7 @@ GauldenrodTower3FClefairyDescribe:
 		cont "strength."
 		
 		para "Can you show the"
-		line "other Clefaries"
+		line "other Clefairy"
 		cont "how to reach"
 		cont "greener pastures?"
 		done

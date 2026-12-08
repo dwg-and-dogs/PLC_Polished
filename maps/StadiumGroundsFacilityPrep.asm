@@ -62,14 +62,14 @@ FacilityPrepJudgeMachine:
 	opentext
 	writethistext
 		text "I can measure"
-		line "your #mon EV"
+		line "your #mon's EVs"
 		cont "and DVs."
 		done
 	waitbutton
  	writethistext
 		text "If you'd like to"
  		line "increase your"
- 		para "#mon stats by"
+ 		para "#mon's stats by"
 		line "training, I can"
  		para "set your level"
  		line "back to 90."
@@ -317,7 +317,7 @@ FacilityPiperIntroText:
 	para "Surely your story"
 	line "will be told for"
 	para "hundreds of years"
-	line "from now!"
+	line "to come!"
 	
 	para "You showed us we"
 	line "should not hide"
@@ -1119,7 +1119,7 @@ FacilityAmosQuestionText:
 	text_start 
 	text "Would you like to"
 	line "battle, for old"
-	cont "time's sake?"
+	cont "times' sake?"
 	done
 	
 FacilityAmosRefusedText:
@@ -1138,7 +1138,7 @@ FacilityAmosLossText:
 
 SilverTrophyText:
 	text "It's the Silver"
-	line "trophy!"
+	line "Trophy!"
 	done
 
 StadiumGroundsFaciltyPrepClerkScript2:

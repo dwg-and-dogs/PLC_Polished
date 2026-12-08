@@ -52,7 +52,7 @@ FacilityPrepAttackTrainer:
 	opentext
 	writethistext
 		text "I'm the Attack"
-		line "EV trainer."
+		line "EV Trainer."
 		done
 	waitbutton
 	writetext EVTrainerAskToBattle
@@ -195,7 +195,7 @@ FacilityEVAfter:
 	done
 
 FacilityAlakazamText:
-	text "It seems Bashful."
+	text "It seems bashful."
 	done
 
 FacilityElectrodeText:

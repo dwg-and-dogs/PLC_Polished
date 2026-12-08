@@ -36,7 +36,7 @@ KajoCabinHikerText:
 	cont "falling down."
 	
 	para "Silph tried to"
-	line "tap the acquifer"
+	line "tap the aquifer"
 	para "when the tracks"
 	line "were laid, but"
 	para "it would've caused"
@@ -129,7 +129,7 @@ KajoCabinDadIntroText:
     cont "from it all."
 	
     para "I sent my daughter"
-    line "to the acquifer to"
+    line "to the aquifer to"
 
     para "gather water, but"
     line "she's still gone."
@@ -166,8 +166,8 @@ KajoCabinDadBagFullText:
 
 KajoCabinSchoolgirlText:
     text "My dad won't let"
-    line "me explore any"
-    cont "more."
+    line "me explore"
+    cont "anymore."
     para "But I want to play"
     line "with the baby"
     cont "Totodiles again!"

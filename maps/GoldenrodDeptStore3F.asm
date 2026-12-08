@@ -30,11 +30,11 @@ GoldenrodDeptStore3FSuperNerdText:
 
 GoldenrodDeptStore3FRockerText:
 	text "My mom worked"
-	line "part time here,"
+	line "part-time here,"
 	para "but she quit when"
 	line "Silph forced"
 	para "everyone to go"
-	line "full time."
+	line "full-time."
 	done
 
 GoldenrodDeptStore3FDirectoryText:

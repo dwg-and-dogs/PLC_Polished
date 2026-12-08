@@ -341,7 +341,7 @@ GenericTrainerScientistCarl:
 .BeatenText2:
 	text "This equipment"
 	line "costs more than"
-	cont "a master ball!"
+	cont "a Master Ball!"
 	done
 
 .SeenText2:

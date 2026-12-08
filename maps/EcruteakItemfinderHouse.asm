@@ -61,8 +61,8 @@ EcruteakTwoTowersText:
 	para "The towers were"
 	line "mirror images:"
 	
-	para "One of Brass,"
-	line "One of Tin."
+	para "one of brass,"
+	line "one of tin."
 	
 	para "The towers were"
 	line "initially constr-"

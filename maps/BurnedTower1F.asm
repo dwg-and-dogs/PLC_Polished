@@ -105,7 +105,8 @@ BurnedTower1FScientistText:
 	text "The three are only"
 	line "'legendary' in"
 	cont "name. Their power"
-	cont "matches Tyranitar."
+	cont "is similar to a"
+	cont "Tyranitar."
 
 	para "We consider it"
 	line "rare, not revered."

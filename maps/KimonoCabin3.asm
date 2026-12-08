@@ -280,7 +280,7 @@ KimonoCabin3Explains1Text:
 	line "holes in the"
 	cont "attic rafters - "
 	
-	para "Try not to fall"
+	para "try not to fall"
 	line "through!"
 	
 	para "If you need help,"

@@ -54,7 +54,7 @@ Text_BatonPassIntro:
 	line "next generation."
 	
 	para "At least, we used"
-	line "to, before a self"
+	line "to, before a self-"
 	para "declared Emperor"
 	line "of Johto closed"
 	cont "them off."

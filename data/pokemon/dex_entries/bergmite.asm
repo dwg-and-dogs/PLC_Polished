@@ -6,4 +6,4 @@
 	next "to make the icy"
 	page "helmet it wears"
 	next "for defense from"
-	next "shieldon.@"
+	next "Shieldon.@"

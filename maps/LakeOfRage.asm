@@ -269,7 +269,7 @@ LakeRivalText2:
 	next
 	text_start
 	text "No, just getting"
-	line "working on my"
+	line "to work on my"
 	cont "distiller."
 	
 	para "I had to leave"
@@ -343,14 +343,14 @@ LakeRivalAfterText:
 	para "that shrine that"
 	line "falls to ruins"
 	cont "every 20 years."
-	cont "years. Unlike you"
+	cont "Unlike you"
 	
 	para "using tradition"
 	line "as a righteous"
 	cont "shield to soothe"
 	cont "your insecurity,"
 
-	para "Or Silph hiding"
+	para "or Silph hiding"
 	line "behind fake"
 	cont "altruism in the"
 	cont "pursuit of power,"
@@ -413,7 +413,7 @@ LakePryceAfterRivalText:
 	cont "reveals the past"
 	cont "in the mud."
 
-	para "A long buried"
+	para "A long-buried"
 	line "temple is now"
 	cont "accessible."
 
@@ -425,7 +425,7 @@ LakePryceAfterRivalText:
 	para "That's our role"
 	line "as stewards - "
 	
-	para "Give the future"
+	para "give the future"
 	line "something worth"
 	cont "returning to."
 	done
@@ -593,7 +593,7 @@ WesleyGivesGiftText:
 	para "Dynamicpunch: it"
 	line "will hit or miss,"
 	
-	para "But you won't"
+	para "but you won't"
 	line "know which until"
 	cont "you use it!"
 	
@@ -601,7 +601,7 @@ WesleyGivesGiftText:
 	line "famous experiment"
 	cont "with the Meowth-"
 	
-	para "Oh, nevermind."
+	para "Oh, never mind."
 	done
 
 WesleyDynamicPunchText:
@@ -636,8 +636,8 @@ GenericTrainerSightseerFKamila:
 
 .SeenText1:
 	text "Want to know my"
-	line "secret to carry"
-	cont "less gear?"
+	line "secret to carry-"
+	cont "ing less gear?"
 	done
 
 GenericTrainerSightseerFNoelle:
@@ -741,13 +741,13 @@ GenericTrainerPokemaniacShane:
 
 .SeenText6:
 	text "Have you seen any"
-	line "yanma evolution?"
+	line "Yanma evolution?"
 	done
 
 
 LakeOfRageScientistText:
 	text "The best time to"
-	line "plant a tree is"
+	line "plant a tree was"
 	cont "20 years ago."
 	
 	para "The next best is"

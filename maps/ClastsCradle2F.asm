@@ -68,7 +68,7 @@ CartSwitchText:
 	done
 
 CartNoSwitchText:
-	text "Left it be."
+	text "Left it alone."
 	done
 
 CartMovedText:

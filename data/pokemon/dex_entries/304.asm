@@ -3,7 +3,7 @@
 
 	db   "In a tenth of a"
 	next "second it can"
-	next "hock and fire an"
+	next "nock and fire an"
 	page "arrow quill to"
 	next "pierce an enemy's"
 	next "weak spot.@"

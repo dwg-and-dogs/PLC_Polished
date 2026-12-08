@@ -2,7 +2,7 @@
 	dw 303, 710 ; height, width
 
 	db   "Despite the name,"
-	next "their descendants"
+	next "their ancestors"
 	next "are traced to"
 	page "Southeast Asia,"
 	next "not the Middle"

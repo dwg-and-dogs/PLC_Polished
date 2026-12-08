@@ -177,7 +177,7 @@ PearlForRadiantOpalText:
 	cont "alchemy!"
 	
 	para "I turn ordinary"
-	line "BIG PEARLs into"
+	line "Big Pearls into"
 	cont "Radiant Opals."
 	done
 

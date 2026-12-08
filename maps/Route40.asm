@@ -82,7 +82,7 @@ OlivineOfficerText:
 	para "We need to catch"
 	line "a thief who took"
 	para "a part from the"
-	line "desal plant."
+	line "Desal Plant."
 	done
 	
 Route40SailorText:
@@ -292,7 +292,7 @@ Text_Route40TutorDoubleEdge:
 	text "I can teach your"
 	line "#mon to use"
 
-	para "Double Edge, for"
+	para "Double-Edge, for"
 	line "a Silver Leaf."
 	done
 
@@ -304,7 +304,7 @@ Text_Route40TutorNoSilverLeaf:
 Text_Route40TutorQuestion:
 	text "Should I teach"
 	line "your #mon"
-	cont "Double Edge?"
+	cont "Double-Edge?"
 	done
 
 Text_Route40TutorRefused:

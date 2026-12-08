@@ -161,7 +161,7 @@ Scientist4WinText:
 
 Scientist4LossText:
 	text "Well, they're"
-	line "still rearing to"
+	line "still raring to"
 	para "go. Come back if"
 	line "you want to go"
 	cont "another round."

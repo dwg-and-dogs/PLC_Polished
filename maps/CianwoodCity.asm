@@ -186,9 +186,9 @@ CC_KurtText1:
     text " Kurt: " 
 	next
 	text_start 
-	text "You know, I felt"
-	line "a similar cynicism"
-	para "but now, I feel"
+	text "I felt the same"
+	line "cynicism."
+	para "But now, I feel"
 	line "empowered. Like"
 	para "I'm fulfilling a"
 	line "destiny."

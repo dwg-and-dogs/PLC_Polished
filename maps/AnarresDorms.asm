@@ -162,7 +162,7 @@ KurtAnarresDormsText:
 KurAnarresDormsText2:
 	text "We must convince"
 	line "Elder Silas to"
-	cont "let us North!"
+	cont "let us go north!"
 	done
 
 AnarresKurtBattleText:

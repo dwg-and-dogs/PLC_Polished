@@ -258,8 +258,8 @@ TapestryTextAmos:
 	para "but I hear rumors"
 	line "that one of each"
 	para "of their #mon"
-	line "still roam Johto,"
-	para "reincarned by"
+	line "still roams Johto,"
+	para "reincarnated by"
 	line "Ho-Oh to remind"
 	cont "us of that day."
 	
@@ -408,7 +408,7 @@ TapestryMorphea:
 	jumpthistext 
 	
 	text "Morphea: Doesn't"
-	line "my great grand-"
+	line "my great-grand-"
 	para "daughter wear"
 	line "the Kimono so"
 	cont "elegantly?"
@@ -474,7 +474,7 @@ TapestryText4:
 	jumpthistext
 	
 	text "Just as you and I"
-	line "I have ancestors,"
+	line "have ancestors,"
 	cont "#mon do too."
 	
 	para "This place used"
@@ -500,7 +500,7 @@ TapestryText4_BeatKannaText:
 	cont "Capital."
 	
 	para "I wonder if the"
-	line "Empreror still"
+	line "Emperor still"
 	cont "has it blocked?"
 	done
 	
@@ -589,7 +589,7 @@ AncientXatuScript:
 WeirdXatuText:
 	text "It's a Xatu that"
 	line "appears to be"
-	cont "made of Rock."
+	cont "made of rock."
 	
 	para "There's writing"
 	line "at its feet."

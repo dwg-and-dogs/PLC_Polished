@@ -243,7 +243,8 @@ MahoganyDeclineKurtStoryText:
 KurtMahoganyStoryText:
 	text "I invited your"
 	line "dad to celebrate"
-	cont "winter festival."
+	cont "the winter"
+	cont "festival."
 
 	para "We'd had some big"
 	line "fights about his"
@@ -261,7 +262,7 @@ KurtMahoganyStoryText:
 	para "When I got home,"
 	line "I noticed some "
 	para "paint was wearing"
-	line "off the apricorn."
+	line "off the Apricorn."
 
 	para "If you ever want"
 	line "to hear my story"

@@ -123,7 +123,7 @@ RadioTower1FRadioCardWomanOfferQuizText:
 	cont "right now."
 
 	para "Win a prize by"
-	line "solving a five"
+	line "solving a five-"
 	cont "question quiz!"
 
 	para "Would you like to"

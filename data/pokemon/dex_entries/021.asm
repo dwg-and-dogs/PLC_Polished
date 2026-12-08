@@ -3,7 +3,7 @@
 
 	db   "They love to play"
 	next "in sand. If an"
-	next "oshawott builds"
+	next "Oshawott builds"
 	page "a castle, it will"
-	next "rollout to knock"
+	next "roll out to knock"
 	next "it over.@"

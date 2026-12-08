@@ -2056,7 +2056,7 @@ KenseyFinalPkmnText:
 	
 BobeshFinalPkmnText:
 	text "I'm not holding"
-	line "back any more!"
+	line "back anymore!"
 	prompt
 
 ReiFinalPkmnText:

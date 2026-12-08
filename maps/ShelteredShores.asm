@@ -65,7 +65,7 @@ ShoresAskToTimeTravel:
 	text "I'm not sure what"
 	line "happened, but we"
 	para "aren't on Route"
-	line "41 any more."
+	line "41 anymore."
 	
 	para "It's related to"
 	line "Lugia, somehow."
@@ -130,7 +130,7 @@ ShoresTutorIcyWindScript:
 	
 Text_IcyWindIntro: 
 	text "W-w-welcome to"
-	line "sheltered shores."
+	line "Sheltered Shores."
 	
 	para "The wind in this"
 	line "s-s-storm cuts"

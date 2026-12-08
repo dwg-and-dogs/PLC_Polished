@@ -143,7 +143,7 @@ KurWCDormsText2:
 	done
 
 WCKurtBattleText:
-	text "How Regal!"
+	text "How regal!"
 	done
 
 WCKurtBattleText2:

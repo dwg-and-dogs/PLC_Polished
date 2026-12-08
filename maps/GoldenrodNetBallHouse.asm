@@ -36,7 +36,7 @@ GoldenrodNetBallHouseYoungsterScript:
 
 .Text1:
 	text "My dad's vision"
-	line "perscription is"
+	line "prescription is"
 	cont "always changing."
 	
 	para "We don't need"

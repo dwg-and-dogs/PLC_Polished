@@ -156,7 +156,7 @@ KurtRedoubtAfterAmosText:
 KurtHealRedoubtText:
 	text "<PLAYER>, there"
 	line "is one resource"
-	cont "for the emperor:"
+	cont "for the Emperor:"
 	cont "Andrea's mine."
 	
 	para "If we join forces"

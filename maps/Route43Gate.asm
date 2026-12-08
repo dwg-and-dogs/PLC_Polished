@@ -72,7 +72,7 @@ PoisonJabbarText:
 	
 	para "An animal would"
 	line "gnaw its hand off"
-	cont "to ecape. You?"
+	cont "to escape. You?"
 	done
 
 IncredibleJabbarText:

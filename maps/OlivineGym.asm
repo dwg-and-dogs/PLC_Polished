@@ -115,7 +115,7 @@ Jasmine_SteelTypeIntro:
 	
 	para "was derelict in"
 	line "my duties as a"
-	cont "gym leader."
+	cont "Gym Leader."
 	
 	para "So: let me see"
 	line "how you battle!"

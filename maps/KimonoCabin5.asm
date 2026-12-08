@@ -200,7 +200,8 @@ KimonoCabin5GrannyText1:
 
 	para "The mud on the"
 	line "hem. I tripped on"
-	cont "my way to tryout."
+	cont "my way to the"
+	cont "tryout."
 	
 	para "I wanted to run"
 	line "home and cry!"
@@ -263,7 +264,7 @@ KimonoCabin5GrannyText2:
 	para "What would my"
 	line "parents say if"
 	para "they saw me give"
-	line "up so easy?"
+	line "up so easily?"
 	done
 	
 KimonoEeveeText:

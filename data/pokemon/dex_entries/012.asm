@@ -4,6 +4,6 @@
 	db   "Each migration"
 	next "lasts three gene-"
 	next "rations. The path"
-	page "is to follow is"
+	page "to follow is"
 	next "passed down by"
 	next "psychic waves.@"

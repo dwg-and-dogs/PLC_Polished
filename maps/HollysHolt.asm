@@ -180,7 +180,7 @@ HH_HollisPinecos:
 	line "the Hisuians at"
 	cont "the ceremony,"
 		
-	para "But there is word"
+	para "but there is word"
 	line "of visitors at"
 	cont "the Landing,"
 	para "to the west of"
@@ -249,7 +249,7 @@ HollysHoltNPC2Script:
 
 HHNPC2_GotSeed:
 	text "It's a Miracle"
-	line "seed. It could"
+	line "Seed. It could"
 	cont "grow anywhere."
 	
 	para "A grass-type"
@@ -291,7 +291,7 @@ HollysHoltNPC3Text:
 	line "get on a tree,"
 	cont "they destroy it."
 	
-	para "The Pinecos"
+	para "The Pineco"
 	line "can't help but"
 	cont "act this way."
 	
@@ -420,7 +420,7 @@ Text_HHTutorHeadbutt:
 	text "I can teach your"
 	line "#mon to use"
 
-	para "Heabutt, if"
+	para "Headbutt, if"
 	line "you want."
 	done
 
@@ -511,7 +511,7 @@ LedianAncestorScript:
 
 WeirdLedianText:
 	text "It's a Ledian that"
-	line "is esconced in"
+	line "is ensconced in"
 	cont "a bubble."
 	
 	para "There's writing"

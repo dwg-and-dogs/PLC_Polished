@@ -464,7 +464,7 @@ IlexExcelsiorV5Text:
 	para "Fifth Edition"
 
 	para "We must save"
-	line "union cave"
+	line "Union Cave"
 	done
 
 FiddlerBookScript:
@@ -516,11 +516,11 @@ KurtsJournal1Text:
 	para "Once, on the way"
 	line "back to Azalea, he"
 	para "was playing with"
-	line "an apricorn and"
+	line "an Apricorn and"
 	para "accidentally got"
 	line "a Cyndaquil!"
 	
-	para "The apricorn had"
+	para "The Apricorn had"
 	line "a soft glow in"
 	para "his hands with the"
 	line "#mon inside!"
@@ -607,7 +607,7 @@ KurtsJournal3Text: ; earls academy
 	line "#seals for "
 	cont "their #balls,"
 
-	para "So we decorated"
+	para "so we decorated"
 	line "the Apricorn with"
 	cont "vibrant paints!"
 	done
@@ -646,10 +646,10 @@ KurtsJournal4Text:
 	para "the #mon"
 	line "inside will go."
 	
-	para "So when your Dad"
+	para "So when your dad"
 	line "went off to start"
 	para "his career with"
-	line "the Silph's #-"
+	line "Silph's #-"
 	para "ball R&D in"
 	line "Kanto, he left"
 	cont "Cyndaquil for me."
@@ -685,7 +685,8 @@ ItsKurtsJournal5Text:
 KurtsJournal5Text: ; mahogany town 
 	text "I invited your"
 	line "dad to celebrate"
-	cont "winter festival."
+	cont "the winter"
+	cont "festival."
 
 	para "We'd had some big"
 	line "fights about his"
@@ -703,7 +704,7 @@ KurtsJournal5Text: ; mahogany town
 	para "When I got home,"
 	line "I noticed some "
 	para "paint was wearing"
-	line "off the apricorn."
+	line "off the Apricorn."
 	done
 
 	
@@ -788,7 +789,7 @@ KurtsJournal6Text: ; tinder garden 2
 	cont "could build a"
 	cont "future here,"
 
-	para "Instead of trying"
+	para "instead of trying"
 	line "to force you to"
 	cont "live the way I"
 	cont "wanted."
@@ -799,7 +800,7 @@ KurtsJournal6Text: ; tinder garden 2
 	cont "an Apricorn,"
 
 	para "and how I never"
-	line "know when my last"
+	line "knew when my last"
 	cont "chance to make it"
 	cont "up to you was."
 
@@ -1620,7 +1621,7 @@ JournalText_BeatSandraTower:
 	line "Strength HM while"
 	cont "mocking Tyrus."
 	
-	para "I had another run"
+	para "I had another run-"
 	line "in with Amos, who"
 	para "also wanted to "
 	line "see Sandra. Why"
@@ -1713,8 +1714,9 @@ JournalText_BeatWhitney:
 	next
 	text_start 
 	
-	text "Encounted <RIVAL>"
-	line "at the Tower."
+	text "Encountered"
+	line "<RIVAL> at the"
+	cont "Tower."
 	
 	para "He was a guest"
 	line "with Whitney,"
@@ -1724,9 +1726,9 @@ JournalText_BeatWhitney:
 	
 	para "I guess he wants"
 	line "to be adopted by"
-	para "Silph now to make"
+	para "Silph now, to make"
 	line "a distiller for"
-	cont "Olivine now."
+	cont "Olivine."
 	
 	para "Had a battle with"
 	line "Whitney. She said"
@@ -1761,7 +1763,8 @@ JournalText_BeatFalkner:
 	
 	text "Road to Ecruteak"
 	line "was blocked from"
-	cont "Violet side also."
+	cont "the Violet side,"
+	cont "too."
 	
 	para "Falkner had a dig"
 	line "to uncover a"
@@ -1802,10 +1805,9 @@ JournalText_BeatEmi:
 	cont "the Theatre."
 	
 	para "He's going to make"
-	line "his distiller for"
-	para "Silph in Olivine"
-	line "for a seawater"
-	cont "distiller."
+	line "a seawater dis-"
+	para "tiller for Silph"
+	line "in Olivine."
 	
 	para "Sounds great, but"
 	line "Silph has already"
@@ -1843,9 +1845,9 @@ JournalText_BeatAmosGarden:
 	cont "to his Generals."
 	
 	para "The Emperor has a"
-	line "plan to re-make"
-	cont "Johto and remake"
-	cont "its traditions."
+	line "plan to remake"
+	cont "Johto and its"
+	cont "traditions."
 	
 	para "General Andrea"
 	line "battled me, and"
@@ -1925,7 +1927,7 @@ JournalText_BarbeauWarpedFromLanding:
 	line "where outsider"
 	para "tech, like items"
 	line "and #balls, "
-	cont "are copied."
+	cont "is copied."
 	
 	para "The locals are"
 	line "opposed to it,"
@@ -2097,7 +2099,7 @@ JournalText_BeatChuck:
 	line "harming the very"
 	para "community he was"
 	line "trying to protect"
-	para "and convinved him"
+	para "and convinced him"
 	line "to scale back."
 	
 	para "We must head to"
@@ -2159,7 +2161,7 @@ JournalText_BeatRivalLake:
 	line "a gathering place"
 	para "for Johto and"
 	line "Hisui. Why was it"
-	cont "abandonded?"
+	cont "abandoned?"
 
 	done
 
@@ -2211,7 +2213,7 @@ JournalText_BeatAmosRedoubt:
 	line "could be counted"
 	cont "on to aid him."
 
-	para "We will now siege"
+	para "We will besiege"
 	line "the mine to stop"
 	para "General Andrea"
 	line "from catching a"

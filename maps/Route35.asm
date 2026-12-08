@@ -140,7 +140,7 @@ GenericTrainerFirebreatherWalt:
 	text "Museum maps show"
 	line "there was a hot"
 	para "spring here. It"
-	line "must have dried"
+	line "must have dried up"
 	cont "a long time ago."
 	done
 

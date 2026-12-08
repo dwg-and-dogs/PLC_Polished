@@ -169,7 +169,7 @@ GenericTrainerBrigader2:
 BrigaderNAME7SeenText:
 	text "In the name of"
 	line "General Tyrus,"
-	cont "Halt! Show me"
+	cont "halt! Show me"
 	cont "your #mon!"
 	done
 
@@ -181,7 +181,7 @@ BrigaderNAME7BeatenText:
 	cont "the stadium."
 
 	para "Please, go"
-	line "about your way."
+	line "on your way."
 	done
 
 CalmCoastKurtScript:
@@ -216,11 +216,11 @@ CalmCoastKurtText:
 	para "Once, on the way"
 	line "back to Azalea, he"
 	para "was playing with"
-	line "an apricorn and"
+	line "an Apricorn and"
 	para "accidentally got"
 	line "a Cyndaquil!"
 	
-	para "The apricorn had"
+	para "The Apricorn had"
 	line "a soft glow in"
 	para "his hands with the"
 	line "#mon inside!"

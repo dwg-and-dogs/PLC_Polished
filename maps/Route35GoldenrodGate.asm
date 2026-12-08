@@ -152,7 +152,7 @@ Route35GoldenrodGateRandyAskTakeThisMonToMyFriendText:
 	para "It's urgent."
 	
 	para "He's about to"
-	line "board on the"
+	line "board the"
 	cont "Magnet Train."
 	done
 
@@ -240,7 +240,7 @@ SomeOtherTime_2Text:
 	
 	para "By the way, the"
 	line "gate agent looks"
-	para "a little twitchy"
+	para "a little twitchy,"
 	line "don't you think?"
 	done
 
@@ -272,6 +272,6 @@ KurtGoldenrodGateText:
 	
 	para "By the way, the"
 	line "gate agent looks"
-	para "a little twitchy"
+	para "a little twitchy,"
 	line "don't you think?"
 	done

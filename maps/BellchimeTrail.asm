@@ -178,7 +178,7 @@ KimonoGirlEmiRewardText:
 	line "lightning strike…"
 	
 	para "It struck the"
-	line "Brass tower as"
+	line "Brass Tower as"
 	para "an Emperor"
 	line "raised his hands."
 
@@ -258,10 +258,10 @@ BellchimeTrailKurtText:
 	line "that ritual, eh?"
 	
 	para "We have a chance"
-	line "to go back to"
+	line "to go back and"
 	para "stop the modern-"
 	line "izing influences"
-	para "to save Johto's"
+	para "save Johto's"
 	line "culture."
 	
 	para "Talk to her, and"

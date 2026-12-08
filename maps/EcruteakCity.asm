@@ -121,7 +121,7 @@ EcruteakCityYoungsterText:
 
 EcruteakCityGramps3Text:
 	text "The Burned Tower"
-	line "is falling beyond"
+	line "is falling into"
 	cont "disrepair."
 	done
 
@@ -187,7 +187,7 @@ EcruteakCityHikersText:
 	
 	para "We recommend that"
 	line "all unnecessary"
-	cont "travel is post-"
+	cont "travel be post-"
 	cont "poned."
 	done
  
@@ -289,13 +289,13 @@ EcruteakCity1Text:
 	para "remember your"
 	line "visit!"
 	
-	para "A high-priority"
+	para "a high-priority"
 	line "Gastly,"
 	
-	para "A hypnotizing"
+	para "a hypnotizing"
 	line "Galarian Ponyta,"
 	
-	para "A mischievous"
+	para "a mischievous"
 	line "Misdreavus,"
 	
 	para "and a Drifloon"

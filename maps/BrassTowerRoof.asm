@@ -192,7 +192,7 @@ TowerRoofMejimiText1_4:
 	line "are all part of"
 	cont "nature."
 	para "When you set"
-	line "yourself above it"
+	line "yourself above it,"
 	para "you become the"
 	line "unnatural."
 	done
@@ -278,7 +278,7 @@ TowerRoofMejimiText1_10:
 	para "room for you on"
 	line "Ho-Oh's back."
 	
-	para "On this unsturdy"
+	para "On this unstable"
 	line "tower, I get to"
 	para "make the ultimate"
 	line "sacrifice to give"
@@ -668,14 +668,14 @@ TowerRoofText2_16_2:
 	line "know where I go"
 	cont "from here."
 	
-	para "First my son then,"
+	para "First my son, then"
 	line "my home, now my"
 	cont "grandchild."
 
 	para "So long, <PLAYER>."
 	
 	para "I can't guide"
-	line "you any more."
+	line "you anymore."
 	done
 
 TowerRoofText2_18: 

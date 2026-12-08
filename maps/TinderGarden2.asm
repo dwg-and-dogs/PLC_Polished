@@ -100,7 +100,7 @@ TG2_Text2:
 	line "needs growth and"
 	cont "decay,"
 	
-	para "We need tradition"
+	para "we need tradition"
 	line "and innovation."
 	
 	para "We are all part"
@@ -127,7 +127,7 @@ TG2_Text_Kurt5:
 	para "I'd like to read"
 	line "it to you."
 		
-	para "Eh-Hem."
+	para "Ahem."
 	done
 
 TG2_Text_Kurt5_2: 
@@ -196,7 +196,7 @@ TG2_Text_Kurt5_2:
 	cont "could build a"
 	cont "future here,"
 
-	para "Instead of trying"
+	para "instead of trying"
 	line "to force you to"
 	cont "live the way I"
 	cont "wanted."
@@ -207,7 +207,7 @@ TG2_Text_Kurt5_2:
 	cont "an Apricorn,"
 
 	para "and how I never"
-	line "know when my last"
+	line "knew when my last"
 	cont "chance to make it"
 	cont "up to you was."
 

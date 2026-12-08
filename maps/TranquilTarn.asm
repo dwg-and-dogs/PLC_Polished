@@ -231,7 +231,7 @@ TarnBrigaderText2:
 	line "joined us!"
 	
 	para "And now, a great"
-	line "Lake to raise up"
+	line "lake to raise up"
 	cont "Gyarados!"
 	done
 

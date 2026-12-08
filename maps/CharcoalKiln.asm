@@ -114,7 +114,7 @@ CharcoalKilnBoss:
 	line "my son went."
 	
 	para "I think I've been"
-	line "too harsh to him."
+	line "too harsh on him."
 	done
 
 CharcoalKilnApprentice:

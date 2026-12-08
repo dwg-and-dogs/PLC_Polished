@@ -5,5 +5,5 @@
 	next "have visited the"
 	next "moon can summon"
 	page "Clefable with a"
-	next "three note"
+	next "three-note"
 	next "whistle.@"

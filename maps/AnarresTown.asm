@@ -102,7 +102,7 @@ AnarresNPC4Text:
 	para "the town just"
 	line "north of us."
 	
-	para "It's so strange,"
+	para "It's so strange."
 	line "Johto's Emperors"
 	para "have never done"
 	line "anything like it."

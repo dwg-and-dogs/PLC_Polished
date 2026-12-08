@@ -110,7 +110,7 @@ MarioTextAfter:
 	text "I'm dithering"
 	line "between staying"
 	para "here and visiting"
-	line "the Dept Store."
+	line "the Dept. Store."
 	done
 
 MarioQuestionText:

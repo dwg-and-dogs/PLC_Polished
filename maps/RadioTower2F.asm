@@ -115,12 +115,12 @@ GentlemanEdwardSeenText:
 
 GentlemanEdwardBeatenText:
     text "Can't stop you"
-    line "any more…"
+    line "anymore…"
     done
 
 GentlemanEdwardAfterText:
     text "Can't stop you"
-    line "any more…"
+    line "anymore…"
     done
 	
 RADIOTOWER_HyperVoiceMT:

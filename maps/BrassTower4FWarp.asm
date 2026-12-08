@@ -119,7 +119,7 @@ AdrinnaTowerSeenText:
 	next
 	text_start
 	text "I knew your tal-"
-	line "ents would rise"
+	line "ents would raise"
 	cont "you to the top."
 	
 	para "<PLAYER>. You"
@@ -154,7 +154,7 @@ AdrinnaAfterText:
     text " Andrea: " 
 	next
 	text_start
-	text "Goodbye <PLAYER>."
+	text "Goodbye, <PLAYER>."
 	line "One day, you'll"
 	cont "look around and"
 	para "see corruption"

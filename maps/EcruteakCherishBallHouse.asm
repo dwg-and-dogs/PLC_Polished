@@ -123,7 +123,7 @@ NeedALiteBlueMailText:
 
 NoLiteBlueMailText:
 	text "If you find some"
-	line "plain stationary,"
+	line "plain stationery,"
 	cont "come see me."
 	done
 

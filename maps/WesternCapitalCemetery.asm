@@ -72,7 +72,7 @@ CemeteryNPC2Text:
 	line "born one year"
 	cont "afterward,"
 	
-	para "We all noticed"
+	para "we all noticed"
 	line "that he looked"
 	cont "so similar."
 	done
@@ -191,6 +191,6 @@ WC_Cemetery8Text:
 	done
 
 CemeteryNPC4Text:
-	text "Graveyard is off"
+	text "Graveyard is off-"
 	line "limits."
 	done

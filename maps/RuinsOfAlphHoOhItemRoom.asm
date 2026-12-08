@@ -53,7 +53,7 @@ LeaveItAloneText:
 	
 HoldingAHarpText:
 	text "An eerie statue"
-	line "of a Kimono girl"
+	line "of a Kimono Girl"
 	cont "carved from"
 	cont "porous pumice."
 		

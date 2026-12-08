@@ -96,7 +96,7 @@ halloffametext_1:
 	cont "world for the"
 	cont "better,"
 	
-	para "Give them a call,"
+	para "give them a call,"
 	line "write a letter,"
 	cont "send a message,"
 	

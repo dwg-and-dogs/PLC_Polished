@@ -67,7 +67,7 @@ Text_RolloutIntro:
 	line "don't like Azalea"
 	cont "style pizza?"
 	
-	para "Well make your"
+	para "Well, make your"
 	line "own pizza then!"
 	done
 

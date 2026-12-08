@@ -78,7 +78,7 @@ PryceText_Intro: ; done
 	line "troubles you two"
 	cont "faced together."
 	para "I hope that you"
-	line "you will show"
+	line "will show"
 	para "better judgement"
 	line "if you ever get"
 	cont "the same choice."

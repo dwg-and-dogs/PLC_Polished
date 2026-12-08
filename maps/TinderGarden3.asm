@@ -101,7 +101,7 @@ GardenEngineerText4:
 	para "build supports on"
 	line "Route Ka-Jo, so"
 	para "we can tap the"
-	line "acquifer and get"
+	line "aquifer and get"
 	para "some relief from"
 	line "the drought."
 	

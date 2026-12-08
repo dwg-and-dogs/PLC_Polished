@@ -102,14 +102,14 @@ PokefanF_AcrobaticsFarmer:
 FarmerText_Rustler:
 	text "Hey! Get out of"
 	line "our house, you"
-	cont "Rustler!"
+	cont "rustler!"
 	done
 
 FarmerFText_GreatCows:
 	text "Believe it or not"
 	line "there are more"
 	para "Miltank alive now"
-	line "than any other"
+	line "than at any other"
 	cont "time in the past!"
 	done
 

@@ -41,8 +41,8 @@ Route32RuinsOfAlphGatePokefanMText:
 
 Route32RuinsOfAlphGateKurtText:
 	text "Well, our plan to"
-	line "go around is at a"
-	cont "screeching halt"
+	line "go around came to"
+	cont "a screeching halt"
 	
 	para "due to Falkner's"
 	line "excavation of the"

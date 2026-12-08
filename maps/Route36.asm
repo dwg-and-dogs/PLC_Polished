@@ -129,7 +129,7 @@ Route36KurtText:
 
 Route36KurtText2:
 	text "Let's go into"
-	line "Goldenrod to get"
+	line "Goldenrod to find"
 	cont "a way around."
 	done
 
@@ -399,7 +399,7 @@ Text_ROUTE36_TutorSeismicToss:
 	para "about your foe's"
 	line "defenses,"
 	
-	para "This move will"
+	para "this move will"
 	line "strike right"
 	cont "through them!"
 	done

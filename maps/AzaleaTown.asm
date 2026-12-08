@@ -182,11 +182,11 @@ AzaleaTownGrampsScript:
 	line "so many people."
 	
 	para "I hope you get"
-	line "a good showing."
+	line "a good turnout."
 	done
 
 .Text2:
-	text "Slowpoke well"
+	text "Slowpoke Well"
 	line "is so deep."
 
 	para "I wonder if it"
@@ -234,8 +234,8 @@ AzaleaTownPokefanFScript:
 	line "for water. A"
 	para "Slowpoke crawled"
 	line "out of the hole,"
-	para "yawned, and a"
-	line "rain started for"
+	para "yawned, and it"
+	line "rained for"
 	cont "thirty days!"
 	
 	para "There's so many"

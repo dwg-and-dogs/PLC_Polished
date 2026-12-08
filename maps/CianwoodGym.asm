@@ -148,8 +148,8 @@ ResetCianwoodGymText:
 	line "trainers to"
 	cont "battle you."
 	
-	para "Each one has a 2"
-	line "tile vision."
+	para "Each one has a"
+	line "2-tile vision."
 	done
 
 CianwoodCongratulationsText:

@@ -38,7 +38,7 @@ GotBulkUp:
 	done
 	
 GiveBulkUpText:
-	text "The Hisui Elder"
+	text "The Hisuian Elder"
 	line "Petra says that"
 	para "her strength is"
 	line "from the cold."

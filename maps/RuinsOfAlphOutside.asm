@@ -163,7 +163,7 @@ RuinsOfAlphScientist2Text:
 	line "there's a conn-"
 	para "ection between"
 	line "the Unown and"
-	cont "the Kimono girls!"
+	cont "the Kimono Girls!"
 	done
 
 RuinsOfAlphOutsideScientist1Script:
@@ -225,7 +225,7 @@ RuinsOfAlphSignText:
 	
 RuinsOfAlphResearchCenterSignText:
 	text "Ruins of Alph"
-	line "Reseach Center."
+	line "Research Center."
 	done
 
 GenericTrainerSightseerFLenie: ; vulpix, grimer alolan 

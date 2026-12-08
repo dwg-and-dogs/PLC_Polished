@@ -97,7 +97,7 @@ EggGrannyRemindText:
     para "by shaking a "
     line "whole Miltank!"
 
-	para "Those Eggs will"
+	para "That Egg will"
 	line "make your #mon"
 	cont "as strong as me!"
     done

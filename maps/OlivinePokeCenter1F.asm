@@ -104,7 +104,7 @@ PokemonJournalJasmineScript:
 	done
 
 OlivinePokeCenter1FFisherText:
-	text "The desal plant"
+	text "The Desal Plant"
 	line "took my favorite"
 	cont "fishing spot."	
 	done

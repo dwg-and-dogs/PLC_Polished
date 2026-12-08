@@ -80,7 +80,7 @@ SpookedHedgehogText:
 	line "your inner SENSE?"
 	
 	para "Let that be your"
-	line "North star."
+	line "North Star."
 	
 	para "I bet if I wait,"
 	line "it'll come back."

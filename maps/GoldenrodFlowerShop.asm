@@ -105,7 +105,7 @@ FlowerShopLogBookText:
 	cont "Basins."
 	para "Grow with less"
 	line "water! Rent-to-"
-	cont "own. Three year"
+	cont "own. Three-year"
 	cont "lease."
 	para "Financing avail-"
 	line "able through"

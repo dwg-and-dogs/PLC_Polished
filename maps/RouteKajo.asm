@@ -341,7 +341,7 @@ PearlForHollowRockText:
 	done
 
 PearlForHollowRockQuestionText:
-	text "If I was a rock"
+	text "If I were a Rock-"
 	line "type #mon, I"
 	para "would love to"
 	line "live in these."

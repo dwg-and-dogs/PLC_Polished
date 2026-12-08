@@ -86,7 +86,7 @@ WeirdFeraligatrText_Unown:
 	done
 
 NoFeraligatrMoveText:
-	text "The Feraliatr"
+	text "The Feraligatr"
 	line "stands still."
 	done
 

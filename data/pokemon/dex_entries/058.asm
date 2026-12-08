@@ -3,6 +3,6 @@
 
 	db   "Many police train"
 	next "their Growlithe in"
-	next "foreign language"
+	next "a foreign language"
 	page "to enhance"
 	next "loyalty.@"

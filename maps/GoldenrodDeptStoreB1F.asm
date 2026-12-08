@@ -62,7 +62,7 @@ GoldenrodDeptStoreB1FBlackBelt2Text:
 	line "that shifted due"
 	para "to the changing"
 	line "level of water in"
-	cont "our acquifers."
+	cont "our aquifers."
 	done
 
 GoldenrodDeptStoreB1FBlackBelt3Text:

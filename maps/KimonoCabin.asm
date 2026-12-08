@@ -65,7 +65,7 @@ KimonoCabin1Helped:
 
 
 Kimono1HelpedText:
-	text "Vera: Hey thanks"
+	text "Vera: Hey, thanks"
 	line "for your help!"
 	para "Now my grandma"
 	line "Shiji is proud"
@@ -78,14 +78,14 @@ Kimono1AskHelpText:
 	line "Are you from"
 	cont "Anarres?"
 	
-	para "It is always so"
+	para "Is it always so"
 	line "boring here?"
 
 	para "My grandma Shiji"
 	line "made us move!"
 
 	para "I have chores."
-	line "I have to go a"
+	line "I have to go to a"
 	cont "freezing cellar."
 
 	para "And there's a"
@@ -181,7 +181,7 @@ Kimono2AskHelpText:
 	para "If I can teach"
 	line "you, an outsider,"
 	
-	para "the maybe there's"
+	para "then maybe there's"
 	line "hope for others."
 	done
 
@@ -192,7 +192,7 @@ Kimono2DeclinedText:
 	
 Kimono2ThanksForHelpingText:
 	text "Piper: OK,"
-	line "Great! Let's go!"
+	line "great! Let's go!"
 	done
 
 KimonoCabin3Script: ; samaria 
@@ -481,7 +481,7 @@ KimonoCabinShijiNotebook1:
 	line "#balls, and I"
 
 	para "haven't seen a"
-	line "single apricorn "
+	line "single Apricorn "
 	para "being crafted by"
 	line "anyone outside the"
 	cont "Dance Theatre."
@@ -497,7 +497,7 @@ KimonoCabinShijiNotebook1:
 KimonoCabinSamariaNotebook1:
 	text "Samaria's Journal:"
 	line "I forgot how hard"
-	cont "manul labor is,"
+	cont "manual labor is,"
 	
 	para "prior to the new"
 	line "comforts in the"
@@ -510,7 +510,7 @@ KimonoCabinSamariaNotebook1:
 	
 KimonoCabinPiperNotebook1:
 	text "Piper's Journal:"
-	line "Ugh! The emperor!"
+	line "Ugh! The Emperor!"
 	para "I was just about"
 	line "to be promoted!"
 	
@@ -523,7 +523,7 @@ KimonoCabinPiperNotebook1:
 	para "I won't get old"
 	line "without learning"
 	para "how to thrive in-"
-	line "depently of his"
+	line "dependently of his"
 	cont "exploitation."
 	done
 
@@ -545,7 +545,7 @@ KimonoCabinVeraNotebook1:
 	
 
 KimonoCabinBookshelfText:
-	text "There's a lot"
+	text "There are a lot"
 	line "of books."
 	
 	para "Sewing with silk,"

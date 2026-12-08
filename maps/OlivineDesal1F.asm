@@ -175,5 +175,5 @@ Desal1FNPCText:
 	text "How horrible!"
 	line "Someone stole a"
 	cont "machine part from"
-	cont "the Desal plant."
+	cont "the Desal Plant."
 	done

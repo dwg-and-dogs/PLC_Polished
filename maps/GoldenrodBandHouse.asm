@@ -63,7 +63,7 @@ GoldenrodBandHouseBattleGirlScript:
 .BagFull:
 	jumpthisopenedtext
 	
-	text "Oh, your bag is"
+	text "Oh, your Bag is"
 	line "full."
 	done
 

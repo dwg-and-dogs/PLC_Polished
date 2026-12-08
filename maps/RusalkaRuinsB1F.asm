@@ -121,14 +121,14 @@ CaptainsLog03Text:
 	line "with one of my"
 	para "best, the time"
 	line "I sacrificed"
-	para "the life boats"
+	para "the lifeboats"
 	line "to get enough"
 	para "speed to catch"
 	line "a shiny Swanna."
 	
 	para "Also, found a"
 	line "few of my crew"
-	para "stealing ! Sent"
+	para "stealing! Sent"
 	line "them below deck"
 	cont "in the cells!"
 	done

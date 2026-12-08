@@ -90,7 +90,7 @@ GauldenrodNPC1Script:
 	
 	para "They're so much"
 	line "more convenient"
-	cont "than apricorns."
+	cont "than Apricorns."
 	done
 
 .Text1: 
@@ -263,7 +263,7 @@ AmosWantedSign:
 	text "WANTED: This man"
 	line "is wanted for"
 	para "crimes against"
-	line "the emperor!"
+	line "the Emperor!"
 
 	para "Known alias:"
 	line "Amos."
@@ -678,7 +678,7 @@ GauldenrodElderQuestText:
 	cont "was taken to the"
 	cont "Stadium,"
 	
-	para "But my old eyes"
+	para "but my old eyes"
 	line "still see her in"
 	cont "the mountains, "
 	

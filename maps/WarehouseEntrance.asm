@@ -415,7 +415,7 @@ PokemaniacIssacBeatenText:
 PokemaniacDonaldSeenText:
 	text "Do you think"
 	line "this tunnel has"
-	para "any connnection"
+	para "any connection"
 	line "to Diglett's?"
 	done
 

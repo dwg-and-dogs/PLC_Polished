@@ -285,7 +285,7 @@ SilasCongratulates:
 	para "Perhaps it's"
 	line "time I learned"
 	para "from others,"
-	line "not just teach."
+	line "not just taught."
 
 	para "I grant you the"
 	line "Growth Badge."
@@ -373,7 +373,7 @@ AmosSaysHelloText:
 	line "take the Emperor's"
 	cont "threat seriously."
 	
-	para "If the emperor"
+	para "If the Emperor"
 	line "succeeds, Johto"
 	para "will lose its "
 	line "connections to"

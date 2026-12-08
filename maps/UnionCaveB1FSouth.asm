@@ -67,7 +67,7 @@ HikerRussellBeatenText:
 GenericTrainerHikerPhillip:
 	generictrainer HIKER, PHILLIP, EVENT_BEAT_HIKER_PHILLIP, HikerPhillipSeenText, HikerPhillipBeatenText
 
-	text "My wooper keeps"
+	text "My Wooper keeps"
 	line "the dust down."
 	done
 

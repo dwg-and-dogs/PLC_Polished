@@ -93,7 +93,7 @@ GenericTrainerFisherTully:
 	generictrainer FISHER, TULLY, EVENT_BEAT_FISHER_TULLY, FisherTullySeenText, FisherTullyBeatenText
 
 	text "There's a lot"
-	line "more poison-type"
+	line "more Poison-type"
 	cont "#mon with the"
 	cont "mine open."
 	done
@@ -226,12 +226,12 @@ Bird_keeperPeterBeatenText:
 
 MeetFriedaText:
 	text "My name is"
-	line "Freida!"
+	line "Frieda!"
 
 	para "There's a saying:"
-	line "When the going is"
-	cont "tough, the tough"
-	cont "get going."
+	line "When the going"
+	cont "gets tough, the"
+	cont "tough get going."
 	done
 
 FriedaGivesGiftText:

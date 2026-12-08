@@ -222,5 +222,5 @@ BrigaderRoadblock2Text:
 	para "then our islands"
 	line "and continents"
 	para "would move like a"
-	line "lake's lilypad!"
+	line "lake's lily pad!"
 	done

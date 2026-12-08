@@ -425,7 +425,7 @@ CamdenText2:
 
 CamdenWinText:
 	text "Impressive to"
-	line "beat my steel"
+	line "beat my Steel"
 	cont "type."
 	done
 

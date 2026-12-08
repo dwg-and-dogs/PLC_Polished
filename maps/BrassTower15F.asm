@@ -68,7 +68,7 @@ BrassTowerSwitchScript15F:
 GenericTrainerElderAkira:
     generictrainer ELDER, AKIRA, EVENT_BEAT_ELDER_AKIRA, AkiraSeenText, AkiraBeatenText
 
-	text "The stormclouds"
+	text "The storm clouds"
 	line "on the horizon"
 	para "are nothing to"
 	line "Emperor Vesper."
@@ -76,7 +76,7 @@ GenericTrainerElderAkira:
 
 AkiraBeatenText:
 	text "Oh, but I sense a"
-	line "stormcloud in"
+	line "storm cloud in"
 	cont "Vesper's heart."
 	done
 	

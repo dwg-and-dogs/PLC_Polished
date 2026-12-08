@@ -183,7 +183,7 @@ FalknerAfterText:
 	line "my approach."
 
 	para "I've destroyed so"	
-    line "much of meaning"
+    line "much meaning"
 	para "in and around"
 	line "Violet City."
 

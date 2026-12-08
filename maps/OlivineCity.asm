@@ -91,12 +91,12 @@ OlivineCitySailorText2:
 	line "these days."
 	
 	para "Did they reduce"
-	line "the Desal plant"
+	line "the Desal Plant"
 	cont "capacity?"
 	done
 
 OlivineCityPokefanFText:
-	text "The Desal plant"
+	text "The Desal Plant"
 	line "has briny runoff,"
 	
 	para "so I only get my"

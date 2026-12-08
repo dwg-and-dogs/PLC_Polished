@@ -38,7 +38,7 @@ PokemonJournalFalknerScript:
 	done
 
 VioletPokeCenter1FGameboyKidText:
-	text "My ground-type"
+	text "My Ground-type"
 	line "#mon love"
 	cont "playing in the"
 	cont "mud."

@@ -3,7 +3,7 @@
 
 	db   "Whips up sand-"
 	next "storms to crush"
-	next "its foes spirits,"
+	next "its foes' spirits,"
 	page "then goes in for"
 	next "an attack under"
 	next "its cover.@"

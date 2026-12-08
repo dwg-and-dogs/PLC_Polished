@@ -61,7 +61,7 @@ GoldenrodHPUpFisherScript:
 GoldenrodHPUpHousePokefanFText:
 	text "After the wedding"
 	line "I realized I was"
-	cont "Whicash-fished."
+	cont "Whiscash-fished."
 	
 	para "He lost it all in"
 	line "the divorce."

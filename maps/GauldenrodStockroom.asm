@@ -98,8 +98,8 @@ GauldenrodStockroomNPC3Text:
 	line "bring back"
 	cont "knowledge."
 
-	para "I got to a cave,"
-	line "had a vision."
+	para "I got to a cave"
+	line "and had a vision."
 	done
 
 GauldenrodStockroomNPC4Script:

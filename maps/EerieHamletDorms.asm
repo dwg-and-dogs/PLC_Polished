@@ -207,7 +207,7 @@ KurtEHDormsText:
 	
 	para "I know it didn't"
 	line "go well with the"
-	cont "Hisui Elder."
+	cont "Hisuian Elder."
 	
 	para "But I believe "
 	line "we can still save"

@@ -101,7 +101,7 @@ Text_PayDayIntro:
 	para "It's not fair! I"
 	line "was just rinsing"
 	para "the dishes with"
-	line "ColdWater."
+	line "cold water."
 	
 	para "Anyway, now we're"
 	line "farming Pay Day"

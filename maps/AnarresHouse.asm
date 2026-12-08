@@ -243,7 +243,7 @@ HexManiacIntroText:
 
 HexManiacAskGastlyText:
     text "I long to see the"
-    line "ghost type #-"
+    line "ghost-type #-"
     para "mon that avoids"
     line "the wind."
     done

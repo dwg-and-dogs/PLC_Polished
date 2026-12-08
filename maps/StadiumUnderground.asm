@@ -182,7 +182,7 @@ StadiumUndergroundBoulderText:
 	text "We need to fill"
 	line "in that hole to"
 	para "divert the under-"
-	line "water springs"
+	line "ground springs"
 	cont "into the stadium."
 	done
 	

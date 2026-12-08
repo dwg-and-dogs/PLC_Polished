@@ -227,8 +227,8 @@ RR_1F_NinjaText2:
 	line "and the Landing."
 	
 	para "I suppose you can"
-	line "at least plead a"
-	cont "case to Amos."
+	line "at least plead"
+	cont "your case to Amos."
 	
 	para "I'll open the"
 	line "trapdoor."

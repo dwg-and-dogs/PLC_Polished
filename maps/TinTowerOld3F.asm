@@ -389,7 +389,7 @@ TinTower3FStudyHarderText:
 
 ReceivedHeavensBadgeText:
 	text "Now, take this"
-	line "Heavens badge."
+	line "Heavens Badge."
 	
 	para "It symbolizes the"
 	line "duality present"
@@ -429,7 +429,7 @@ SamsaraIntroText:
 	para "Vesper deny the"
 	line "next day its"
 	para "light in his"
-	line "quest for Godli-"
+	line "quest for godli-"
 	cont "ness?"
 	
 	para "Show me you und-"
@@ -445,7 +445,7 @@ SamsaraWinLossText:
 	cont "future."
 	
 	para "They know they "
-	line "will persevere."
+	line "will persevere"
 	para "with their uni-"
 	line "que talents."
 

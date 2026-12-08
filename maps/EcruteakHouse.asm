@@ -47,7 +47,7 @@ EcruteakTinTowerEntranceWanderingSageScript:
 	jumptextfaceplayer EcruteakTinTowerEntranceWanderingSageText
 
 EcruteakTinTowerEntranceSageText:
-	text "Bell Tower is off"
+	text "Bell Tower is off-"
 	line "limits to anyone"
 
 	para "without a bless-"

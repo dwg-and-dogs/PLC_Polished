@@ -18,7 +18,7 @@ VioletMart_MapScriptHeader:
 
 VioletMartGrannyText:
 	text "The tower can see"
-	line "for miles away."
+	line "for miles."
 	done
 
 VioletMartCooltrainerMText:

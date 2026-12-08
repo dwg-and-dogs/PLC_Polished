@@ -329,7 +329,7 @@ GoldenrodGameCornerPrizeVendorNoCoinCaseText:
 	done
 
 GoldenrodGameCornerFisherText:
-	text "Today's pay day!"
+	text "Today's payday!"
 	line "Time to celebrate"
 	cont "with some slots!"
 

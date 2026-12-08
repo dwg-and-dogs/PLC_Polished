@@ -313,7 +313,7 @@ Text_ReceivedKannaBadge:
     text " Petra: " 
 	next
 	text_start
-	text "A-hem. Having"
+	text "A-hem. Since you"
 	line "defeated me, I"
 	para "am obligated by"
 	line "duty to give you"
@@ -340,7 +340,7 @@ GlacierB2F_Text8_2:
 	text "Oh, it's just my"
 	line "Gyarados letting"
 	para "loose. My"
-	line "brigaders are"
+	line "Brigaders are"
 	para "showing your"
 	line "people what power"
 	cont "feels like."

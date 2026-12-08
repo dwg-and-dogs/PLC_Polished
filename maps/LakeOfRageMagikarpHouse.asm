@@ -83,7 +83,7 @@ Text_LakeOfRageTutorEarthPower:
 	line "You won't need"
 	cont "beans or cabbage,"
 	
-	para "Just a Silver"
+	para "just a Silver"
 	line "Leaf."
 	done
 

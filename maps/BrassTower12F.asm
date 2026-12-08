@@ -88,7 +88,7 @@ DebugTextAppearMisdreavusText:
 	done
 
 SpiritsChangedText:
-	text "Sprits changed!"
+	text "Spirits changed!"
 	done
 
 ;BrassTowerGuardText:

@@ -47,7 +47,7 @@ PokemonJournalBugsyScript:
 	
 	para "Very few are"
 	line "older than 160"
-	cont "years old. Why?"
+	cont "years. Why?"
 	done
 
 AzaleaPokeCenter1FToughLeavesScript:
@@ -74,8 +74,8 @@ PearlForToughLeavesText:
 	line "toughest in the"
 	cont "whole world?"
 	
-	para "One handful is at"
-	line "least worth a"
+	para "One handful is"
+	line "worth at least a"
 	cont "Big Pearl."
 	done
 

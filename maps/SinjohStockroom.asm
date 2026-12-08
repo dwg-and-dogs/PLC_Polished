@@ -85,7 +85,7 @@ LeftiesAfterText:
 	done
 
 SnorlaxText:
-	text "Snorlax lulls,"
+	text "Snorlax lolls,"
 	line "blissed out in a"
 	cont "food coma."
 	done

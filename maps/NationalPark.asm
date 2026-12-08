@@ -90,8 +90,8 @@ GenericTrainerBugManiacLou:
 
 	text "My girlfriend"
 	line "wanted to go camp-"
-	para "ing, but she is"
-	line "so squeamish of"
+	para "ing, but she's so"
+	line "squeamish about"
 	cont "bug #mon."
 	done
 	
@@ -574,7 +574,7 @@ SightseerFFloSeenText:
 
 SightseerFFloBeatenText:
 	text "At least I found"
-	line "battle to whet"
+	line "a battle to whet"
 	cont "my battling"
 	cont "appetite!"	
 	done

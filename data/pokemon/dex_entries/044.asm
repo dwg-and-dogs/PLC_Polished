@@ -6,4 +6,4 @@
 	next "before it is"
 	page "ready, its awful"
 	next "scream will kill"
-	next "anything near.@"
+	next "anything nearby.@"

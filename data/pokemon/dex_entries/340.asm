@@ -4,7 +4,7 @@
 	db   "It brings rain"
 	next "by opening portals"
 	next "to other worlds."
-	page "It is revered to"
-	next "bring bountiful"
+	page "It is revered for"
+	next "bringing bountiful"
 	next "harvests.@"
 	

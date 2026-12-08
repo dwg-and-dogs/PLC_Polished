@@ -61,7 +61,7 @@ GenericTrainerSageChow:
 	generictrainer SAGE, CHOW, EVENT_BEAT_SAGE_CHOW, SageChowSeenText, SageChowBeatenText
 
 	text "The Elder hoards"
-	line "the HM Cut for"
+	line "the Cut HM for"
 	para "himself. It's"
 	line "not right!"
 	done

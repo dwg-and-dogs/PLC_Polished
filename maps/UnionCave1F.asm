@@ -38,7 +38,7 @@ UnionCave1F_MapScriptHeader:
 GenericTrainerScientistLowell:
 	generictrainer SCIENTIST, LOWELL, EVENT_BEAT_SCIENTIST_LOWELL, ScientistLowellSeenText, ScientistLowellBeatenText
 
-	text "We use poison"
+	text "We use Poison-"
 	line "type #mon to"
 	para "leach precious"
 	line "metals."
@@ -67,7 +67,7 @@ FirebreatherRaySeenText:
 	done
 
 FirebreatherRayBeatenText:
-	text "Hot hot!"
+	text "Hot, hot!"
 	done
 	
 GenericTrainerScientistDennett:

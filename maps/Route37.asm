@@ -125,7 +125,7 @@ SunnySundayText:
 GenericTrainerBeautyCallie:
 	generictrainer BEAUTY, CALLIE, EVENT_BEAT_BEAUTY_CALLIE, BeautyCallieSeenText, BeautyCallieBeatenText
 
-	text "You rung my bell!"
+	text "You rang my bell!"
 	done
 
 GenericTrainerBeautyCassandra:
@@ -181,7 +181,7 @@ BeautyCallieSeenText:
 	done
 
 BeautyCallieBeatenText:
-	text "You rung my bell!"
+	text "You rang my bell!"
 	done
 
 BeautyCassandraSeenText:
@@ -197,6 +197,6 @@ Route37SignText:
 	text "Route 37"
 	
 	para "Visit Ecruteak"
-	line "city! Experience"
+	line "City! Experience"
 	cont "Johto Culture!"
 	done

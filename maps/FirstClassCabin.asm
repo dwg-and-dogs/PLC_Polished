@@ -62,8 +62,8 @@ CabinGentlemanReadMailText:
 	para "Ah, a little"
 	line "too late."
 	
-	para "Wish he would"
-	line "have used the"
+	para "Wish he had"
+	line "used the"
 	cont "Spearow Express."
 	done
 	

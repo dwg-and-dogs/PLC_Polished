@@ -506,7 +506,7 @@ ProfOaksAide3Script:
 
 ProfOaksAide3HiText:
     text "Hi! I'm one of"
-    line "Prof Oak's Aides."
+    line "Prof.Oak's aides."
 
     para "If you've caught"
     line "25 or more kinds"

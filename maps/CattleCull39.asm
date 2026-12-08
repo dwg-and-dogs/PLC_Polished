@@ -39,7 +39,7 @@ GenericTrainerNomadFMarlene:
    generictrainer NOMAD_F, NOMAD_F_MARLENE, EVENT_BEAT_NOMAD_F_MARLENE, NomadMarleneSeenText, NomadMarleneBeatenText
 
    text "The Emperor never"
-   line "let us try to"
+   line "let us try"
    para "to repel the"
    line "outsiders."
    done
@@ -175,10 +175,10 @@ KurtCattleCullStoryText:
 	para "the #mon"
 	line "inside will go."
 	
-	para "So when your Dad"
+	para "So when your dad"
 	line "went off to start"
 	para "his career with"
-	line "the Silph's #-"
+	line "Silph's #-"
 	para "ball R&D in"
 	line "Kanto, he left"
 	cont "Cyndaquil for me."
@@ -215,7 +215,7 @@ NomadF_GotHoneClaws:
 	
 HoneClawsText:
 	text "We're adapting to"
-	line "living here for"
+	line "living here in"
 	para "perpetuity, not"
 	line "just seasonally."
 	

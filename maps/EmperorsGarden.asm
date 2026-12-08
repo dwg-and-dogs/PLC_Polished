@@ -238,8 +238,8 @@ EG_Text4_2:
 	next
 	text_start
 	text "My liege, we have"
-	line "traded for Tin"
-	cont "and Brass."
+	line "traded for tin"
+	cont "and brass."
 	para "The Hisuians"
 	line "will teach us"
 	cont "to smelt it."
@@ -353,7 +353,7 @@ EG_Bobesh_Text1:
 	text_start
 	text "You lied to him."
 	line "Your hubris let"
-	cont "sabateurs in."
+	cont "saboteurs in."
 	
 	para "I thought you had"
 	line "the Strength HM"
@@ -578,12 +578,12 @@ EG_AdrinnaText1:
 	cont "garden?"
 
 	para "This garden was"
-	line "scuplted by a"
+	line "sculpted by a"
 	
 	para "visionary arch-"
 	line "itect, who wiped"
 	para "away the land and"
-	line "build something"
+	line "built something"
 	cont "better over it."
 
 	para "I see the dirt"
@@ -698,7 +698,7 @@ Text_EG_TutorRefused:
 
 Text_EG_TutorTaught:
 	text "There! Now you"
-	line "can used seed"
+	line "can use seed"
 	cont "bombs like me!"
 	done
 
@@ -772,7 +772,7 @@ AmosSuspectsYouText:
 	cont "Sandra before she"
 	cont "was taken,"
 	
-	para "And you meet"
+	para "and you met"
 	line "General Andrea"
 	cont "in secret?"
 	
@@ -809,7 +809,7 @@ AmosGardenAfterBattleText:
 	
 	para "Emperor Vesper"
 	line "and his generals"
-	para "would put us down"
+	para "would put us on"
 	line "a dark timeline"
 	cont "if they succeed."
 	

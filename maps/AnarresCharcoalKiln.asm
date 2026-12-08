@@ -64,7 +64,7 @@ AnarresKilnNPC2Text:
 
 AnarresKilnNPC3Text:
 	text "We have way more"
-	line "back than we can"
+	line "bark than we can"
 	para "process, due to"
 	line "all the trees"
 	cont "dying."

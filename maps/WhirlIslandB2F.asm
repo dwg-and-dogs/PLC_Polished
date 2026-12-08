@@ -22,6 +22,6 @@ WhirlIslandSDiverText:
 	cont "for hours!"
 	
 	para "There's gotta be a"
-	line "way reach the"
+	line "way to reach the"
 	cont "cavern center!"
 	done

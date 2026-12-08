@@ -247,7 +247,7 @@ Text_BrickPieceQuestion:
     done
 
 Text_NoBrickPiece:
-    text "I wish I had an"
+    text "I wish I had a"
 	line "historic sample"
 	para "from the old"
 	line "Stadium."
@@ -299,12 +299,12 @@ GoldenrodMuseum2FExhibit3Text:
     para "Young trainers"
     line "would journey to"
     para "the Ruins of"
-    line "Alph, carrying a"
+    line "Alph, carrying"
 	cont "a village elder."
 	
 	para "Elders would tell"
 	line "them about how to"
-	para "survive from the"
+	para "survive on the"
 	line "local flora."
     done
 

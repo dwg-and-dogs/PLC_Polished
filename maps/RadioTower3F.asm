@@ -79,7 +79,7 @@ TrainerCooltrainerMEndurance:
 CooltrainerMWriterSeenText:
     text "What are you"
     line "doing in the"
-    cont "writer's room?"
+    cont "writers' room?"
     done
 
 CooltrainerMWriterBeatenText:

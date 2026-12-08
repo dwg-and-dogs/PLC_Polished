@@ -235,7 +235,7 @@ Kimono_girl_1KuniSeenText:
 	done
 
 Kimono_girl_1KuniBeatenText:
-	text "The hero made a"
+	text "The hero made"
 	line "a coalition in"
 	para "the Northeast to"
 	line "oppose the "

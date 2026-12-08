@@ -203,7 +203,7 @@ WCGardenText:
 	
 WCDanceText:
 	text "Kimono Theatre"
-	line "A neverending"
+	line "A never-ending"
 	cont "tapestry"
 	done
 
@@ -233,7 +233,7 @@ WC_AmosWantedSign:
 
 	para "If you see him,"
 	line "please notify a"
-	cont "brigader!"
+	cont "Brigader!"
 
 	para "Known alias:"
 	line "Amos."
@@ -260,7 +260,7 @@ WCNinjaSkirmishText:
 
 WCBrigaderSkirmishText:
 	text "Donphan - use"
-	line "ice shard!"
+	line "Ice Shard!"
 	done
 
 WesternCapitalFishingGuruScript:

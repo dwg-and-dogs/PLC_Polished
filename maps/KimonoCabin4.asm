@@ -678,7 +678,7 @@ ExplainSudokuText:
 	cont "when I was young!"
 	
 	para "#mon will come"
-	line "far and wide."
+	line "from far and wide."
 	
 	para "Oh, but I don't"
 	line "have the strength"
@@ -716,7 +716,7 @@ LaprasIsHereText:
 	done
 
 LaprasIsHereText2:
-	text "You're a trainer,"
+	text "You're a trainer."
 	line "Can you use this?"
 	done
 

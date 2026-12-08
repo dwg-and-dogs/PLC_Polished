@@ -66,7 +66,7 @@ GenericTrainerFirebreatherJay:
 FirebreatherJaySeenText:
 	text "You again?"
 	para "We won't be"
-	line "stopped so easy"
+	line "stopped so easily"
 	cont "this time!"
 	done
 
@@ -157,7 +157,7 @@ HikerTimothySeenText:
 	line "bump to me!"
 	
 	para "I'm an unstop-"
-	line "able force!"
+	line "pable force!"
 	done
 
 HikerTimothyBeatenText:

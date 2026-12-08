@@ -30,7 +30,7 @@ HoltCoastGateNPCScript:
 	jumptextfaceplayer HoltCoastGateNPCText
 
 HoltCoastGateNPCText:
-	text "Will the emperor"
+	text "Will the Emperor"
 	line "try to annex"
 	cont "Anarres Town?"
 	done

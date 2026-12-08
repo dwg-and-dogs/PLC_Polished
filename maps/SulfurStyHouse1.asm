@@ -44,7 +44,7 @@ GotStoneEdgeText:
 	done
 	
 GiveStoneEdgeText:
-	text "Work, work work!"
+	text "Work, work, work!"
 	line "That's all that"
 	cont "General Andrea"
 	cont "can say!"

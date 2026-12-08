@@ -45,7 +45,7 @@ HoldingPondsSignText:
 	text "Do not swim in"
 	line "drainage ponds!"
 	
-	para "-Moomoo Farms"
+	para "-MooMoo Farms"
 	done
 
 MoomooFarmSignText:
@@ -93,7 +93,7 @@ Route39LostMiltankText:
 	line "went missing."
 	
 	para "But, uh, for now"
-	line "it needs to get"
+	line "I need to get"
 	cont "to milking."
 	
 	para "Can you help me"
@@ -202,13 +202,13 @@ Route39MiltankScript:
 	end
 
 ExplainMiltankDecisionText:
-	text "It's eyes dart"
+	text "Its eyes dart"
 	line "between Suicune"
 	cont "and the rancher."
 	done
 
 Text_Miltank39Cowgirl:
-	text "Miltanks lets out"
+	text "Miltank lets out"
 	line "a morose moo."
 	done
 	

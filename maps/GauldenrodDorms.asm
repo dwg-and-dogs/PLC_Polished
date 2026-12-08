@@ -165,8 +165,8 @@ KurtGauldenrodDormsTextSandra:
 	para "We have to help."
 	line "If you want to"
 	para "train, you can"
-	line "spar with me from"
-	para "#mon in the"
+	line "spar with my"
+	para "#mon from the"
 	line "wild near here."
 	done
 
@@ -188,8 +188,9 @@ KurtGauldenrodDormsText2:
 DormsBermiteBrotherText:
 	text "My brother is so"
 	line "dense. He was"
-	para "duped to believe"
-	line "that Bergmite is"
-	cont "a bug #mon"
-	cont "by a Hisuian!"
+	para "duped into"
+	line "believing that"
+	cont "Bergmite is a"
+	cont "bug #mon by a"
+	cont "Hisuian!"
 	done

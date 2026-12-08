@@ -45,12 +45,12 @@ LandingHouse2AssaultVestScript:
 	setevent EVENT_GOT_ASSAULT_VEST
 	jumpthisopenedtext
 
-	text "That's not a life"
+	text "That's not a life-"
 	line "saving device."
 	done
 
 GotAssaultVestText:
-	text "That's not a life"
+	text "That's not a life-"
 	line "saving device."
 	done
 

@@ -233,7 +233,7 @@ LighthouseRivalAfterText:
 	cont "on the top floor."
 
 	para "Don't follow me"
-	line "any more."
+	line "anymore."
     done
 
 LighthouseKurtEndText:
@@ -288,7 +288,7 @@ Kurt_LighthouseText1:
 TrainerScientistJoseph:
 	generictrainer SCIENTIST, JOSEPH, EVENT_BEAT_ENGINEER_JOSEPH, .SeenText1, .BeatenText1
 
-	text "The lighhouse had"
+	text "The lighthouse had"
 	line "over one million"
 	cont "candlepower!"
 	done
@@ -330,7 +330,7 @@ TrainerEngineerLang:
 	generictrainer ENGINEER, LANG, EVENT_BEAT_ENGINEER_LANG, .SeenText3, .BeatenText3
 
 	text "The light source"
-	line "emits Lumens!"
+	line "emits lumens!"
 	
 	para "The lenses focus"
 	line "it to candelas."
@@ -344,5 +344,5 @@ TrainerEngineerLang:
 .SeenText3:
 	text "I'm telling you,"
 	line "we measure it in"
-	cont "Lumens!"
+	cont "lumens!"
 	done

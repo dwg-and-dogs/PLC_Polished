@@ -33,7 +33,7 @@ OlivineMartLassText:
 	text "Jasmine hasn't"
 	line "responded to any"
 	para "calls asking her"
-	line "to look in to the"
+	line "to look into the"
 	para "effect that the"
 	line "Desal Plant is"
 	para "having on the"
@@ -65,15 +65,15 @@ PatchVendorNotEnoughMoney:
 
 GivingPatchText:
 	text "Thanks to using"
-	line "OMLAS Sloking,"
+	line "OMLAS Slowking,"
 	
 	para "I've developed an"
 	line "Ability Patch to"
 	cont "change #mon"
 	para "to their Hidden"
-	line "ability!"
+	line "Ability!"
 	
-	para "I'll sell to you"
+	para "I'll sell you one"
 	line "for ¥30k. Deal?"
 	done
 	

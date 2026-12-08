@@ -4,6 +4,6 @@
 	db   "It barrels along" 
 	next "steep mountains,"
 	next "cleaving through"
-	page "the snow. Their"
+	page "the snow. Its"
 	next "paths will become"
 	next "flatlands.@"

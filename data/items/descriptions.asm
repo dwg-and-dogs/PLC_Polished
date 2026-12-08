@@ -304,7 +304,7 @@ UltraBallDesc:
 	next "rate of success.@"
 
 MasterBallDesc:
-	db   "Absolute apricorn"
+	db   "Absolute Apricorn"
 	next "apotheosis.@" 
 
 SafariBallDesc:
@@ -1161,7 +1161,7 @@ DomeFossilDesc:
 	next "#mon shell.@"
 
 OldAmberDesc:
-	db   "For a proof of"
+	db   "As proof of"
 	next "life.@"
 
 FlowerMailDesc: ; snail mail 
@@ -1301,7 +1301,7 @@ SquirtBottleDesc:
 	next "watering plants.@"
 
 UnownReportDesc:
-	db   "Kurt to use at"
+	db   "For Kurt to use at"
 	next "the Ilex Shrine.@"
 
 RedScaleDesc:

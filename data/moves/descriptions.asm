@@ -901,7 +901,7 @@ SplashDescription:
 
 TripleArrowsDescription:
 	db   "Often sharply"
-	next "lowers defense.@"
+	next "lowers Defense.@"
 
 BonemerangDescription:
 	db   "An attack that"
@@ -944,7 +944,7 @@ FacadeDescription:
 	next "Psn, Brn, or Prz.@"
 
 HyperVoiceDescription:
-	db   "Attack the foe"
+	db   "Attacks the foe"
 	next "with sound waves.@"
 
 CurseDescription:

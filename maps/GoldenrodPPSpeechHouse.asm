@@ -149,7 +149,7 @@ PokefanMGiveMetalCoatText:
 
 PokefanMAskSwinubText:
     text "Do you have the"
-	line "ice-type #mon"
+	line "Ice-type #mon"
 	para "that rubs its"
 	line "snout on the"
 	para "ground to find"

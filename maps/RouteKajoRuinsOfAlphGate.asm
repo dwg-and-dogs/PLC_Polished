@@ -27,8 +27,8 @@ RouteKajoRuinsOfAlphGateOfficerText:
 	
 	para "The terrain is so"
 	line "rough, the lakes"
-	cont "and acquifer are"
-	para "unobtainable for"
-	line "tapping into."
+	cont "and aquifer are"
+	para "impossible to"
+	line "tap into."
 	done
 	

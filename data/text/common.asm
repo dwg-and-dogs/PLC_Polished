@@ -3326,8 +3326,8 @@ _ElmText4::
 	para "thank it for its"
 	line "lumber,"
 	
-	para "recomitting our"
-	line "dedicatation to"
+	para "and recommit our"
+	line "dedication to"
 	para "preserving the"
 	line "forest."
 	prompt
@@ -3374,7 +3374,7 @@ _ElmText7::
 	para "and dreams of all"
 	line "who came before."
 	
-	para "If the tree rings"
+	para "If the tree rings,"
 	line "I know you will"
 	cont "answer."
 	done
@@ -3597,7 +3597,7 @@ _HerbShopLadyIntroText::
 	line "your #mon grow"
 	para "more quickly, but"
 	line "they'll have half"
-	para "the speed as they"
+	para "the speed they"
 	line "normally do."
 	
 	para "Ironic, isn't it!"
@@ -4317,15 +4317,15 @@ SECTION "_CelebiCallIlex", ROMX ; unused
 _CelebiCallIlex::
 	text "The GS Ball needs"
 	line "a sample of anci-"
-	cont "end writing."
+	cont "ent writing."
 	
 	para "Visit the Ruins"
 	line "of Alph to get an"
 	cont "Unown Report."
 	
 	para "You may need to"
-	line "access by way of"
-	cont "Slowpoke Well."
+	line "access it by way"
+	cont "of Slowpoke Well."
 	prompt
 
 
@@ -4343,7 +4343,7 @@ _CelebiCallTest2::
 
 SECTION "_CelebiCallAnarres", ROMX
 _CelebiCallAnarres::
-	text "The path North is"
+	text "The path north is"
 	line "blocked. Ask the"
 	para "Anarres Elder"
 	line "at the top of the"
@@ -4355,7 +4355,7 @@ _CelebiCallAnarres::
 SECTION "_CelebiCallGauldenrod", ROMX
 _CelebiCallGauldenrod::
 	text "Investigate north"
-	line "of Anarres town"
+	line "of Anarres Town"
 	para "for the corrupt-"
 	line "ing influence"
 	cont "taking hold in"
@@ -4368,7 +4368,7 @@ _CelebiCallStadiumGrounds::
 	line "is a menace to"
 	cont "Gauldenrod!"
 	
-	para "Find a way North"
+	para "Find a way north"
 	line "to take down his"
 	cont "stadium."
 	prompt
@@ -4393,7 +4393,7 @@ _CelebiCallRadioTower::
 	
 	para "Meet him at the"
 	line "Goldenrod #mon"
-	cont "center to access"
+	cont "Center to access"
 	cont "an underground"
 	cont "passageway."
 	prompt
@@ -4476,7 +4476,7 @@ _CelebiCallWhirlIslandLugia::
 	line "pass a Vortex"
 	cont "is lost to time,"
 	
-	para "but there're some"
+	para "but there are some"
 	line "sages at the"
 	cont "Whirl Islands who"
 
@@ -4506,7 +4506,7 @@ _CelebiCallLandingDocks::
 
 SECTION "_CelebiCallOlivineLighthouse", ROMX ; What have you done! Prove you are still worthy by saving the OMLAS slowking in the lighthouse. 
 _CelebiCallOlivineLighthouse::
-	text "What've you done!"
+	text "What've you done?"
 	line "Prove you're still"
 	cont "worthy by ending"
 	para "Chuck's OMLAS"
@@ -4546,7 +4546,7 @@ _CelebiCallGrottoedGlacier::
 SECTION "_CelebiCallClastsCradle", ROMX ; Andrea is nearly to the bottom of the mine! Stop her before she can capture a powerful pokemon. 
 _CelebiCallClastsCradle::
 	text "Andrea is nearly"
-	line "to the bottom of"
+	line "at the bottom of"
 	cont "Clast's Cradle."
 	
 	para "Convince Amos in"

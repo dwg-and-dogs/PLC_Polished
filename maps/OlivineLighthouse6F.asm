@@ -90,7 +90,7 @@ LighthouseChuckText1:
 	text_start
 	text "Don't you see?"
 	line "The greater its"
-	cont "agony, then the"
+	cont "agony, the"
 	cont "more powerful the"
 	cont "OMLAS becomes!"
 	
@@ -217,7 +217,7 @@ LighthouseChuckText3:
 	cont "fate."
 	
 	para "I won't lose this"
-	line "one. You child,"
+	line "one. You, child,"
 	cont "battle me!"
 	done
 	
@@ -323,7 +323,7 @@ LighthouseKurtScript:
 
 LighthouseKurtAfterDreams:
 	text "The Slowking isn't"
-	line "in pain any more,"
+	line "in pain anymore,"
 	
 	para "but Chuck needs"
 	line "to be stopped!"
@@ -382,7 +382,7 @@ Lighthouse6FScientistScript:
 	
 	jumpthistext
 	
-	text "If the half life"
+	text "If the half-life"
 	line "of the toxin is X,"
 	
 	para "and the context"

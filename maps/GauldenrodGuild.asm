@@ -132,7 +132,7 @@ Text_HoneyQuestion:
 
 Text_NoHoney:
     text "Back to work."
-    line "carefully now!"
+    line "Carefully now!"
     done
 
 TextGaveMasterBall:  
@@ -162,9 +162,9 @@ GauldenrodGuildNPC1Text:
 	line "people repair"
 	cont "their wood homes."
 
-	para "If the emperor's"
+	para "If the Emperor's"
 	line "plan to import"
-	para "Steel happens,"
+	para "steel happens,"
 	line "what'll I do?"
 	done
 
@@ -202,7 +202,7 @@ GuildNPC2BallsText:
 	line "make Geodes, for"
 	
 	para "Rock, Ground, "
-	line "and Steels types,"
+	line "and Steel types,"
 	
 	para "Opals can make"
 	line "Jeze Balls, for"
@@ -225,12 +225,12 @@ GuildNPC2BallsText:
 	
 	para "Pnk Apricorns can"
 	line "make Love Balls,"
-	para "better for oppos-"
-	line "ite gender, and"
+	para "better for the op-"
+	line "posite gender, and"
 	cont "raise friendship,"
 	
 	para "Wht Apricorns can"
-	line "make fast balls,"
+	line "make Fast Balls,"
 	para "better early in a"
 	line "battle."
 	done

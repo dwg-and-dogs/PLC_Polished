@@ -111,7 +111,7 @@ BugCatcherWayneSeenText:
 BugCatcherWayneBeatenText:
 	text "Ha! It's my job to"
 	line "stop anyone from"
-	cont "getting thru!"
+	cont "getting through!"
 	
 	para "Hey, will you ask"
 	line "my boss if I'm"

@@ -1200,10 +1200,14 @@ endc
 _CGB_PlayerOrMonFrontpicPals:
 	ld de, wBGPals1
 	ld a, [wCurPartySpecies]
+	push af
 	ld bc, wTempMonPersonality
 	call GetPlayerOrMonPalettePointer
 	call LoadPalette_White_Col1_Col2_Black
-	call VaryBGPal0ByTempMonDVs
+	; species 0 = player pic: don't vary it by whatever is left in wTempMon
+	pop af
+	and a
+	call nz, VaryBGPal0ByTempMonDVs
 	call WipeAttrMap
 	call ApplyAttrMap
 	jmp ApplyPals

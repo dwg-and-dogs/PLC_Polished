@@ -1,0 +1,4147 @@
+diff --git a/data/items/descriptions.asm b/data/items/descriptions.asm
+index 6570834..4b11092 100644
+--- a/data/items/descriptions.asm
++++ b/data/items/descriptions.asm
+@@ -304,7 +304,7 @@ UltraBallDesc:
+ 	next "rate of success.@"
+ 
+ MasterBallDesc:
+-	db   "Absolute apricorn"
++	db   "Absolute Apricorn"
+ 	next "apotheosis.@" 
+ 
+ SafariBallDesc:
+@@ -1161,7 +1161,7 @@ DomeFossilDesc:
+ 	next "#mon shell.@"
+ 
+ OldAmberDesc:
+-	db   "For a proof of"
++	db   "As proof of"
+ 	next "life.@"
+ 
+ FlowerMailDesc: ; snail mail 
+@@ -1301,7 +1301,7 @@ SquirtBottleDesc:
+ 	next "watering plants.@"
+ 
+ UnownReportDesc:
+-	db   "Kurt to use at"
++	db   "For Kurt to use at"
+ 	next "the Ilex Shrine.@"
+ 
+ RedScaleDesc:
+diff --git a/data/moves/descriptions.asm b/data/moves/descriptions.asm
+index ad211b3..fa4816c 100644
+--- a/data/moves/descriptions.asm
++++ b/data/moves/descriptions.asm
+@@ -901,7 +901,7 @@ SplashDescription:
+ 
+ TripleArrowsDescription:
+ 	db   "Often sharply"
+-	next "lowers defense.@"
++	next "lowers Defense.@"
+ 
+ BonemerangDescription:
+ 	db   "An attack that"
+@@ -944,7 +944,7 @@ FacadeDescription:
+ 	next "Psn, Brn, or Prz.@"
+ 
+ HyperVoiceDescription:
+-	db   "Attack the foe"
++	db   "Attacks the foe"
+ 	next "with sound waves.@"
+ 
+ CurseDescription:
+diff --git a/data/pokemon/dex_entries/012.asm b/data/pokemon/dex_entries/012.asm
+index 3d85326..3a490e5 100644
+--- a/data/pokemon/dex_entries/012.asm
++++ b/data/pokemon/dex_entries/012.asm
+@@ -4,6 +4,6 @@
+ 	db   "Each migration"
+ 	next "lasts three gene-"
+ 	next "rations. The path"
+-	page "is to follow is"
++	page "to follow is"
+ 	next "passed down by"
+ 	next "psychic waves.@"
+diff --git a/data/pokemon/dex_entries/021.asm b/data/pokemon/dex_entries/021.asm
+index f83598c..04228fa 100644
+--- a/data/pokemon/dex_entries/021.asm
++++ b/data/pokemon/dex_entries/021.asm
+@@ -3,7 +3,7 @@
+ 
+ 	db   "They love to play"
+ 	next "in sand. If an"
+-	next "oshawott builds"
++	next "Oshawott builds"
+ 	page "a castle, it will"
+-	next "rollout to knock"
++	next "roll out to knock"
+ 	next "it over.@"
+diff --git a/data/pokemon/dex_entries/036.asm b/data/pokemon/dex_entries/036.asm
+index 4cc0f56..15325d6 100644
+--- a/data/pokemon/dex_entries/036.asm
++++ b/data/pokemon/dex_entries/036.asm
+@@ -5,5 +5,5 @@
+ 	next "have visited the"
+ 	next "moon can summon"
+ 	page "Clefable with a"
+-	next "three note"
++	next "three-note"
+ 	next "whistle.@"
+diff --git a/data/pokemon/dex_entries/037.asm b/data/pokemon/dex_entries/037.asm
+index 8949d5b..141d0b4 100644
+--- a/data/pokemon/dex_entries/037.asm
++++ b/data/pokemon/dex_entries/037.asm
+@@ -3,6 +3,6 @@
+ 
+ 	db   "Vulpix pups love"
+ 	next "to mimic children."
+-	next "They seems to anti-"
++	next "They seem to anti-"
+ 	page "cipate every"
+ 	next "move.@"
+diff --git a/data/pokemon/dex_entries/044.asm b/data/pokemon/dex_entries/044.asm
+index c34a2ad..e55a65b 100644
+--- a/data/pokemon/dex_entries/044.asm
++++ b/data/pokemon/dex_entries/044.asm
+@@ -6,4 +6,4 @@
+ 	next "before it is"
+ 	page "ready, its awful"
+ 	next "scream will kill"
+-	next "anything near.@"
++	next "anything nearby.@"
+diff --git a/data/pokemon/dex_entries/046.asm b/data/pokemon/dex_entries/046.asm
+index b35d156..e86f05a 100644
+--- a/data/pokemon/dex_entries/046.asm
++++ b/data/pokemon/dex_entries/046.asm
+@@ -2,7 +2,7 @@
+ 	dw 100, 120 ; height, width
+ 
+ 	db   "The insect culti-"
+-	next "vates the photo"
++	next "vates the photo-"
+ 	next "synthesizing"
+ 	page "fungus as its food"
+ 	next "source.@"
+diff --git a/data/pokemon/dex_entries/052.asm b/data/pokemon/dex_entries/052.asm
+index 3ea4960..362fa7d 100644
+--- a/data/pokemon/dex_entries/052.asm
++++ b/data/pokemon/dex_entries/052.asm
+@@ -1,7 +1,7 @@
+ 	db "Scratch Cat@" ; species name
+ 	dw 104, 90 ; height, width
+ 
+-	db   "During they day,"
++	db   "During the day,"
+ 	next "they may raid"
+ 	next "Noctowl nests"
+ 	page "looking for shiny"
+diff --git a/data/pokemon/dex_entries/053.asm b/data/pokemon/dex_entries/053.asm
+index 6cc4ee3..071b464 100644
+--- a/data/pokemon/dex_entries/053.asm
++++ b/data/pokemon/dex_entries/053.asm
+@@ -2,7 +2,7 @@
+ 	dw 303, 710 ; height, width
+ 
+ 	db   "Despite the name,"
+-	next "their descendants"
++	next "their ancestors"
+ 	next "are traced to"
+ 	page "Southeast Asia,"
+ 	next "not the Middle"
+diff --git a/data/pokemon/dex_entries/058.asm b/data/pokemon/dex_entries/058.asm
+index 8403873..7f37ab5 100644
+--- a/data/pokemon/dex_entries/058.asm
++++ b/data/pokemon/dex_entries/058.asm
+@@ -3,6 +3,6 @@
+ 
+ 	db   "Many police train"
+ 	next "their Growlithe in"
+-	next "foreign language"
++	next "a foreign language"
+ 	page "to enhance"
+ 	next "loyalty.@"
+\ No newline at end of file
+diff --git a/data/pokemon/dex_entries/088.asm b/data/pokemon/dex_entries/088.asm
+index 3c71062..aaea007 100644
+--- a/data/pokemon/dex_entries/088.asm
++++ b/data/pokemon/dex_entries/088.asm
+@@ -1,7 +1,7 @@
+ 	db "Sludge@" ; species name
+ 	dw 211, 660 ; height, width
+ 
+-	db   "This pokemon's"
++	db   "This #mon's"
+ 	next "cells do not"
+ 	next "appear divisible"
+ 	page "under a"
+diff --git a/data/pokemon/dex_entries/195.asm b/data/pokemon/dex_entries/195.asm
+index 72a893a..a4f5843 100644
+--- a/data/pokemon/dex_entries/195.asm
++++ b/data/pokemon/dex_entries/195.asm
+@@ -1,7 +1,7 @@
+ 	db "Royal@" ; species name
+ 	dw 607, 1753 ; height, width
+ 
+-	db   "A SLOWPOKE"
++	db   "A Slowpoke"
+ 	next "whose intellect"
+ 	next "was augmented"
+ 	page "by the toxins"
+diff --git a/data/pokemon/dex_entries/205.asm b/data/pokemon/dex_entries/205.asm
+index 6276126..3ae72f2 100644
+--- a/data/pokemon/dex_entries/205.asm
++++ b/data/pokemon/dex_entries/205.asm
+@@ -2,7 +2,7 @@
+ 	dw 311, 2770 ; height, width
+ 
+ 	db   "In iron-rich"
+-	next "soils, pineco will"
++	next "soils, Pineco will"
+ 	next "develop a metallic"
+ 	page "shell and evolve"
+ 	next "into Forretress.@"
+diff --git a/data/pokemon/dex_entries/224.asm b/data/pokemon/dex_entries/224.asm
+index 69b874f..1befa67 100644
+--- a/data/pokemon/dex_entries/224.asm
++++ b/data/pokemon/dex_entries/224.asm
+@@ -4,5 +4,5 @@
+ 	db   "Capable of diving"
+ 	next "for miles, they"
+ 	next "learn to imitate"
+-	page "deep sea vents for"
++	page "deep-sea vents for"
+ 	next "defense.@"
+diff --git a/data/pokemon/dex_entries/304.asm b/data/pokemon/dex_entries/304.asm
+index 536ec50..fe6d850 100644
+--- a/data/pokemon/dex_entries/304.asm
++++ b/data/pokemon/dex_entries/304.asm
+@@ -3,7 +3,7 @@
+ 
+ 	db   "In a tenth of a"
+ 	next "second it can"
+-	next "hock and fire an"
++	next "nock and fire an"
+ 	page "arrow quill to"
+ 	next "pierce an enemy's"
+ 	next "weak spot.@"
+diff --git a/data/pokemon/dex_entries/307.asm b/data/pokemon/dex_entries/307.asm
+index b3ac867..6fc087c 100644
+--- a/data/pokemon/dex_entries/307.asm
++++ b/data/pokemon/dex_entries/307.asm
+@@ -5,5 +5,5 @@
+ 	next "technique is the"
+ 	next "result of daily"
+ 	page "training. Not"
+-	next "even FERALIGATR"
++	next "even Feraligatr"
+ 	next "will scare it.@"
+diff --git a/data/pokemon/dex_entries/331.asm b/data/pokemon/dex_entries/331.asm
+index 73a69f9..afacea3 100644
+--- a/data/pokemon/dex_entries/331.asm
++++ b/data/pokemon/dex_entries/331.asm
+@@ -5,6 +5,6 @@
+ 	next "bouquets on each"
+ 	next "hand are thorned"
+ 	page "whips loaded with"
+-	next "virulent and."
++	next "virulent and"
+ 	next "stinging poison.@"
+ 	
+\ No newline at end of file
+diff --git a/data/pokemon/dex_entries/340.asm b/data/pokemon/dex_entries/340.asm
+index e15dc04..e7e2516 100644
+--- a/data/pokemon/dex_entries/340.asm
++++ b/data/pokemon/dex_entries/340.asm
+@@ -4,7 +4,7 @@
+ 	db   "It brings rain"
+ 	next "by opening portals"
+ 	next "to other worlds."
+-	page "It is revered to"
+-	next "bring bountiful"
++	page "It is revered for"
++	next "bringing bountiful"
+ 	next "harvests.@"
+ 	
+\ No newline at end of file
+diff --git a/data/pokemon/dex_entries/345.asm b/data/pokemon/dex_entries/345.asm
+index 4a3fd2d..2c09adb 100644
+--- a/data/pokemon/dex_entries/345.asm
++++ b/data/pokemon/dex_entries/345.asm
+@@ -3,7 +3,7 @@
+ 
+ 	db   "Whips up sand-"
+ 	next "storms to crush"
+-	next "its foes spirits,"
++	next "its foes' spirits,"
+ 	page "then goes in for"
+ 	next "an attack under"
+ 	next "its cover.@"
+diff --git a/data/pokemon/dex_entries/347.asm b/data/pokemon/dex_entries/347.asm
+index 94cefcb..718927a 100644
+--- a/data/pokemon/dex_entries/347.asm
++++ b/data/pokemon/dex_entries/347.asm
+@@ -3,6 +3,6 @@
+ 
+ 	db   "When they see the"
+ 	next "color pink, their"
+-	next "blades portrude"
++	next "blades protrude"
+ 	page "and venom drips"
+ 	next "like a faucet.@"
+\ No newline at end of file
+diff --git a/data/pokemon/dex_entries/348.asm b/data/pokemon/dex_entries/348.asm
+index 3552ce8..377d718 100644
+--- a/data/pokemon/dex_entries/348.asm
++++ b/data/pokemon/dex_entries/348.asm
+@@ -1,7 +1,7 @@
+ 	db "FrostTree@" ; species name
+ 	dw 303, 1113 ; height, width
+ 
+-	db   "When a SNOVER"
++	db   "When a Snover"
+ 	next "encounters humans"
+ 	next "it does no harm,"
+ 	page "instead playing"
+diff --git a/data/pokemon/dex_entries/351.asm b/data/pokemon/dex_entries/351.asm
+index 2906894..77a451d 100644
+--- a/data/pokemon/dex_entries/351.asm
++++ b/data/pokemon/dex_entries/351.asm
+@@ -4,6 +4,6 @@
+ 	db   "Its icy hands" 
+ 	next "escort those with"
+ 	next "no life left."
+-	page "Occasionally,"
++	page "Occasionally, it"
+ 	next "takes one who has"
+ 	next "some life left.@"
+diff --git a/data/pokemon/dex_entries/352.asm b/data/pokemon/dex_entries/352.asm
+index 7faebfa..b760f18 100644
+--- a/data/pokemon/dex_entries/352.asm
++++ b/data/pokemon/dex_entries/352.asm
+@@ -2,7 +2,7 @@
+ 	dw 100, 300 ; height, width
+ 
+ 	db   "It appears to be" 
+-	next "a will-o-wisp,"
++	next "a will-o'-the-wisp"
+ 	next "sustained by"
+ 	page "ambient static."
+ 	next "It is smart and"
+diff --git a/data/pokemon/dex_entries/354.asm b/data/pokemon/dex_entries/354.asm
+index 56ce72e..ceb5b47 100644
+--- a/data/pokemon/dex_entries/354.asm
++++ b/data/pokemon/dex_entries/354.asm
+@@ -4,6 +4,6 @@
+ 	db   "It barrels along" 
+ 	next "steep mountains,"
+ 	next "cleaving through"
+-	page "the snow. Their"
++	page "the snow. Its"
+ 	next "paths will become"
+ 	next "flatlands.@"
+diff --git a/data/pokemon/dex_entries/355.asm b/data/pokemon/dex_entries/355.asm
+index eb12886..e7b8d0c 100644
+--- a/data/pokemon/dex_entries/355.asm
++++ b/data/pokemon/dex_entries/355.asm
+@@ -1,7 +1,7 @@
+ 	db "BigFish@" ; species name
+ 	dw 910, 2425 ; height, width
+ 
+-	db   "Clad itself in" 
++	db   "It clads itself in" 
+ 	next "the souls of its"
+ 	next "comrades that"
+ 	page "perished before"
+diff --git a/data/pokemon/dex_entries/356.asm b/data/pokemon/dex_entries/356.asm
+index b1b6c96..4b15a71 100644
+--- a/data/pokemon/dex_entries/356.asm
++++ b/data/pokemon/dex_entries/356.asm
+@@ -2,8 +2,8 @@
+ 	dw 507, 957 ; height, width
+ 
+ 	db   "Its cry is the" 
+-	next "meaining of"
++	next "meaning of"
+ 	next "bloodcurdling."
+ 	page "Hunts by blasting"
+ 	next "the land with"
+-	next "shockwaves@"
++	next "shockwaves.@"
+diff --git a/data/pokemon/dex_entries/359.asm b/data/pokemon/dex_entries/359.asm
+index fe6ba24..aa479e6 100644
+--- a/data/pokemon/dex_entries/359.asm
++++ b/data/pokemon/dex_entries/359.asm
+@@ -5,5 +5,5 @@
+ 	next "its blades after"
+ 	next "entering a trance"
+ 	page "for some years."
+-	next "Their attacks are"
++	next "Its attacks are"
+ 	next "fast and fierce.@"
+diff --git a/data/pokemon/dex_entries/bergmite.asm b/data/pokemon/dex_entries/bergmite.asm
+index bbe892e..0eaaa4b 100644
+--- a/data/pokemon/dex_entries/bergmite.asm
++++ b/data/pokemon/dex_entries/bergmite.asm
+@@ -6,4 +6,4 @@
+ 	next "to make the icy"
+ 	page "helmet it wears"
+ 	next "for defense from"
+-	next "shieldon.@"
++	next "Shieldon.@"
+diff --git a/data/pokemon/dex_entries/shinx.asm b/data/pokemon/dex_entries/shinx.asm
+index e5c0655..0e21cb2 100644
+--- a/data/pokemon/dex_entries/shinx.asm
++++ b/data/pokemon/dex_entries/shinx.asm
+@@ -4,8 +4,8 @@
+  ; Its stature belies its aggression—one must be patient to tame this Pokémon.
+ 	db   "Shakes its body to"
+ 	next "generate static."
+-	next "Harbor aggression,"
+-	page "must be patient to"
++	next "It's aggressive,"
++	page "so be patient to"
+ 	next "tame this"
+ 	next "#mon.@"
+ 	
+\ No newline at end of file
+diff --git a/data/text/battle.asm b/data/text/battle.asm
+index d8ce2ce..0bc13ff 100644
+--- a/data/text/battle.asm
++++ b/data/text/battle.asm
+@@ -2056,7 +2056,7 @@ KenseyFinalPkmnText:
+ 	
+ BobeshFinalPkmnText:
+ 	text "I'm not holding"
+-	line "back any more!"
++	line "back anymore!"
+ 	prompt
+ 
+ ReiFinalPkmnText:
+diff --git a/data/text/common.asm b/data/text/common.asm
+index 3669182..b0ad80a 100644
+--- a/data/text/common.asm
++++ b/data/text/common.asm
+@@ -3326,8 +3326,8 @@ _ElmText4::
+ 	para "thank it for its"
+ 	line "lumber,"
+ 	
+-	para "recomitting our"
+-	line "dedicatation to"
++	para "and recommit our"
++	line "dedication to"
+ 	para "preserving the"
+ 	line "forest."
+ 	prompt
+@@ -3374,7 +3374,7 @@ _ElmText7::
+ 	para "and dreams of all"
+ 	line "who came before."
+ 	
+-	para "If the tree rings"
++	para "If the tree rings,"
+ 	line "I know you will"
+ 	cont "answer."
+ 	done
+@@ -3597,7 +3597,7 @@ _HerbShopLadyIntroText::
+ 	line "your #mon grow"
+ 	para "more quickly, but"
+ 	line "they'll have half"
+-	para "the speed as they"
++	para "the speed they"
+ 	line "normally do."
+ 	
+ 	para "Ironic, isn't it!"
+@@ -4317,15 +4317,15 @@ SECTION "_CelebiCallIlex", ROMX ; unused
+ _CelebiCallIlex::
+ 	text "The GS Ball needs"
+ 	line "a sample of anci-"
+-	cont "end writing."
++	cont "ent writing."
+ 	
+ 	para "Visit the Ruins"
+ 	line "of Alph to get an"
+ 	cont "Unown Report."
+ 	
+ 	para "You may need to"
+-	line "access by way of"
+-	cont "Slowpoke Well."
++	line "access it by way"
++	cont "of Slowpoke Well."
+ 	prompt
+ 
+ 
+@@ -4343,7 +4343,7 @@ _CelebiCallTest2::
+ 
+ SECTION "_CelebiCallAnarres", ROMX
+ _CelebiCallAnarres::
+-	text "The path North is"
++	text "The path north is"
+ 	line "blocked. Ask the"
+ 	para "Anarres Elder"
+ 	line "at the top of the"
+@@ -4355,7 +4355,7 @@ _CelebiCallAnarres::
+ SECTION "_CelebiCallGauldenrod", ROMX
+ _CelebiCallGauldenrod::
+ 	text "Investigate north"
+-	line "of Anarres town"
++	line "of Anarres Town"
+ 	para "for the corrupt-"
+ 	line "ing influence"
+ 	cont "taking hold in"
+@@ -4368,7 +4368,7 @@ _CelebiCallStadiumGrounds::
+ 	line "is a menace to"
+ 	cont "Gauldenrod!"
+ 	
+-	para "Find a way North"
++	para "Find a way north"
+ 	line "to take down his"
+ 	cont "stadium."
+ 	prompt
+@@ -4393,7 +4393,7 @@ _CelebiCallRadioTower::
+ 	
+ 	para "Meet him at the"
+ 	line "Goldenrod #mon"
+-	cont "center to access"
++	cont "Center to access"
+ 	cont "an underground"
+ 	cont "passageway."
+ 	prompt
+@@ -4476,7 +4476,7 @@ _CelebiCallWhirlIslandLugia::
+ 	line "pass a Vortex"
+ 	cont "is lost to time,"
+ 	
+-	para "but there're some"
++	para "but there are some"
+ 	line "sages at the"
+ 	cont "Whirl Islands who"
+ 
+@@ -4506,7 +4506,7 @@ _CelebiCallLandingDocks::
+ 
+ SECTION "_CelebiCallOlivineLighthouse", ROMX ; What have you done! Prove you are still worthy by saving the OMLAS slowking in the lighthouse. 
+ _CelebiCallOlivineLighthouse::
+-	text "What've you done!"
++	text "What've you done?"
+ 	line "Prove you're still"
+ 	cont "worthy by ending"
+ 	para "Chuck's OMLAS"
+@@ -4546,7 +4546,7 @@ _CelebiCallGrottoedGlacier::
+ SECTION "_CelebiCallClastsCradle", ROMX ; Andrea is nearly to the bottom of the mine! Stop her before she can capture a powerful pokemon. 
+ _CelebiCallClastsCradle::
+ 	text "Andrea is nearly"
+-	line "to the bottom of"
++	line "at the bottom of"
+ 	cont "Clast's Cradle."
+ 	
+ 	para "Convince Amos in"
+diff --git a/maps/AnarresCharcoalKiln.asm b/maps/AnarresCharcoalKiln.asm
+index f26018a..52d231c 100644
+--- a/maps/AnarresCharcoalKiln.asm
++++ b/maps/AnarresCharcoalKiln.asm
+@@ -64,7 +64,7 @@ AnarresKilnNPC2Text:
+ 
+ AnarresKilnNPC3Text:
+ 	text "We have way more"
+-	line "back than we can"
++	line "bark than we can"
+ 	para "process, due to"
+ 	line "all the trees"
+ 	cont "dying."
+diff --git a/maps/AnarresDorms.asm b/maps/AnarresDorms.asm
+index 33ab0f0..8e3c8e4 100644
+--- a/maps/AnarresDorms.asm
++++ b/maps/AnarresDorms.asm
+@@ -162,7 +162,7 @@ KurtAnarresDormsText:
+ KurAnarresDormsText2:
+ 	text "We must convince"
+ 	line "Elder Silas to"
+-	cont "let us North!"
++	cont "let us go north!"
+ 	done
+ 
+ AnarresKurtBattleText:
+diff --git a/maps/AnarresHouse.asm b/maps/AnarresHouse.asm
+index 1010e26..37774b2 100644
+--- a/maps/AnarresHouse.asm
++++ b/maps/AnarresHouse.asm
+@@ -243,7 +243,7 @@ HexManiacIntroText:
+ 
+ HexManiacAskGastlyText:
+     text "I long to see the"
+-    line "ghost type #-"
++    line "ghost-type #-"
+     para "mon that avoids"
+     line "the wind."
+     done
+diff --git a/maps/AnarresStockroom.asm b/maps/AnarresStockroom.asm
+index 9781aac..e33d4ef 100644
+--- a/maps/AnarresStockroom.asm
++++ b/maps/AnarresStockroom.asm
+@@ -352,9 +352,9 @@ AnarresStockroomApricorn: ; 500
+ 	db "Cancel@"
+ 	
+ Apricorn1Text:
+-	text "Hi Trainer! If"
++	text "Hi, Trainer! If"
+ 	line "you don't have any"
+-	cont "apricorns,"
++	cont "Apricorns,"
+ 	
+ 	para "we keep some at"
+ 	line "this Stockroom"
+diff --git a/maps/AnarresTower2F.asm b/maps/AnarresTower2F.asm
+index 3264437..4962b43 100644
+--- a/maps/AnarresTower2F.asm
++++ b/maps/AnarresTower2F.asm
+@@ -111,7 +111,7 @@ BugCatcherWayneSeenText:
+ BugCatcherWayneBeatenText:
+ 	text "Ha! It's my job to"
+ 	line "stop anyone from"
+-	cont "getting thru!"
++	cont "getting through!"
+ 	
+ 	para "Hey, will you ask"
+ 	line "my boss if I'm"
+diff --git a/maps/AnarresTower3F.asm b/maps/AnarresTower3F.asm
+index 34d45d7..bce0a4a 100644
+--- a/maps/AnarresTower3F.asm
++++ b/maps/AnarresTower3F.asm
+@@ -285,7 +285,7 @@ SilasCongratulates:
+ 	para "Perhaps it's"
+ 	line "time I learned"
+ 	para "from others,"
+-	line "not just teach."
++	line "not just taught."
+ 
+ 	para "I grant you the"
+ 	line "Growth Badge."
+@@ -373,7 +373,7 @@ AmosSaysHelloText:
+ 	line "take the Emperor's"
+ 	cont "threat seriously."
+ 	
+-	para "If the emperor"
++	para "If the Emperor"
+ 	line "succeeds, Johto"
+ 	para "will lose its "
+ 	line "connections to"
+diff --git a/maps/AnarresTown.asm b/maps/AnarresTown.asm
+index ef3c771..fd63d77 100644
+--- a/maps/AnarresTown.asm
++++ b/maps/AnarresTown.asm
+@@ -102,7 +102,7 @@ AnarresNPC4Text:
+ 	para "the town just"
+ 	line "north of us."
+ 	
+-	para "It's so strange,"
++	para "It's so strange."
+ 	line "Johto's Emperors"
+ 	para "have never done"
+ 	line "anything like it."
+diff --git a/maps/AzaleaGym.asm b/maps/AzaleaGym.asm
+index e1e43d5..85c9d2b 100644
+--- a/maps/AzaleaGym.asm
++++ b/maps/AzaleaGym.asm
+@@ -142,8 +142,8 @@ AzaleaGymBugsyScript:
+ 	text "Whoa, amazing!"
+ 
+ 	para "I forgot the"
+-	line "thrill of disco-"
+-	cont "very. I let my"
++	line "thrill of discov-"
++	cont "ery. I let my"
+ 	
+ 	para "cynicism keep me"
+ 	line "from leading."
+@@ -169,8 +169,9 @@ BranchedEvoText:
+ 	line "are similar to"
+ 	cont "Slowpoke's."
+ 	
+-	para "Slowpoke has bra-"
+-	line "nching evolution."
++	para "Slowpoke has"
++	line "branching"
++	cont "evolution."
+ 	
+ 	para "Could Scyther be"
+ 	line "the same?"
+@@ -283,12 +284,12 @@ AzaleaGym1Text:
+ 	line "Ledyba,"
+ 	
+ 	para "Mega Spinarak,"
+-	line "An agile Paras,"
+-	para "And a Yanma that"
++	line "an agile Paras,"
++	para "and a Yanma that"
+ 	line "flies backwards!"
+ 	
+-	para "See what I mean"
+-	line "for ¥5000?"
++	para "Want to see what I"
++	line "mean? It's ¥5000."
+ 	done
+ 
+ AzaleaGymText4:
+@@ -326,8 +327,8 @@ BugCollectorNoPokemonYetText:
+ 	line "Ledyba,"
+ 	
+ 	para "Mega Spinarak,"
+-	line "An agile Paras,"
+-	para "And a Yanma that"
++	line "an agile Paras,"
++	para "and a Yanma that"
+ 	line "flies backwards!"
+ 	
+ 	para "Come back after"
+diff --git a/maps/AzaleaPokeCenter1F.asm b/maps/AzaleaPokeCenter1F.asm
+index 97b4ad0..1484c94 100644
+--- a/maps/AzaleaPokeCenter1F.asm
++++ b/maps/AzaleaPokeCenter1F.asm
+@@ -47,7 +47,7 @@ PokemonJournalBugsyScript:
+ 	
+ 	para "Very few are"
+ 	line "older than 160"
+-	cont "years old. Why?"
++	cont "years. Why?"
+ 	done
+ 
+ AzaleaPokeCenter1FToughLeavesScript:
+@@ -74,8 +74,8 @@ PearlForToughLeavesText:
+ 	line "toughest in the"
+ 	cont "whole world?"
+ 	
+-	para "One handful is at"
+-	line "least worth a"
++	para "One handful is"
++	line "worth at least a"
+ 	cont "Big Pearl."
+ 	done
+ 
+diff --git a/maps/AzaleaTown.asm b/maps/AzaleaTown.asm
+index a2f0d1c..84fbd8b 100644
+--- a/maps/AzaleaTown.asm
++++ b/maps/AzaleaTown.asm
+@@ -182,11 +182,11 @@ AzaleaTownGrampsScript:
+ 	line "so many people."
+ 	
+ 	para "I hope you get"
+-	line "a good showing."
++	line "a good turnout."
+ 	done
+ 
+ .Text2:
+-	text "Slowpoke well"
++	text "Slowpoke Well"
+ 	line "is so deep."
+ 
+ 	para "I wonder if it"
+@@ -234,8 +234,8 @@ AzaleaTownPokefanFScript:
+ 	line "for water. A"
+ 	para "Slowpoke crawled"
+ 	line "out of the hole,"
+-	para "yawned, and a"
+-	line "rain started for"
++	para "yawned, and it"
++	line "rained for"
+ 	cont "thirty days!"
+ 	
+ 	para "There's so many"
+diff --git a/maps/BellchimeTrail.asm b/maps/BellchimeTrail.asm
+index 8d0c801..7ff621e 100644
+--- a/maps/BellchimeTrail.asm
++++ b/maps/BellchimeTrail.asm
+@@ -178,7 +178,7 @@ KimonoGirlEmiRewardText:
+ 	line "lightning strike…"
+ 	
+ 	para "It struck the"
+-	line "Brass tower as"
++	line "Brass Tower as"
+ 	para "an Emperor"
+ 	line "raised his hands."
+ 
+@@ -258,10 +258,10 @@ BellchimeTrailKurtText:
+ 	line "that ritual, eh?"
+ 	
+ 	para "We have a chance"
+-	line "to go back to"
++	line "to go back and"
+ 	para "stop the modern-"
+ 	line "izing influences"
+-	para "to save Johto's"
++	para "save Johto's"
+ 	line "culture."
+ 	
+ 	para "Talk to her, and"
+diff --git a/maps/BrassTower12F.asm b/maps/BrassTower12F.asm
+index 86c5927..7885883 100644
+--- a/maps/BrassTower12F.asm
++++ b/maps/BrassTower12F.asm
+@@ -88,7 +88,7 @@ DebugTextAppearMisdreavusText:
+ 	done
+ 
+ SpiritsChangedText:
+-	text "Sprits changed!"
++	text "Spirits changed!"
+ 	done
+ 
+ ;BrassTowerGuardText:
+diff --git a/maps/BrassTower15F.asm b/maps/BrassTower15F.asm
+index bd59f9d..d2e98ec 100644
+--- a/maps/BrassTower15F.asm
++++ b/maps/BrassTower15F.asm
+@@ -68,7 +68,7 @@ BrassTowerSwitchScript15F:
+ GenericTrainerElderAkira:
+     generictrainer ELDER, AKIRA, EVENT_BEAT_ELDER_AKIRA, AkiraSeenText, AkiraBeatenText
+ 
+-	text "The stormclouds"
++	text "The storm clouds"
+ 	line "on the horizon"
+ 	para "are nothing to"
+ 	line "Emperor Vesper."
+@@ -76,7 +76,7 @@ GenericTrainerElderAkira:
+ 
+ AkiraBeatenText:
+ 	text "Oh, but I sense a"
+-	line "stormcloud in"
++	line "storm cloud in"
+ 	cont "Vesper's heart."
+ 	done
+ 	
+diff --git a/maps/BrassTower4FWarp.asm b/maps/BrassTower4FWarp.asm
+index f04f2f8..a789ca4 100644
+--- a/maps/BrassTower4FWarp.asm
++++ b/maps/BrassTower4FWarp.asm
+@@ -119,7 +119,7 @@ AdrinnaTowerSeenText:
+ 	next
+ 	text_start
+ 	text "I knew your tal-"
+-	line "ents would rise"
++	line "ents would raise"
+ 	cont "you to the top."
+ 	
+ 	para "<PLAYER>. You"
+@@ -154,7 +154,7 @@ AdrinnaAfterText:
+     text " Andrea: " 
+ 	next
+ 	text_start
+-	text "Goodbye <PLAYER>."
++	text "Goodbye, <PLAYER>."
+ 	line "One day, you'll"
+ 	cont "look around and"
+ 	para "see corruption"
+diff --git a/maps/BrassTowerRoof.asm b/maps/BrassTowerRoof.asm
+index fd88368..5291025 100644
+--- a/maps/BrassTowerRoof.asm
++++ b/maps/BrassTowerRoof.asm
+@@ -192,7 +192,7 @@ TowerRoofMejimiText1_4:
+ 	line "are all part of"
+ 	cont "nature."
+ 	para "When you set"
+-	line "yourself above it"
++	line "yourself above it,"
+ 	para "you become the"
+ 	line "unnatural."
+ 	done
+@@ -278,7 +278,7 @@ TowerRoofMejimiText1_10:
+ 	para "room for you on"
+ 	line "Ho-Oh's back."
+ 	
+-	para "On this unsturdy"
++	para "On this unstable"
+ 	line "tower, I get to"
+ 	para "make the ultimate"
+ 	line "sacrifice to give"
+@@ -668,14 +668,14 @@ TowerRoofText2_16_2:
+ 	line "know where I go"
+ 	cont "from here."
+ 	
+-	para "First my son then,"
++	para "First my son, then"
+ 	line "my home, now my"
+ 	cont "grandchild."
+ 
+ 	para "So long, <PLAYER>."
+ 	
+ 	para "I can't guide"
+-	line "you any more."
++	line "you anymore."
+ 	done
+ 
+ TowerRoofText2_18: 
+diff --git a/maps/BurnedTowerB1FCredit.asm b/maps/BurnedTowerB1FCredit.asm
+index 586d9a4..c611314 100644
+--- a/maps/BurnedTowerB1FCredit.asm
++++ b/maps/BurnedTowerB1FCredit.asm
+@@ -126,7 +126,7 @@ halloffametext_2:
+ 	cont "world for the"
+ 	cont "better,"
+ 	
+-	para "Give them a call,"
++	para "give them a call,"
+ 	line "write a letter,"
+ 	cont "send a message,"
+ 	
+diff --git a/maps/CalmCoast.asm b/maps/CalmCoast.asm
+index 5062980..537701d 100644
+--- a/maps/CalmCoast.asm
++++ b/maps/CalmCoast.asm
+@@ -169,7 +169,7 @@ GenericTrainerBrigader2:
+ BrigaderNAME7SeenText:
+ 	text "In the name of"
+ 	line "General Tyrus,"
+-	cont "Halt! Show me"
++	cont "halt! Show me"
+ 	cont "your #mon!"
+ 	done
+ 
+@@ -181,7 +181,7 @@ BrigaderNAME7BeatenText:
+ 	cont "the stadium."
+ 
+ 	para "Please, go"
+-	line "about your way."
++	line "on your way."
+ 	done
+ 
+ CalmCoastKurtScript:
+@@ -216,11 +216,11 @@ CalmCoastKurtText:
+ 	para "Once, on the way"
+ 	line "back to Azalea, he"
+ 	para "was playing with"
+-	line "an apricorn and"
++	line "an Apricorn and"
+ 	para "accidentally got"
+ 	line "a Cyndaquil!"
+ 	
+-	para "The apricorn had"
++	para "The Apricorn had"
+ 	line "a soft glow in"
+ 	para "his hands with the"
+ 	line "#mon inside!"
+diff --git a/maps/CattleCull39.asm b/maps/CattleCull39.asm
+index f49c602..63e1ed6 100644
+--- a/maps/CattleCull39.asm
++++ b/maps/CattleCull39.asm
+@@ -39,7 +39,7 @@ GenericTrainerNomadFMarlene:
+    generictrainer NOMAD_F, NOMAD_F_MARLENE, EVENT_BEAT_NOMAD_F_MARLENE, NomadMarleneSeenText, NomadMarleneBeatenText
+ 
+    text "The Emperor never"
+-   line "let us try to"
++   line "let us try"
+    para "to repel the"
+    line "outsiders."
+    done
+@@ -175,10 +175,10 @@ KurtCattleCullStoryText:
+ 	para "the #mon"
+ 	line "inside will go."
+ 	
+-	para "So when your Dad"
++	para "So when your dad"
+ 	line "went off to start"
+ 	para "his career with"
+-	line "the Silph's #-"
++	line "Silph's #-"
+ 	para "ball R&D in"
+ 	line "Kanto, he left"
+ 	cont "Cyndaquil for me."
+@@ -215,7 +215,7 @@ NomadF_GotHoneClaws:
+ 	
+ HoneClawsText:
+ 	text "We're adapting to"
+-	line "living here for"
++	line "living here in"
+ 	para "perpetuity, not"
+ 	line "just seasonally."
+ 	
+diff --git a/maps/CharcoalKiln.asm b/maps/CharcoalKiln.asm
+index 96ce425..b377fd1 100644
+--- a/maps/CharcoalKiln.asm
++++ b/maps/CharcoalKiln.asm
+@@ -114,7 +114,7 @@ CharcoalKilnBoss:
+ 	line "my son went."
+ 	
+ 	para "I think I've been"
+-	line "too harsh to him."
++	line "too harsh on him."
+ 	done
+ 
+ CharcoalKilnApprentice:
+diff --git a/maps/CianwoodGym.asm b/maps/CianwoodGym.asm
+index 0adf17b..3a858ee 100644
+--- a/maps/CianwoodGym.asm
++++ b/maps/CianwoodGym.asm
+@@ -148,8 +148,8 @@ ResetCianwoodGymText:
+ 	line "trainers to"
+ 	cont "battle you."
+ 	
+-	para "Each one has a 2"
+-	line "tile vision."
++	para "Each one has a"
++	line "2-tile vision."
+ 	done
+ 
+ CianwoodCongratulationsText:
+diff --git a/maps/ClastsCradle2F.asm b/maps/ClastsCradle2F.asm
+index 66fca9a..1f16644 100644
+--- a/maps/ClastsCradle2F.asm
++++ b/maps/ClastsCradle2F.asm
+@@ -68,7 +68,7 @@ CartSwitchText:
+ 	done
+ 
+ CartNoSwitchText:
+-	text "Left it be."
++	text "Left it alone."
+ 	done
+ 
+ CartMovedText:
+diff --git a/maps/ClastsCradleB1F.asm b/maps/ClastsCradleB1F.asm
+index 687ff6c..2ff7879 100644
+--- a/maps/ClastsCradleB1F.asm
++++ b/maps/ClastsCradleB1F.asm
+@@ -443,7 +443,7 @@ GenericTrainerBrigader19: ; bugs dark
+ 	line "sulfur I smell."
+ 	
+ 	para "It's a sharp tang"
+-	line "of molten Iron!"
++	line "of molten iron!"
+ 	done
+ 
+ Brigader19BeatenText:
+@@ -451,7 +451,7 @@ Brigader19BeatenText:
+ 	line "sulfur I smell."
+ 	
+ 	para "It's a sharp tang"
+-	line "of molten Iron!"
++	line "of molten iron!"
+ 	done
+ 
+ Brigader19SeenText:
+diff --git a/maps/ClastsCradleB1FCredit.asm b/maps/ClastsCradleB1FCredit.asm
+index 082c952..b0da140 100644
+--- a/maps/ClastsCradleB1FCredit.asm
++++ b/maps/ClastsCradleB1FCredit.asm
+@@ -96,7 +96,7 @@ halloffametext_1:
+ 	cont "world for the"
+ 	cont "better,"
+ 	
+-	para "Give them a call,"
++	para "give them a call,"
+ 	line "write a letter,"
+ 	cont "send a message,"
+ 	
+diff --git a/maps/DanceTheatre2F.asm b/maps/DanceTheatre2F.asm
+index a0d2f69..e3272b1 100644
+--- a/maps/DanceTheatre2F.asm
++++ b/maps/DanceTheatre2F.asm
+@@ -235,7 +235,7 @@ Kimono_girl_1KuniSeenText:
+ 	done
+ 
+ Kimono_girl_1KuniBeatenText:
+-	text "The hero made a"
++	text "The hero made"
+ 	line "a coalition in"
+ 	para "the Northeast to"
+ 	line "oppose the "
+diff --git a/maps/DragonsDen.asm b/maps/DragonsDen.asm
+index 53815c9..deac80a 100644
+--- a/maps/DragonsDen.asm
++++ b/maps/DragonsDen.asm
+@@ -150,7 +150,7 @@ ClairScript:
+ 	opentext
+ 	writethistext
+ 		text "<PLAYER> received"
+-		line "Rising Badge."
++		line "the Rising Badge."
+ 		done
+ 	playsound SFX_GET_BADGE
+ 	waitsfx
+@@ -198,8 +198,8 @@ ClairScript:
+ 	line "Every time I try"
+ 	cont "to climb up the"
+ 	
+-	para "ranks to become"
+-	line "an Elite Four,"
++	para "ranks to join the"
++	line "Elite Four,"
+ 	
+ 	para "I fall. Is my "
+ 	line "drive too much?"
+@@ -223,7 +223,7 @@ ClairScript:
+ 	line "achieve my dreams"
+ 	para "I need to trust"
+ 	line "that I am headed"
+-	cont "in the right way."
++	cont "the right way."
+ 	
+ 	para "You showed me the"
+ 	line "power of trusting"
+diff --git a/maps/EarlsPokemonAcademy.asm b/maps/EarlsPokemonAcademy.asm
+index 302f936..931b385 100644
+--- a/maps/EarlsPokemonAcademy.asm
++++ b/maps/EarlsPokemonAcademy.asm
+@@ -243,13 +243,13 @@ AcademyKurtText:
+ 	line "walking side by"
+ 	para "side with his"
+ 	line "partner, holding"
+-	cont "his apricorn."
++	cont "his Apricorn."
+ 
+ 	para "The other kids had"
+ 	line "#seals for "
+ 	cont "their #balls,"
+ 
+-	para "So we decorated"
++	para "so we decorated"
+ 	line "the Apricorn with"
+ 	cont "vibrant paints!"
+ 
+diff --git a/maps/EcruteakCherishBallHouse.asm b/maps/EcruteakCherishBallHouse.asm
+index 52da169..548ae8f 100644
+--- a/maps/EcruteakCherishBallHouse.asm
++++ b/maps/EcruteakCherishBallHouse.asm
+@@ -123,7 +123,7 @@ NeedALiteBlueMailText:
+ 
+ NoLiteBlueMailText:
+ 	text "If you find some"
+-	line "plain stationary,"
++	line "plain stationery,"
+ 	cont "come see me."
+ 	done
+ 
+diff --git a/maps/EcruteakCity.asm b/maps/EcruteakCity.asm
+index 3a95a9c..badc6ab 100644
+--- a/maps/EcruteakCity.asm
++++ b/maps/EcruteakCity.asm
+@@ -121,7 +121,7 @@ EcruteakCityYoungsterText:
+ 
+ EcruteakCityGramps3Text:
+ 	text "The Burned Tower"
+-	line "is falling beyond"
++	line "is falling into"
+ 	cont "disrepair."
+ 	done
+ 
+@@ -187,7 +187,7 @@ EcruteakCityHikersText:
+ 	
+ 	para "We recommend that"
+ 	line "all unnecessary"
+-	cont "travel is post-"
++	cont "travel be post-"
+ 	cont "poned."
+ 	done
+  
+@@ -289,13 +289,13 @@ EcruteakCity1Text:
+ 	para "remember your"
+ 	line "visit!"
+ 	
+-	para "A high-priority"
++	para "a high-priority"
+ 	line "Gastly,"
+ 	
+-	para "A hypnotizing"
++	para "a hypnotizing"
+ 	line "Galarian Ponyta,"
+ 	
+-	para "A mischievous"
++	para "a mischievous"
+ 	line "Misdreavus,"
+ 	
+ 	para "and a Drifloon"
+diff --git a/maps/EcruteakGym.asm b/maps/EcruteakGym.asm
+index ebeae94..b254d7c 100644
+--- a/maps/EcruteakGym.asm
++++ b/maps/EcruteakGym.asm
+@@ -174,8 +174,8 @@ MortyIntroText:
+ 	text "<PLAYER>. Thank"
+ 	line "you for showing"
+ 	para "me that there is"
+-	line "sublime in the"
+-	cont "ordinary."
++	line "the sublime in"
++	cont "the ordinary."
+ 
+ 	para "Battle me, and"
+ 	line "show me your"
+diff --git a/maps/EcruteakHouse.asm b/maps/EcruteakHouse.asm
+index 65bf72e..07bdd7b 100644
+--- a/maps/EcruteakHouse.asm
++++ b/maps/EcruteakHouse.asm
+@@ -47,7 +47,7 @@ EcruteakTinTowerEntranceWanderingSageScript:
+ 	jumptextfaceplayer EcruteakTinTowerEntranceWanderingSageText
+ 
+ EcruteakTinTowerEntranceSageText:
+-	text "Bell Tower is off"
++	text "Bell Tower is off-"
+ 	line "limits to anyone"
+ 
+ 	para "without a bless-"
+diff --git a/maps/EcruteakItemfinderHouse.asm b/maps/EcruteakItemfinderHouse.asm
+index c48907c..b687fc2 100644
+--- a/maps/EcruteakItemfinderHouse.asm
++++ b/maps/EcruteakItemfinderHouse.asm
+@@ -61,8 +61,8 @@ EcruteakTwoTowersText:
+ 	para "The towers were"
+ 	line "mirror images:"
+ 	
+-	para "One of Brass,"
+-	line "One of Tin."
++	para "one of brass,"
++	line "one of tin."
+ 	
+ 	para "The towers were"
+ 	line "initially constr-"
+diff --git a/maps/EcruteakShrineOutside.asm b/maps/EcruteakShrineOutside.asm
+index 364a533..f5ea8f7 100644
+--- a/maps/EcruteakShrineOutside.asm
++++ b/maps/EcruteakShrineOutside.asm
+@@ -177,7 +177,7 @@ PearlForRadiantOpalText:
+ 	cont "alchemy!"
+ 	
+ 	para "I turn ordinary"
+-	line "BIG PEARLs into"
++	line "Big Pearls into"
+ 	cont "Radiant Opals."
+ 	done
+ 
+diff --git a/maps/EerieHamlet.asm b/maps/EerieHamlet.asm
+index 1dd2970..58aa902 100644
+--- a/maps/EerieHamlet.asm
++++ b/maps/EerieHamlet.asm
+@@ -67,10 +67,10 @@ EerieHamletNPC4:
+ 	jumpthistextfaceplayer
+ 
+ 	text "Not many venture"
+-	line "this far East."
++	line "this far east."
+ 	
+-	para "The training, Er,"
+-	line "the, temple is"
++	para "The training- er,"
++	line "the temple is"
+ 	para "not even open"
+ 	line "to outsiders."
+ 	
+@@ -196,7 +196,7 @@ NeedAFossilText:
+ 	
+ 	para "mine, but I just"
+ 	line "need one more pot"
+-	cont "of honey Tea."
++	cont "of honey tea."
+ 	
+ 	para "If I had a little"
+ 	line "artifact from the"
+diff --git a/maps/EerieHamletDorms.asm b/maps/EerieHamletDorms.asm
+index b15dd33..9419a4d 100644
+--- a/maps/EerieHamletDorms.asm
++++ b/maps/EerieHamletDorms.asm
+@@ -207,7 +207,7 @@ KurtEHDormsText:
+ 	
+ 	para "I know it didn't"
+ 	line "go well with the"
+-	cont "Hisui Elder."
++	cont "Hisuian Elder."
+ 	
+ 	para "But I believe "
+ 	line "we can still save"
+diff --git a/maps/EmperorsGarden.asm b/maps/EmperorsGarden.asm
+index b460841..2c6e614 100644
+--- a/maps/EmperorsGarden.asm
++++ b/maps/EmperorsGarden.asm
+@@ -238,8 +238,8 @@ EG_Text4_2:
+ 	next
+ 	text_start
+ 	text "My liege, we have"
+-	line "traded for Tin"
+-	cont "and Brass."
++	line "traded for tin"
++	cont "and brass."
+ 	para "The Hisuians"
+ 	line "will teach us"
+ 	cont "to smelt it."
+@@ -353,7 +353,7 @@ EG_Bobesh_Text1:
+ 	text_start
+ 	text "You lied to him."
+ 	line "Your hubris let"
+-	cont "sabateurs in."
++	cont "saboteurs in."
+ 	
+ 	para "I thought you had"
+ 	line "the Strength HM"
+@@ -578,12 +578,12 @@ EG_AdrinnaText1:
+ 	cont "garden?"
+ 
+ 	para "This garden was"
+-	line "scuplted by a"
++	line "sculpted by a"
+ 	
+ 	para "visionary arch-"
+ 	line "itect, who wiped"
+ 	para "away the land and"
+-	line "build something"
++	line "built something"
+ 	cont "better over it."
+ 
+ 	para "I see the dirt"
+@@ -698,7 +698,7 @@ Text_EG_TutorRefused:
+ 
+ Text_EG_TutorTaught:
+ 	text "There! Now you"
+-	line "can used seed"
++	line "can use seed"
+ 	cont "bombs like me!"
+ 	done
+ 
+@@ -772,7 +772,7 @@ AmosSuspectsYouText:
+ 	cont "Sandra before she"
+ 	cont "was taken,"
+ 	
+-	para "And you meet"
++	para "and you met"
+ 	line "General Andrea"
+ 	cont "in secret?"
+ 	
+@@ -809,7 +809,7 @@ AmosGardenAfterBattleText:
+ 	
+ 	para "Emperor Vesper"
+ 	line "and his generals"
+-	para "would put us down"
++	para "would put us on"
+ 	line "a dark timeline"
+ 	cont "if they succeed."
+ 	
+diff --git a/maps/FeraligatrLair.asm b/maps/FeraligatrLair.asm
+index 87f06dc..e9087e9 100644
+--- a/maps/FeraligatrLair.asm
++++ b/maps/FeraligatrLair.asm
+@@ -86,7 +86,7 @@ WeirdFeraligatrText_Unown:
+ 	done
+ 
+ NoFeraligatrMoveText:
+-	text "The Feraliatr"
++	text "The Feraligatr"
+ 	line "stands still."
+ 	done
+ 
+diff --git a/maps/FirstClassCabin.asm b/maps/FirstClassCabin.asm
+index a6c2622..9205ed0 100644
+--- a/maps/FirstClassCabin.asm
++++ b/maps/FirstClassCabin.asm
+@@ -62,8 +62,8 @@ CabinGentlemanReadMailText:
+ 	para "Ah, a little"
+ 	line "too late."
+ 	
+-	para "Wish he would"
+-	line "have used the"
++	para "Wish he had"
++	line "used the"
+ 	cont "Spearow Express."
+ 	done
+ 	
+diff --git a/maps/Gauldenrod.asm b/maps/Gauldenrod.asm
+index b789792..bd8e0a9 100644
+--- a/maps/Gauldenrod.asm
++++ b/maps/Gauldenrod.asm
+@@ -90,7 +90,7 @@ GauldenrodNPC1Script:
+ 	
+ 	para "They're so much"
+ 	line "more convenient"
+-	cont "than apricorns."
++	cont "than Apricorns."
+ 	done
+ 
+ .Text1: 
+@@ -263,7 +263,7 @@ AmosWantedSign:
+ 	text "WANTED: This man"
+ 	line "is wanted for"
+ 	para "crimes against"
+-	line "the emperor!"
++	line "the Emperor!"
+ 
+ 	para "Known alias:"
+ 	line "Amos."
+@@ -678,7 +678,7 @@ GauldenrodElderQuestText:
+ 	cont "was taken to the"
+ 	cont "Stadium,"
+ 	
+-	para "But my old eyes"
++	para "but my old eyes"
+ 	line "still see her in"
+ 	cont "the mountains, "
+ 	
+diff --git a/maps/GauldenrodDorms.asm b/maps/GauldenrodDorms.asm
+index d17f998..03ee428 100644
+--- a/maps/GauldenrodDorms.asm
++++ b/maps/GauldenrodDorms.asm
+@@ -165,8 +165,8 @@ KurtGauldenrodDormsTextSandra:
+ 	para "We have to help."
+ 	line "If you want to"
+ 	para "train, you can"
+-	line "spar with me from"
+-	para "#mon in the"
++	line "spar with my"
++	para "#mon from the"
+ 	line "wild near here."
+ 	done
+ 
+@@ -188,8 +188,9 @@ KurtGauldenrodDormsText2:
+ DormsBermiteBrotherText:
+ 	text "My brother is so"
+ 	line "dense. He was"
+-	para "duped to believe"
+-	line "that Bergmite is"
+-	cont "a bug #mon"
+-	cont "by a Hisuian!"
++	para "duped into"
++	line "believing that"
++	cont "Bergmite is a"
++	cont "bug #mon by a"
++	cont "Hisuian!"
+ 	done
+diff --git a/maps/GauldenrodGuild.asm b/maps/GauldenrodGuild.asm
+index 3f4086c..9b8bf25 100644
+--- a/maps/GauldenrodGuild.asm
++++ b/maps/GauldenrodGuild.asm
+@@ -132,7 +132,7 @@ Text_HoneyQuestion:
+ 
+ Text_NoHoney:
+     text "Back to work."
+-    line "carefully now!"
++    line "Carefully now!"
+     done
+ 
+ TextGaveMasterBall:  
+@@ -162,9 +162,9 @@ GauldenrodGuildNPC1Text:
+ 	line "people repair"
+ 	cont "their wood homes."
+ 
+-	para "If the emperor's"
++	para "If the Emperor's"
+ 	line "plan to import"
+-	para "Steel happens,"
++	para "steel happens,"
+ 	line "what'll I do?"
+ 	done
+ 
+@@ -202,7 +202,7 @@ GuildNPC2BallsText:
+ 	line "make Geodes, for"
+ 	
+ 	para "Rock, Ground, "
+-	line "and Steels types,"
++	line "and Steel types,"
+ 	
+ 	para "Opals can make"
+ 	line "Jeze Balls, for"
+@@ -225,12 +225,12 @@ GuildNPC2BallsText:
+ 	
+ 	para "Pnk Apricorns can"
+ 	line "make Love Balls,"
+-	para "better for oppos-"
+-	line "ite gender, and"
++	para "better for the op-"
++	line "posite gender, and"
+ 	cont "raise friendship,"
+ 	
+ 	para "Wht Apricorns can"
+-	line "make fast balls,"
++	line "make Fast Balls,"
+ 	para "better early in a"
+ 	line "battle."
+ 	done
+diff --git a/maps/GauldenrodStockroom.asm b/maps/GauldenrodStockroom.asm
+index 8442720..d081ada 100644
+--- a/maps/GauldenrodStockroom.asm
++++ b/maps/GauldenrodStockroom.asm
+@@ -98,8 +98,8 @@ GauldenrodStockroomNPC3Text:
+ 	line "bring back"
+ 	cont "knowledge."
+ 
+-	para "I got to a cave,"
+-	line "had a vision."
++	para "I got to a cave"
++	line "and had a vision."
+ 	done
+ 
+ GauldenrodStockroomNPC4Script:
+diff --git a/maps/GauldenrodTower3F.asm b/maps/GauldenrodTower3F.asm
+index cbfbeb5..062586a 100644
+--- a/maps/GauldenrodTower3F.asm
++++ b/maps/GauldenrodTower3F.asm
+@@ -162,7 +162,7 @@ GauldenrodTower3FClefairyDescribe:
+ 		cont "strength."
+ 		
+ 		para "Can you show the"
+-		line "other Clefaries"
++		line "other Clefairy"
+ 		cont "how to reach"
+ 		cont "greener pastures?"
+ 		done
+diff --git a/maps/GauldenrodTower4F.asm b/maps/GauldenrodTower4F.asm
+index b39c2f2..07cd243 100644
+--- a/maps/GauldenrodTower4F.asm
++++ b/maps/GauldenrodTower4F.asm
+@@ -168,7 +168,7 @@ SandraAfterText:
+ 	text "Take this."
+ 	
+ 	para "It's the Sonder"
+-	line "badge. It reminds"
++	line "Badge. It reminds"
+ 	cont "you of everyone's"
+ 	cont "dignity."
+ 
+@@ -180,7 +180,7 @@ SandraAfterText:
+ 	line "this technique."
+ 	
+ 	para "It'll dazzle your"
+-	line "opponenents!"
++	line "opponents!"
+ 
+ 	para "I used to award"
+ 	line "it to youth who"
+diff --git a/maps/GoldenrodBandHouse.asm b/maps/GoldenrodBandHouse.asm
+index 2fa187f..0aace85 100644
+--- a/maps/GoldenrodBandHouse.asm
++++ b/maps/GoldenrodBandHouse.asm
+@@ -63,7 +63,7 @@ GoldenrodBandHouseBattleGirlScript:
+ .BagFull:
+ 	jumpthisopenedtext
+ 	
+-	text "Oh, your bag is"
++	text "Oh, your Bag is"
+ 	line "full."
+ 	done
+ 
+diff --git a/maps/GoldenrodBillsHouse.asm b/maps/GoldenrodBillsHouse.asm
+index fcec922..c9925e6 100644
+--- a/maps/GoldenrodBillsHouse.asm
++++ b/maps/GoldenrodBillsHouse.asm
+@@ -73,12 +73,12 @@ BillsMomBagFullText:
+     done
+ 
+ BillsSisterText:
+-    text "Gramp's always on"
+-    line "DraftKingdra."
++    text "Gramps is always"
++    line "on DraftKingdra."
+     done
+ 	
+ BillsGrandpaText:
+-	text "Hey kid, want"
++	text "Hey, kid, want"
+ 	line "to know how I"
+ 	para "always win at"
+ 	line "the slots?"
+diff --git a/maps/GoldenrodDeptStore1F.asm b/maps/GoldenrodDeptStore1F.asm
+index 25b20c6..4405ef2 100644
+--- a/maps/GoldenrodDeptStore1F.asm
++++ b/maps/GoldenrodDeptStore1F.asm
+@@ -123,7 +123,7 @@ RadioTower1FRadioCardWomanOfferQuizText:
+ 	cont "right now."
+ 
+ 	para "Win a prize by"
+-	line "solving a five"
++	line "solving a five-"
+ 	cont "question quiz!"
+ 
+ 	para "Would you like to"
+diff --git a/maps/GoldenrodDeptStore3F.asm b/maps/GoldenrodDeptStore3F.asm
+index 7275275..4380f5a 100644
+--- a/maps/GoldenrodDeptStore3F.asm
++++ b/maps/GoldenrodDeptStore3F.asm
+@@ -30,11 +30,11 @@ GoldenrodDeptStore3FSuperNerdText:
+ 
+ GoldenrodDeptStore3FRockerText:
+ 	text "My mom worked"
+-	line "part time here,"
++	line "part-time here,"
+ 	para "but she quit when"
+ 	line "Silph forced"
+ 	para "everyone to go"
+-	line "full time."
++	line "full-time."
+ 	done
+ 
+ GoldenrodDeptStore3FDirectoryText:
+diff --git a/maps/GoldenrodDeptStoreB1F.asm b/maps/GoldenrodDeptStoreB1F.asm
+index 1287e26..142c2a1 100644
+--- a/maps/GoldenrodDeptStoreB1F.asm
++++ b/maps/GoldenrodDeptStoreB1F.asm
+@@ -62,7 +62,7 @@ GoldenrodDeptStoreB1FBlackBelt2Text:
+ 	line "that shifted due"
+ 	para "to the changing"
+ 	line "level of water in"
+-	cont "our acquifers."
++	cont "our aquifers."
+ 	done
+ 
+ GoldenrodDeptStoreB1FBlackBelt3Text:
+diff --git a/maps/GoldenrodDeptStoreRoof.asm b/maps/GoldenrodDeptStoreRoof.asm
+index 6f41c82..fcffcf3 100644
+--- a/maps/GoldenrodDeptStoreRoof.asm
++++ b/maps/GoldenrodDeptStoreRoof.asm
+@@ -97,7 +97,7 @@ GivingBalloonText:
+     line "Air Balloon. It"
+     cont "works similarly"
+ 	para "to make #mon"
+-	line "avoid ground-type"
++	line "avoid Ground-type"
+ 	cont "attacks."
+ 	
+ 	para "I'll sell you one"
+@@ -219,7 +219,7 @@ GoldenrodDeptStoreRoofPokefanMText:
+ 	
+ 	para "Snubbull and"
+ 	line "Granbull love to"
+-	cont "hold Thick Club."
++	cont "hold a Thick Club."
+ 	done
+ 
+ GoldenrodDeptStoreRoofTeacherText:
+diff --git a/maps/GoldenrodFlowerShop.asm b/maps/GoldenrodFlowerShop.asm
+index 405f779..cf3faaf 100644
+--- a/maps/GoldenrodFlowerShop.asm
++++ b/maps/GoldenrodFlowerShop.asm
+@@ -105,7 +105,7 @@ FlowerShopLogBookText:
+ 	cont "Basins."
+ 	para "Grow with less"
+ 	line "water! Rent-to-"
+-	cont "own. Three year"
++	cont "own. Three-year"
+ 	cont "lease."
+ 	para "Financing avail-"
+ 	line "able through"
+diff --git a/maps/GoldenrodGameCorner.asm b/maps/GoldenrodGameCorner.asm
+index df0241f..6681ad5 100644
+--- a/maps/GoldenrodGameCorner.asm
++++ b/maps/GoldenrodGameCorner.asm
+@@ -329,7 +329,7 @@ GoldenrodGameCornerPrizeVendorNoCoinCaseText:
+ 	done
+ 
+ GoldenrodGameCornerFisherText:
+-	text "Today's pay day!"
++	text "Today's payday!"
+ 	line "Time to celebrate"
+ 	cont "with some slots!"
+ 
+diff --git a/maps/GoldenrodGym.asm b/maps/GoldenrodGym.asm
+index f16f0c9..177056b 100644
+--- a/maps/GoldenrodGym.asm
++++ b/maps/GoldenrodGym.asm
+@@ -88,7 +88,7 @@ PryceTextGoldenrod:
+     line "what are you"
+     cont "doing here?"
+     para "… Ah, I see."
+-    line "Well you are"
++    line "Well, you are"
+     cont "probably asking"
+     cont "the same of me."
+     para "I came here to"
+diff --git a/maps/GoldenrodHPUpHouse.asm b/maps/GoldenrodHPUpHouse.asm
+index 153c544..d1c8ba2 100644
+--- a/maps/GoldenrodHPUpHouse.asm
++++ b/maps/GoldenrodHPUpHouse.asm
+@@ -61,7 +61,7 @@ GoldenrodHPUpFisherScript:
+ GoldenrodHPUpHousePokefanFText:
+ 	text "After the wedding"
+ 	line "I realized I was"
+-	cont "Whicash-fished."
++	cont "Whiscash-fished."
+ 	
+ 	para "He lost it all in"
+ 	line "the divorce."
+diff --git a/maps/GoldenrodMuseum1F.asm b/maps/GoldenrodMuseum1F.asm
+index 45b20d4..9b7dfce 100644
+--- a/maps/GoldenrodMuseum1F.asm
++++ b/maps/GoldenrodMuseum1F.asm
+@@ -110,7 +110,7 @@ MarioTextAfter:
+ 	text "I'm dithering"
+ 	line "between staying"
+ 	para "here and visiting"
+-	line "the Dept Store."
++	line "the Dept. Store."
+ 	done
+ 
+ MarioQuestionText:
+diff --git a/maps/GoldenrodMuseum2F.asm b/maps/GoldenrodMuseum2F.asm
+index e80b299..56c4966 100644
+--- a/maps/GoldenrodMuseum2F.asm
++++ b/maps/GoldenrodMuseum2F.asm
+@@ -247,7 +247,7 @@ Text_BrickPieceQuestion:
+     done
+ 
+ Text_NoBrickPiece:
+-    text "I wish I had an"
++    text "I wish I had a"
+ 	line "historic sample"
+ 	para "from the old"
+ 	line "Stadium."
+@@ -299,12 +299,12 @@ GoldenrodMuseum2FExhibit3Text:
+     para "Young trainers"
+     line "would journey to"
+     para "the Ruins of"
+-    line "Alph, carrying a"
++    line "Alph, carrying"
+ 	cont "a village elder."
+ 	
+ 	para "Elders would tell"
+ 	line "them about how to"
+-	para "survive from the"
++	para "survive on the"
+ 	line "local flora."
+     done
+ 
+diff --git a/maps/GoldenrodNetBallHouse.asm b/maps/GoldenrodNetBallHouse.asm
+index b241bb5..57978af 100644
+--- a/maps/GoldenrodNetBallHouse.asm
++++ b/maps/GoldenrodNetBallHouse.asm
+@@ -36,7 +36,7 @@ GoldenrodNetBallHouseYoungsterScript:
+ 
+ .Text1:
+ 	text "My dad's vision"
+-	line "perscription is"
++	line "prescription is"
+ 	cont "always changing."
+ 	
+ 	para "We don't need"
+diff --git a/maps/GoldenrodPPSpeechHouse.asm b/maps/GoldenrodPPSpeechHouse.asm
+index e00b783..6a8897c 100644
+--- a/maps/GoldenrodPPSpeechHouse.asm
++++ b/maps/GoldenrodPPSpeechHouse.asm
+@@ -149,7 +149,7 @@ PokefanMGiveMetalCoatText:
+ 
+ PokefanMAskSwinubText:
+     text "Do you have the"
+-	line "ice-type #mon"
++	line "Ice-type #mon"
+ 	para "that rubs its"
+ 	line "snout on the"
+ 	para "ground to find"
+diff --git a/maps/GrottoedGlacierB2F.asm b/maps/GrottoedGlacierB2F.asm
+index 91c80c0..cd89a4c 100644
+--- a/maps/GrottoedGlacierB2F.asm
++++ b/maps/GrottoedGlacierB2F.asm
+@@ -313,7 +313,7 @@ Text_ReceivedKannaBadge:
+     text " Petra: " 
+ 	next
+ 	text_start
+-	text "A-hem. Having"
++	text "A-hem. Since you"
+ 	line "defeated me, I"
+ 	para "am obligated by"
+ 	line "duty to give you"
+@@ -340,7 +340,7 @@ GlacierB2F_Text8_2:
+ 	text "Oh, it's just my"
+ 	line "Gyarados letting"
+ 	para "loose. My"
+-	line "brigaders are"
++	line "Brigaders are"
+ 	para "showing your"
+ 	line "people what power"
+ 	cont "feels like."
+diff --git a/maps/HollysHolt.asm b/maps/HollysHolt.asm
+index 904ad93..40cffae 100644
+--- a/maps/HollysHolt.asm
++++ b/maps/HollysHolt.asm
+@@ -180,7 +180,7 @@ HH_HollisPinecos:
+ 	line "the Hisuians at"
+ 	cont "the ceremony,"
+ 		
+-	para "But there is word"
++	para "but there is word"
+ 	line "of visitors at"
+ 	cont "the Landing,"
+ 	para "to the west of"
+@@ -249,7 +249,7 @@ HollysHoltNPC2Script:
+ 
+ HHNPC2_GotSeed:
+ 	text "It's a Miracle"
+-	line "seed. It could"
++	line "Seed. It could"
+ 	cont "grow anywhere."
+ 	
+ 	para "A grass-type"
+@@ -291,7 +291,7 @@ HollysHoltNPC3Text:
+ 	line "get on a tree,"
+ 	cont "they destroy it."
+ 	
+-	para "The Pinecos"
++	para "The Pineco"
+ 	line "can't help but"
+ 	cont "act this way."
+ 	
+@@ -420,7 +420,7 @@ Text_HHTutorHeadbutt:
+ 	text "I can teach your"
+ 	line "#mon to use"
+ 
+-	para "Heabutt, if"
++	para "Headbutt, if"
+ 	line "you want."
+ 	done
+ 
+@@ -511,7 +511,7 @@ LedianAncestorScript:
+ 
+ WeirdLedianText:
+ 	text "It's a Ledian that"
+-	line "is esconced in"
++	line "is ensconced in"
+ 	cont "a bubble."
+ 	
+ 	para "There's writing"
+diff --git a/maps/HoltCoastGate.asm b/maps/HoltCoastGate.asm
+index 819530b..d457834 100644
+--- a/maps/HoltCoastGate.asm
++++ b/maps/HoltCoastGate.asm
+@@ -30,7 +30,7 @@ HoltCoastGateNPCScript:
+ 	jumptextfaceplayer HoltCoastGateNPCText
+ 
+ HoltCoastGateNPCText:
+-	text "Will the emperor"
++	text "Will the Emperor"
+ 	line "try to annex"
+ 	cont "Anarres Town?"
+ 	done
+diff --git a/maps/IlexForest.asm b/maps/IlexForest.asm
+index 96175e1..c0c19ea 100644
+--- a/maps/IlexForest.asm
++++ b/maps/IlexForest.asm
+@@ -425,7 +425,7 @@ CamdenText2:
+ 
+ CamdenWinText:
+ 	text "Impressive to"
+-	line "beat my steel"
++	line "beat my Steel"
+ 	cont "type."
+ 	done
+ 
+diff --git a/maps/KajoCabin.asm b/maps/KajoCabin.asm
+index 88721d3..cf41ee2 100644
+--- a/maps/KajoCabin.asm
++++ b/maps/KajoCabin.asm
+@@ -36,7 +36,7 @@ KajoCabinHikerText:
+ 	cont "falling down."
+ 	
+ 	para "Silph tried to"
+-	line "tap the acquifer"
++	line "tap the aquifer"
+ 	para "when the tracks"
+ 	line "were laid, but"
+ 	para "it would've caused"
+@@ -129,7 +129,7 @@ KajoCabinDadIntroText:
+     cont "from it all."
+ 	
+     para "I sent my daughter"
+-    line "to the acquifer to"
++    line "to the aquifer to"
+ 
+     para "gather water, but"
+     line "she's still gone."
+@@ -166,8 +166,8 @@ KajoCabinDadBagFullText:
+ 
+ KajoCabinSchoolgirlText:
+     text "My dad won't let"
+-    line "me explore any"
+-    cont "more."
++    line "me explore"
++    cont "anymore."
+     para "But I want to play"
+     line "with the baby"
+     cont "Totodiles again!"
+diff --git a/maps/KimonoCabin.asm b/maps/KimonoCabin.asm
+index 0b41e0c..365cb5e 100644
+--- a/maps/KimonoCabin.asm
++++ b/maps/KimonoCabin.asm
+@@ -65,7 +65,7 @@ KimonoCabin1Helped:
+ 
+ 
+ Kimono1HelpedText:
+-	text "Vera: Hey thanks"
++	text "Vera: Hey, thanks"
+ 	line "for your help!"
+ 	para "Now my grandma"
+ 	line "Shiji is proud"
+@@ -78,14 +78,14 @@ Kimono1AskHelpText:
+ 	line "Are you from"
+ 	cont "Anarres?"
+ 	
+-	para "It is always so"
++	para "Is it always so"
+ 	line "boring here?"
+ 
+ 	para "My grandma Shiji"
+ 	line "made us move!"
+ 
+ 	para "I have chores."
+-	line "I have to go a"
++	line "I have to go to a"
+ 	cont "freezing cellar."
+ 
+ 	para "And there's a"
+@@ -181,7 +181,7 @@ Kimono2AskHelpText:
+ 	para "If I can teach"
+ 	line "you, an outsider,"
+ 	
+-	para "the maybe there's"
++	para "then maybe there's"
+ 	line "hope for others."
+ 	done
+ 
+@@ -192,7 +192,7 @@ Kimono2DeclinedText:
+ 	
+ Kimono2ThanksForHelpingText:
+ 	text "Piper: OK,"
+-	line "Great! Let's go!"
++	line "great! Let's go!"
+ 	done
+ 
+ KimonoCabin3Script: ; samaria 
+@@ -481,7 +481,7 @@ KimonoCabinShijiNotebook1:
+ 	line "#balls, and I"
+ 
+ 	para "haven't seen a"
+-	line "single apricorn "
++	line "single Apricorn "
+ 	para "being crafted by"
+ 	line "anyone outside the"
+ 	cont "Dance Theatre."
+@@ -497,7 +497,7 @@ KimonoCabinShijiNotebook1:
+ KimonoCabinSamariaNotebook1:
+ 	text "Samaria's Journal:"
+ 	line "I forgot how hard"
+-	cont "manul labor is,"
++	cont "manual labor is,"
+ 	
+ 	para "prior to the new"
+ 	line "comforts in the"
+@@ -510,7 +510,7 @@ KimonoCabinSamariaNotebook1:
+ 	
+ KimonoCabinPiperNotebook1:
+ 	text "Piper's Journal:"
+-	line "Ugh! The emperor!"
++	line "Ugh! The Emperor!"
+ 	para "I was just about"
+ 	line "to be promoted!"
+ 	
+@@ -523,7 +523,7 @@ KimonoCabinPiperNotebook1:
+ 	para "I won't get old"
+ 	line "without learning"
+ 	para "how to thrive in-"
+-	line "depently of his"
++	line "dependently of his"
+ 	cont "exploitation."
+ 	done
+ 
+@@ -545,7 +545,7 @@ KimonoCabinVeraNotebook1:
+ 	
+ 
+ KimonoCabinBookshelfText:
+-	text "There's a lot"
++	text "There are a lot"
+ 	line "of books."
+ 	
+ 	para "Sewing with silk,"
+diff --git a/maps/KimonoCabin2.asm b/maps/KimonoCabin2.asm
+index 4113d1e..ba86d1d 100644
+--- a/maps/KimonoCabin2.asm
++++ b/maps/KimonoCabin2.asm
+@@ -80,7 +80,7 @@ SpookedHedgehogText:
+ 	line "your inner SENSE?"
+ 	
+ 	para "Let that be your"
+-	line "North star."
++	line "North Star."
+ 	
+ 	para "I bet if I wait,"
+ 	line "it'll come back."
+diff --git a/maps/KimonoCabin3.asm b/maps/KimonoCabin3.asm
+index 484e1bc..c2d5444 100644
+--- a/maps/KimonoCabin3.asm
++++ b/maps/KimonoCabin3.asm
+@@ -280,7 +280,7 @@ KimonoCabin3Explains1Text:
+ 	line "holes in the"
+ 	cont "attic rafters - "
+ 	
+-	para "Try not to fall"
++	para "try not to fall"
+ 	line "through!"
+ 	
+ 	para "If you need help,"
+diff --git a/maps/KimonoCabin4.asm b/maps/KimonoCabin4.asm
+index b9fe84a..262f394 100644
+--- a/maps/KimonoCabin4.asm
++++ b/maps/KimonoCabin4.asm
+@@ -678,7 +678,7 @@ ExplainSudokuText:
+ 	cont "when I was young!"
+ 	
+ 	para "#mon will come"
+-	line "far and wide."
++	line "from far and wide."
+ 	
+ 	para "Oh, but I don't"
+ 	line "have the strength"
+@@ -716,7 +716,7 @@ LaprasIsHereText:
+ 	done
+ 
+ LaprasIsHereText2:
+-	text "You're a trainer,"
++	text "You're a trainer."
+ 	line "Can you use this?"
+ 	done
+ 
+diff --git a/maps/KimonoCabin5.asm b/maps/KimonoCabin5.asm
+index 73d490b..397d094 100644
+--- a/maps/KimonoCabin5.asm
++++ b/maps/KimonoCabin5.asm
+@@ -200,7 +200,8 @@ KimonoCabin5GrannyText1:
+ 
+ 	para "The mud on the"
+ 	line "hem. I tripped on"
+-	cont "my way to tryout."
++	cont "my way to the"
++	cont "tryout."
+ 	
+ 	para "I wanted to run"
+ 	line "home and cry!"
+@@ -263,7 +264,7 @@ KimonoCabin5GrannyText2:
+ 	para "What would my"
+ 	line "parents say if"
+ 	para "they saw me give"
+-	line "up so easy?"
++	line "up so easily?"
+ 	done
+ 	
+ KimonoEeveeText:
+diff --git a/maps/KurtsHouse.asm b/maps/KurtsHouse.asm
+index 0e447d2..67d143d 100644
+--- a/maps/KurtsHouse.asm
++++ b/maps/KurtsHouse.asm
+@@ -464,7 +464,7 @@ IlexExcelsiorV5Text:
+ 	para "Fifth Edition"
+ 
+ 	para "We must save"
+-	line "union cave"
++	line "Union Cave"
+ 	done
+ 
+ FiddlerBookScript:
+@@ -516,11 +516,11 @@ KurtsJournal1Text:
+ 	para "Once, on the way"
+ 	line "back to Azalea, he"
+ 	para "was playing with"
+-	line "an apricorn and"
++	line "an Apricorn and"
+ 	para "accidentally got"
+ 	line "a Cyndaquil!"
+ 	
+-	para "The apricorn had"
++	para "The Apricorn had"
+ 	line "a soft glow in"
+ 	para "his hands with the"
+ 	line "#mon inside!"
+@@ -607,7 +607,7 @@ KurtsJournal3Text: ; earls academy
+ 	line "#seals for "
+ 	cont "their #balls,"
+ 
+-	para "So we decorated"
++	para "so we decorated"
+ 	line "the Apricorn with"
+ 	cont "vibrant paints!"
+ 	done
+@@ -646,10 +646,10 @@ KurtsJournal4Text:
+ 	para "the #mon"
+ 	line "inside will go."
+ 	
+-	para "So when your Dad"
++	para "So when your dad"
+ 	line "went off to start"
+ 	para "his career with"
+-	line "the Silph's #-"
++	line "Silph's #-"
+ 	para "ball R&D in"
+ 	line "Kanto, he left"
+ 	cont "Cyndaquil for me."
+@@ -685,7 +685,8 @@ ItsKurtsJournal5Text:
+ KurtsJournal5Text: ; mahogany town 
+ 	text "I invited your"
+ 	line "dad to celebrate"
+-	cont "winter festival."
++	cont "the winter"
++	cont "festival."
+ 
+ 	para "We'd had some big"
+ 	line "fights about his"
+@@ -703,7 +704,7 @@ KurtsJournal5Text: ; mahogany town
+ 	para "When I got home,"
+ 	line "I noticed some "
+ 	para "paint was wearing"
+-	line "off the apricorn."
++	line "off the Apricorn."
+ 	done
+ 
+ 	
+@@ -788,7 +789,7 @@ KurtsJournal6Text: ; tinder garden 2
+ 	cont "could build a"
+ 	cont "future here,"
+ 
+-	para "Instead of trying"
++	para "instead of trying"
+ 	line "to force you to"
+ 	cont "live the way I"
+ 	cont "wanted."
+@@ -799,7 +800,7 @@ KurtsJournal6Text: ; tinder garden 2
+ 	cont "an Apricorn,"
+ 
+ 	para "and how I never"
+-	line "know when my last"
++	line "knew when my last"
+ 	cont "chance to make it"
+ 	cont "up to you was."
+ 
+@@ -1620,7 +1621,7 @@ JournalText_BeatSandraTower:
+ 	line "Strength HM while"
+ 	cont "mocking Tyrus."
+ 	
+-	para "I had another run"
++	para "I had another run-"
+ 	line "in with Amos, who"
+ 	para "also wanted to "
+ 	line "see Sandra. Why"
+@@ -1713,8 +1714,9 @@ JournalText_BeatWhitney:
+ 	next
+ 	text_start 
+ 	
+-	text "Encounted <RIVAL>"
+-	line "at the Tower."
++	text "Encountered"
++	line "<RIVAL> at the"
++	cont "Tower."
+ 	
+ 	para "He was a guest"
+ 	line "with Whitney,"
+@@ -1724,9 +1726,9 @@ JournalText_BeatWhitney:
+ 	
+ 	para "I guess he wants"
+ 	line "to be adopted by"
+-	para "Silph now to make"
++	para "Silph now, to make"
+ 	line "a distiller for"
+-	cont "Olivine now."
++	cont "Olivine."
+ 	
+ 	para "Had a battle with"
+ 	line "Whitney. She said"
+@@ -1761,7 +1763,8 @@ JournalText_BeatFalkner:
+ 	
+ 	text "Road to Ecruteak"
+ 	line "was blocked from"
+-	cont "Violet side also."
++	cont "the Violet side,"
++	cont "too."
+ 	
+ 	para "Falkner had a dig"
+ 	line "to uncover a"
+@@ -1802,10 +1805,9 @@ JournalText_BeatEmi:
+ 	cont "the Theatre."
+ 	
+ 	para "He's going to make"
+-	line "his distiller for"
+-	para "Silph in Olivine"
+-	line "for a seawater"
+-	cont "distiller."
++	line "a seawater dis-"
++	para "tiller for Silph"
++	line "in Olivine."
+ 	
+ 	para "Sounds great, but"
+ 	line "Silph has already"
+@@ -1843,9 +1845,9 @@ JournalText_BeatAmosGarden:
+ 	cont "to his Generals."
+ 	
+ 	para "The Emperor has a"
+-	line "plan to re-make"
+-	cont "Johto and remake"
+-	cont "its traditions."
++	line "plan to remake"
++	cont "Johto and its"
++	cont "traditions."
+ 	
+ 	para "General Andrea"
+ 	line "battled me, and"
+@@ -1925,7 +1927,7 @@ JournalText_BarbeauWarpedFromLanding:
+ 	line "where outsider"
+ 	para "tech, like items"
+ 	line "and #balls, "
+-	cont "are copied."
++	cont "is copied."
+ 	
+ 	para "The locals are"
+ 	line "opposed to it,"
+@@ -2097,7 +2099,7 @@ JournalText_BeatChuck:
+ 	line "harming the very"
+ 	para "community he was"
+ 	line "trying to protect"
+-	para "and convinved him"
++	para "and convinced him"
+ 	line "to scale back."
+ 	
+ 	para "We must head to"
+@@ -2159,7 +2161,7 @@ JournalText_BeatRivalLake:
+ 	line "a gathering place"
+ 	para "for Johto and"
+ 	line "Hisui. Why was it"
+-	cont "abandonded?"
++	cont "abandoned?"
+ 
+ 	done
+ 
+@@ -2211,7 +2213,7 @@ JournalText_BeatAmosRedoubt:
+ 	line "could be counted"
+ 	cont "on to aid him."
+ 
+-	para "We will now siege"
++	para "We will besiege"
+ 	line "the mine to stop"
+ 	para "General Andrea"
+ 	line "from catching a"
+diff --git a/maps/LakeOfRage.asm b/maps/LakeOfRage.asm
+index 70a5d72..cf686ba 100644
+--- a/maps/LakeOfRage.asm
++++ b/maps/LakeOfRage.asm
+@@ -269,7 +269,7 @@ LakeRivalText2:
+ 	next
+ 	text_start
+ 	text "No, just getting"
+-	line "working on my"
++	line "to work on my"
+ 	cont "distiller."
+ 	
+ 	para "I had to leave"
+@@ -343,14 +343,14 @@ LakeRivalAfterText:
+ 	para "that shrine that"
+ 	line "falls to ruins"
+ 	cont "every 20 years."
+-	cont "years. Unlike you"
++	cont "Unlike you"
+ 	
+ 	para "using tradition"
+ 	line "as a righteous"
+ 	cont "shield to soothe"
+ 	cont "your insecurity,"
+ 
+-	para "Or Silph hiding"
++	para "or Silph hiding"
+ 	line "behind fake"
+ 	cont "altruism in the"
+ 	cont "pursuit of power,"
+@@ -413,7 +413,7 @@ LakePryceAfterRivalText:
+ 	cont "reveals the past"
+ 	cont "in the mud."
+ 
+-	para "A long buried"
++	para "A long-buried"
+ 	line "temple is now"
+ 	cont "accessible."
+ 
+@@ -425,7 +425,7 @@ LakePryceAfterRivalText:
+ 	para "That's our role"
+ 	line "as stewards - "
+ 	
+-	para "Give the future"
++	para "give the future"
+ 	line "something worth"
+ 	cont "returning to."
+ 	done
+@@ -593,7 +593,7 @@ WesleyGivesGiftText:
+ 	para "Dynamicpunch: it"
+ 	line "will hit or miss,"
+ 	
+-	para "But you won't"
++	para "but you won't"
+ 	line "know which until"
+ 	cont "you use it!"
+ 	
+@@ -601,7 +601,7 @@ WesleyGivesGiftText:
+ 	line "famous experiment"
+ 	cont "with the Meowth-"
+ 	
+-	para "Oh, nevermind."
++	para "Oh, never mind."
+ 	done
+ 
+ WesleyDynamicPunchText:
+@@ -636,8 +636,8 @@ GenericTrainerSightseerFKamila:
+ 
+ .SeenText1:
+ 	text "Want to know my"
+-	line "secret to carry"
+-	cont "less gear?"
++	line "secret to carry-"
++	cont "ing less gear?"
+ 	done
+ 
+ GenericTrainerSightseerFNoelle:
+@@ -741,13 +741,13 @@ GenericTrainerPokemaniacShane:
+ 
+ .SeenText6:
+ 	text "Have you seen any"
+-	line "yanma evolution?"
++	line "Yanma evolution?"
+ 	done
+ 
+ 
+ LakeOfRageScientistText:
+ 	text "The best time to"
+-	line "plant a tree is"
++	line "plant a tree was"
+ 	cont "20 years ago."
+ 	
+ 	para "The next best is"
+diff --git a/maps/LakeOfRageHiddenPowerHouse.asm b/maps/LakeOfRageHiddenPowerHouse.asm
+index 1917c47..ebee333 100644
+--- a/maps/LakeOfRageHiddenPowerHouse.asm
++++ b/maps/LakeOfRageHiddenPowerHouse.asm
+@@ -54,7 +54,7 @@ BasculegionBlessingText:
+ 	line "Basculin used to"
+ 	para "swim all the way"
+ 	line "upstream to this"
+-	para "Lake, many many"
++	para "Lake, many, many"
+ 	line "years ago."
+ 
+ 	para "Winter winds"
+@@ -89,7 +89,7 @@ BasculegionBlessingText:
+ 	line "they wrap their"
+ 	cont "eggs like gifts,"
+ 	
+-	para "and lay down for"
++	para "and lie down for"
+ 	line "a final rest."
+ 	
+ 	para "They will never"
+@@ -148,7 +148,7 @@ PryceCabinText1Text:
+ 	para "can't see or hear"
+ 	line "right anymore,"
+ 	
+-	para "Getting told to"
++	para "getting told to"
+ 	line "shut it as if I"
+ 	cont "was barking at"
+ 	cont "nothing."
+diff --git a/maps/LakeOfRageMagikarpHouse.asm b/maps/LakeOfRageMagikarpHouse.asm
+index 9eb1508..bf94d35 100644
+--- a/maps/LakeOfRageMagikarpHouse.asm
++++ b/maps/LakeOfRageMagikarpHouse.asm
+@@ -83,7 +83,7 @@ Text_LakeOfRageTutorEarthPower:
+ 	line "You won't need"
+ 	cont "beans or cabbage,"
+ 	
+-	para "Just a Silver"
++	para "just a Silver"
+ 	line "Leaf."
+ 	done
+ 
+diff --git a/maps/LandingBarbeau.asm b/maps/LandingBarbeau.asm
+index 4766654..ac45031 100644
+--- a/maps/LandingBarbeau.asm
++++ b/maps/LandingBarbeau.asm
+@@ -26,7 +26,7 @@ LandingBarbeau_MapScriptHeader:
+ 	object_const_def
+ 
+ KenseyOfficeKenseyText:
+-	text "Yes, Sir! We are"
++	text "Yes, sir! We are"
+ 	line "working on a raft"
+ 	para "to guide the ship"
+ 	line "to shore!"
+diff --git a/maps/LandingDocks.asm b/maps/LandingDocks.asm
+index 9f2d48d..c0f02b6 100644
+--- a/maps/LandingDocks.asm
++++ b/maps/LandingDocks.asm
+@@ -486,7 +486,7 @@ Docks_Text12:
+ 	line "condone what you"
+ 	para "did. But my honor"
+ 	line "requires that I"
+-	para "must give you the"
++	para "give you the"
+ 	line "Vortex Badge,"
+ 	para "marking you as"
+ 	line "worthy to go on"
+@@ -498,7 +498,7 @@ Docks_Text12:
+ 
+ Docks_Text12_Badge:
+ 	text "<PLAYER> received"
+-	line "Vortex Badge!"
++	line "the Vortex Badge!"
+ 	done
+ 
+ Docks_Text12_2:
+@@ -538,7 +538,7 @@ KenseyBeaten1:
+ 	cont "progress."
+ 	
+ 	para "The Emperor has a"
+-	line "mine to the East"
++	line "mine to the east"
+ 	para "where technology"
+ 	line "is being made to"
+ 	cont "compete with the"
+@@ -572,7 +572,7 @@ Docks_Text15:
+     text " Remy: " 
+ 	next
+ 	text_start 
+-	text "why don't you"
++	text "Why don't you"
+ 	line "call back Lugia?"
+ 	done
+ 
+@@ -635,7 +635,7 @@ Docks_Text19:
+ 	para "I wonder if it"
+ 	line "was worth it."
+ 	
+-	para "A few weeks time"
++	para "A few weeks' time"
+ 	line "against Lugia?"
+ 
+ 	para "Say, why do I"
+@@ -652,7 +652,7 @@ Docks_Text20:
+ 	para "made nature more"
+ 	line "imbalanced!"
+ 	
+-	para "Which of you are"
++	para "Which of you is"
+ 	line "still worthy?"
+ 	done
+ 
+diff --git a/maps/LandingHouse2.asm b/maps/LandingHouse2.asm
+index 2366b55..f036d6f 100644
+--- a/maps/LandingHouse2.asm
++++ b/maps/LandingHouse2.asm
+@@ -45,12 +45,12 @@ LandingHouse2AssaultVestScript:
+ 	setevent EVENT_GOT_ASSAULT_VEST
+ 	jumpthisopenedtext
+ 
+-	text "That's not a life"
++	text "That's not a life-"
+ 	line "saving device."
+ 	done
+ 
+ GotAssaultVestText:
+-	text "That's not a life"
++	text "That's not a life-"
+ 	line "saving device."
+ 	done
+ 
+diff --git a/maps/MahoganyGym.asm b/maps/MahoganyGym.asm
+index e0f3746..6badeec 100644
+--- a/maps/MahoganyGym.asm
++++ b/maps/MahoganyGym.asm
+@@ -78,7 +78,7 @@ PryceText_Intro: ; done
+ 	line "troubles you two"
+ 	cont "faced together."
+ 	para "I hope that you"
+-	line "you will show"
++	line "will show"
+ 	para "better judgement"
+ 	line "if you ever get"
+ 	cont "the same choice."
+diff --git a/maps/MahoganyPokeCenter1F.asm b/maps/MahoganyPokeCenter1F.asm
+index 1c0e2be..6b73bcf 100644
+--- a/maps/MahoganyPokeCenter1F.asm
++++ b/maps/MahoganyPokeCenter1F.asm
+@@ -29,11 +29,11 @@ PokemonJournalPryceScript:
+ 	line "Leader Pryce!"
+ 
+ 	para "Pryce is said to"
+-	line "medidate north of"
++	line "meditate north of"
+ 	cont "the Lake of Rage,"
+ 	
+-	para "In a hidden cabin"
+-	line "only few know of."
++	para "in a hidden cabin"
++	line "known to few."
+ 	done
+ 
+ 
+diff --git a/maps/MahoganyTown.asm b/maps/MahoganyTown.asm
+index 40aee23..6b4f3df 100644
+--- a/maps/MahoganyTown.asm
++++ b/maps/MahoganyTown.asm
+@@ -243,7 +243,8 @@ MahoganyDeclineKurtStoryText:
+ KurtMahoganyStoryText:
+ 	text "I invited your"
+ 	line "dad to celebrate"
+-	cont "winter festival."
++	cont "the winter"
++	cont "festival."
+ 
+ 	para "We'd had some big"
+ 	line "fights about his"
+@@ -261,7 +262,7 @@ KurtMahoganyStoryText:
+ 	para "When I got home,"
+ 	line "I noticed some "
+ 	para "paint was wearing"
+-	line "off the apricorn."
++	line "off the Apricorn."
+ 
+ 	para "If you ever want"
+ 	line "to hear my story"
+diff --git a/maps/ManiasHouse.asm b/maps/ManiasHouse.asm
+index aefd618..51dc03e 100644
+--- a/maps/ManiasHouse.asm
++++ b/maps/ManiasHouse.asm
+@@ -80,7 +80,7 @@ ManiaWarpScript:
+ 
+ 
+ ManiaWarpDollText1:
+-	text "An abra doll!"
++	text "An Abra doll!"
+ 	
+ 	para "It can teleport"
+ 	line "back home."
+diff --git a/maps/MistyBasin.asm b/maps/MistyBasin.asm
+index e206b12..f0dbe1b 100644
+--- a/maps/MistyBasin.asm
++++ b/maps/MistyBasin.asm
+@@ -61,7 +61,7 @@ GenericTrainerSageChow:
+ 	generictrainer SAGE, CHOW, EVENT_BEAT_SAGE_CHOW, SageChowSeenText, SageChowBeatenText
+ 
+ 	text "The Elder hoards"
+-	line "the HM Cut for"
++	line "the Cut HM for"
+ 	para "himself. It's"
+ 	line "not right!"
+ 	done
+diff --git a/maps/NationalPark.asm b/maps/NationalPark.asm
+index c20cabc..2754da1 100644
+--- a/maps/NationalPark.asm
++++ b/maps/NationalPark.asm
+@@ -90,8 +90,8 @@ GenericTrainerBugManiacLou:
+ 
+ 	text "My girlfriend"
+ 	line "wanted to go camp-"
+-	para "ing, but she is"
+-	line "so squeamish of"
++	para "ing, but she's so"
++	line "squeamish about"
+ 	cont "bug #mon."
+ 	done
+ 	
+@@ -574,7 +574,7 @@ SightseerFFloSeenText:
+ 
+ SightseerFFloBeatenText:
+ 	text "At least I found"
+-	line "battle to whet"
++	line "a battle to whet"
+ 	cont "my battling"
+ 	cont "appetite!"	
+ 	done
+diff --git a/maps/OlivineCafe.asm b/maps/OlivineCafe.asm
+index eabd324..3ffd604 100644
+--- a/maps/OlivineCafe.asm
++++ b/maps/OlivineCafe.asm
+@@ -233,7 +233,7 @@ CafeSurfMailScript:
+ NeedAPearlText: 
+ 	text "Before the Desal"
+ 	line "Plant discharge"
+-	para "make it hard for"
++	para "made it hard for"
+ 	line "Shellder to live"
+ 	cont "here,"
+ 	
+@@ -362,7 +362,7 @@ OlivineCafe2Text:
+ 	para "These fish are"
+ 	line "fighting fit,"
+ 	
+-	para "They've got moves"
++	para "they've got moves"
+ 	line "unlike any other."
+ 	
+ 	para "They cost ¥25000"
+@@ -464,7 +464,7 @@ OlivineCafe3Text:
+ 	
+ 	para "Speedy Dratini,"
+ 	line "Jabbing Seadra,"
+-	cont "Or a Tentacool"
++	cont "or a Tentacool"
+ 	cont "with stamina."
+ 	
+ 	para "Buy for ¥50000?"
+diff --git a/maps/OlivineCity.asm b/maps/OlivineCity.asm
+index 1f95523..1a1eb71 100644
+--- a/maps/OlivineCity.asm
++++ b/maps/OlivineCity.asm
+@@ -91,12 +91,12 @@ OlivineCitySailorText2:
+ 	line "these days."
+ 	
+ 	para "Did they reduce"
+-	line "the Desal plant"
++	line "the Desal Plant"
+ 	cont "capacity?"
+ 	done
+ 
+ OlivineCityPokefanFText:
+-	text "The Desal plant"
++	text "The Desal Plant"
+ 	line "has briny runoff,"
+ 	
+ 	para "so I only get my"
+diff --git a/maps/OlivineDesal1F.asm b/maps/OlivineDesal1F.asm
+index b9840b4..99aa178 100644
+--- a/maps/OlivineDesal1F.asm
++++ b/maps/OlivineDesal1F.asm
+@@ -175,5 +175,5 @@ Desal1FNPCText:
+ 	text "How horrible!"
+ 	line "Someone stole a"
+ 	cont "machine part from"
+-	cont "the Desal plant."
++	cont "the Desal Plant."
+ 	done
+diff --git a/maps/OlivineDesalB1F.asm b/maps/OlivineDesalB1F.asm
+index 8bb1a30..2da2aff 100644
+--- a/maps/OlivineDesalB1F.asm
++++ b/maps/OlivineDesalB1F.asm
+@@ -42,7 +42,7 @@ DesalB1FText1:
+ DesalText1_2:
+ 	text "We're going to be"
+ 	line "downsizing the"
+-	cont "desal plant."
++	cont "Desal Plant."
+ 	
+ 	para "It'll run just"
+ 	line "enough for water"
+@@ -57,7 +57,7 @@ DesalB1FScript2:
+ 	jumptext DesalB1FText2
+ 
+ DesalB1FText2:
+-	text "The desal plant"
++	text "The Desal Plant"
+ 	line "operates at over"
+ 	cont "1000 PSI."
+ 	
+diff --git a/maps/OlivineGym.asm b/maps/OlivineGym.asm
+index aca4aa0..5dca1a8 100644
+--- a/maps/OlivineGym.asm
++++ b/maps/OlivineGym.asm
+@@ -115,7 +115,7 @@ Jasmine_SteelTypeIntro:
+ 	
+ 	para "was derelict in"
+ 	line "my duties as a"
+-	cont "gym leader."
++	cont "Gym Leader."
+ 	
+ 	para "So: let me see"
+ 	line "how you battle!"
+diff --git a/maps/OlivineLighthouse1F.asm b/maps/OlivineLighthouse1F.asm
+index 86cb576..aa5ed44 100644
+--- a/maps/OlivineLighthouse1F.asm
++++ b/maps/OlivineLighthouse1F.asm
+@@ -233,7 +233,7 @@ LighthouseRivalAfterText:
+ 	cont "on the top floor."
+ 
+ 	para "Don't follow me"
+-	line "any more."
++	line "anymore."
+     done
+ 
+ LighthouseKurtEndText:
+@@ -288,7 +288,7 @@ Kurt_LighthouseText1:
+ TrainerScientistJoseph:
+ 	generictrainer SCIENTIST, JOSEPH, EVENT_BEAT_ENGINEER_JOSEPH, .SeenText1, .BeatenText1
+ 
+-	text "The lighhouse had"
++	text "The lighthouse had"
+ 	line "over one million"
+ 	cont "candlepower!"
+ 	done
+@@ -330,7 +330,7 @@ TrainerEngineerLang:
+ 	generictrainer ENGINEER, LANG, EVENT_BEAT_ENGINEER_LANG, .SeenText3, .BeatenText3
+ 
+ 	text "The light source"
+-	line "emits Lumens!"
++	line "emits lumens!"
+ 	
+ 	para "The lenses focus"
+ 	line "it to candelas."
+@@ -344,5 +344,5 @@ TrainerEngineerLang:
+ .SeenText3:
+ 	text "I'm telling you,"
+ 	line "we measure it in"
+-	cont "Lumens!"
++	cont "lumens!"
+ 	done
+diff --git a/maps/OlivineLighthouse6F.asm b/maps/OlivineLighthouse6F.asm
+index 51c3a58..c670a58 100644
+--- a/maps/OlivineLighthouse6F.asm
++++ b/maps/OlivineLighthouse6F.asm
+@@ -90,7 +90,7 @@ LighthouseChuckText1:
+ 	text_start
+ 	text "Don't you see?"
+ 	line "The greater its"
+-	cont "agony, then the"
++	cont "agony, the"
+ 	cont "more powerful the"
+ 	cont "OMLAS becomes!"
+ 	
+@@ -217,7 +217,7 @@ LighthouseChuckText3:
+ 	cont "fate."
+ 	
+ 	para "I won't lose this"
+-	line "one. You child,"
++	line "one. You, child,"
+ 	cont "battle me!"
+ 	done
+ 	
+@@ -323,7 +323,7 @@ LighthouseKurtScript:
+ 
+ LighthouseKurtAfterDreams:
+ 	text "The Slowking isn't"
+-	line "in pain any more,"
++	line "in pain anymore,"
+ 	
+ 	para "but Chuck needs"
+ 	line "to be stopped!"
+@@ -382,7 +382,7 @@ Lighthouse6FScientistScript:
+ 	
+ 	jumpthistext
+ 	
+-	text "If the half life"
++	text "If the half-life"
+ 	line "of the toxin is X,"
+ 	
+ 	para "and the context"
+diff --git a/maps/OlivineMart.asm b/maps/OlivineMart.asm
+index e782cc2..89fa5d6 100644
+--- a/maps/OlivineMart.asm
++++ b/maps/OlivineMart.asm
+@@ -33,7 +33,7 @@ OlivineMartLassText:
+ 	text "Jasmine hasn't"
+ 	line "responded to any"
+ 	para "calls asking her"
+-	line "to look in to the"
++	line "to look into the"
+ 	para "effect that the"
+ 	line "Desal Plant is"
+ 	para "having on the"
+@@ -65,15 +65,15 @@ PatchVendorNotEnoughMoney:
+ 
+ GivingPatchText:
+ 	text "Thanks to using"
+-	line "OMLAS Sloking,"
++	line "OMLAS Slowking,"
+ 	
+ 	para "I've developed an"
+ 	line "Ability Patch to"
+ 	cont "change #mon"
+ 	para "to their Hidden"
+-	line "ability!"
++	line "Ability!"
+ 	
+-	para "I'll sell to you"
++	para "I'll sell you one"
+ 	line "for ¥30k. Deal?"
+ 	done
+ 	
+diff --git a/maps/OlivinePokeCenter1F.asm b/maps/OlivinePokeCenter1F.asm
+index ef12a54..e246d61 100644
+--- a/maps/OlivinePokeCenter1F.asm
++++ b/maps/OlivinePokeCenter1F.asm
+@@ -104,7 +104,7 @@ PokemonJournalJasmineScript:
+ 	done
+ 
+ OlivinePokeCenter1FFisherText:
+-	text "The desal plant"
++	text "The Desal Plant"
+ 	line "took my favorite"
+ 	cont "fishing spot."	
+ 	done
+diff --git a/maps/RadioTower2F.asm b/maps/RadioTower2F.asm
+index 6ca875d..bd1fc2b 100644
+--- a/maps/RadioTower2F.asm
++++ b/maps/RadioTower2F.asm
+@@ -115,12 +115,12 @@ GentlemanEdwardSeenText:
+ 
+ GentlemanEdwardBeatenText:
+     text "Can't stop you"
+-    line "any more…"
++    line "anymore…"
+     done
+ 
+ GentlemanEdwardAfterText:
+     text "Can't stop you"
+-    line "any more…"
++    line "anymore…"
+     done
+ 	
+ RADIOTOWER_HyperVoiceMT:
+diff --git a/maps/RadioTower3F.asm b/maps/RadioTower3F.asm
+index ba64d24..7ddc2e7 100644
+--- a/maps/RadioTower3F.asm
++++ b/maps/RadioTower3F.asm
+@@ -79,7 +79,7 @@ TrainerCooltrainerMEndurance:
+ CooltrainerMWriterSeenText:
+     text "What are you"
+     line "doing in the"
+-    cont "writer's room?"
++    cont "writers' room?"
+     done
+ 
+ CooltrainerMWriterBeatenText:
+diff --git a/maps/RebelsRedoubt1F.asm b/maps/RebelsRedoubt1F.asm
+index b6c397e..8281992 100644
+--- a/maps/RebelsRedoubt1F.asm
++++ b/maps/RebelsRedoubt1F.asm
+@@ -227,8 +227,8 @@ RR_1F_NinjaText2:
+ 	line "and the Landing."
+ 	
+ 	para "I suppose you can"
+-	line "at least plead a"
+-	cont "case to Amos."
++	line "at least plead"
++	cont "your case to Amos."
+ 	
+ 	para "I'll open the"
+ 	line "trapdoor."
+diff --git a/maps/RebelsRedoubtB2F.asm b/maps/RebelsRedoubtB2F.asm
+index 404f1e9..9a5ef56 100644
+--- a/maps/RebelsRedoubtB2F.asm
++++ b/maps/RebelsRedoubtB2F.asm
+@@ -156,7 +156,7 @@ KurtRedoubtAfterAmosText:
+ KurtHealRedoubtText:
+ 	text "<PLAYER>, there"
+ 	line "is one resource"
+-	cont "for the emperor:"
++	cont "for the Emperor:"
+ 	cont "Andrea's mine."
+ 	
+ 	para "If we join forces"
+diff --git a/maps/RebelsRedoubtB3F.asm b/maps/RebelsRedoubtB3F.asm
+index 139ccdd..d944014 100644
+--- a/maps/RebelsRedoubtB3F.asm
++++ b/maps/RebelsRedoubtB3F.asm
+@@ -246,7 +246,7 @@ BarbeauRedoubtText_Intro:
+ 	
+ 	para "But the way that"
+ 	line "Kurt piloted her,"
+-	para "so reckless, I "
++	para "so recklessly, I"
+ 	line "cannot shore up"
+ 	para "support for you"
+ 	line "without seeing"
+diff --git a/maps/Route32.asm b/maps/Route32.asm
+index d98bc69..6900f9e 100644
+--- a/maps/Route32.asm
++++ b/maps/Route32.asm
+@@ -93,7 +93,7 @@ GenericTrainerFisherTully:
+ 	generictrainer FISHER, TULLY, EVENT_BEAT_FISHER_TULLY, FisherTullySeenText, FisherTullyBeatenText
+ 
+ 	text "There's a lot"
+-	line "more poison-type"
++	line "more Poison-type"
+ 	cont "#mon with the"
+ 	cont "mine open."
+ 	done
+@@ -226,12 +226,12 @@ Bird_keeperPeterBeatenText:
+ 
+ MeetFriedaText:
+ 	text "My name is"
+-	line "Freida!"
++	line "Frieda!"
+ 
+ 	para "There's a saying:"
+-	line "When the going is"
+-	cont "tough, the tough"
+-	cont "get going."
++	line "When the going"
++	cont "gets tough, the"
++	cont "tough get going."
+ 	done
+ 
+ FriedaGivesGiftText:
+diff --git a/maps/Route32RuinsOfAlphGate.asm b/maps/Route32RuinsOfAlphGate.asm
+index 03dd845..2565755 100644
+--- a/maps/Route32RuinsOfAlphGate.asm
++++ b/maps/Route32RuinsOfAlphGate.asm
+@@ -41,8 +41,8 @@ Route32RuinsOfAlphGatePokefanMText:
+ 
+ Route32RuinsOfAlphGateKurtText:
+ 	text "Well, our plan to"
+-	line "go around is at a"
+-	cont "screeching halt"
++	line "go around came to"
++	cont "a screeching halt"
+ 	
+ 	para "due to Falkner's"
+ 	line "excavation of the"
+diff --git a/maps/Route33.asm b/maps/Route33.asm
+index 251b7c8..393754d 100644
+--- a/maps/Route33.asm
++++ b/maps/Route33.asm
+@@ -101,7 +101,7 @@ Text_PayDayIntro:
+ 	para "It's not fair! I"
+ 	line "was just rinsing"
+ 	para "the dishes with"
+-	line "ColdWater."
++	line "cold water."
+ 	
+ 	para "Anyway, now we're"
+ 	line "farming Pay Day"
+diff --git a/maps/Route34IlexForestGate.asm b/maps/Route34IlexForestGate.asm
+index 65ecac0..80df617 100644
+--- a/maps/Route34IlexForestGate.asm
++++ b/maps/Route34IlexForestGate.asm
+@@ -97,7 +97,7 @@ EggGrannyRemindText:
+     para "by shaking a "
+     line "whole Miltank!"
+ 
+-	para "Those Eggs will"
++	para "That Egg will"
+ 	line "make your #mon"
+ 	cont "as strong as me!"
+     done
+diff --git a/maps/Route35.asm b/maps/Route35.asm
+index 3158389..471026b 100644
+--- a/maps/Route35.asm
++++ b/maps/Route35.asm
+@@ -140,7 +140,7 @@ GenericTrainerFirebreatherWalt:
+ 	text "Museum maps show"
+ 	line "there was a hot"
+ 	para "spring here. It"
+-	line "must have dried"
++	line "must have dried up"
+ 	cont "a long time ago."
+ 	done
+ 
+diff --git a/maps/Route35GoldenrodGate.asm b/maps/Route35GoldenrodGate.asm
+index a6c9df9..428c3c6 100644
+--- a/maps/Route35GoldenrodGate.asm
++++ b/maps/Route35GoldenrodGate.asm
+@@ -152,7 +152,7 @@ Route35GoldenrodGateRandyAskTakeThisMonToMyFriendText:
+ 	para "It's urgent."
+ 	
+ 	para "He's about to"
+-	line "board on the"
++	line "board the"
+ 	cont "Magnet Train."
+ 	done
+ 
+@@ -240,7 +240,7 @@ SomeOtherTime_2Text:
+ 	
+ 	para "By the way, the"
+ 	line "gate agent looks"
+-	para "a little twitchy"
++	para "a little twitchy,"
+ 	line "don't you think?"
+ 	done
+ 
+@@ -272,6 +272,6 @@ KurtGoldenrodGateText:
+ 	
+ 	para "By the way, the"
+ 	line "gate agent looks"
+-	para "a little twitchy"
++	para "a little twitchy,"
+ 	line "don't you think?"
+ 	done
+diff --git a/maps/Route36.asm b/maps/Route36.asm
+index 89d8243..66a5475 100644
+--- a/maps/Route36.asm
++++ b/maps/Route36.asm
+@@ -129,7 +129,7 @@ Route36KurtText:
+ 
+ Route36KurtText2:
+ 	text "Let's go into"
+-	line "Goldenrod to get"
++	line "Goldenrod to find"
+ 	cont "a way around."
+ 	done
+ 
+@@ -399,7 +399,7 @@ Text_ROUTE36_TutorSeismicToss:
+ 	para "about your foe's"
+ 	line "defenses,"
+ 	
+-	para "This move will"
++	para "this move will"
+ 	line "strike right"
+ 	cont "through them!"
+ 	done
+diff --git a/maps/Route36NationalParkGate.asm b/maps/Route36NationalParkGate.asm
+index 7c31894..df24a24 100644
+--- a/maps/Route36NationalParkGate.asm
++++ b/maps/Route36NationalParkGate.asm
+@@ -506,7 +506,7 @@ ProfOaksAide3Script:
+ 
+ ProfOaksAide3HiText:
+     text "Hi! I'm one of"
+-    line "Prof Oak's Aides."
++    line "Prof.Oak's aides."
+ 
+     para "If you've caught"
+     line "25 or more kinds"
+diff --git a/maps/Route37.asm b/maps/Route37.asm
+index 06e463d..39da511 100644
+--- a/maps/Route37.asm
++++ b/maps/Route37.asm
+@@ -125,7 +125,7 @@ SunnySundayText:
+ GenericTrainerBeautyCallie:
+ 	generictrainer BEAUTY, CALLIE, EVENT_BEAT_BEAUTY_CALLIE, BeautyCallieSeenText, BeautyCallieBeatenText
+ 
+-	text "You rung my bell!"
++	text "You rang my bell!"
+ 	done
+ 
+ GenericTrainerBeautyCassandra:
+@@ -181,7 +181,7 @@ BeautyCallieSeenText:
+ 	done
+ 
+ BeautyCallieBeatenText:
+-	text "You rung my bell!"
++	text "You rang my bell!"
+ 	done
+ 
+ BeautyCassandraSeenText:
+@@ -197,6 +197,6 @@ Route37SignText:
+ 	text "Route 37"
+ 	
+ 	para "Visit Ecruteak"
+-	line "city! Experience"
++	line "City! Experience"
+ 	cont "Johto Culture!"
+ 	done
+diff --git a/maps/Route38.asm b/maps/Route38.asm
+index 8e30cac..3d810cc 100644
+--- a/maps/Route38.asm
++++ b/maps/Route38.asm
+@@ -34,7 +34,7 @@ GenericTrainerPokefanMRobert:
+ PokefanMJoshuaBeatenText:
+ 	text "Sorry, thought"
+ 	line "you were with the"
+-	cont "Moomoo Farms."
++	cont "MooMoo Farms."
+ 	done
+ 
+ PokefanMJoshuaSeenText:
+@@ -69,7 +69,7 @@ GenericTrainerPokefanFRuth:
+ 
+ 	text "Would you want to"
+ 	line "live downwind"
+-	cont "of Moomoo farms?"
++	cont "of MooMoo Farms?"
+ 	done
+ 
+ PokefanFRuthBeatenText:
+diff --git a/maps/Route39.asm b/maps/Route39.asm
+index 3a95951..25450a1 100644
+--- a/maps/Route39.asm
++++ b/maps/Route39.asm
+@@ -45,7 +45,7 @@ HoldingPondsSignText:
+ 	text "Do not swim in"
+ 	line "drainage ponds!"
+ 	
+-	para "-Moomoo Farms"
++	para "-MooMoo Farms"
+ 	done
+ 
+ MoomooFarmSignText:
+@@ -93,7 +93,7 @@ Route39LostMiltankText:
+ 	line "went missing."
+ 	
+ 	para "But, uh, for now"
+-	line "it needs to get"
++	line "I need to get"
+ 	cont "to milking."
+ 	
+ 	para "Can you help me"
+@@ -202,13 +202,13 @@ Route39MiltankScript:
+ 	end
+ 
+ ExplainMiltankDecisionText:
+-	text "It's eyes dart"
++	text "Its eyes dart"
+ 	line "between Suicune"
+ 	cont "and the rancher."
+ 	done
+ 
+ Text_Miltank39Cowgirl:
+-	text "Miltanks lets out"
++	text "Miltank lets out"
+ 	line "a morose moo."
+ 	done
+ 	
+diff --git a/maps/Route39Barn.asm b/maps/Route39Barn.asm
+index 6ba1400..661a4ac 100644
+--- a/maps/Route39Barn.asm
++++ b/maps/Route39Barn.asm
+@@ -129,7 +129,7 @@ Text_IronHeadIntro:
+ 	
+ 	para "Well, I have this"
+ 	line "here magnet. And"
+-	cont "when I flip it on"
++	cont "when I flip it on,"
+ 	
+ 	para "my Tauros' Iron"
+ 	line "Head is pulled "
+diff --git a/maps/Route39Farmhouse.asm b/maps/Route39Farmhouse.asm
+index 30a5931..5b4fe54 100644
+--- a/maps/Route39Farmhouse.asm
++++ b/maps/Route39Farmhouse.asm
+@@ -102,14 +102,14 @@ PokefanF_AcrobaticsFarmer:
+ FarmerText_Rustler:
+ 	text "Hey! Get out of"
+ 	line "our house, you"
+-	cont "Rustler!"
++	cont "rustler!"
+ 	done
+ 
+ FarmerFText_GreatCows:
+ 	text "Believe it or not"
+ 	line "there are more"
+ 	para "Miltank alive now"
+-	line "than any other"
++	line "than at any other"
+ 	cont "time in the past!"
+ 	done
+ 
+diff --git a/maps/Route40.asm b/maps/Route40.asm
+index 6758bb0..139cd0e 100644
+--- a/maps/Route40.asm
++++ b/maps/Route40.asm
+@@ -82,7 +82,7 @@ OlivineOfficerText:
+ 	para "We need to catch"
+ 	line "a thief who took"
+ 	para "a part from the"
+-	line "desal plant."
++	line "Desal Plant."
+ 	done
+ 	
+ Route40SailorText:
+@@ -292,7 +292,7 @@ Text_Route40TutorDoubleEdge:
+ 	text "I can teach your"
+ 	line "#mon to use"
+ 
+-	para "Double Edge, for"
++	para "Double-Edge, for"
+ 	line "a Silver Leaf."
+ 	done
+ 
+@@ -304,7 +304,7 @@ Text_Route40TutorNoSilverLeaf:
+ Text_Route40TutorQuestion:
+ 	text "Should I teach"
+ 	line "your #mon"
+-	cont "Double Edge?"
++	cont "Double-Edge?"
+ 	done
+ 
+ Text_Route40TutorRefused:
+diff --git a/maps/Route41.asm b/maps/Route41.asm
+index a89d8ef..177134a 100644
+--- a/maps/Route41.asm
++++ b/maps/Route41.asm
+@@ -341,7 +341,7 @@ GenericTrainerScientistCarl:
+ .BeatenText2:
+ 	text "This equipment"
+ 	line "costs more than"
+-	cont "a master ball!"
++	cont "a Master Ball!"
+ 	done
+ 
+ .SeenText2:
+diff --git a/maps/Route42.asm b/maps/Route42.asm
+index 82ae6e0..f9f30d3 100644
+--- a/maps/Route42.asm
++++ b/maps/Route42.asm
+@@ -132,7 +132,7 @@ PumiceHarpEntranceText1:
+ PumiceHarpEntranceText2:
+ 	text "The harp in your"
+ 	line "pack resonates - "
+-	para "Strum the string?"
++	para "strum the string?"
+ 	done
+ 
+ PumiceHarpEntranceText3:
+@@ -193,7 +193,7 @@ Route42EusineIntroText:
+ 	cont "on the mountain?"
+ 	
+ 	para "Seismic activity"
+-	line "inside Mt Mortar"
++	line "inside Mt. Mortar"
+ 	
+ 	para "is weakening this"
+ 	line "part of the wall."
+@@ -244,7 +244,7 @@ Route42CharcoalKilnBossText:
+ 	line "tracked him here."
+ 	
+ 	para "He started an"
+-	line "apricorn orchard"
++	line "Apricorn orchard"
+ 	para "to supply his"
+ 	line "distiller."
+ 	
+@@ -325,7 +325,7 @@ GenericTrainerAromaLadyHolly:
+ 
+ 	text "There's been dark"
+ 	line "clouds looming on"
+-	cont "Mt Silver above"
++	cont "Mt. Silver above"
+ 	cont "New Bark."
+ 	done
+ 
+@@ -336,7 +336,7 @@ GenericTrainerAromaLadyHolly:
+ 
+ .SeenText4:
+ 	text "My husband's the"
+-	line "battler, but sure"
++	line "battler, but sure,"
+ 	cont "I'll go for it!"
+ 	done
+ 
+@@ -351,7 +351,7 @@ GenericTrainerCamperDean:
+ 	para "into their water"
+ 	line "district, so I"
+ 	para "have to make do"
+-	line "with Mt Mortar."
++	line "with Mt. Mortar."
+ 	done
+ 
+ .BeatenText5:
+@@ -372,7 +372,7 @@ GenericTrainerCamperSid:
+ 	
+ 	text "This is better"
+ 	line "camping than in"
+-	para "National Park, "
++	para "the National Park,"
+ 	line "at least."
+ 	done
+ 	
+diff --git a/maps/Route43Gate.asm b/maps/Route43Gate.asm
+index 619095f..d3bb80a 100644
+--- a/maps/Route43Gate.asm
++++ b/maps/Route43Gate.asm
+@@ -72,7 +72,7 @@ PoisonJabbarText:
+ 	
+ 	para "An animal would"
+ 	line "gnaw its hand off"
+-	cont "to ecape. You?"
++	cont "to escape. You?"
+ 	done
+ 
+ IncredibleJabbarText:
+diff --git a/maps/Route43MahoganyGate.asm b/maps/Route43MahoganyGate.asm
+index ba4757b..7a98193 100644
+--- a/maps/Route43MahoganyGate.asm
++++ b/maps/Route43MahoganyGate.asm
+@@ -310,7 +310,7 @@ BeatCynthiaText:
+ 	
+ 	para "There must be:"
+ 	line "Unown are found"
+-	cont "on both regions!"
++	cont "in both regions!"
+ 	done
+ 
+ CynthiaWinLossText:
+diff --git a/maps/RouteKajo.asm b/maps/RouteKajo.asm
+index 16655c0..75d7d9a 100644
+--- a/maps/RouteKajo.asm
++++ b/maps/RouteKajo.asm
+@@ -341,7 +341,7 @@ PearlForHollowRockText:
+ 	done
+ 
+ PearlForHollowRockQuestionText:
+-	text "If I was a rock"
++	text "If I were a Rock-"
+ 	line "type #mon, I"
+ 	para "would love to"
+ 	line "live in these."
+diff --git a/maps/RouteKajoRuinsOfAlphGate.asm b/maps/RouteKajoRuinsOfAlphGate.asm
+index 8d19e80..f15db8e 100644
+--- a/maps/RouteKajoRuinsOfAlphGate.asm
++++ b/maps/RouteKajoRuinsOfAlphGate.asm
+@@ -27,8 +27,8 @@ RouteKajoRuinsOfAlphGateOfficerText:
+ 	
+ 	para "The terrain is so"
+ 	line "rough, the lakes"
+-	cont "and acquifer are"
+-	para "unobtainable for"
+-	line "tapping into."
++	cont "and aquifer are"
++	para "impossible to"
++	line "tap into."
+ 	done
+ 	
+\ No newline at end of file
+diff --git a/maps/RuinsOfAlphHoOhItemRoom.asm b/maps/RuinsOfAlphHoOhItemRoom.asm
+index eec9832..73f6493 100644
+--- a/maps/RuinsOfAlphHoOhItemRoom.asm
++++ b/maps/RuinsOfAlphHoOhItemRoom.asm
+@@ -53,7 +53,7 @@ LeaveItAloneText:
+ 	
+ HoldingAHarpText:
+ 	text "An eerie statue"
+-	line "of a Kimono girl"
++	line "of a Kimono Girl"
+ 	cont "carved from"
+ 	cont "porous pumice."
+ 		
+diff --git a/maps/RuinsOfAlphKabutoWordRoom.asm b/maps/RuinsOfAlphKabutoWordRoom.asm
+index 7e5c8a1..8564308 100644
+--- a/maps/RuinsOfAlphKabutoWordRoom.asm
++++ b/maps/RuinsOfAlphKabutoWordRoom.asm
+@@ -105,7 +105,7 @@ KromaExplainsHiddenPowerText:
+ 	line "day and night,"
+ 	cont "past and future,"
+ 	
+-	para "It's up to you to"
++	para "it's up to you to"
+ 	line "decide what to"
+ 	cont "express."
+ 	
+diff --git a/maps/RuinsOfAlphOutside.asm b/maps/RuinsOfAlphOutside.asm
+index 6e0828d..9d4b35e 100644
+--- a/maps/RuinsOfAlphOutside.asm
++++ b/maps/RuinsOfAlphOutside.asm
+@@ -163,7 +163,7 @@ RuinsOfAlphScientist2Text:
+ 	line "there's a conn-"
+ 	para "ection between"
+ 	line "the Unown and"
+-	cont "the Kimono girls!"
++	cont "the Kimono Girls!"
+ 	done
+ 
+ RuinsOfAlphOutsideScientist1Script:
+@@ -225,7 +225,7 @@ RuinsOfAlphSignText:
+ 	
+ RuinsOfAlphResearchCenterSignText:
+ 	text "Ruins of Alph"
+-	line "Reseach Center."
++	line "Research Center."
+ 	done
+ 
+ GenericTrainerSightseerFLenie: ; vulpix, grimer alolan 
+diff --git a/maps/RuinsOfAlphResearchCenter.asm b/maps/RuinsOfAlphResearchCenter.asm
+index 8790e86..e3dc212 100644
+--- a/maps/RuinsOfAlphResearchCenter.asm
++++ b/maps/RuinsOfAlphResearchCenter.asm
+@@ -161,7 +161,7 @@ Scientist4WinText:
+ 
+ Scientist4LossText:
+ 	text "Well, they're"
+-	line "still rearing to"
++	line "still raring to"
+ 	para "go. Come back if"
+ 	line "you want to go"
+ 	cont "another round."
+diff --git a/maps/RusalkaRuins1F.asm b/maps/RusalkaRuins1F.asm
+index 6cf6f0a..617fbbd 100644
+--- a/maps/RusalkaRuins1F.asm
++++ b/maps/RusalkaRuins1F.asm
+@@ -63,7 +63,7 @@ CaptainsLog05Text:
+ 	line "see the mountains"
+ 	cont "ahead,"
+ 	
+-	para "We can't get any"
++	para "we can't get any"
+ 	line "closer."
+ 	
+ 	para "The woman claims"
+@@ -72,7 +72,8 @@ CaptainsLog05Text:
+ 	line "metals inside."
+ 
+ 	para "Oh, another mail"
+-	line "batch of Eleanor,"
++	line "batch from"
++	cont "Eleanor,"
+ 	para "Kangaskhan stamps"
+ 	line "this time."
+ 	done
+@@ -153,7 +154,7 @@ CaptainsLog09Text:
+ 	line "losses getting"
+ 	para "through the"
+ 	line "vortices and"
+-	para "now crash inside"
++	para "crashed inside"
+ 	line "this cave."
+ 	
+ 	para "If I'd had the"
+diff --git a/maps/RusalkaRuinsB1F.asm b/maps/RusalkaRuinsB1F.asm
+index 4f0d65b..8495663 100644
+--- a/maps/RusalkaRuinsB1F.asm
++++ b/maps/RusalkaRuinsB1F.asm
+@@ -121,14 +121,14 @@ CaptainsLog03Text:
+ 	line "with one of my"
+ 	para "best, the time"
+ 	line "I sacrificed"
+-	para "the life boats"
++	para "the lifeboats"
+ 	line "to get enough"
+ 	para "speed to catch"
+ 	line "a shiny Swanna."
+ 	
+ 	para "Also, found a"
+ 	line "few of my crew"
+-	para "stealing ! Sent"
++	para "stealing! Sent"
+ 	line "them below deck"
+ 	cont "in the cells!"
+ 	done
+diff --git a/maps/ShelteredShores.asm b/maps/ShelteredShores.asm
+index 458b767..d12ab30 100644
+--- a/maps/ShelteredShores.asm
++++ b/maps/ShelteredShores.asm
+@@ -65,7 +65,7 @@ ShoresAskToTimeTravel:
+ 	text "I'm not sure what"
+ 	line "happened, but we"
+ 	para "aren't on Route"
+-	line "41 any more."
++	line "41 anymore."
+ 	
+ 	para "It's related to"
+ 	line "Lugia, somehow."
+@@ -130,7 +130,7 @@ ShoresTutorIcyWindScript:
+ 	
+ Text_IcyWindIntro: 
+ 	text "W-w-welcome to"
+-	line "sheltered shores."
++	line "Sheltered Shores."
+ 	
+ 	para "The wind in this"
+ 	line "s-s-storm cuts"
+diff --git a/maps/SinjohCrossroads.asm b/maps/SinjohCrossroads.asm
+index 1e5d56b..7954dc4 100644
+--- a/maps/SinjohCrossroads.asm
++++ b/maps/SinjohCrossroads.asm
+@@ -61,7 +61,7 @@ SinjohBrigader2Script:
+ 	jumpthistext
+ 	
+ 	text "We didn't get all"
+-	line "The Hisuians to"
++	line "the Hisuians to"
+ 	cont "join forces."
+ 	
+ 	para "But enough did"
+@@ -84,7 +84,7 @@ SinjohNinjaText:
+ 
+ SinjohNPC1Text:
+ 	text "Why didn't the"
+-	line "Kimono girls come"
++	line "Kimono Girls come"
+ 	cont "to Sinjoh?"
+ 	done
+ 	
+diff --git a/maps/SinjohEldersHouse.asm b/maps/SinjohEldersHouse.asm
+index 4210fae..4d0ff24 100644
+--- a/maps/SinjohEldersHouse.asm
++++ b/maps/SinjohEldersHouse.asm
+@@ -38,7 +38,7 @@ GotBulkUp:
+ 	done
+ 	
+ GiveBulkUpText:
+-	text "The Hisui Elder"
++	text "The Hisuian Elder"
+ 	line "Petra says that"
+ 	para "her strength is"
+ 	line "from the cold."
+diff --git a/maps/SinjohStockroom.asm b/maps/SinjohStockroom.asm
+index b66343a..1157dd7 100644
+--- a/maps/SinjohStockroom.asm
++++ b/maps/SinjohStockroom.asm
+@@ -85,7 +85,7 @@ LeftiesAfterText:
+ 	done
+ 
+ SnorlaxText:
+-	text "Snorlax lulls,"
++	text "Snorlax lolls,"
+ 	line "blissed out in a"
+ 	cont "food coma."
+ 	done
+diff --git a/maps/SlowpokeWellB1F.asm b/maps/SlowpokeWellB1F.asm
+index b1fcc2e..6cb5c0f 100644
+--- a/maps/SlowpokeWellB1F.asm
++++ b/maps/SlowpokeWellB1F.asm
+@@ -67,7 +67,7 @@ Text_RolloutIntro:
+ 	line "don't like Azalea"
+ 	cont "style pizza?"
+ 	
+-	para "Well make your"
++	para "Well, make your"
+ 	line "own pizza then!"
+ 	done
+ 
+diff --git a/maps/SproutTower3F.asm b/maps/SproutTower3F.asm
+index 31a217a..a0319b4 100644
+--- a/maps/SproutTower3F.asm
++++ b/maps/SproutTower3F.asm
+@@ -183,7 +183,7 @@ FalknerAfterText:
+ 	line "my approach."
+ 
+ 	para "I've destroyed so"	
+-    line "much of meaning"
++    line "much meaning"
+ 	para "in and around"
+ 	line "Violet City."
+ 
+diff --git a/maps/StadiumGrounds.asm b/maps/StadiumGrounds.asm
+index a4b4b0c..553289b 100644
+--- a/maps/StadiumGrounds.asm
++++ b/maps/StadiumGrounds.asm
+@@ -623,7 +623,7 @@ GenericTrainerBrigader6:
+ 
+ 	text "Want to know a"
+ 	line "secret? Sometimes"
+-	para "we inflict a"
++	para "we afflict a"
+ 	line "fighter's #mon"
+ 	para "with status before"
+ 	line "they have to"
+@@ -732,7 +732,8 @@ AncientMeganiumScript:
+ WeirdMeganiumText:
+ 	text "It's a Meganium,"
+ 	line "but it's covered"
+-	cont "rock-hard cocoon."
++	cont "in a rock-hard"
++	cont "cocoon."
+ 	
+ 	para "There's writing"
+ 	line "at its feet."
+diff --git a/maps/StadiumGroundsFacility.asm b/maps/StadiumGroundsFacility.asm
+index f39f60a..4ab4fab 100644
+--- a/maps/StadiumGroundsFacility.asm
++++ b/maps/StadiumGroundsFacility.asm
+@@ -117,7 +117,7 @@ FacilityClerkScript:
+ 	faceplayer
+ 	opentext
+ 	writethistext
+-		text "When you're ready"
++		text "When you're ready,"
+ 		line "talk to me from"
+ 		cont "the west."
+ 		done
+@@ -3799,7 +3799,7 @@ FacilityWinTextSybil:
+ 	done
+ 
+ FacilityLossTextSybil:
+-	text "EMBARASSING"
++	text "EMBARRASSING"
+ 	done
+ 
+ FacilityWinTextRemy:
+@@ -4757,8 +4757,8 @@ NoInterestedPatronsText:
+ 	done
+ 
+ InterestedPatronText:
+-	text "You have interest"
+-	line "by a patron!"
++	text "A patron has"
++	line "taken interest!"
+ 	
+ 	para "Congratulations!"
+ 	done
+diff --git a/maps/StadiumGroundsFacilityPrep.asm b/maps/StadiumGroundsFacilityPrep.asm
+index 6379292..2b29705 100644
+--- a/maps/StadiumGroundsFacilityPrep.asm
++++ b/maps/StadiumGroundsFacilityPrep.asm
+@@ -62,14 +62,14 @@ FacilityPrepJudgeMachine:
+ 	opentext
+ 	writethistext
+ 		text "I can measure"
+-		line "your #mon EV"
++		line "your #mon's EVs"
+ 		cont "and DVs."
+ 		done
+ 	waitbutton
+  	writethistext
+ 		text "If you'd like to"
+  		line "increase your"
+- 		para "#mon stats by"
++ 		para "#mon's stats by"
+ 		line "training, I can"
+  		para "set your level"
+  		line "back to 90."
+@@ -317,7 +317,7 @@ FacilityPiperIntroText:
+ 	para "Surely your story"
+ 	line "will be told for"
+ 	para "hundreds of years"
+-	line "from now!"
++	line "to come!"
+ 	
+ 	para "You showed us we"
+ 	line "should not hide"
+@@ -1119,7 +1119,7 @@ FacilityAmosQuestionText:
+ 	text_start 
+ 	text "Would you like to"
+ 	line "battle, for old"
+-	cont "time's sake?"
++	cont "times' sake?"
+ 	done
+ 	
+ FacilityAmosRefusedText:
+@@ -1138,7 +1138,7 @@ FacilityAmosLossText:
+ 
+ SilverTrophyText:
+ 	text "It's the Silver"
+-	line "trophy!"
++	line "Trophy!"
+ 	done
+ 
+ StadiumGroundsFaciltyPrepClerkScript2:
+diff --git a/maps/StadiumGroundsFacilityPrep2.asm b/maps/StadiumGroundsFacilityPrep2.asm
+index 22f0f95..e0fbdd5 100644
+--- a/maps/StadiumGroundsFacilityPrep2.asm
++++ b/maps/StadiumGroundsFacilityPrep2.asm
+@@ -52,7 +52,7 @@ FacilityPrepAttackTrainer:
+ 	opentext
+ 	writethistext
+ 		text "I'm the Attack"
+-		line "EV trainer."
++		line "EV Trainer."
+ 		done
+ 	waitbutton
+ 	writetext EVTrainerAskToBattle
+@@ -195,7 +195,7 @@ FacilityEVAfter:
+ 	done
+ 
+ FacilityAlakazamText:
+-	text "It seems Bashful."
++	text "It seems bashful."
+ 	done
+ 
+ FacilityElectrodeText:
+diff --git a/maps/StadiumUnderground.asm b/maps/StadiumUnderground.asm
+index d217319..3e7758a 100644
+--- a/maps/StadiumUnderground.asm
++++ b/maps/StadiumUnderground.asm
+@@ -182,7 +182,7 @@ StadiumUndergroundBoulderText:
+ 	text "We need to fill"
+ 	line "in that hole to"
+ 	para "divert the under-"
+-	line "water springs"
++	line "ground springs"
+ 	cont "into the stadium."
+ 	done
+ 	
+diff --git a/maps/SulfurSty.asm b/maps/SulfurSty.asm
+index 0d27130..1bb5ef4 100644
+--- a/maps/SulfurSty.asm
++++ b/maps/SulfurSty.asm
+@@ -222,5 +222,5 @@ BrigaderRoadblock2Text:
+ 	para "then our islands"
+ 	line "and continents"
+ 	para "would move like a"
+-	line "lake's lilypad!"
++	line "lake's lily pad!"
+ 	done
+diff --git a/maps/SulfurStyHouse1.asm b/maps/SulfurStyHouse1.asm
+index 0f2a9b4..6c13d99 100644
+--- a/maps/SulfurStyHouse1.asm
++++ b/maps/SulfurStyHouse1.asm
+@@ -44,7 +44,7 @@ GotStoneEdgeText:
+ 	done
+ 	
+ GiveStoneEdgeText:
+-	text "Work, work work!"
++	text "Work, work, work!"
+ 	line "That's all that"
+ 	cont "General Andrea"
+ 	cont "can say!"
+diff --git a/maps/TimelessTapestry.asm b/maps/TimelessTapestry.asm
+index 2547cd4..0353f57 100644
+--- a/maps/TimelessTapestry.asm
++++ b/maps/TimelessTapestry.asm
+@@ -258,8 +258,8 @@ TapestryTextAmos:
+ 	para "but I hear rumors"
+ 	line "that one of each"
+ 	para "of their #mon"
+-	line "still roam Johto,"
+-	para "reincarned by"
++	line "still roams Johto,"
++	para "reincarnated by"
+ 	line "Ho-Oh to remind"
+ 	cont "us of that day."
+ 	
+@@ -408,7 +408,7 @@ TapestryMorphea:
+ 	jumpthistext 
+ 	
+ 	text "Morphea: Doesn't"
+-	line "my great grand-"
++	line "my great-grand-"
+ 	para "daughter wear"
+ 	line "the Kimono so"
+ 	cont "elegantly?"
+@@ -474,7 +474,7 @@ TapestryText4:
+ 	jumpthistext
+ 	
+ 	text "Just as you and I"
+-	line "I have ancestors,"
++	line "have ancestors,"
+ 	cont "#mon do too."
+ 	
+ 	para "This place used"
+@@ -500,7 +500,7 @@ TapestryText4_BeatKannaText:
+ 	cont "Capital."
+ 	
+ 	para "I wonder if the"
+-	line "Empreror still"
++	line "Emperor still"
+ 	cont "has it blocked?"
+ 	done
+ 	
+@@ -589,7 +589,7 @@ AncientXatuScript:
+ WeirdXatuText:
+ 	text "It's a Xatu that"
+ 	line "appears to be"
+-	cont "made of Rock."
++	cont "made of rock."
+ 	
+ 	para "There's writing"
+ 	line "at its feet."
+diff --git a/maps/TinTowerOld3F.asm b/maps/TinTowerOld3F.asm
+index 3c3818a..6712b86 100644
+--- a/maps/TinTowerOld3F.asm
++++ b/maps/TinTowerOld3F.asm
+@@ -389,7 +389,7 @@ TinTower3FStudyHarderText:
+ 
+ ReceivedHeavensBadgeText:
+ 	text "Now, take this"
+-	line "Heavens badge."
++	line "Heavens Badge."
+ 	
+ 	para "It symbolizes the"
+ 	line "duality present"
+@@ -429,7 +429,7 @@ SamsaraIntroText:
+ 	para "Vesper deny the"
+ 	line "next day its"
+ 	para "light in his"
+-	line "quest for Godli-"
++	line "quest for godli-"
+ 	cont "ness?"
+ 	
+ 	para "Show me you und-"
+@@ -445,7 +445,7 @@ SamsaraWinLossText:
+ 	cont "future."
+ 	
+ 	para "They know they "
+-	line "will persevere."
++	line "will persevere"
+ 	para "with their uni-"
+ 	line "que talents."
+ 
+diff --git a/maps/TinderGarden.asm b/maps/TinderGarden.asm
+index af1f612..1dabd01 100644
+--- a/maps/TinderGarden.asm
++++ b/maps/TinderGarden.asm
+@@ -286,7 +286,7 @@ KurtLetsBegin2:
+ 	para "They fall and en-"
+ 	line "rich the soil,"
+ 
+-	para "So the next gene-"
++	para "so the next gene-"
+ 	line "ration can rise"
+ 	para "in an inheritance"
+ 	line "of fallen leaves"
+@@ -848,7 +848,7 @@ PryceWatchKurtPleaseText1:
+ 	cont "he's closest to."
+ 	
+ 	para "He took it hard"
+-	line "when your Dad"
++	line "when your dad"
+ 	cont "moved away."
+ 	done
+ 
+@@ -1144,6 +1144,6 @@ LittleGiddingText:
+ 	para "for it's not the"
+ 	line "same tree"
+ 	para "and you're not"
+-	line "the same person"
++	line "the same person."
+ 
+ 	done
+diff --git a/maps/TinderGarden2.asm b/maps/TinderGarden2.asm
+index 7008f96..24e165e 100644
+--- a/maps/TinderGarden2.asm
++++ b/maps/TinderGarden2.asm
+@@ -100,7 +100,7 @@ TG2_Text2:
+ 	line "needs growth and"
+ 	cont "decay,"
+ 	
+-	para "We need tradition"
++	para "we need tradition"
+ 	line "and innovation."
+ 	
+ 	para "We are all part"
+@@ -127,7 +127,7 @@ TG2_Text_Kurt5:
+ 	para "I'd like to read"
+ 	line "it to you."
+ 		
+-	para "Eh-Hem."
++	para "Ahem."
+ 	done
+ 
+ TG2_Text_Kurt5_2: 
+@@ -196,7 +196,7 @@ TG2_Text_Kurt5_2:
+ 	cont "could build a"
+ 	cont "future here,"
+ 
+-	para "Instead of trying"
++	para "instead of trying"
+ 	line "to force you to"
+ 	cont "live the way I"
+ 	cont "wanted."
+@@ -207,7 +207,7 @@ TG2_Text_Kurt5_2:
+ 	cont "an Apricorn,"
+ 
+ 	para "and how I never"
+-	line "know when my last"
++	line "knew when my last"
+ 	cont "chance to make it"
+ 	cont "up to you was."
+ 
+diff --git a/maps/TinderGarden3.asm b/maps/TinderGarden3.asm
+index 3ce5fe7..303a472 100644
+--- a/maps/TinderGarden3.asm
++++ b/maps/TinderGarden3.asm
+@@ -101,7 +101,7 @@ GardenEngineerText4:
+ 	para "build supports on"
+ 	line "Route Ka-Jo, so"
+ 	para "we can tap the"
+-	line "acquifer and get"
++	line "aquifer and get"
+ 	para "some relief from"
+ 	line "the drought."
+ 	
+diff --git a/maps/TradersLanding.asm b/maps/TradersLanding.asm
+index 5c46f2c..a28363a 100644
+--- a/maps/TradersLanding.asm
++++ b/maps/TradersLanding.asm
+@@ -567,7 +567,7 @@ GotBothEggsText:
+ 
+ 	para "Now, I just need"
+ 	line "to escape back on"
+-	para "the Sailor's boat"
++	para "the sailor's boat"
+ 	line "and it's a big"
+ 	cont "score."
+ 	
+diff --git a/maps/TranquilTarn.asm b/maps/TranquilTarn.asm
+index 9f66ab5..3c32ce8 100644
+--- a/maps/TranquilTarn.asm
++++ b/maps/TranquilTarn.asm
+@@ -231,7 +231,7 @@ TarnBrigaderText2:
+ 	line "joined us!"
+ 	
+ 	para "And now, a great"
+-	line "Lake to raise up"
++	line "lake to raise up"
+ 	cont "Gyarados!"
+ 	done
+ 
+diff --git a/maps/UndergroundRadioTower.asm b/maps/UndergroundRadioTower.asm
+index c046c92..27883f1 100644
+--- a/maps/UndergroundRadioTower.asm
++++ b/maps/UndergroundRadioTower.asm
+@@ -155,16 +155,18 @@ BeautyCassieSeenText:
+     done
+ 
+ BeautyCassieBeatenText:
+-    text "Whitney says she's"
+-    line "helping cute mon,"
++    text "Whitney says"
++    line "she's helping"
++    cont "cute #mon,"
+     para "but one trainer"
+     line "isn't enough to"
+     cont "protect them all."
+     done
+ 
+ BeautyCassieAfterText:
+-    text "Whitney says she's"
+-    line "helping cute mon,"
++    text "Whitney says"
++    line "she's helping"
++    cont "cute #mon,"
+     para "but one trainer"
+     line "isn't enough to"
+     cont "protect them all."
+@@ -204,8 +206,8 @@ KurtThankYouText:
+ KurtAfterHealText:
+    	text "These trainers"
+ 	line "will cut power"
+-	para "to the radio"
+-	line "tower, so we can"
++	para "to the Radio"
++	line "Tower, so we can"
+ 	para "sneak past onto"
+ 	line "the Magnet Train"
+ 	cont "tracks towards"
+diff --git a/maps/UnionCave1F.asm b/maps/UnionCave1F.asm
+index 40591ce..23867df 100644
+--- a/maps/UnionCave1F.asm
++++ b/maps/UnionCave1F.asm
+@@ -38,7 +38,7 @@ UnionCave1F_MapScriptHeader:
+ GenericTrainerScientistLowell:
+ 	generictrainer SCIENTIST, LOWELL, EVENT_BEAT_SCIENTIST_LOWELL, ScientistLowellSeenText, ScientistLowellBeatenText
+ 
+-	text "We use poison"
++	text "We use Poison-"
+ 	line "type #mon to"
+ 	para "leach precious"
+ 	line "metals."
+@@ -67,7 +67,7 @@ FirebreatherRaySeenText:
+ 	done
+ 
+ FirebreatherRayBeatenText:
+-	text "Hot hot!"
++	text "Hot, hot!"
+ 	done
+ 	
+ GenericTrainerScientistDennett:
+diff --git a/maps/UnionCaveB1FNorth.asm b/maps/UnionCaveB1FNorth.asm
+index cf4cb23..b059183 100644
+--- a/maps/UnionCaveB1FNorth.asm
++++ b/maps/UnionCaveB1FNorth.asm
+@@ -114,7 +114,7 @@ RuinManiacPetryBeatenText:
+ 	line "sabotaged."
+ 	
+ 	para "We only just got"
+-	line "back up online"
++	line "back online"
+ 	cont "this week."
+ 	done
+ 
+diff --git a/maps/UnionCaveB1FSouth.asm b/maps/UnionCaveB1FSouth.asm
+index 30069b7..4c01bd7 100644
+--- a/maps/UnionCaveB1FSouth.asm
++++ b/maps/UnionCaveB1FSouth.asm
+@@ -67,7 +67,7 @@ HikerRussellBeatenText:
+ GenericTrainerHikerPhillip:
+ 	generictrainer HIKER, PHILLIP, EVENT_BEAT_HIKER_PHILLIP, HikerPhillipSeenText, HikerPhillipBeatenText
+ 
+-	text "My wooper keeps"
++	text "My Wooper keeps"
+ 	line "the dust down."
+ 	done
+ 
+diff --git a/maps/UnionCaveB2F.asm b/maps/UnionCaveB2F.asm
+index f88e08a..6ef6ef1 100644
+--- a/maps/UnionCaveB2F.asm
++++ b/maps/UnionCaveB2F.asm
+@@ -66,7 +66,7 @@ GenericTrainerFirebreatherJay:
+ FirebreatherJaySeenText:
+ 	text "You again?"
+ 	para "We won't be"
+-	line "stopped so easy"
++	line "stopped so easily"
+ 	cont "this time!"
+ 	done
+ 
+@@ -157,7 +157,7 @@ HikerTimothySeenText:
+ 	line "bump to me!"
+ 	
+ 	para "I'm an unstop-"
+-	line "able force!"
++	line "pable force!"
+ 	done
+ 
+ HikerTimothyBeatenText:
+diff --git a/maps/VioletCity.asm b/maps/VioletCity.asm
+index 6309407..6e398fc 100644
+--- a/maps/VioletCity.asm
++++ b/maps/VioletCity.asm
+@@ -110,9 +110,9 @@ VioletCityCooltrainerM2Text:
+ 	text "Falkner's been"
+ 	line "trying to fix the"
+ 	para "drought forever."
+-	line "He raised alarm"
+-	para "long before it"
+-	line "was mainstream."
++	line "He raised the"
++	para "alarm long before"
++	line "it was mainstream."
+ 	done
+ 
+ VioletCitySignText:
+@@ -147,7 +147,7 @@ VioletCityImmigrationText:
+ 	line "on its own water"
+ 	cont "management plan."
+ 	
+-	para "Mt Silver belongs"
++	para "Mt. Silver belongs"
+ 	line "to Dragons!"
+ 	done
+ 
+diff --git a/maps/VioletMart.asm b/maps/VioletMart.asm
+index 2a9c8bf..27c1add 100644
+--- a/maps/VioletMart.asm
++++ b/maps/VioletMart.asm
+@@ -18,7 +18,7 @@ VioletMart_MapScriptHeader:
+ 
+ VioletMartGrannyText:
+ 	text "The tower can see"
+-	line "for miles away."
++	line "for miles."
+ 	done
+ 
+ VioletMartCooltrainerMText:
+diff --git a/maps/VioletNicknameSpeechHouse.asm b/maps/VioletNicknameSpeechHouse.asm
+index 974ca48..ec77daf 100644
+--- a/maps/VioletNicknameSpeechHouse.asm
++++ b/maps/VioletNicknameSpeechHouse.asm
+@@ -43,12 +43,12 @@ VioletNicknameSpeechHouseTeacherScript:
+ 	setevent EVENT_GOT_GIGA_DRAIN
+ 	jumpthisopenedtext
+ 
+-	text "If you're thirsty"
++	text "If you're thirsty,"
+ 	line "use that TM."
+ 	done
+ 
+ VioletCity_GotGigaDrain:
+-	text "If you're thirsty"
++	text "If you're thirsty,"
+ 	line "use that TM."
+ 	done
+ 	
+diff --git a/maps/VioletOnixTradeHouse.asm b/maps/VioletOnixTradeHouse.asm
+index 4f08655..3c4b725 100644
+--- a/maps/VioletOnixTradeHouse.asm
++++ b/maps/VioletOnixTradeHouse.asm
+@@ -125,7 +125,7 @@ VioletHisuiTraderNoTailText:
+ 	para "prove you won't"
+ 	line "snitch on me,"
+ 	
+-	para "we can get in"
++	para "we can do"
+ 	line "business."
+ 
+ 	para "You can get them"
+diff --git a/maps/VioletPokeCenter1F.asm b/maps/VioletPokeCenter1F.asm
+index 4c8e4a6..336f4f5 100644
+--- a/maps/VioletPokeCenter1F.asm
++++ b/maps/VioletPokeCenter1F.asm
+@@ -38,7 +38,7 @@ PokemonJournalFalknerScript:
+ 	done
+ 
+ VioletPokeCenter1FGameboyKidText:
+-	text "My ground-type"
++	text "My Ground-type"
+ 	line "#mon love"
+ 	cont "playing in the"
+ 	cont "mud."
+diff --git a/maps/WarehouseEntrance.asm b/maps/WarehouseEntrance.asm
+index 075e9a4..3b7ab3e 100644
+--- a/maps/WarehouseEntrance.asm
++++ b/maps/WarehouseEntrance.asm
+@@ -415,7 +415,7 @@ PokemaniacIssacBeatenText:
+ PokemaniacDonaldSeenText:
+ 	text "Do you think"
+ 	line "this tunnel has"
+-	para "any connnection"
++	para "any connection"
+ 	line "to Diglett's?"
+ 	done
+ 
+diff --git a/maps/WesternCapital.asm b/maps/WesternCapital.asm
+index 26699a9..43b6b19 100644
+--- a/maps/WesternCapital.asm
++++ b/maps/WesternCapital.asm
+@@ -203,7 +203,7 @@ WCGardenText:
+ 	
+ WCDanceText:
+ 	text "Kimono Theatre"
+-	line "A neverending"
++	line "A never-ending"
+ 	cont "tapestry"
+ 	done
+ 
+@@ -233,7 +233,7 @@ WC_AmosWantedSign:
+ 
+ 	para "If you see him,"
+ 	line "please notify a"
+-	cont "brigader!"
++	cont "Brigader!"
+ 
+ 	para "Known alias:"
+ 	line "Amos."
+@@ -260,7 +260,7 @@ WCNinjaSkirmishText:
+ 
+ WCBrigaderSkirmishText:
+ 	text "Donphan - use"
+-	line "ice shard!"
++	line "Ice Shard!"
+ 	done
+ 
+ WesternCapitalFishingGuruScript:
+diff --git a/maps/WesternCapitalCemetery.asm b/maps/WesternCapitalCemetery.asm
+index 545e999..d431de6 100644
+--- a/maps/WesternCapitalCemetery.asm
++++ b/maps/WesternCapitalCemetery.asm
+@@ -72,7 +72,7 @@ CemeteryNPC2Text:
+ 	line "born one year"
+ 	cont "afterward,"
+ 	
+-	para "We all noticed"
++	para "we all noticed"
+ 	line "that he looked"
+ 	cont "so similar."
+ 	done
+@@ -191,6 +191,6 @@ WC_Cemetery8Text:
+ 	done
+ 
+ CemeteryNPC4Text:
+-	text "Graveyard is off"
++	text "Graveyard is off-"
+ 	line "limits."
+ 	done
+diff --git a/maps/WesternCapitalDorms.asm b/maps/WesternCapitalDorms.asm
+index ba7681e..798330d 100644
+--- a/maps/WesternCapitalDorms.asm
++++ b/maps/WesternCapitalDorms.asm
+@@ -143,7 +143,7 @@ KurWCDormsText2:
+ 	done
+ 
+ WCKurtBattleText:
+-	text "How Regal!"
++	text "How regal!"
+ 	done
+ 
+ WCKurtBattleText2:
+diff --git a/maps/WhirlIslandB2F.asm b/maps/WhirlIslandB2F.asm
+index 13dda97..14a15a9 100644
+--- a/maps/WhirlIslandB2F.asm
++++ b/maps/WhirlIslandB2F.asm
+@@ -22,6 +22,6 @@ WhirlIslandSDiverText:
+ 	cont "for hours!"
+ 	
+ 	para "There's gotta be a"
+-	line "way reach the"
++	line "way to reach the"
+ 	cont "cavern center!"
+ 	done
+diff --git a/maps/WhirlIslandLugiaChamber.asm b/maps/WhirlIslandLugiaChamber.asm
+index d7e7135..6353346 100644
+--- a/maps/WhirlIslandLugiaChamber.asm
++++ b/maps/WhirlIslandLugiaChamber.asm
+@@ -72,7 +72,7 @@ KurtLugiaText2: ; need to have kurt go to the top floor and tell the player here
+ 	text "<PLAYER>, I've"
+ 	line "caught Lugia."
+ 	
+-	para "Now it can use"
++	para "Now I can use"
+ 	line "her to destroy"
+ 	cont "Nemo's port."
+ 	
+diff --git a/maps/WhirlIslandNE.asm b/maps/WhirlIslandNE.asm
+index 7bc7a6b..6cf29fd 100644
+--- a/maps/WhirlIslandNE.asm
++++ b/maps/WhirlIslandNE.asm
+@@ -70,5 +70,5 @@ WINE_NatuText_1:
+ 	text "It's Kurt's Natu!"
+ 	line "It can teleport"
+ 	para "to a computer to"
+-	line "manange #mon."
++	line "manage #mon."
+ 	done
+diff --git a/maps/WhispersTapestryGate.asm b/maps/WhispersTapestryGate.asm
+index 5d7d58f..639786a 100644
+--- a/maps/WhispersTapestryGate.asm
++++ b/maps/WhispersTapestryGate.asm
+@@ -54,7 +54,7 @@ Text_BatonPassIntro:
+ 	line "next generation."
+ 	
+ 	para "At least, we used"
+-	line "to, before a self"
++	line "to, before a self-"
+ 	para "declared Emperor"
+ 	line "of Johto closed"
+ 	cont "them off."

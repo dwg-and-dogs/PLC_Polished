@@ -243,13 +243,13 @@ AcademyKurtText:
 	line "walking side by"
 	para "side with his"
 	line "partner, holding"
-	cont "his apricorn."
+	cont "his Apricorn."
 
 	para "The other kids had"
 	line "#seals for "
 	cont "their #balls,"
 
-	para "So we decorated"
+	para "so we decorated"
 	line "the Apricorn with"
 	cont "vibrant paints!"
 

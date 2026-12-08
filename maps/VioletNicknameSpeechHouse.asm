@@ -43,12 +43,12 @@ VioletNicknameSpeechHouseTeacherScript:
 	setevent EVENT_GOT_GIGA_DRAIN
 	jumpthisopenedtext
 
-	text "If you're thirsty"
+	text "If you're thirsty,"
 	line "use that TM."
 	done
 
 VioletCity_GotGigaDrain:
-	text "If you're thirsty"
+	text "If you're thirsty,"
 	line "use that TM."
 	done
 	

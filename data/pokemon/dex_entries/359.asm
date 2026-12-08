@@ -5,5 +5,5 @@
 	next "its blades after"
 	next "entering a trance"
 	page "for some years."
-	next "Their attacks are"
+	next "Its attacks are"
 	next "fast and fierce.@"

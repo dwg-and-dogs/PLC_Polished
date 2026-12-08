@@ -5,5 +5,5 @@
 	next "technique is the"
 	next "result of daily"
 	page "training. Not"
-	next "even FERALIGATR"
+	next "even Feraligatr"
 	next "will scare it.@"

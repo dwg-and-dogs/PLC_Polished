@@ -110,9 +110,9 @@ VioletCityCooltrainerM2Text:
 	text "Falkner's been"
 	line "trying to fix the"
 	para "drought forever."
-	line "He raised alarm"
-	para "long before it"
-	line "was mainstream."
+	line "He raised the"
+	para "alarm long before"
+	line "it was mainstream."
 	done
 
 VioletCitySignText:
@@ -147,7 +147,7 @@ VioletCityImmigrationText:
 	line "on its own water"
 	cont "management plan."
 	
-	para "Mt Silver belongs"
+	para "Mt. Silver belongs"
 	line "to Dragons!"
 	done
 

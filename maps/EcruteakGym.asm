@@ -174,8 +174,8 @@ MortyIntroText:
 	text "<PLAYER>. Thank"
 	line "you for showing"
 	para "me that there is"
-	line "sublime in the"
-	cont "ordinary."
+	line "the sublime in"
+	cont "the ordinary."
 
 	para "Battle me, and"
 	line "show me your"

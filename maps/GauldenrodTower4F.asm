@@ -168,7 +168,7 @@ SandraAfterText:
 	text "Take this."
 	
 	para "It's the Sonder"
-	line "badge. It reminds"
+	line "Badge. It reminds"
 	cont "you of everyone's"
 	cont "dignity."
 
@@ -180,7 +180,7 @@ SandraAfterText:
 	line "this technique."
 	
 	para "It'll dazzle your"
-	line "opponenents!"
+	line "opponents!"
 
 	para "I used to award"
 	line "it to youth who"

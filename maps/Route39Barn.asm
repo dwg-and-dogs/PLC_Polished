@@ -129,7 +129,7 @@ Text_IronHeadIntro:
 	
 	para "Well, I have this"
 	line "here magnet. And"
-	cont "when I flip it on"
+	cont "when I flip it on,"
 	
 	para "my Tauros' Iron"
 	line "Head is pulled "

@@ -486,7 +486,7 @@ Docks_Text12:
 	line "condone what you"
 	para "did. But my honor"
 	line "requires that I"
-	para "must give you the"
+	para "give you the"
 	line "Vortex Badge,"
 	para "marking you as"
 	line "worthy to go on"
@@ -498,7 +498,7 @@ Docks_Text12:
 
 Docks_Text12_Badge:
 	text "<PLAYER> received"
-	line "Vortex Badge!"
+	line "the Vortex Badge!"
 	done
 
 Docks_Text12_2:
@@ -538,7 +538,7 @@ KenseyBeaten1:
 	cont "progress."
 	
 	para "The Emperor has a"
-	line "mine to the East"
+	line "mine to the east"
 	para "where technology"
 	line "is being made to"
 	cont "compete with the"
@@ -572,7 +572,7 @@ Docks_Text15:
     text " Remy: " 
 	next
 	text_start 
-	text "why don't you"
+	text "Why don't you"
 	line "call back Lugia?"
 	done
 
@@ -635,7 +635,7 @@ Docks_Text19:
 	para "I wonder if it"
 	line "was worth it."
 	
-	para "A few weeks time"
+	para "A few weeks' time"
 	line "against Lugia?"
 
 	para "Say, why do I"
@@ -652,7 +652,7 @@ Docks_Text20:
 	para "made nature more"
 	line "imbalanced!"
 	
-	para "Which of you are"
+	para "Which of you is"
 	line "still worthy?"
 	done
 

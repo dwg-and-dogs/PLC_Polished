@@ -4,6 +4,6 @@
 	db   "Its icy hands" 
 	next "escort those with"
 	next "no life left."
-	page "Occasionally,"
+	page "Occasionally, it"
 	next "takes one who has"
 	next "some life left.@"

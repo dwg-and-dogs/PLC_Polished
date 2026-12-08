@@ -310,7 +310,7 @@ BeatCynthiaText:
 	
 	para "There must be:"
 	line "Unown are found"
-	cont "on both regions!"
+	cont "in both regions!"
 	done
 
 CynthiaWinLossText:

@@ -567,7 +567,7 @@ GotBothEggsText:
 
 	para "Now, I just need"
 	line "to escape back on"
-	para "the Sailor's boat"
+	para "the sailor's boat"
 	line "and it's a big"
 	cont "score."
 	

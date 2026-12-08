@@ -125,7 +125,7 @@ VioletHisuiTraderNoTailText:
 	para "prove you won't"
 	line "snitch on me,"
 	
-	para "we can get in"
+	para "we can do"
 	line "business."
 
 	para "You can get them"

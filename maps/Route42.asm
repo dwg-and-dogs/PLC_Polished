@@ -132,7 +132,7 @@ PumiceHarpEntranceText1:
 PumiceHarpEntranceText2:
 	text "The harp in your"
 	line "pack resonates - "
-	para "Strum the string?"
+	para "strum the string?"
 	done
 
 PumiceHarpEntranceText3:
@@ -193,7 +193,7 @@ Route42EusineIntroText:
 	cont "on the mountain?"
 	
 	para "Seismic activity"
-	line "inside Mt Mortar"
+	line "inside Mt. Mortar"
 	
 	para "is weakening this"
 	line "part of the wall."
@@ -244,7 +244,7 @@ Route42CharcoalKilnBossText:
 	line "tracked him here."
 	
 	para "He started an"
-	line "apricorn orchard"
+	line "Apricorn orchard"
 	para "to supply his"
 	line "distiller."
 	
@@ -325,7 +325,7 @@ GenericTrainerAromaLadyHolly:
 
 	text "There's been dark"
 	line "clouds looming on"
-	cont "Mt Silver above"
+	cont "Mt. Silver above"
 	cont "New Bark."
 	done
 
@@ -336,7 +336,7 @@ GenericTrainerAromaLadyHolly:
 
 .SeenText4:
 	text "My husband's the"
-	line "battler, but sure"
+	line "battler, but sure,"
 	cont "I'll go for it!"
 	done
 
@@ -351,7 +351,7 @@ GenericTrainerCamperDean:
 	para "into their water"
 	line "district, so I"
 	para "have to make do"
-	line "with Mt Mortar."
+	line "with Mt. Mortar."
 	done
 
 .BeatenText5:
@@ -372,7 +372,7 @@ GenericTrainerCamperSid:
 	
 	text "This is better"
 	line "camping than in"
-	para "National Park, "
+	para "the National Park,"
 	line "at least."
 	done
 	

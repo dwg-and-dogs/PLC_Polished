@@ -623,7 +623,7 @@ GenericTrainerBrigader6:
 
 	text "Want to know a"
 	line "secret? Sometimes"
-	para "we inflict a"
+	para "we afflict a"
 	line "fighter's #mon"
 	para "with status before"
 	line "they have to"
@@ -732,7 +732,8 @@ AncientMeganiumScript:
 WeirdMeganiumText:
 	text "It's a Meganium,"
 	line "but it's covered"
-	cont "rock-hard cocoon."
+	cont "in a rock-hard"
+	cont "cocoon."
 	
 	para "There's writing"
 	line "at its feet."

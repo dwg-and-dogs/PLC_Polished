@@ -150,7 +150,7 @@ ClairScript:
 	opentext
 	writethistext
 		text "<PLAYER> received"
-		line "Rising Badge."
+		line "the Rising Badge."
 		done
 	playsound SFX_GET_BADGE
 	waitsfx
@@ -198,8 +198,8 @@ ClairScript:
 	line "Every time I try"
 	cont "to climb up the"
 	
-	para "ranks to become"
-	line "an Elite Four,"
+	para "ranks to join the"
+	line "Elite Four,"
 	
 	para "I fall. Is my "
 	line "drive too much?"
@@ -223,7 +223,7 @@ ClairScript:
 	line "achieve my dreams"
 	para "I need to trust"
 	line "that I am headed"
-	cont "in the right way."
+	cont "the right way."
 	
 	para "You showed me the"
 	line "power of trusting"

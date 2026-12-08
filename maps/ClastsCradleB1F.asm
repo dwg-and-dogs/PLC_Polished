@@ -443,7 +443,7 @@ GenericTrainerBrigader19: ; bugs dark
 	line "sulfur I smell."
 	
 	para "It's a sharp tang"
-	line "of molten Iron!"
+	line "of molten iron!"
 	done
 
 Brigader19BeatenText:
@@ -451,7 +451,7 @@ Brigader19BeatenText:
 	line "sulfur I smell."
 	
 	para "It's a sharp tang"
-	line "of molten Iron!"
+	line "of molten iron!"
 	done
 
 Brigader19SeenText:

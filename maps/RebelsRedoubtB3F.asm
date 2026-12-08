@@ -246,7 +246,7 @@ BarbeauRedoubtText_Intro:
 	
 	para "But the way that"
 	line "Kurt piloted her,"
-	para "so reckless, I "
+	para "so recklessly, I"
 	line "cannot shore up"
 	para "support for you"
 	line "without seeing"

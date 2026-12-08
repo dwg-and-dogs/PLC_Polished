@@ -155,16 +155,18 @@ BeautyCassieSeenText:
     done
 
 BeautyCassieBeatenText:
-    text "Whitney says she's"
-    line "helping cute mon,"
+    text "Whitney says"
+    line "she's helping"
+    cont "cute #mon,"
     para "but one trainer"
     line "isn't enough to"
     cont "protect them all."
     done
 
 BeautyCassieAfterText:
-    text "Whitney says she's"
-    line "helping cute mon,"
+    text "Whitney says"
+    line "she's helping"
+    cont "cute #mon,"
     para "but one trainer"
     line "isn't enough to"
     cont "protect them all."
@@ -204,8 +206,8 @@ KurtThankYouText:
 KurtAfterHealText:
    	text "These trainers"
 	line "will cut power"
-	para "to the radio"
-	line "tower, so we can"
+	para "to the Radio"
+	line "Tower, so we can"
 	para "sneak past onto"
 	line "the Magnet Train"
 	cont "tracks towards"

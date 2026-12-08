@@ -4,5 +4,5 @@
 	db   "Capable of diving"
 	next "for miles, they"
 	next "learn to imitate"
-	page "deep sea vents for"
+	page "deep-sea vents for"
 	next "defense.@"

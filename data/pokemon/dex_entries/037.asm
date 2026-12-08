@@ -3,6 +3,6 @@
 
 	db   "Vulpix pups love"
 	next "to mimic children."
-	next "They seems to anti-"
+	next "They seem to anti-"
 	page "cipate every"
 	next "move.@"

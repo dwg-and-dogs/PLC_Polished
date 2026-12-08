@@ -61,7 +61,7 @@ SinjohBrigader2Script:
 	jumpthistext
 	
 	text "We didn't get all"
-	line "The Hisuians to"
+	line "the Hisuians to"
 	cont "join forces."
 	
 	para "But enough did"
@@ -84,7 +84,7 @@ SinjohNinjaText:
 
 SinjohNPC1Text:
 	text "Why didn't the"
-	line "Kimono girls come"
+	line "Kimono Girls come"
 	cont "to Sinjoh?"
 	done
 	

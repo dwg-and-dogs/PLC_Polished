@@ -286,7 +286,7 @@ KurtLetsBegin2:
 	para "They fall and en-"
 	line "rich the soil,"
 
-	para "So the next gene-"
+	para "so the next gene-"
 	line "ration can rise"
 	para "in an inheritance"
 	line "of fallen leaves"
@@ -848,7 +848,7 @@ PryceWatchKurtPleaseText1:
 	cont "he's closest to."
 	
 	para "He took it hard"
-	line "when your Dad"
+	line "when your dad"
 	cont "moved away."
 	done
 
@@ -1144,6 +1144,6 @@ LittleGiddingText:
 	para "for it's not the"
 	line "same tree"
 	para "and you're not"
-	line "the same person"
+	line "the same person."
 
 	done

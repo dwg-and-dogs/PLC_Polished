@@ -142,8 +142,8 @@ AzaleaGymBugsyScript:
 	text "Whoa, amazing!"
 
 	para "I forgot the"
-	line "thrill of disco-"
-	cont "very. I let my"
+	line "thrill of discov-"
+	cont "ery. I let my"
 	
 	para "cynicism keep me"
 	line "from leading."
@@ -169,8 +169,9 @@ BranchedEvoText:
 	line "are similar to"
 	cont "Slowpoke's."
 	
-	para "Slowpoke has bra-"
-	line "nching evolution."
+	para "Slowpoke has"
+	line "branching"
+	cont "evolution."
 	
 	para "Could Scyther be"
 	line "the same?"
@@ -283,12 +284,12 @@ AzaleaGym1Text:
 	line "Ledyba,"
 	
 	para "Mega Spinarak,"
-	line "An agile Paras,"
-	para "And a Yanma that"
+	line "an agile Paras,"
+	para "and a Yanma that"
 	line "flies backwards!"
 	
-	para "See what I mean"
-	line "for ¥5000?"
+	para "Want to see what I"
+	line "mean? It's ¥5000."
 	done
 
 AzaleaGymText4:
@@ -326,8 +327,8 @@ BugCollectorNoPokemonYetText:
 	line "Ledyba,"
 	
 	para "Mega Spinarak,"
-	line "An agile Paras,"
-	para "And a Yanma that"
+	line "an agile Paras,"
+	para "and a Yanma that"
 	line "flies backwards!"
 	
 	para "Come back after"

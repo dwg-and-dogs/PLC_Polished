@@ -88,7 +88,7 @@ PryceTextGoldenrod:
     line "what are you"
     cont "doing here?"
     para "… Ah, I see."
-    line "Well you are"
+    line "Well, you are"
     cont "probably asking"
     cont "the same of me."
     para "I came here to"

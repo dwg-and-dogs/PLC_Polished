@@ -70,5 +70,5 @@ WINE_NatuText_1:
 	text "It's Kurt's Natu!"
 	line "It can teleport"
 	para "to a computer to"
-	line "manange #mon."
+	line "manage #mon."
 	done

@@ -54,7 +54,7 @@ BasculegionBlessingText:
 	line "Basculin used to"
 	para "swim all the way"
 	line "upstream to this"
-	para "Lake, many many"
+	para "Lake, many, many"
 	line "years ago."
 
 	para "Winter winds"
@@ -89,7 +89,7 @@ BasculegionBlessingText:
 	line "they wrap their"
 	cont "eggs like gifts,"
 	
-	para "and lay down for"
+	para "and lie down for"
 	line "a final rest."
 	
 	para "They will never"
@@ -148,7 +148,7 @@ PryceCabinText1Text:
 	para "can't see or hear"
 	line "right anymore,"
 	
-	para "Getting told to"
+	para "getting told to"
 	line "shut it as if I"
 	cont "was barking at"
 	cont "nothing."

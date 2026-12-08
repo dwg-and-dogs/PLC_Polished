@@ -97,7 +97,7 @@ GivingBalloonText:
     line "Air Balloon. It"
     cont "works similarly"
 	para "to make #mon"
-	line "avoid ground-type"
+	line "avoid Ground-type"
 	cont "attacks."
 	
 	para "I'll sell you one"
@@ -219,7 +219,7 @@ GoldenrodDeptStoreRoofPokefanMText:
 	
 	para "Snubbull and"
 	line "Granbull love to"
-	cont "hold Thick Club."
+	cont "hold a Thick Club."
 	done
 
 GoldenrodDeptStoreRoofTeacherText:

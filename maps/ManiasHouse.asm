@@ -80,7 +80,7 @@ ManiaWarpScript:
 
 
 ManiaWarpDollText1:
-	text "An abra doll!"
+	text "An Abra doll!"
 	
 	para "It can teleport"
 	line "back home."

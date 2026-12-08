@@ -29,11 +29,11 @@ PokemonJournalPryceScript:
 	line "Leader Pryce!"
 
 	para "Pryce is said to"
-	line "medidate north of"
+	line "meditate north of"
 	cont "the Lake of Rage,"
 	
-	para "In a hidden cabin"
-	line "only few know of."
+	para "in a hidden cabin"
+	line "known to few."
 	done
 
 

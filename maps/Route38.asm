@@ -34,7 +34,7 @@ GenericTrainerPokefanMRobert:
 PokefanMJoshuaBeatenText:
 	text "Sorry, thought"
 	line "you were with the"
-	cont "Moomoo Farms."
+	cont "MooMoo Farms."
 	done
 
 PokefanMJoshuaSeenText:
@@ -69,7 +69,7 @@ GenericTrainerPokefanFRuth:
 
 	text "Would you want to"
 	line "live downwind"
-	cont "of Moomoo farms?"
+	cont "of MooMoo Farms?"
 	done
 
 PokefanFRuthBeatenText:

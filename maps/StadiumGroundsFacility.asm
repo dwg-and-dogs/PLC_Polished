@@ -117,7 +117,7 @@ FacilityClerkScript:
 	faceplayer
 	opentext
 	writethistext
-		text "When you're ready"
+		text "When you're ready,"
 		line "talk to me from"
 		cont "the west."
 		done
@@ -3799,7 +3799,7 @@ FacilityWinTextSybil:
 	done
 
 FacilityLossTextSybil:
-	text "EMBARASSING"
+	text "EMBARRASSING"
 	done
 
 FacilityWinTextRemy:
@@ -4757,8 +4757,8 @@ NoInterestedPatronsText:
 	done
 
 InterestedPatronText:
-	text "You have interest"
-	line "by a patron!"
+	text "A patron has"
+	line "taken interest!"
 	
 	para "Congratulations!"
 	done

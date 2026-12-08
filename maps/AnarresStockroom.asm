@@ -352,9 +352,9 @@ AnarresStockroomApricorn: ; 500
 	db "Cancel@"
 	
 Apricorn1Text:
-	text "Hi Trainer! If"
+	text "Hi, Trainer! If"
 	line "you don't have any"
-	cont "apricorns,"
+	cont "Apricorns,"
 	
 	para "we keep some at"
 	line "this Stockroom"

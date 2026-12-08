@@ -42,7 +42,7 @@ DesalB1FText1:
 DesalText1_2:
 	text "We're going to be"
 	line "downsizing the"
-	cont "desal plant."
+	cont "Desal Plant."
 	
 	para "It'll run just"
 	line "enough for water"
@@ -57,7 +57,7 @@ DesalB1FScript2:
 	jumptext DesalB1FText2
 
 DesalB1FText2:
-	text "The desal plant"
+	text "The Desal Plant"
 	line "operates at over"
 	cont "1000 PSI."
 	

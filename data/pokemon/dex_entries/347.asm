@@ -3,6 +3,6 @@
 
 	db   "When they see the"
 	next "color pink, their"
-	next "blades portrude"
+	next "blades protrude"
 	page "and venom drips"
 	next "like a faucet.@"

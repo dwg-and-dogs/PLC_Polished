@@ -63,7 +63,7 @@ CaptainsLog05Text:
 	line "see the mountains"
 	cont "ahead,"
 	
-	para "We can't get any"
+	para "we can't get any"
 	line "closer."
 	
 	para "The woman claims"
@@ -72,7 +72,8 @@ CaptainsLog05Text:
 	line "metals inside."
 
 	para "Oh, another mail"
-	line "batch of Eleanor,"
+	line "batch from"
+	cont "Eleanor,"
 	para "Kangaskhan stamps"
 	line "this time."
 	done
@@ -153,7 +154,7 @@ CaptainsLog09Text:
 	line "losses getting"
 	para "through the"
 	line "vortices and"
-	para "now crash inside"
+	para "crashed inside"
 	line "this cave."
 	
 	para "If I'd had the"

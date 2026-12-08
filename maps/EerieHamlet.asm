@@ -67,10 +67,10 @@ EerieHamletNPC4:
 	jumpthistextfaceplayer
 
 	text "Not many venture"
-	line "this far East."
+	line "this far east."
 	
-	para "The training, Er,"
-	line "the, temple is"
+	para "The training- er,"
+	line "the temple is"
 	para "not even open"
 	line "to outsiders."
 	
@@ -196,7 +196,7 @@ NeedAFossilText:
 	
 	para "mine, but I just"
 	line "need one more pot"
-	cont "of honey Tea."
+	cont "of honey tea."
 	
 	para "If I had a little"
 	line "artifact from the"

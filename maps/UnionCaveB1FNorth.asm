@@ -114,7 +114,7 @@ RuinManiacPetryBeatenText:
 	line "sabotaged."
 	
 	para "We only just got"
-	line "back up online"
+	line "back online"
 	cont "this week."
 	done
 
