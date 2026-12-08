@@ -210,7 +210,8 @@ v2.0 Postgame
 * New Tilesets:
 	-Historic Johto 
 * Basilisk wild battle 
-* Magikarp Puzzle: Todo 
+* Magikarp Puzzle
+--todo: write puzzles, implement OW 
 
 TODO 
 
@@ -235,8 +236,7 @@ TODO
 	-Historic Blackthorn 
 
 * Forms: Jynx, Ariados, Gyarados, Lugia
-
-* Add an apricorn 
+* Add an apricorn, tidy up the apricorn system 
 * EV maximizers
 
 Last updated: 12/07/26

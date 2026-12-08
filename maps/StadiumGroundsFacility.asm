@@ -3671,7 +3671,7 @@ StadiumFacility_TrainersEndlessEvent:
 	appear STADIUM_FACILITY_KURTF
 	applymovement STADIUM_FACILITY_KURTF, BossTrainerWalkTowardMovement
 	winlosstext FacilityWinTextKurtFinal, FacilityLossTextKurtFinal
-	loadtrainer AMOS, AMOS_STADIUM_FINAL
+	loadtrainer KURT_FINAL, KURT_FINAL_STADIUM_FINAL
 	showtext KurtStadiumFinalText
 	startbattle
 	reloadmapafterbattle
