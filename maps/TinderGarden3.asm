@@ -107,8 +107,8 @@ GardenEngineerText4:
 	
 	para "You know, it used"
 	line "to be the wood"
-	para "ancient Johto"
-	line "line built their"
+	para "historic Johto"
+	line "built their"
 	cont "shrines from,"
 	
 	para "before that kid"

@@ -728,8 +728,8 @@ ItsKurtsJournal6Text:
 	done
 
 KurtsJournal6Text: ; tinder garden 2
-	text "Last I was at the"
-	line "Burned Tower was"
+	text "I was last at the"
+	line "Burned Tower"
 	para "for the new year"
 	line "festival before"
 	cont "you were born."

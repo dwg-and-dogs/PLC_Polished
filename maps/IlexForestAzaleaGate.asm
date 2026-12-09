@@ -165,8 +165,8 @@ IlexForestAzaleaGateOfficer_GotThief:
 	done
 	
 IlexForestAzaleaGateOfficerText:
-	text "There's reports of"
-	line "groups stealing"
+	text "There are reports"
+	line "of thieves taking"
 	para "equipment in Ilex"
 	line "Forest. If you see"
 	para "them, can you"

@@ -323,10 +323,11 @@ GenericTrainerAromaLadyHeather:
 GenericTrainerAromaLadyHolly:
 	generictrainer AROMA_LADY, HOLLY, EVENT_BEAT_AROMA_LADY_HOLLY, .SeenText4, .BeatenText4
 
-	text "There's been dark"
-	line "clouds looming on"
-	cont "Mt. Silver above"
-	cont "New Bark."
+	text "Dark clouds are"
+	line "looming over"
+	para "Mt. Silver above"
+	line "New Bark Town."
+
 	done
 
 .BeatenText4:

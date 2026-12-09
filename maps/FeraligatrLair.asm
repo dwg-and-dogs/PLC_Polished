@@ -78,7 +78,7 @@ WeirdFeraligatrText:
 	done
 
 WeirdFeraligatrText_Unown: 
-	text "Lies crouched in"
+	text "Lies crouched,"
 	line "waiting for prey"
 	
 	para "looking for the"

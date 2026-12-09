@@ -440,7 +440,7 @@ CamdenLeavingText:
 	cont "isn't all bad."
 	
 	para "Take one of my"
-	line "AbilityPatches,"
+	line "Ability Patches,"
 	para "see if your mind"
 	line "changes."
 	done

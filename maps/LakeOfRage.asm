@@ -719,9 +719,9 @@ GenericTrainerPokemaniacCalvin:
 .SeenText5:
 	text "Before Silph, the"
 	line "Lake had Gyarados"
-	para "but there's still"
-	line "so many strong"
-	cont "#mon!"
+	para "but there are"
+	line "still so many"
+	cont "strong #mon!"
 	done
 
 

@@ -128,7 +128,7 @@ NoLiteBlueMailText:
 	done
 
 Text_LiteBlueMailQuestion:
-	text "Willickers! That"
+	text "Wilickers! That"
 	line "Liteblue Mail is"
 	cont "so ordinary! I"
 	cont "must have it."

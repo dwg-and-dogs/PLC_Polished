@@ -44,7 +44,7 @@ GoldenrodDeptStoreB1FBlackBelt1Text:
 	line "worked this job,"
 	para "he was so strong"
 	line "but his back is"
-	para "wore out. With"
+	para "worn out. With"
 	line "Silph's medtech,"
 	para "I can keep at it"
 	line "until I retire."

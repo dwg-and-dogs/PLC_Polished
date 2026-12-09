@@ -47,11 +47,12 @@ KurtWhirlHealText:
 	cont "for me."
 	
 	para "These caverns are"
-	line "a maze. I wonder"
-	para "if you use the"
-	line "Celebi Call if"
-	para "Celebi can help"
-	line "find a way down."
+	line "a maze. If you"
+	
+	para "get lost, just"
+	line "use the Celebi"
+	cont "Call to find a"
+	cont "way down."
 	
 	para "Here, let me heal"
 	line "your #mon."

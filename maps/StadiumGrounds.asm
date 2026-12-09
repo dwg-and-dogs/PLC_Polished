@@ -692,7 +692,7 @@ Text_ToWCSign:
 	
 	para "Visa required"
 	line "from Chronicler"
-	cont "Vespera"
+	cont "Sybil"
 	done
 
 AncientMeganiumScript:  

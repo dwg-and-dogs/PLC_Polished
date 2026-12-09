@@ -210,7 +210,7 @@ KurtText_Intro_2:
 	text "Hey! My distiller"
 	line "can save Azalea!"
 	para "It extracts 10x"
-	line "5x more oil than-"
+	line "more oil than-"
 	done
 
 KurtText_Intro_3:

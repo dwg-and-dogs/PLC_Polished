@@ -3714,9 +3714,8 @@ FacilityExplainTrainersText:
 	text "You will battle"
 	line "three regular"
 	cont "trainers, then"
-	para "a battle with an"
-	line "Elder to complete"
-	cont "the round."
+	para "battle an Elder"
+	line "to end the round."
 	
 	para "You cannot change"
 	line "your team between"

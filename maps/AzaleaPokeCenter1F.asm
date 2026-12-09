@@ -80,7 +80,7 @@ PearlForToughLeavesText:
 	done
 
 PearlForToughLeavesQuestionText:
-	text "Why, if I was you,"
+	text "If I were you,"
 	line "I'd trade a Big"
 	para "Pearl for a few of"
 	line "these withered-"

@@ -93,7 +93,7 @@ AnarresBerryGiftText:
 	done
 	
 GiveAnarresBerryText:
-	text "There's berries"
+	text "There's a berry"
 	line "for every season!"
 	done
 
@@ -279,7 +279,7 @@ ASYouHaveAnApricornText:
 
 ASCheckForApricornsText:
 	text "Any items"
-	line "in the bag?"
+	line "in the Bag?"
 	done
 
 

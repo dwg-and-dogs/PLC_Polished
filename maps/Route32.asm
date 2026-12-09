@@ -468,7 +468,7 @@ Route32AmenitiesText:
 	cont "reducing berries."
 	
 	para "But my specialty"
-	line "is Slowpoketail!"
+	line "is SlowpokeTail!"
 	
 	para "Hungry? Take one,"
 	line "I have many!"

@@ -185,7 +185,7 @@ WC_Cemetery8Text:
 	para "Father of "
 	line "Faron,"
 	
-	para "His voice made"
+	para "Whoes voice made"
 	line "the Kimono Girls"
 	cont "dance heavenly."
 	done

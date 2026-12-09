@@ -113,7 +113,7 @@ GenericTrainerSchoolgirlMolly:
 	generictrainer SCHOOLGIRL, MOLLY, EVENT_BEAT_SCHOOLGIRL_MOLLY, SchoolgirlMollySeenText, SchoolgirlMollyBeatenText
 
 	text "My big bro says"
-	line "there's portals"
+	line "there's a portal"
 	cont "inside the ruins."
 	
 	para "I wonder why?"
@@ -295,7 +295,7 @@ AlphSchoolgirlPainterCelebiText1:
 	text "I love to draw on"
 	line "my field trips!"
 	
-	para "There's drawings"
+	para "There's so much"
 	line "on the walls all"
 	cont "over the Ruins of"
 	cont "historic #mon!"

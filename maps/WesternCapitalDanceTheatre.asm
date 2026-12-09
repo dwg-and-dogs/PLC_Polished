@@ -40,7 +40,7 @@ WC_DanceTheatreNPC1Script:
 	
 	para "Seems like a few"
 	line "aren't buying it"
-	cont "since a few of"
+	cont "since several of"
 	para "them haven't been"
 	line "seen in a few"
 	cont "weeks."
