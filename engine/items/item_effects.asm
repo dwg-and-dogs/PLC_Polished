@@ -872,6 +872,9 @@ EvoStoneEffect:
 	jr z, .no_effect
 
 .force_evolution
+	; Don't return to the "ABLE/NOT ABLE" stone party screen after evolving
+	ld a, PARTYMENUACTION_CHOOSE_POKEMON
+	ld [wPartyMenuActionText], a
 	ld a, $1
 	ld [wForceEvolution], a
 	farcall EvolvePokemon

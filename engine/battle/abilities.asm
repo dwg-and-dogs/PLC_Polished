@@ -826,7 +826,7 @@ CheckNullificationAbilities:
 	ld a, BATTLE_VARS_MOVE_TYPE
 	call GetBattleVar
 	cp b
-	jr z, .ability_ok
+	jr z, .check_forcedmiss
 	ret
 
 .damp
@@ -851,6 +851,15 @@ CheckNullificationAbilities:
 	cp EFFECT_BURN
 	jr nz, .check_others
 
+.check_forcedmiss
+	; A miss, Protect or semi-invulnerability (Fly/Dig) takes priority over
+	; type-absorbing abilities like Water Absorb.
+	ld a, [wAttackMissed]
+	; cp ATKFAIL_MISSED
+	; cp ATKFAIL_PROTECT
+	dec a
+	cp ATKFAIL_PROTECT
+	ret c
 .ability_ok
 	ld a, ATKFAIL_ABILITY
 	ld [wAttackMissed], a
@@ -1334,7 +1343,7 @@ RegainItemByAbility:
 	pop bc
 	ldh a, [hBattleTurn]
 	and a
-	ld a, [wCurPartyMon]
+	ld a, [wCurBattleMon]
 	ld hl, wPartyMon1Item
 	jr z, .got_item_addr
 	ld a, [wCurOTMon]

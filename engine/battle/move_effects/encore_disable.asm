@@ -74,10 +74,10 @@ DoEncoreDisable:
 	ld a, b
 	cp DISABLE
 	ld hl, WasDisabledText
-	ld a, 4
+	ld a, 5 ; ticked once after the move, so Disable covers 4 move uses
 	jr z, .got_text_and_duration
 	ld hl, GotAnEncoreText
-	dec a
+	ld a, 3
 
 	; Force opponent to use encored move in case it moves second
 	push hl

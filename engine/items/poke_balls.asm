@@ -376,26 +376,37 @@ MoonBallMultiplier:
 	call GetFarWord
 	pop bc
 
+.loop
+	; Check every evolution entry for a Moon Stone evolution.
+	; Entries are method, param, species (EVOLVE_STAT has an extra byte).
 	push bc
 	ld a, BANK(EvosAttacks)
 	call GetFarByte
-	cp EVOLVE_ITEM
 	pop bc
-	ret nz
-
 	inc hl
-	inc hl
-	inc hl
+	and a
+	ret z ; no more evolutions
+	cp EVOLVE_STAT
+	jr z, .inc_hl_next
+	cp EVOLVE_ITEM
+	jr nz, .next
 
 	push bc
 	ld a, BANK(EvosAttacks)
 	call GetFarByte
 	cp MOON_STONE
 	pop bc
-	ret nz
+	jr nz, .next
 
 	ln a, 4, 1 ; x4
 	jmp MultiplyAndDivide
+
+.inc_hl_next
+	inc hl
+.next
+	inc hl
+	inc hl
+	jr .loop
 
 LoveBallMultiplier:
 ; multiply catch rate by 8 if mons are of same species, different sex

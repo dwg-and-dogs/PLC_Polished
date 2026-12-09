@@ -1056,7 +1056,7 @@ BattleConsumePP:
 
 	ldh a, [hBattleTurn]
 	and a
-	ld a, [wCurPartyMon]
+	ld a, [wCurBattleMon]
 	ld bc, wCurMoveNum
 	ld de, wBattleMonPP
 	ld hl, wPartyMon1PP
@@ -3429,6 +3429,30 @@ UnevolvedEviolite:
 	rr c
 	ret
 
+GetOpponentActiveScreens:
+; Returns the opponent's screens in a, or 0 if they are ignored due to
+; Infiltrator, a critical hit or Brick Break. Brick Break breaks screens
+; after the hit lands (so a miss doesn't break them), so ignore them here.
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVar
+	cp EFFECT_BRICK_BREAK
+	jr z, .none
+	call GetTrueUserAbility
+	cp INFILTRATOR
+	jr z, .none
+	ld a, [wCriticalHit]
+	and a
+	jr nz, .none
+	ldh a, [hBattleTurn]
+	and a
+	ld a, [wEnemyScreens]
+	ret z
+	ld a, [wPlayerScreens]
+	ret
+.none
+	xor a
+	ret
+
 BattleCommand_damagestats:
 ; Return move power d, player level e, enemy defense c and player attack b.
 
@@ -3464,20 +3488,9 @@ endc
 	ld a, MON_ATK
 	call TrueUserPartyAttr
 .atk_ok
-	call GetTrueUserAbility
-	cp INFILTRATOR
-	jr z, .thickcluborlightball
-	ldh a, [hBattleTurn]
-	and a
-	ld a, [wEnemyScreens]
-	jr z, .got_opp_screens
-	ld a, [wPlayerScreens]
-.got_opp_screens
+	call GetOpponentActiveScreens
 	and SCREENS_REFLECT
 	jr z, .thickcluborlightball
-	ld a, [wCriticalHit]
-	and a
-	jr nz, .thickcluborlightball
 	sla c
 	rl b
 	jr .thickcluborlightball
@@ -3513,20 +3526,9 @@ endc
 	ld a, MON_SAT
 	call TrueUserPartyAttr
 .sat_ok
-	call GetTrueUserAbility
-	cp INFILTRATOR
-	jr z, .lightball
-	ldh a, [hBattleTurn]
-	and a
-	ld a, [wEnemyScreens]
-	jr z, .got_opp_screens2
-	ld a, [wPlayerScreens]
-.got_opp_screens2
+	call GetOpponentActiveScreens
 	and SCREENS_LIGHT_SCREEN
 	jr z, .lightball
-	ld a, [wCriticalHit]
-	and a
-	jr nz, .lightball
 	sla c
 	rl b
 
@@ -3664,7 +3666,7 @@ WeatherDefenseBoost:
 	cp b
 	ld a, c
 	pop bc
-	ret z
+	ret nz ; only boost in the matching weather
 	push bc
 	push de
 	push hl
@@ -3696,25 +3698,16 @@ HitSelfInConfusion:
 	ldh a, [hBattleTurn]
 	and a
 	ld hl, wBattleMonDefense
-	ld de, wPlayerScreens
 	ld a, [wBattleMonLevel]
 	jr z, .got_it
-
 	ld hl, wEnemyMonDefense
-	ld de, wEnemyScreens
 	ld a, [wEnemyMonLevel]
 .got_it
+	; Reflect doesn't reduce confusion self-damage
 	push af
 	ld a, [hli]
 	ld b, a
 	ld c, [hl]
-	ld a, [de]
-	and SCREENS_REFLECT
-	jr z, .mimic_screen
-
-	sla c
-	rl b
-.mimic_screen
 	dec hl
 	dec hl
 	dec hl
@@ -5057,7 +5050,7 @@ ENDM
 StatusProblemTable:
 	status_problem 1 << TOX, ANIM_PSN, BadlyPoisonedText ; needs to be before PSN
 	status_problem 1 << PAR, ANIM_PAR, ParalyzedText
-	status_problem 1 << FRZ, ANIM_FRZ, FrozenSolidText
+	status_problem 1 << FRZ, ANIM_FRZ, WasFrozenText
 	status_problem 1 << BRN, ANIM_BRN, WasBurnedText
 	status_problem 1 << PSN, ANIM_PSN, WasPoisonedText
 	status_problem      SLP, ANIM_SLP, FellAsleepText
@@ -5864,7 +5857,11 @@ BattleCommand_heal:
 	call UpdateUserInParty
 	call RefreshBattleHuds
 	ld hl, RegainedHealthText
-	jmp StdBattleTextbox
+	call StdBattleTextbox
+	; let Lum/Chesto Berry (or a status-curing ability) wake up a Rest user
+	call SwitchTurn
+	call PostStatus
+	jmp SwitchTurn
 
 .ability_prevents_rest
 	farcall DisableAnimations
@@ -6158,7 +6155,7 @@ CheckAnyOtherAliveMons:
 	; fallthrough
 CheckAnyOtherAlivePartyMons:
 	ld hl, wPartyMon1HP
-	ld de, wCurPartyMon
+	ld de, wCurBattleMon
 	ld a, [wPartyCount]
 	jr DoCheckAnyOtherAliveMons
 
@@ -6352,13 +6349,15 @@ GetUserItemAfterUnnerve::
 	cp UNNERVE
 	ret nz
 	ld a, [hl]
+	push bc
 	push de
 	push hl
 	ld hl, EdibleBerries
 	call IsInByteArray
 	pop hl
 	pop de
-	ret c
+	pop bc
+	ret nc ; not a berry, so Unnerve doesn't affect it
 	ld hl, NoItem
 	ld b, HELD_NONE
 	ret

@@ -1240,6 +1240,16 @@ MoveScreenLoop:
 	ld a, [wPlayerSubStatus2]
 	bit SUBSTATUS_TRANSFORMED, a
 	jr nz, .regular_swap_move
+
+	; Only use the battle swap routine for the active battler;
+	; benched mons use the regular swap (wTempMonBox == 0 mid-battle).
+	ld a, [wCurBattleMon]
+	inc a
+	ld h, a
+	ld a, [wTempMonSlot]
+	cp h
+	jr nz, .regular_swap_move
+
 	ld a, [wMoveScreenCursor]
 	inc a
 	ld [wMenuCursorY], a
