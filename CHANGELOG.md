@@ -178,32 +178,37 @@ Minor fixes:
 * Some dialogue fixes
 * Reduce levels in Lugia's chamber
 
-##########
-# In Progress Updates
-##########
 
-* Release 1.3.0: Breaks save compatibility
+* Release 1.3.0 
 
+Compatibility with 1.1 and 1.2:
+* Ability patches will be turned into a pokeball, so use them up 
+* Full party EXP Share can be obtained from the aide in Azalea-Ilex Gate  
+
+QOL: 
 * Full party EXP Share 
---Check:
-Prof. Oak's aide
-Turning the share back on from the bag. I only tested turning it off.
-Registering it to Select and using it on the map.
-Catching a Pokémon with the share on.
-* Hard level cap as an option at the intro menu 
---Check during a playthrough  
-* New Tileset for Sinjoh Indoor Maps
---Re-do the data for these maps and check the tiling 
-* Nature-changing NPC at Day-Care: Changes one member's nature if it has maximum happiness 
---todo check 
+* Hard level cap option at Intro menu 
+* Nature-changing NPC at Day-Care: One time will changes nature if it has maximum happiness
 * Revised intro movie 
+* "Fast" Battle Effects option is ~25% faster. Speeds up animations without desync music. 
+* New Apricorn: "Draco Moult" crafts a ball to better catch Dragon-types
 
+Bugs: 
+* PP corruption issue resolved
+* Fixed sandstorm and hail stat boosts 
+* Fixed Unnerve working on more than just Berries
+* Fixed a number of protect-related interactions
+* Dialogue and grammar fixes 
+* Stadium Facility calling wrong team for Kurt 
+* Many other stale updates from Polished Crystal 
 
 ##########
 # Planned Updates
 ##########
 
 v2.0 Postgame
+
+* New Tileset for Sinjoh Indoor Maps
 
 * Added new trainer classes: Dragon Rider, Mystic... 
 --todo: teams, dialogue, etc.
