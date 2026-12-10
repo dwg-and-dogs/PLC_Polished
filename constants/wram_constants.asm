@@ -25,6 +25,7 @@ JOYPAD_DISABLE_SGB_TRANSFER_F EQU 7
 
 ; wOptions3::
 QWERTY_KEYBOARD_F EQU 0
+FAST_BATTLE_F     EQU 1 ; battle effects at 2x speed, shorter pauses
 
 ; wOptions1::
 	const_def 3

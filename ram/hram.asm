@@ -208,7 +208,9 @@ ENDU
 
 hCrashCode:: db
 
-	ds 8
+hFastBattleToggle:: db ; alternates for BattleDelayFrame
+
+	ds 7
 
 hAppendVWFText:: ds 4
 

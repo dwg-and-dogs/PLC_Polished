@@ -1,0 +1,450 @@
+diff --git a/constants/wram_constants.asm b/constants/wram_constants.asm
+index 90bda03c5..706fbf29a 100644
+--- a/constants/wram_constants.asm
++++ b/constants/wram_constants.asm
+@@ -25,6 +25,7 @@ JOYPAD_DISABLE_SGB_TRANSFER_F EQU 7
+ 
+ ; wOptions3::
+ QWERTY_KEYBOARD_F EQU 0
++FAST_BATTLE_F     EQU 1 ; battle effects at 2x speed, shorter pauses
+ 
+ ; wOptions1::
+ 	const_def 3
+diff --git a/engine/battle/anim_hp_bar.asm b/engine/battle/anim_hp_bar.asm
+index 204a3f608..fbb677910 100755
+--- a/engine/battle/anim_hp_bar.asm
++++ b/engine/battle/anim_hp_bar.asm
+@@ -260,7 +260,7 @@ HPBarAnim_BGMapUpdate:
+ 	xor a
+ 	ldh [rVBK], a
+ 	ei
+-	jmp DelayFrame
++	jmp BattleDelayFrame
+ 
+ .enemy_hp_bar
+ 	lb bc, $94, 0
+@@ -297,4 +297,4 @@ HPBarAnim_BGMapUpdate:
+ 	ei
+ 	pop af
+ 	ldh [rSVBK], a
+-	jmp DelayFrame
++	jmp BattleDelayFrame
+diff --git a/engine/battle/core.asm b/engine/battle/core.asm
+index 413d83037..18fbbb6f1 100644
+--- a/engine/battle/core.asm
++++ b/engine/battle/core.asm
+@@ -48,7 +48,7 @@ DoBattle:
+ 	; their ability here too.
+ 	call ResetEnemyAbility
+ 	ld c, 40
+-	call DelayFrames
++	call BattleDelayFrames
+ 
+ .player_2
+ 	call LoadTileMapToTempTileMap
+@@ -995,7 +995,7 @@ ForceDeferredSwitch:
+ .hp_clear_done
+ 
+ 	ld c, 20
+-	call DelayFrames
++	call BattleDelayFrames
+ 
+ 	; Endturn switches due to "switch mode" (as opposed to set) skips the rest
+ 	ld a, [wDeferredSwitch]
+@@ -2228,7 +2228,7 @@ WinTrainerBattle:
+ 
+ 	call BattleWinSlideInEnemyTrainerFrontpic
+ 	ld c, 40
+-	call DelayFrames
++	call BattleDelayFrames
+ 
+ 	ld a, [wInBattleTowerBattle]
+ 	and a
+@@ -2592,7 +2592,7 @@ LostBattle:
+ 	call BattleWinSlideInEnemyTrainerFrontpic
+ 
+ 	ld c, 40
+-	call DelayFrames
++	call BattleDelayFrames
+ 
+ 	ld a, [wMonStatusFlags]
+ 	bit 0, a
+@@ -2611,7 +2611,7 @@ LostBattle:
+ 	call BattleWinSlideInEnemyTrainerFrontpic
+ 
+ 	ld c, 40
+-	call DelayFrames
++	call BattleDelayFrames
+ 
+ 	call EmptyBattleTextbox
+ 	ld c, 2
+@@ -2743,7 +2743,7 @@ SlideBattlePicOut:
+ 	dec b
+ 	jr nz, .loop2
+ 	ld c, 2
+-	call DelayFrames
++	call BattleDelayFrames
+ 	pop hl
+ 	pop bc
+ 	dec c
+@@ -2785,7 +2785,7 @@ FinalPkmnMusicAndAnimation:
+ 	; ...then hide the Pokémon...
+ 	call EmptyBattleTextbox
+ 	ld c, 20
+-	call DelayFrames
++	call BattleDelayFrames
+ 	call SlideEnemyPicOut
+ 	; ...play the final Pokémon music...
+ 	call IsJohtoGymLeader
+@@ -2811,7 +2811,7 @@ FinalPkmnMusicAndAnimation:
+ 	call ApplyTilemapInVBlank
+ 	call SlideEnemyPicOut
+ 	ld c, 10
+-	call DelayFrames
++	call BattleDelayFrames
+ 	jmp FinalPkmnSlideInEnemyMonFrontpic
+ 
+ OfferSwitch:
+@@ -5140,7 +5140,7 @@ MoveSelectionScreen:
+ 	ld hl, BattleText_PkmnHasNoMovesLeft
+ 	call StdBattleTextbox
+ 	ld c, 60
+-	call DelayFrames
++	call BattleDelayFrames
+ 	xor a
+ 	ret
+ 
+@@ -6231,7 +6231,7 @@ FinalPkmnSlideInEnemyMonFrontpic:
+ 	ld a, $1
+ 	ldh [hBGMapMode], a
+ 	ld c, 4
+-	call DelayFrames
++	call BattleDelayFrames
+ 	pop hl
+ 	pop bc
+ 	dec hl
+@@ -6293,7 +6293,7 @@ BattleWinSlideInEnemyTrainerFrontpic:
+ 	ld a, $1
+ 	ldh [hBGMapMode], a
+ 	ld c, 4
+-	call DelayFrames
++	call BattleDelayFrames
+ 	pop hl
+ 	pop bc
+ 	dec hl
+@@ -7258,7 +7258,7 @@ AnimateExpBar:
+ 	ld de, SFX_EXP_BAR
+ 	call PlaySFX
+ 	ld c, 10
+-	call DelayFrames
++	call BattleDelayFrames
+ 	pop bc
+ 	ret
+ 
+@@ -7304,7 +7304,7 @@ AnimateExpBar:
+ 	ldh [hBGMapMode], a
+ 	ldh [hBGMapHalf], a
+ 	ld c, d
+-	call DelayFrames
++	call BattleDelayFrames
+ 	xor a
+ 	ldh [hBGMapMode], a
+ 	inc a
+@@ -8032,7 +8032,7 @@ ExitBattle:
+ 	jr z, .not_linked
+ 	call ShowLinkBattleParticipantsAfterEnd
+ 	ld c, 150
+-	call DelayFrames
++	call BattleDelayFrames
+ 	jmp ShowLinkBattleResult
+ 
+ .not_linked
+@@ -8133,7 +8133,7 @@ ShowLinkBattleResult:
+ 	hlcoord 6, 8
+ 	rst PlaceString
+ 	ld c, 200
+-	call DelayFrames
++	call BattleDelayFrames
+ 
+ 	ld a, BANK(sLinkBattleStats)
+ 	call GetSRAMBank
+@@ -8169,7 +8169,7 @@ DisplayLinkRecord:
+ 	call GetCGBLayout
+ 	call SetPalettes
+ 	ld c, 8
+-	call DelayFrames
++	call BattleDelayFrames
+ 	jmp WaitPressAorB_BlinkCursor
+ 
+ ReadAndPrintLinkBattleRecord:
+@@ -8721,7 +8721,7 @@ BattleStartMessage:
+ 	call WaitSFX
+ 
+ 	ld c, 20
+-	call DelayFrames
++	call BattleDelayFrames
+ 
+ 	farcall Battle_GetTrainerName
+ 
+diff --git a/engine/battle/effect_commands.asm b/engine/battle/effect_commands.asm
+index 707a85e68..9f6a9e86b 100644
+--- a/engine/battle/effect_commands.asm
++++ b/engine/battle/effect_commands.asm
+@@ -4240,7 +4240,7 @@ PlayFXAnimID:
+ 	ld [wFXAnimIDHi], a
+ 
+ 	ld c, 3
+-	call DelayFrames
++	call BattleDelayFrames
+ 
+ 	farcall PlayBattleAnim
+ 
+@@ -4451,7 +4451,7 @@ BattleCommand_sleep:
+ 
+ 	call AnimateCurrentMove
+ 	ld c, 30
+-	call DelayFrames
++	call BattleDelayFrames
+ 	xor a
+ 	ld [wNumHits], a
+ 	ld de, ANIM_SLP
+@@ -5087,7 +5087,7 @@ StatusTargetVerbose:
+ 
+ 	call AnimateCurrentMove
+ 	ld c, 30
+-	call DelayFrames
++	call BattleDelayFrames
+ 	xor a
+ 	ld [wNumHits], a
+ 
+diff --git a/engine/battle/stats.asm b/engine/battle/stats.asm
+index 15d758497..94e1b916e 100644
+--- a/engine/battle/stats.asm
++++ b/engine/battle/stats.asm
+@@ -157,7 +157,7 @@ FarChangeStat:
+ 	push bc
+ 	farcall ShowPotentialAbilityActivation
+ 	ld c, 60
+-	call DelayFrames
++	call BattleDelayFrames
+ 	pop bc
+ 	ld hl, WontRiseAnymoreText
+ 	ld de, WontDropAnymoreText
+diff --git a/engine/battle_anims/anim_commands.asm b/engine/battle_anims/anim_commands.asm
+index 1f174c309..3dd9befc2 100644
+--- a/engine/battle_anims/anim_commands.asm
++++ b/engine/battle_anims/anim_commands.asm
+@@ -21,7 +21,7 @@ PlayBattleAnim:
+ 
+ _PlayBattleAnim:
+ 	ld c, 6
+-	call DelayFrames
++	call BattleDelayFrames
+ 
+ 	call BattleAnimAssignPals
+ 	call BattleAnimRequestPals
+@@ -48,7 +48,7 @@ _PlayBattleAnim:
+ 	ldh [hBGMapMode], a
+ 
+ 	ld c, 3
+-	call DelayFrames
++	call BattleDelayFrames
+ 	jmp WaitSFX
+ 
+ BattleAnimRunScript:
+@@ -124,7 +124,7 @@ RunBattleAnimScript:
+ 	jr nz, .find
+ 
+ .not_rollout
+-	call DelayFrame
++	call BattleDelayFrame
+ 
+ .done
+ 	ld a, [wBattleAnimFlags]
+diff --git a/engine/battle_anims/bg_effects.asm b/engine/battle_anims/bg_effects.asm
+index e3bdf79e5..3695aa482 100644
+--- a/engine/battle_anims/bg_effects.asm
++++ b/engine/battle_anims/bg_effects.asm
+@@ -1882,7 +1882,7 @@ BattleBGEffect_Rollout:
+ 	xor a
+ .okay
+ 	push af
+-	call DelayFrame
++	call BattleDelayFrame
+ 	pop af
+ 	ldh [hSCY], a
+ 	cpl
+diff --git a/engine/menus/options_menu.asm b/engine/menus/options_menu.asm
+index 164a9f97e..8eaa847ca 100755
+--- a/engine/menus/options_menu.asm
++++ b/engine/menus/options_menu.asm
+@@ -178,33 +178,74 @@ Options_TextSpeed:
+ 	db "Instant@"
+ 
+ Options_BattleEffects:
+-	ld hl, wOptions1
++; Off / On / Fast
++; Off:  BATTLE_EFFECTS clear
++; On:   BATTLE_EFFECTS set
++; Fast: BATTLE_EFFECTS set + FAST_BATTLE_F set (wOptions3)
++	ld a, [wOptions1]
++	rlca ; BATTLE_EFFECTS is bit 7
++	and 1
++	jr z, .got_current
++	ld a, [wOptions3]
++	bit FAST_BATTLE_F, a
++	ld a, 1
++	jr z, .got_current
++	inc a
++.got_current
++	ld c, a
+ 	ldh a, [hJoyPressed]
+-	and D_LEFT | D_RIGHT
+-	jr nz, .Toggle
+-	bit BATTLE_EFFECTS, [hl]
+-	jr z, .SetOff
+-	jr .SetOn
+-.Toggle
+-	bit BATTLE_EFFECTS, [hl]
+-	jr z, .SetOn
+-.SetOff:
++	bit D_LEFT_F, a
++	jr nz, .LeftPressed
++	bit D_RIGHT_F, a
++	jr z, .Display
++	inc c
++	ld a, c
++	cp 3
++	jr c, .Save
++	ld c, 0
++	jr .Save
++.LeftPressed
++	dec c
++	bit 7, c
++	jr z, .Save
++	ld c, 2
++.Save
++	ld hl, wOptions1
+ 	res BATTLE_EFFECTS, [hl]
+-	ld de, .Off
+-	jr .Display
+-.SetOn:
++	ld a, c
++	and a
++	jr z, .effects_done
+ 	set BATTLE_EFFECTS, [hl]
+-	ld de, .On
++.effects_done
++	ld hl, wOptions3
++	res FAST_BATTLE_F, [hl]
++	cp 2
++	jr nz, .Display
++	set FAST_BATTLE_F, [hl]
+ .Display:
++	ld b, 0
++	ld hl, .Strings
++	add hl, bc
++	add hl, bc
++	ld a, [hli]
++	ld d, [hl]
++	ld e, a
+ 	hlcoord 11, 5
+ 	rst PlaceString
+ 	and a
+ 	ret
+ 
++.Strings:
++	dw .Off
++	dw .On
++	dw .Fast
++
+ .Off:
+-	db "Off@"
++	db "Off @"
+ .On:
+-	db "On @"
++	db "On  @"
++.Fast:
++	db "Fast@"
+ 
+ Options_BattleStyle:
+ 	ld hl, wOptions2
+diff --git a/home/battle.asm b/home/battle.asm
+index 488af214f..ff581c1e1 100644
+--- a/home/battle.asm
++++ b/home/battle.asm
+@@ -916,3 +916,36 @@ PushLYOverrides::
+ 	ld a, (wLYOverridesEnd - wLYOverrides) / 16
+ 	ldh [hLYOverrideStackCopyAmount], a
+ 	ret
++
++CheckFastBattle::
++; Return nz if the "Fast" battle effects option is on (never in link battles).
++	ld a, [wLinkMode]
++	and a
++	jr nz, .normal
++	ld a, [wOptions3]
++	and 1 << FAST_BATTLE_F
++	ret
++.normal
++	xor a
++	ret
++
++BattleDelayFrames::
++; DelayFrames, but c is halved (rounded up) in Fast battle mode.
++	call CheckFastBattle
++	jmp z, DelayFrames
++	srl c
++	jmp nc, DelayFrames
++	inc c
++	jmp DelayFrames
++
++BattleDelayFrame::
++; DelayFrame, but only every other call waits in Fast battle mode,
++; so frame-stepped animations run at 2x. Music is driven by the
++; VBlank interrupt, so its tempo is unaffected.
++	call CheckFastBattle
++	jmp z, DelayFrame
++	ldh a, [hFastBattleToggle]
++	xor 1
++	ldh [hFastBattleToggle], a
++	jmp z, DelayFrame
++	ret
+diff --git a/home/delay.asm b/home/delay.asm
+index c80a85f02..307bc725d 100644
+--- a/home/delay.asm
++++ b/home/delay.asm
+@@ -43,3 +43,4 @@ DelayFrame::
+ 	and a
+ 	jr nz, .halt
+ 	ret
++
+diff --git a/ram/hram.asm b/ram/hram.asm
+index dcaf3dc28..b1bc7fb90 100644
+--- a/ram/hram.asm
++++ b/ram/hram.asm
+@@ -208,7 +208,9 @@ ENDU
+ 
+ hCrashCode:: db
+ 
+-	ds 8
++hFastBattleToggle:: db ; alternates for BattleDelayFrame
++
++	ds 7
+ 
+ hAppendVWFText:: ds 4
+ 
+diff --git a/ram/wram0.asm b/ram/wram0.asm
+index df495123f..75ca05f5e 100644
+--- a/ram/wram0.asm
++++ b/ram/wram0.asm
+@@ -1264,7 +1264,8 @@ wNumHits:: db
+ 
+ wOptions3::
+ ; bit 0: keyword abc/qwerty
+-; bits 1-7: unused
++; bit 1: fast battle off/on
++; bits 2-7: unused
+ 	db
+ 
+ wOptions::

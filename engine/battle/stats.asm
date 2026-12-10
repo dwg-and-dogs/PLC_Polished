@@ -157,7 +157,7 @@ FarChangeStat:
 	push bc
 	farcall ShowPotentialAbilityActivation
 	ld c, 60
-	call DelayFrames
+	call BattleDelayFrames
 	pop bc
 	ld hl, WontRiseAnymoreText
 	ld de, WontDropAnymoreText

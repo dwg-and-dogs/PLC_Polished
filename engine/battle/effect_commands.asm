@@ -4240,7 +4240,7 @@ PlayFXAnimID:
 	ld [wFXAnimIDHi], a
 
 	ld c, 3
-	call DelayFrames
+	call BattleDelayFrames
 
 	farcall PlayBattleAnim
 
@@ -4451,7 +4451,7 @@ BattleCommand_sleep:
 
 	call AnimateCurrentMove
 	ld c, 30
-	call DelayFrames
+	call BattleDelayFrames
 	xor a
 	ld [wNumHits], a
 	ld de, ANIM_SLP
@@ -5087,7 +5087,7 @@ StatusTargetVerbose:
 
 	call AnimateCurrentMove
 	ld c, 30
-	call DelayFrames
+	call BattleDelayFrames
 	xor a
 	ld [wNumHits], a
 

@@ -21,7 +21,7 @@ PlayBattleAnim:
 
 _PlayBattleAnim:
 	ld c, 6
-	call DelayFrames
+	call BattleDelayFrames
 
 	call BattleAnimAssignPals
 	call BattleAnimRequestPals
@@ -48,7 +48,7 @@ _PlayBattleAnim:
 	ldh [hBGMapMode], a
 
 	ld c, 3
-	call DelayFrames
+	call BattleDelayFrames
 	jmp WaitSFX
 
 BattleAnimRunScript:
@@ -124,7 +124,7 @@ RunBattleAnimScript:
 	jr nz, .find
 
 .not_rollout
-	call DelayFrame
+	call BattleDelayFrame
 
 .done
 	ld a, [wBattleAnimFlags]

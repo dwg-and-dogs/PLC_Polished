@@ -1264,7 +1264,8 @@ wNumHits:: db
 
 wOptions3::
 ; bit 0: keyword abc/qwerty
-; bits 1-7: unused
+; bit 1: fast battle off/on
+; bits 2-7: unused
 	db
 
 wOptions::

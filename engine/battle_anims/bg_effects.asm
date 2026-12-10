@@ -1882,7 +1882,7 @@ BattleBGEffect_Rollout:
 	xor a
 .okay
 	push af
-	call DelayFrame
+	call BattleDelayFrame
 	pop af
 	ldh [hSCY], a
 	cpl

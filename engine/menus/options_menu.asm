@@ -178,33 +178,74 @@ Options_TextSpeed:
 	db "Instant@"
 
 Options_BattleEffects:
-	ld hl, wOptions1
+; Off / On / Fast
+; Off:  BATTLE_EFFECTS clear
+; On:   BATTLE_EFFECTS set
+; Fast: BATTLE_EFFECTS set + FAST_BATTLE_F set (wOptions3)
+	ld a, [wOptions1]
+	rlca ; BATTLE_EFFECTS is bit 7
+	and 1
+	jr z, .got_current
+	ld a, [wOptions3]
+	bit FAST_BATTLE_F, a
+	ld a, 1
+	jr z, .got_current
+	inc a
+.got_current
+	ld c, a
 	ldh a, [hJoyPressed]
-	and D_LEFT | D_RIGHT
-	jr nz, .Toggle
-	bit BATTLE_EFFECTS, [hl]
-	jr z, .SetOff
-	jr .SetOn
-.Toggle
-	bit BATTLE_EFFECTS, [hl]
-	jr z, .SetOn
-.SetOff:
+	bit D_LEFT_F, a
+	jr nz, .LeftPressed
+	bit D_RIGHT_F, a
+	jr z, .Display
+	inc c
+	ld a, c
+	cp 3
+	jr c, .Save
+	ld c, 0
+	jr .Save
+.LeftPressed
+	dec c
+	bit 7, c
+	jr z, .Save
+	ld c, 2
+.Save
+	ld hl, wOptions1
 	res BATTLE_EFFECTS, [hl]
-	ld de, .Off
-	jr .Display
-.SetOn:
+	ld a, c
+	and a
+	jr z, .effects_done
 	set BATTLE_EFFECTS, [hl]
-	ld de, .On
+.effects_done
+	ld hl, wOptions3
+	res FAST_BATTLE_F, [hl]
+	cp 2
+	jr nz, .Display
+	set FAST_BATTLE_F, [hl]
 .Display:
+	ld b, 0
+	ld hl, .Strings
+	add hl, bc
+	add hl, bc
+	ld a, [hli]
+	ld d, [hl]
+	ld e, a
 	hlcoord 11, 5
 	rst PlaceString
 	and a
 	ret
 
+.Strings:
+	dw .Off
+	dw .On
+	dw .Fast
+
 .Off:
-	db "Off@"
+	db "Off @"
 .On:
-	db "On @"
+	db "On  @"
+.Fast:
+	db "Fast@"
 
 Options_BattleStyle:
 	ld hl, wOptions2

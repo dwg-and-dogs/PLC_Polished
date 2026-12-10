@@ -260,7 +260,7 @@ HPBarAnim_BGMapUpdate:
 	xor a
 	ldh [rVBK], a
 	ei
-	jmp DelayFrame
+	jmp BattleDelayFrame
 
 .enemy_hp_bar
 	lb bc, $94, 0
@@ -297,4 +297,4 @@ HPBarAnim_BGMapUpdate:
 	ei
 	pop af
 	ldh [rSVBK], a
-	jmp DelayFrame
+	jmp BattleDelayFrame

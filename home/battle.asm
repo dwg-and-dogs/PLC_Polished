@@ -916,3 +916,36 @@ PushLYOverrides::
 	ld a, (wLYOverridesEnd - wLYOverrides) / 16
 	ldh [hLYOverrideStackCopyAmount], a
 	ret
+
+CheckFastBattle::
+; Return nz if the "Fast" battle effects option is on (never in link battles).
+	ld a, [wLinkMode]
+	and a
+	jr nz, .normal
+	ld a, [wOptions3]
+	and 1 << FAST_BATTLE_F
+	ret
+.normal
+	xor a
+	ret
+
+BattleDelayFrames::
+; DelayFrames, but c is halved (rounded up) in Fast battle mode.
+	call CheckFastBattle
+	jmp z, DelayFrames
+	srl c
+	jmp nc, DelayFrames
+	inc c
+	jmp DelayFrames
+
+BattleDelayFrame::
+; DelayFrame, but only every other call waits in Fast battle mode,
+; so frame-stepped animations run at 2x. Music is driven by the
+; VBlank interrupt, so its tempo is unaffected.
+	call CheckFastBattle
+	jmp z, DelayFrame
+	ldh a, [hFastBattleToggle]
+	xor 1
+	ldh [hFastBattleToggle], a
+	jmp z, DelayFrame
+	ret

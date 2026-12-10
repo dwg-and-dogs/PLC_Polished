@@ -48,7 +48,7 @@ DoBattle:
 	; their ability here too.
 	call ResetEnemyAbility
 	ld c, 40
-	call DelayFrames
+	call BattleDelayFrames
 
 .player_2
 	call LoadTileMapToTempTileMap
@@ -995,7 +995,7 @@ ForceDeferredSwitch:
 .hp_clear_done
 
 	ld c, 20
-	call DelayFrames
+	call BattleDelayFrames
 
 	; Endturn switches due to "switch mode" (as opposed to set) skips the rest
 	ld a, [wDeferredSwitch]
@@ -2228,7 +2228,7 @@ WinTrainerBattle:
 
 	call BattleWinSlideInEnemyTrainerFrontpic
 	ld c, 40
-	call DelayFrames
+	call BattleDelayFrames
 
 	ld a, [wInBattleTowerBattle]
 	and a
@@ -2592,7 +2592,7 @@ LostBattle:
 	call BattleWinSlideInEnemyTrainerFrontpic
 
 	ld c, 40
-	call DelayFrames
+	call BattleDelayFrames
 
 	ld a, [wMonStatusFlags]
 	bit 0, a
@@ -2611,7 +2611,7 @@ LostBattle:
 	call BattleWinSlideInEnemyTrainerFrontpic
 
 	ld c, 40
-	call DelayFrames
+	call BattleDelayFrames
 
 	call EmptyBattleTextbox
 	ld c, 2
@@ -2743,7 +2743,7 @@ SlideBattlePicOut:
 	dec b
 	jr nz, .loop2
 	ld c, 2
-	call DelayFrames
+	call BattleDelayFrames
 	pop hl
 	pop bc
 	dec c
@@ -2785,7 +2785,7 @@ FinalPkmnMusicAndAnimation:
 	; ...then hide the Pokémon...
 	call EmptyBattleTextbox
 	ld c, 20
-	call DelayFrames
+	call BattleDelayFrames
 	call SlideEnemyPicOut
 	; ...play the final Pokémon music...
 	call IsJohtoGymLeader
@@ -2811,7 +2811,7 @@ FinalPkmnMusicAndAnimation:
 	call ApplyTilemapInVBlank
 	call SlideEnemyPicOut
 	ld c, 10
-	call DelayFrames
+	call BattleDelayFrames
 	jmp FinalPkmnSlideInEnemyMonFrontpic
 
 OfferSwitch:
@@ -5140,7 +5140,7 @@ MoveSelectionScreen:
 	ld hl, BattleText_PkmnHasNoMovesLeft
 	call StdBattleTextbox
 	ld c, 60
-	call DelayFrames
+	call BattleDelayFrames
 	xor a
 	ret
 
@@ -6231,7 +6231,7 @@ FinalPkmnSlideInEnemyMonFrontpic:
 	ld a, $1
 	ldh [hBGMapMode], a
 	ld c, 4
-	call DelayFrames
+	call BattleDelayFrames
 	pop hl
 	pop bc
 	dec hl
@@ -6293,7 +6293,7 @@ BattleWinSlideInEnemyTrainerFrontpic:
 	ld a, $1
 	ldh [hBGMapMode], a
 	ld c, 4
-	call DelayFrames
+	call BattleDelayFrames
 	pop hl
 	pop bc
 	dec hl
@@ -7258,7 +7258,7 @@ AnimateExpBar:
 	ld de, SFX_EXP_BAR
 	call PlaySFX
 	ld c, 10
-	call DelayFrames
+	call BattleDelayFrames
 	pop bc
 	ret
 
@@ -7304,7 +7304,7 @@ AnimateExpBar:
 	ldh [hBGMapMode], a
 	ldh [hBGMapHalf], a
 	ld c, d
-	call DelayFrames
+	call BattleDelayFrames
 	xor a
 	ldh [hBGMapMode], a
 	inc a
@@ -8032,7 +8032,7 @@ ExitBattle:
 	jr z, .not_linked
 	call ShowLinkBattleParticipantsAfterEnd
 	ld c, 150
-	call DelayFrames
+	call BattleDelayFrames
 	jmp ShowLinkBattleResult
 
 .not_linked
@@ -8133,7 +8133,7 @@ ShowLinkBattleResult:
 	hlcoord 6, 8
 	rst PlaceString
 	ld c, 200
-	call DelayFrames
+	call BattleDelayFrames
 
 	ld a, BANK(sLinkBattleStats)
 	call GetSRAMBank
@@ -8169,7 +8169,7 @@ DisplayLinkRecord:
 	call GetCGBLayout
 	call SetPalettes
 	ld c, 8
-	call DelayFrames
+	call BattleDelayFrames
 	jmp WaitPressAorB_BlinkCursor
 
 ReadAndPrintLinkBattleRecord:
@@ -8721,7 +8721,7 @@ BattleStartMessage:
 	call WaitSFX
 
 	ld c, 20
-	call DelayFrames
+	call BattleDelayFrames
 
 	farcall Battle_GetTrainerName
 
