@@ -1,0 +1,2690 @@
+diff --git a/constants/event_flags.asm b/constants/event_flags.asm
+index 729050e87..2280c4cb8 100644
+--- a/constants/event_flags.asm
++++ b/constants/event_flags.asm
+@@ -469,7 +469,8 @@
+ 	const EVENT_NEXUS_B2F_FALLS_SWITCH ; move 
+ 	const EVENT_NEXUS_HIDDEN_CALCIUM
+ 	const EVENT_NEXUS_HIDDEN_PROTEIN
+-; Kurt Apricorn events
++; Kurt Apricorn events -- unused since the shared apricorn bench script (engine/events/apricorn_bench.asm).
++; Old saves may still have them set, so clear them first if you reuse them.
+ 	const EVENT_GAVE_KURT_RED_APRICORN
+ 	const EVENT_GAVE_KURT_BLU_APRICORN
+ 	const EVENT_GAVE_KURT_YLW_APRICORN
+diff --git a/constants/item_constants.asm b/constants/item_constants.asm
+index c365d0633..0963fe346 100644
+--- a/constants/item_constants.asm
++++ b/constants/item_constants.asm
+@@ -23,8 +23,7 @@
+ 	const FAST_BALL    ; 0a KEEP
+ 	const GEODE        ; 0b FROM HEAVY BALL
+ 	const LOVE_BALL    ; 0c KEEP
+-
+-	const ABILITYPATCH ; 0d
++	const DRACO_BALL   ; 0d crafted from DRACOMOULT (was ABILITYPATCH; balls must stay below $20, see CAUGHT_BALL_MASK)
+ 
+ 	const REPEAT_BALL  ; 0e
+ 	const TIMER_BALL   ; 0f
+@@ -291,13 +290,15 @@
+ 	const SURF_MAIL    ; f6
+ 	const LITEBLUEMAIL ; f7
+ 
+-	const RADIANT_OPAL_dummy  ; f8
+-	const SHORE_FOAM_dummy     ; f9
+-	const FIXED_CHARGE_dummy   ; fa
+-	const WHT_APRICORN_dummy ; fb
+-	const TOUGH_LEAVES_dummy ; fc
+-	const HOLLOW_ROCK_dummy   ; fd
+-	const PNK_APRICORN_dummy  ; fe ; this is the max number!
++	const ABILITYPATCH ; f8 (moved here from $0d to make room for DRACO_BALL)
++
++; free item slots: placeholders in every item table, ready to be renamed and reused
++	const DUMMY_ITEM_1 ; f9
++	const DUMMY_ITEM_2 ; fa
++	const DUMMY_ITEM_3 ; fb
++	const DUMMY_ITEM_4 ; fc
++	const DUMMY_ITEM_5 ; fd
++	const DUMMY_ITEM_6 ; fe ; this is the max number! ($ff is ITEM_FROM_MEM)
+ 
+ NUM_ITEMS EQU const_value - 1
+ 
+@@ -357,6 +358,7 @@ endc
+ 	const NAM_DIRE_HIT
+ 	const NAM_DIVE_BALL
+ 	const NAM_DOME_FOSSIL
++	const NAM_DRACO_BALL
+ 	const NAM_DRAGON_FANG
+ 	const NAM_DRAGON_SCALE
+ 	const NAM_DREAM_BALL
+@@ -561,24 +563,31 @@ endc
+ 	const NAM_X_SPEED
+ 	const NAM_ZINC
+ 	const NAM_ZOOM_LENS
+-	const NAM_RADIANT_OPAL ; 1
+-	const NAM_SHORE_FOAM ; 2
+-	const NAM_FIXED_CHARGE ; 3
+-	const NAM_TOUGH_LEAVES ; 4
+-	const NAM_WHT_APRICORN ; 5
+-	const NAM_HOLLOW_ROCK ; 6
+-	const NAM_PNK_APRICORN ; 7
++	const NAM_DUMMY_ITEM_1
++	const NAM_DUMMY_ITEM_2
++	const NAM_DUMMY_ITEM_3
++	const NAM_DUMMY_ITEM_4
++	const NAM_DUMMY_ITEM_5
++	const NAM_DUMMY_ITEM_6
+ 
+ 
+ ; APRICORN_BOX contents
++; indexes for:
++; - ApricornNames (see data/items/apricorn_names.asm)
++; - ApricornBalls (see data/items/apricorn_balls.asm)
++; - ApricornIconPointers (see data/items/icon_pointers.asm)
++; - ApricornIconPalettes (see engine/gfx/palettes.asm)
++; - wApricorns
+ 	const_def 1
+ 	const RADIANT_OPAL ; 1
+-	const SHORE_FOAM ; 2
++	const SHORE_FOAM   ; 2
+ 	const FIXED_CHARGE ; 3
+ 	const TOUGH_LEAVES ; 4
+ 	const WHT_APRICORN ; 5
+-	const HOLLOW_ROCK ; 6
++	const HOLLOW_ROCK  ; 6
+ 	const PNK_APRICORN ; 7
++NUM_LEGACY_APRICORNS EQU const_value - 1 ; saves made before DRACOMOULT stored this many (see MigrateLegacyApricorns)
++	const DRACOMOULT   ; 8
+ NUM_APRICORNS EQU const_value - 1
+ 
+ ; key item ids
+diff --git a/constants/script_constants.asm b/constants/script_constants.asm
+index 4c6f81b30..7ae6cf40d 100644
+--- a/constants/script_constants.asm
++++ b/constants/script_constants.asm
+@@ -192,50 +192,56 @@ EMOTE_FROM_MEM EQU -1
+ ;Geode		HOLLOW ROCK		xx		Yy
+ ;Love Ball	PNK APRICORN	xxx
+ 
+-; fruittree arguments -- seems like it can go in any order?
+-; FruitTreeItems indexes (see data/items/fruit_trees.asm) ; not sure where this is?... 
++; fruittree arguments
++; wFruitTreeFlags bit indexes (minus 1), one per tree object placed with fruittree_event.
++; Apricorn spots come first, then berry trees: SetFacingFruit picks the sprite from this order,
++; and fruittree_event asserts that each spot holds the right kind of item.
+ 	const_def 1
+-; Apricorn trees come first, then Berry trees
+-	const FRUITTREE_AZALEA_TOWN     ; 01 wht apricorn
+-	const FRUITTREE_ROUTE_37_1      ; 02 tough leaves 
+-	const FRUITTREE_ROUTE_37_2      ; 03 wht apricorn
+-	const FRUITTREE_ROUTE_37_3      ; 04 shore foam 
+-	const FRUITTREE_CALM_COAST_3    ; 05 pnk apricorn
+-	const FRUITTREE_ROUTE_32        ; 06 fixed charge
+-	const FRUITTREE_GAULDENROD      ; 07 radiant opal
+-	const FRUITTREE_ILEX_FOREST     ; 08 shore foam
+-	const FRUITTREE_UNION_CAVE      ; 09 hollow rock
+-	const FRUITTREE_HOLLYS_HOLT     ; 0a tough leaves
+-	const FRUITTREE_MISTYBASIN      ; 0b radiant opal
++	const FRUITTREE_AZALEA_TOWN        ; 01 WHT_APRICORN (AzaleaTown), PNK_APRICORN (AnarresTown)
++	const FRUITTREE_ROUTE_37_1         ; 02 PNK_APRICORN (Route37)
++	const FRUITTREE_ROUTE_37_2         ; 03 WHT_APRICORN (Route37)
++	const FRUITTREE_ROUTE_37_3         ; 04 TOUGH_LEAVES (Route37)
++	const FRUITTREE_CALM_COAST_3       ; 05 PNK_APRICORN (CalmCoast)
++	const FRUITTREE_ROUTE_32           ; 06 FIXED_CHARGE (Route32)
++	const FRUITTREE_GAULDENROD         ; 07 RADIANT_OPAL (Gauldenrod)
++	const FRUITTREE_ILEX_FOREST        ; 08 SHORE_FOAM (IlexForest)
++	const FRUITTREE_UNION_CAVE         ; 09 HOLLOW_ROCK (UnionCave1F)
++	const FRUITTREE_HOLLYS_HOLT        ; 0a TOUGH_LEAVES (HollysHolt)
++	const FRUITTREE_MISTYBASIN         ; 0b RADIANT_OPAL (MistyBasinB1F)
++	const FRUITTREE_VIOLET_CITY        ; 0c PNK_APRICORN (VioletCity)
++	const FRUITTREE_ROUTE_35           ; 0d TOUGH_LEAVES (Route35)
++	const FRUITTREE_ROUTE_36           ; 0e WHT_APRICORN (Route36)
++	const FRUITTREE_WESTERN_CAPITAL    ; 0f FIXED_CHARGE (WesternCapital)
++	const FRUITTREE_ROUTE_39           ; 10 PNK_APRICORN (Route39)
++	const FRUITTREE_UNION_CAVE_2       ; 11 HOLLOW_ROCK (UnionCaveB1FNorth)
++	const FRUITTREE_LAKE_OF_RAGE       ; 12 TOUGH_LEAVES (LakeOfRage)
++	const FRUITTREE_KAJO_ACQUIFER      ; 13 RADIANT_OPAL (KajoAcquifer)
++	const FRUITTREE_ROUTE_KAJO         ; 14 HOLLOW_ROCK (RouteKajo)
++	const FRUITTREE_EMPERORS_GARDEN_1  ; 15 WHT_APRICORN (EmperorsGarden)
++	const FRUITTREE_CIANWOOD_COVE      ; 16 SHORE_FOAM (CianwoodCove)
++	const FRUITTREE_TRANQIL_TARN_1     ; 17 TOUGH_LEAVES (TranquilTarn)
++	const FRUITTREE_TRANQIL_TARN_2     ; 18 RADIANT_OPAL (TranquilTarn)
++	const FRUITTREE_GOLDENROD_CITY     ; 19 FIXED_CHARGE (GoldenrodCity)
++	const FRUITTREE_ROUTE_42           ; 1a HOLLOW_ROCK (Route42)
++	const FRUITTREE_ROUTE_KAJO_2       ; 1b DRACOMOULT (RouteKajo)
++	const FRUITTREE_DRAGONS_DEN        ; 1c DRACOMOULT (DragonsDen)
++; reserved apricorn spots, not placed on a map yet
++	const FRUITTREE_APRICORN_SPARE_1   ; 1d
++	const FRUITTREE_APRICORN_SPARE_2   ; 1e
++	const FRUITTREE_APRICORN_SPARE_3   ; 1f
++	const FRUITTREE_APRICORN_SPARE_4   ; 20
++	const FRUITTREE_APRICORN_SPARE_5   ; 21
++	const FRUITTREE_APRICORN_SPARE_6   ; 22
+ FIRST_BERRY_TREE EQU const_value
+-;	const FRUITTREE_ROUTE_29        ;
+-;	const FRUITTREE_ROUTE_30_1      ; 
+-;	const FRUITTREE_ROUTE_30_2      ; 
+-;	const FRUITTREE_ROUTE_31        ; 
+-	const FRUITTREE_VIOLET_CITY     	; 0c pnk apricorn 
+-	const FRUITTREE_ROUTE_33  			; 0d lum berry  
+-	const FRUITTREE_CATTLE_CULL_39  	; 0e sitrus berry 
+-	const FRUITTREE_ROUTE_35        	; 0f shore foam
+-	const FRUITTREE_ROUTE_36        	; 10 wht apricorn
+-	const FRUITTREE_WESTERN_CAPITAL     ; 11 fixed charge on brass tower exterior in western capital 
+-	const FRUITTREE_ROUTE_39        	; 12 pnk apricorn
+-	const FRUITTREE_ROUTE_43        	; 13 lum berry 
+-	const FRUITTREE_UNION_CAVE_2       	; 14 hollow rock in Union Cave B1F North 
+-	const FRUITTREE_LAKE_OF_RAGE        ; 15 tough leaves at lake of rage
+-	const FRUITTREE_KAJO_ACQUIFER     	; 16 radiant opal  
+-	const FRUITTREE_ROUTE_KAJO      	; 17 hollow rock 
+-	const FRUITTREE_EMPERORS_GARDEN_1 	; 18 wht apricorn 
+-	const FRUITTREE_EMPERORS_GARDEN_2   ; 19 lum berry 
+-	const FRUITTREE_EMPERORS_GARDEN_3   ; 1a sitrus berry
+-	const FRUITTREE_CIANWOOD_COVE       ; 1b shore foam  
+-	const FRUITTREE_TRANQIL_TARN_1    	; 1c tough leaves 
+-	const FRUITTREE_TRANQIL_TARN_2   	; 1d radiant opal
+-	const FRUITTREE_GOLDENROD_CITY   	; 1e fixed charge
+-	const FRUITTREE_SADDLE_1         	; 1f salac berry on shimmer saddle
+-	const FRUITTREE_ROUTE_42         	; 20 hollow rock at route 40 outside mount mortar
+-	const FRUITTREE_SADDLE_2    	    ; 21 liechi berry on shimmer saddle 
+-	const FRUITTREE_CALM_COAST_1 		; 22 sitrus berry
+-	const FRUITTREE_CALM_COAST_2        ; 23 lum berry
++	const FRUITTREE_ROUTE_33           ; 23 PECHA_BERRY (Route33)
++	const FRUITTREE_CATTLE_CULL_39     ; 24 SITRUS_BERRY (CattleCull39)
++	const FRUITTREE_ROUTE_43           ; 25 LUM_BERRY (Route43)
++	const FRUITTREE_EMPERORS_GARDEN_2  ; 26 LUM_BERRY (EmperorsGarden)
++	const FRUITTREE_EMPERORS_GARDEN_3  ; 27 SITRUS_BERRY (EmperorsGarden)
++	const FRUITTREE_SADDLE_1           ; 28 LIECHI_BERRY (ShimmerSaddle)
++	const FRUITTREE_SADDLE_2           ; 29 SALAC_BERRY (ShimmerSaddle)
++	const FRUITTREE_CALM_COAST_1       ; 2a SITRUS_BERRY (CalmCoast)
++	const FRUITTREE_CALM_COAST_2       ; 2b LUM_BERRY (CalmCoast)
+ NUM_FRUIT_TREES EQU const_value - 1
+ 
+ ; hidden grottoes
+diff --git a/constants/std_constants.asm b/constants/std_constants.asm
+index ce7dc77ba..7610838e7 100644
+--- a/constants/std_constants.asm
++++ b/constants/std_constants.asm
+@@ -55,3 +55,4 @@
+ 	const vendingmachine
+ 	const treegrotto
+ 	const cavegrotto
++	const apricornbench
+diff --git a/data/items/apricorn_balls.asm b/data/items/apricorn_balls.asm
+new file mode 100644
+index 000000000..f2fa10b9c
+--- /dev/null
++++ b/data/items/apricorn_balls.asm
+@@ -0,0 +1,13 @@
++ApricornBalls:
++; the item a crafting bench makes from each apricorn
++	table_width 1, ApricornBalls
++	db JEZE_BALL  ; RADIANT_OPAL
++	db BUB_BALL   ; SHORE_FOAM
++	db DECI_BALL  ; FIXED_CHARGE
++	db HERB_BALL  ; TOUGH_LEAVES
++	db FAST_BALL  ; WHT_APRICORN
++	db GEODE      ; HOLLOW_ROCK
++	db LOVE_BALL  ; PNK_APRICORN
++	db DRACO_BALL ; DRACOMOULT
++	assert_table_length NUM_APRICORNS
++	db -1 ; end (for IsInByteArray)
+diff --git a/data/items/apricorn_names.asm b/data/items/apricorn_names.asm
+index 3784ab89b..8f4d32366 100644
+--- a/data/items/apricorn_names.asm
++++ b/data/items/apricorn_names.asm
+@@ -8,4 +8,5 @@ ApricornNames:: ; these do not have at signs. 080324
+ 	li "Wht Apricorn" ; white
+ 	li "Hollow Rock" ; black
+ 	li "Pnk Apricorn" ; pink
++	li "Dracomoult"
+ 	assert_list_length NUM_APRICORNS + 1
+diff --git a/data/items/attributes.asm b/data/items/attributes.asm
+index 41a8ec1d8..c947b6a7c 100644
+--- a/data/items/attributes.asm
++++ b/data/items/attributes.asm
+@@ -31,8 +31,8 @@ ItemAttributes:
+ 	item_attribute 150, 0, 0, BALL, ITEMMENU_PARTY, ITEMMENU_CLOSE
+ ; LOVE BALL
+ 	item_attribute 150, 0, 0, BALL, ITEMMENU_PARTY, ITEMMENU_CLOSE
+-; ABILITYPATCH
+-	item_attribute 1000, 0, 0, ITEM, ITEMMENU_PARTY, ITEMMENU_NOUSE
++; DRACO BALL
++	item_attribute 150, 0, 0, BALL, ITEMMENU_PARTY, ITEMMENU_CLOSE
+ ; REPEAT BALL
+ 	item_attribute 1000, 0, 0, BALL, ITEMMENU_PARTY, ITEMMENU_CLOSE
+ ; TIMER BALL
+@@ -501,20 +501,20 @@ ItemAttributes:
+ 	item_attribute 0, 0, 0, ITEM, ITEMMENU_NOUSE, ITEMMENU_NOUSE
+ ; LITEBLUEMAIL
+ 	item_attribute 0, 0, 0, ITEM, ITEMMENU_NOUSE, ITEMMENU_NOUSE
+-; mail
+-	item_attribute 50, 0, 0, ITEM, ITEMMENU_NOUSE, ITEMMENU_NOUSE
+-; mail
+-	item_attribute 50, 0, 0, ITEM, ITEMMENU_NOUSE, ITEMMENU_NOUSE
+-; mail
+-	item_attribute 50, 0, 0, ITEM, ITEMMENU_NOUSE, ITEMMENU_NOUSE
+-; mail
+-	item_attribute 50, 0, 0, ITEM, ITEMMENU_NOUSE, ITEMMENU_NOUSE
+-; mail
+-	item_attribute 50, 0, 0, ITEM, ITEMMENU_NOUSE, ITEMMENU_NOUSE
+-; mail
+-	item_attribute 50, 0, 0, ITEM, ITEMMENU_NOUSE, ITEMMENU_NOUSE
+-; mail
+-	item_attribute 50, 0, 0, ITEM, ITEMMENU_NOUSE, ITEMMENU_NOUSE
++; ABILITYPATCH
++	item_attribute 1000, 0, 0, ITEM, ITEMMENU_PARTY, ITEMMENU_NOUSE
++; DUMMY_ITEM_1
++	item_attribute 0, 0, 0, ITEM, ITEMMENU_NOUSE, ITEMMENU_NOUSE
++; DUMMY_ITEM_2
++	item_attribute 0, 0, 0, ITEM, ITEMMENU_NOUSE, ITEMMENU_NOUSE
++; DUMMY_ITEM_3
++	item_attribute 0, 0, 0, ITEM, ITEMMENU_NOUSE, ITEMMENU_NOUSE
++; DUMMY_ITEM_4
++	item_attribute 0, 0, 0, ITEM, ITEMMENU_NOUSE, ITEMMENU_NOUSE
++; DUMMY_ITEM_5
++	item_attribute 0, 0, 0, ITEM, ITEMMENU_NOUSE, ITEMMENU_NOUSE
++; DUMMY_ITEM_6
++	item_attribute 0, 0, 0, ITEM, ITEMMENU_NOUSE, ITEMMENU_NOUSE
+ 	assert_table_length NUM_ITEMS
+ 
+ key_item_attribute: MACRO
+diff --git a/data/items/descriptions.asm b/data/items/descriptions.asm
+index 4b1109259..22a0c54bc 100644
+--- a/data/items/descriptions.asm
++++ b/data/items/descriptions.asm
+@@ -12,7 +12,7 @@ ItemDescriptions:
+ 	dw FastBallDesc
+ 	dw GeodeDesc
+ 	dw LoveBallDesc
+-	dw AbilityPatchDesc
++	dw DracoBallDesc
+ 	dw RepeatBallDesc
+ 	dw TimerBallDesc
+ 	dw NestBallDesc
+@@ -247,13 +247,13 @@ ItemDescriptions:
+ 	dw FlowerMailDesc ; snail mail 
+ 	dw SurfMailDesc
+ 	dw LiteBlueMailDesc
+-	dw PortraitMailDesc ; shouldn't be able to access this. 
+-	dw LovelyMailDesc ; shouldn't be able to access this. 
+-	dw EonMailDesc ; shouldn't be able to access this. 
+-	dw MorphMailDesc ; shouldn't be able to access this. 
+-	dw BlueSkyMailDesc ; shouldn't be able to access this. 
+-	dw MusicMailDesc ; shouldn't be able to access this. 
+-	dw MirageMailDesc ; shouldn't be able to access this. 
++	dw AbilityPatchDesc
++	dw DummyItemDesc ; DUMMY_ITEM_1
++	dw DummyItemDesc ; DUMMY_ITEM_2
++	dw DummyItemDesc ; DUMMY_ITEM_3
++	dw DummyItemDesc ; DUMMY_ITEM_4
++	dw DummyItemDesc ; DUMMY_ITEM_5
++	dw DummyItemDesc ; DUMMY_ITEM_6
+ 	assert_table_length NUM_ITEMS
+ 
+ KeyItemDescriptions:
+@@ -339,6 +339,13 @@ LoveBallDesc:
+ 	db   "Both platonic"
+ 	next "and romantic.@"
+ 
++DummyItemDesc:
++	db   "?@"
++
++DracoBallDesc:
++	db   "Fitting for a"
++	next "dragon-type.@"
++
+ AbilityPatchDesc:
+ 	db   "Switches to a"
+ 	next "rare ability.@"
+@@ -1176,34 +1183,6 @@ LiteBlueMailDesc:
+ 	db   "A blank canvas"
+ 	next "for young love.@"
+ 
+-PortraitMailDesc:
+-	db   "Mail featuring the"
+-	next "holder's likeness.@"
+-
+-LovelyMailDesc:
+-	db   "Heart-print Mail."
+-	next "(Hold)@"
+-
+-EonMailDesc:
+-	db   "Eevee-print Mail."
+-	next "(Hold)@"
+-
+-MorphMailDesc:
+-	db   "Ditto-print Mail."
+-	next "(Hold)@"
+-
+-BlueSkyMailDesc:
+-	db   "Sky-print Mail."
+-	next "(Hold)@"
+-
+-MusicMailDesc:
+-	db   "Natu-print Mail."
+-	next "(Hold)@"
+-	
+-MirageMailDesc:
+-	db   "Now you see it."
+-	next "Now you don't.@"
+-
+ EjectButtonDesc:
+ 	db   "Switches out when"
+ 	next "hit. (Hold)@"
+diff --git a/data/items/icon_pointers.asm b/data/items/icon_pointers.asm
+index dd22af98f..9b5c03fd9 100644
+--- a/data/items/icon_pointers.asm
++++ b/data/items/icon_pointers.asm
+@@ -13,7 +13,7 @@ ItemIconPointers:
+ 	dba FastBallIcon
+ 	dba GeodeIcon
+ 	dba LoveBallIcon
+-	dba AbilityPatchIcon
++	dba DracoBallIcon
+ 	dba RepeatBallIcon
+ 	dba TimerBallIcon
+ 	dba NestBallIcon
+@@ -248,14 +248,27 @@ ItemIconPointers:
+ 	dba FlowerMailIcon
+ 	dba SurfMailIcon
+ 	dba LiteBlueMailIcon
+-	dba RadiantOpalIcon
+-	dba ShoreFoamIcon
+-	dba FixedChargeIcon
+-	dba ToughLeavesIcon
+-	dba WhtApriconIcon
+-	dba HollowRockIcon
+-	dba PnkApricornIcon
+-	assert_table_length NUM_ITEMS + 1 
++	dba AbilityPatchIcon
++	dba NoItemIcon ; DUMMY_ITEM_1
++	dba NoItemIcon ; DUMMY_ITEM_2
++	dba NoItemIcon ; DUMMY_ITEM_3
++	dba NoItemIcon ; DUMMY_ITEM_4
++	dba NoItemIcon ; DUMMY_ITEM_5
++	dba NoItemIcon ; DUMMY_ITEM_6
++	assert_table_length NUM_ITEMS + 1
++
++ApricornIconPointers:
++; overworld pickup icons, indexed by apricorn - 1
++	table_width 3, ApricornIconPointers
++	dba RadiantOpalIcon ; RADIANT_OPAL
++	dba ShoreFoamIcon   ; SHORE_FOAM
++	dba FixedChargeIcon ; FIXED_CHARGE
++	dba ToughLeavesIcon ; TOUGH_LEAVES
++	dba WhtApricornIcon ; WHT_APRICORN
++	dba HollowRockIcon  ; HOLLOW_ROCK
++	dba PnkApricornIcon ; PNK_APRICORN
++	dba ShedShellIcon   ; DRACOMOULT
++	assert_table_length NUM_APRICORNS
+ 
+ KeyItemIconPointers:
+ 	dba BicycleIcon
+diff --git a/data/items/name_order.asm b/data/items/name_order.asm
+index f6b68a438..c54f0b209 100644
+--- a/data/items/name_order.asm
++++ b/data/items/name_order.asm
+@@ -17,8 +17,7 @@ ItemNameOrder:
+ 	db NAM_FAST_BALL
+ 	db NAM_GEODE
+ 	db NAM_LOVE_BALL
+-
+-	db NAM_ABILITYPATCH
++	db NAM_DRACO_BALL
+ 
+ 	db NAM_REPEAT_BALL
+ 	db NAM_TIMER_BALL
+@@ -284,14 +283,13 @@ ItemNameOrder:
+ 	db NAM_FLOWER_MAIL ; snail mail 
+ 	db NAM_SURF_MAIL
+ 	db NAM_LITEBLUEMAIL
+-
+-	db NAM_RADIANT_OPAL
+-	db NAM_SHORE_FOAM
+-	db NAM_FIXED_CHARGE
+-	db NAM_WHT_APRICORN
+-	db NAM_TOUGH_LEAVES
+-	db NAM_HOLLOW_ROCK
+-	db NAM_PNK_APRICORN
++	db NAM_ABILITYPATCH
++	db NAM_DUMMY_ITEM_1
++	db NAM_DUMMY_ITEM_2
++	db NAM_DUMMY_ITEM_3
++	db NAM_DUMMY_ITEM_4
++	db NAM_DUMMY_ITEM_5
++	db NAM_DUMMY_ITEM_6
+ 
+ 	assert_table_length NUM_ITEMS + 1
+ 	db -1 ; end
+diff --git a/data/items/names.asm b/data/items/names.asm
+index 286ee0169..cfaaf2024 100644
+--- a/data/items/names.asm
++++ b/data/items/names.asm
+@@ -16,7 +16,7 @@ ItemNames::
+ 	li "Fast Ball"
+ 	li "Geode"
+ 	li "Love Ball"
+-	li "AbilityPatch"
++	li "Draco Ball"
+ 	li "Repeat Ball"
+ 	li "Timer Ball"
+ 	li "Nest Ball"
+@@ -259,14 +259,13 @@ endc
+ 	li "Snail Mail" ; flower mail 
+ 	li "Surf Mail"
+ 	li "LiteBlueMail"
+-	
+-	li "Radiant Opal"
+-	li "Shore Foam"
+-	li "Fixed Charge"
+-	li "Wht Apricorn"
+-	li "Tough Leaves"
+-	li "Hollow Rock"
+-	li "Pnk Apricorn"
++	li "AbilityPatch"
++	li "Dummy Item 1"
++	li "Dummy Item 2"
++	li "Dummy Item 3"
++	li "Dummy Item 4"
++	li "Dummy Item 5"
++	li "Dummy Item 6"
+ 
+ 	assert_list_length NUM_ITEMS + 1
+ 
+diff --git a/engine/battle_anims/helpers.asm b/engine/battle_anims/helpers.asm
+index c659c1db9..10f6c0181 100755
+--- a/engine/battle_anims/helpers.asm
++++ b/engine/battle_anims/helpers.asm
+@@ -183,7 +183,7 @@ endr
+ 	dba AnimObjFastBallGFX
+ 	dba AnimObjHeavyBallGFX
+ 	dba AnimObjLoveBallGFX
+-	dba AnimObjPokeBallGFX ; ABILITYPATCH
++	dba AnimObjDracoBallGFX
+ 	dba AnimObjRepeatBallGFX
+ 	dba AnimObjTimerBallGFX
+ 	dba AnimObjNestBallGFX
+diff --git a/engine/events/apricorn_bench.asm b/engine/events/apricorn_bench.asm
+new file mode 100644
+index 000000000..2ca5a3cf4
+--- /dev/null
++++ b/engine/events/apricorn_bench.asm
+@@ -0,0 +1,101 @@
++ApricornBenchScript::
++; The crafting bench script shared by Kurt's house and every stockroom.
++; Maps use it with: bg_event x, y, BGEVENT_JUMPSTD, apricornbench
++; Which ball each apricorn makes is in data/items/apricorn_balls.asm.
++	opentext
++	writetext .AnyItemsText
++	promptbutton
++	callasm .CheckHaveAnyApricorns
++	iffalse_jumpopenedtext .NoMaterialsText
++	writetext .WhichOneText
++	promptbutton
++	special Special_SelectApricornForKurt ; removes the chosen apricorns from the box
++	iffalse_jumpopenedtext .NoMaterialsText
++	writetext .GetStartedText
++	waitbutton
++	closetext
++	opentext
++	writetext .AllDoneText
++	promptbutton
++	callasm .GetApricornBall
++	verbosegiveitemvar ITEM_FROM_MEM, VAR_KURT_APRICORNS
++	iffalse .PocketFull
++	jumpopenedtext .TurnedOutGreatText
++
++.PocketFull:
++	callasm .ReturnApricorns
++	jumpopenedtext .PutBackText
++
++.CheckHaveAnyApricorns:
++	ld hl, wApricorns
++	ld b, NUM_APRICORNS
++	xor a
++.check_loop
++	or [hl]
++	inc hl
++	dec b
++	jr nz, .check_loop
++	ldh [hScriptVar], a
++	ret
++
++.GetApricornBall:
++; hScriptVar: apricorn -> ball item
++	ldh a, [hScriptVar]
++	dec a
++	ld e, a
++	ld d, 0
++	ld hl, ApricornBalls
++	add hl, de
++	ld a, [hl]
++	ldh [hScriptVar], a
++	ret
++
++.ReturnApricorns:
++; The pocket was full: put the apricorns back in the box.
++	ld a, [wCurItem] ; the ball that didn't fit
++	ld hl, ApricornBalls
++	call IsInByteArray
++	ret nc
++	ld c, b
++	ld b, 0
++	ld hl, wApricorns
++	add hl, bc
++	ld a, [wKurtApricornQuantity]
++	add [hl]
++	ld [hl], a
++	ret
++
++.AnyItemsText:
++	text "Any items"
++	line "in the Bag?"
++	done
++
++.WhichOneText:
++	text "Which one?"
++	done
++
++.NoMaterialsText:
++	text "Too bad. Need"
++	line "to find some!"
++	done
++
++.GetStartedText:
++	text "Time to work on"
++	line "this."
++	done
++
++.AllDoneText:
++	text "All done!"
++	done
++
++.TurnedOutGreatText:
++	text "Looks like a"
++	line "good one!"
++	done
++
++.PutBackText:
++	text "The materials went"
++	line "back in the Box."
++	done
++
++INCLUDE "data/items/apricorn_balls.asm"
+diff --git a/engine/events/fruit_trees.asm b/engine/events/fruit_trees.asm
+index 0058c6afd..40d709db6 100644
+--- a/engine/events/fruit_trees.asm
++++ b/engine/events/fruit_trees.asm
+@@ -129,32 +129,10 @@ PickApricornScript:
+ 	jmp CopyName2
+ 
+ .ShowApricornIcon:
+-    ld a, [wCurFruitTree]          ; Load current fruit tree value into A
+-    push af                        ; Save A and flags onto the stack
+-    ld a, [wCurFruit]              ; Load current fruit value into A
+-    push af                        ; Save the original fruit value for palette use
+-
+-    ; Add to the current value in 'a' to get to the correct images
+-    add a, 128                     ; Add 128 to the value in 'a', this gets to the mail spot in the item constants
+-    ld b, a                        ; Save the intermediate result in 'b'
+-    ld a, b                        ; Restore the intermediate result to 'a'
+-    add a, 119                     ; Add 119 to the value in 'a' to get the right value
+-
+-    ld [wItemBallItemID], a        ; Store the modified fruit value as the item ID
+-
+-    pop af                         ; Restore the original fruit value for palette use
+-    call FindItemInBallScript.ShowApricornItemIcon  ; Call subroutine to show the item icon
+-
+-    pop af                         ; Restore previous A and flags from the stack
+-    ld [wCurFruitTree], a          ; Restore current fruit tree value
+-    ret                            ; Return from the subroutine             ; Return from the subroutine
+-
+-
+-;.ShowApricornIcon:
+-;	ld a, [wCurFruit]
+-;	call LoadApricornIconForOverworld
+-;	farcall LoadApricornIconPalette
+-;	jmp PrintOverworldItemIcon
++	ld a, [wCurFruit]
++	call LoadApricornIconForOverworld
++	farcall LoadApricornIconPalette
++	jmp PrintOverworldItemIcon
+ 
+ CheckFruitTree:
+ 	ld b, CHECK_FLAG
+diff --git a/engine/events/itemball.asm b/engine/events/itemball.asm
+index c4e26751c..ce4222e07 100755
+--- a/engine/events/itemball.asm
++++ b/engine/events/itemball.asm
+@@ -42,12 +42,6 @@ FindItemInBallScript::
+ 	call LoadItemIconForOverworld
+ 	farcall LoadItemIconPalette
+ 	jmp PrintOverworldItemIcon
+-	
+-.ShowApricornItemIcon:
+-	ld a, [wItemBallItemID]
+-	call LoadItemIconForOverworld ; in engine-gfx-item icons
+-	farcall LoadApricornIconPalette
+-	jmp PrintOverworldItemIcon
+ 
+ FindKeyItemInBallScript::
+ 	callasm .ReceiveKeyItem
+diff --git a/engine/events/std_scripts.asm b/engine/events/std_scripts.asm
+index 29690ec99..369807eef 100644
+--- a/engine/events/std_scripts.asm
++++ b/engine/events/std_scripts.asm
+@@ -55,6 +55,7 @@ StdScripts::
+ 	dba VendingMachineScript
+ 	dba TreeGrottoScript
+ 	dba CaveGrottoScript
++	dba ApricornBenchScript
+ 
+ PokeCenterNurseScript:
+ 	opentext
+diff --git a/engine/gfx/item_icons.asm b/engine/gfx/item_icons.asm
+index 096d6dac9..9e5f1bbe1 100644
+--- a/engine/gfx/item_icons.asm
++++ b/engine/gfx/item_icons.asm
+@@ -38,11 +38,11 @@ _UpdateKeyItemIcon:
+ 	farcall LoadKeyItemIconPalette
+ 	jmp SetPalettes
+ 
+-;LoadApricornIconForOverworld:
+-;	ld hl, ApricornIcon
+-;	lb bc, BANK(ApricornIcon), 9
+-;	ld de, vTiles1 tile $6d
+-;	jmp DecompressRequest2bpp
++LoadApricornIconForOverworld::
++; a = apricorn (RADIANT_OPAL, SHORE_FOAM, ...)
++	dec a
++	ld hl, ApricornIconPointers
++	jr _LoadItemOrKeyItemIconForOverworld
+ 
+ LoadKeyItemIconForOverworld::
+ 	ld hl, KeyItemIconPointers
+diff --git a/engine/gfx/palettes.asm b/engine/gfx/palettes.asm
+index ffc6a3611..22f222751 100644
+--- a/engine/gfx/palettes.asm
++++ b/engine/gfx/palettes.asm
+@@ -259,6 +259,7 @@ endc
+ ItemIconPalettes:
+ CaughtBallPals:
+ if !DEF(MONOCHROME)
++	table_width 4, ItemIconPalettes
+ ; PARK BALL
+ 	RGB 00, 10, 10
+ 	RGB 14, 20, 05
+@@ -298,9 +299,9 @@ if !DEF(MONOCHROME)
+ ; LOVE BALL
+ 	RGB 31, 16, 19
+ 	RGB 31, 25, 26
+-; ABILITYPATCH
+-	RGB 17, 28, 31
+-	RGB 08, 20, 22
++; DRACO BALL
++	RGB 00, 17, 25 ; todo: placeholder, Great Ball colors
++	RGB 30, 10, 06 ; todo
+ ; REPEAT BALL
+ 	RGB 30, 10, 06
+ 	RGB 31, 30, 08
+@@ -1003,27 +1004,28 @@ if !DEF(MONOCHROME)
+ ; LITEBLUEMAIL
+ 	RGB 24, 17, 31
+ 	RGB 08, 11, 31
+-; RED APRICORN / radiant opal - looks OK
+-	RGB 31, 08, 06
+-	RGB 08, 06, 31
+-; BLU APRICORN / lake foam
+-	RGB 06, 15, 30 ; blue
+-	RGB 02, 10, 15 ; blue green
+-; YLW APRICORN / fixed charge
+-	RGB 30, 26, 06 ; yellow
+-	RGB 23, 25, 27 ; silver?
+-; GRN APRICORN / tough leaves
+-	RGB 07, 24, 12 ; green
+-	RGB 02, 15, 06 ; dark green
+-; WHT APRICORN- as original
+-	RGB 23, 25, 27
+-	RGB 21, 12, 05
+-; BLK APRICORN / hollow rock
+-	RGB 12, 12, 12 ; black
+-	RGB 05, 04, 05 ; blacker
+-; PNK APRICORN- as original
+-	RGB 31, 18, 23
+-	RGB 21, 12, 05
++; ABILITYPATCH
++	RGB 17, 28, 31
++	RGB 08, 20, 22
++; DUMMY_ITEM_1
++	RGB 31, 31, 31
++	RGB 31, 31, 31
++; DUMMY_ITEM_2
++	RGB 31, 31, 31
++	RGB 31, 31, 31
++; DUMMY_ITEM_3
++	RGB 31, 31, 31
++	RGB 31, 31, 31
++; DUMMY_ITEM_4
++	RGB 31, 31, 31
++	RGB 31, 31, 31
++; DUMMY_ITEM_5
++	RGB 31, 31, 31
++	RGB 31, 31, 31
++; DUMMY_ITEM_6
++	RGB 31, 31, 31
++	RGB 31, 31, 31
++	assert_table_length NUM_ITEMS + 1
+ else
+ rept NUM_ITEMS + 1
+ 	MONOCHROME_RGB_TWO
+@@ -1225,7 +1227,9 @@ endr
+ endc
+ 
+ ApricornIconPalettes:
++; indexed by apricorn - 1
+ if !DEF(MONOCHROME)
++	table_width 4, ApricornIconPalettes
+ ; RED APRICORN / radiant opal - need to edit the 
+ 	RGB 31, 08, 06
+ 	RGB 25, 06, 04
+@@ -1247,8 +1251,12 @@ if !DEF(MONOCHROME)
+ ; PNK APRICORN- as original
+ 	RGB 31, 18, 23
+ 	RGB 21, 12, 05
++; DRACOMOULT (Dragonair colors)
++	RGB 17, 19, 31
++	RGB 05, 14, 23
++	assert_table_length NUM_APRICORNS
+ else
+-rept 7
++rept NUM_APRICORNS
+ 	MONOCHROME_RGB_TWO
+ endr
+ endc
+diff --git a/engine/items/item_effects.asm b/engine/items/item_effects.asm
+index d6751aaaa..0e6a61d44 100644
+--- a/engine/items/item_effects.asm
++++ b/engine/items/item_effects.asm
+@@ -24,7 +24,7 @@ ItemEffects:
+ 	dw PokeBallEffect     ; FAST_BALL
+ 	dw PokeBallEffect     ; HEAVY_BALL
+ 	dw PokeBallEffect     ; LOVE_BALL
+-	dw AbilityPatch       ; ABILITYPATCH
++	dw PokeBallEffect     ; DRACO_BALL
+ 	dw PokeBallEffect     ; REPEAT_BALL
+ 	dw PokeBallEffect     ; TIMER_BALL
+ 	dw PokeBallEffect     ; NEST_BALL
+@@ -259,13 +259,13 @@ ItemEffects:
+ 	dw IsntTheTimeMessage ; FLOWER_MAIL
+ 	dw IsntTheTimeMessage ; SURF_MAIL
+ 	dw IsntTheTimeMessage ; LITEBLUEMAIL
+-	dw IsntTheTimeMessage ; PORTRAITMAIL
+-	dw IsntTheTimeMessage ; LOVELY_MAIL
+-	dw IsntTheTimeMessage ; EON_MAIL
+-	dw IsntTheTimeMessage ; MORPH_MAIL
+-	dw IsntTheTimeMessage ; BLUESKY_MAIL
+-	dw IsntTheTimeMessage ; MUSIC_MAIL
+-	dw IsntTheTimeMessage ; MIRAGE_MAIL
++	dw AbilityPatch       ; ABILITYPATCH
++	dw IsntTheTimeMessage ; DUMMY_ITEM_1
++	dw IsntTheTimeMessage ; DUMMY_ITEM_2
++	dw IsntTheTimeMessage ; DUMMY_ITEM_3
++	dw IsntTheTimeMessage ; DUMMY_ITEM_4
++	dw IsntTheTimeMessage ; DUMMY_ITEM_5
++	dw IsntTheTimeMessage ; DUMMY_ITEM_6
+ 	assert_table_length NUM_ITEMS + 1 ; count PARK_BALL
+ 
+ DoKeyItemEffect::
+@@ -2009,8 +2009,8 @@ ApricornBox:
+ 	next1 "   ×     ×"
+ 	next1 " Wht   Roc"
+ 	next1 "   ×     ×"
+-	next1 " Pnk"
+-	next1 "   ×"
++	next1 " Pnk   Drc"
++	next1 "   ×     ×"
+ 	done
+ 
+ PrintAprValues:
+@@ -2029,6 +2029,9 @@ PrintAprValues:
+ 	hlcoord 16, 8
+ 	call .print
+ 	hlcoord 10, 10
++	call .print
++	hlcoord 16, 10
++	assert NUM_APRICORNS == 8, "update ApricornBox for the new apricorn count"
+ .print
+ 	inc de
+ 	jmp PrintNum
+diff --git a/engine/items/poke_balls.asm b/engine/items/poke_balls.asm
+index 4aa7bfaeb..796fb1515 100644
+--- a/engine/items/poke_balls.asm
++++ b/engine/items/poke_balls.asm
+@@ -208,6 +208,7 @@ BallMultiplierFunctionTable: ;could do revise this according to the table.
+ 	dbw FAST_BALL,   FastBallMultiplier
+ 	dbw GEODE,       GeodeMultiplier
+ 	dbw LOVE_BALL,   LoveBallMultiplier
++	dbw DRACO_BALL,  DracoBallMultiplier
+ 	dbw PARK_BALL,   ParkBallMultiplier
+ 	dbw REPEAT_BALL, RepeatBallMultiplier
+ 	dbw TIMER_BALL,  TimerBallMultiplier
+@@ -589,6 +590,19 @@ HerbBallMultiplier:
+ 	ln a, 7, 2 ; x3.5
+ 	jmp MultiplyAndDivide
+ 	
++DracoBallMultiplier:
++; multiply catch rate by 3.5 if mon is dragon type
++	ld a, [wEnemyMonType1]
++	cp DRAGON
++	jr z, .ok
++	ld a, [wEnemyMonType2]
++	cp DRAGON
++	ret nz
++
++.ok
++	ln a, 7, 2 ; x3.5
++	jmp MultiplyAndDivide
++
+ GeodeMultiplier:
+ ; multiply catch rate by 3.5 if mon is rock, ground, steel type
+ 	ld a, [wEnemyMonType1]
+diff --git a/engine/menus/save.asm b/engine/menus/save.asm
+index a6026b8c6..18a1358c6 100644
+--- a/engine/menus/save.asm
++++ b/engine/menus/save.asm
+@@ -390,6 +390,7 @@ TryLoadSaveFile:
+ 	jr nz, .backup
+ 	call LoadPlayerData
+ 	call LoadPokemonData
++	call MigrateLegacyApricorns
+ 
+ 	; If a mid-save was aborted but main save data is good, finish it.
+ 	call WasMidSaveAborted
+@@ -407,6 +408,7 @@ TryLoadSaveFile:
+ 	jr nz, .corrupt
+ 	call LoadBackupPlayerData
+ 	call LoadBackupPokemonData
++	call MigrateLegacyApricorns
+ 	farcall RestorePartyMonMail
+ 	call LoadStorageSystem
+ 	call SaveGameData
+@@ -536,6 +538,26 @@ LoadPlayerData:
+ 	rst CopyBytes
+ 	jmp CloseSRAM
+ 
++MigrateLegacyApricorns:
++; Saves from before DRACOMOULT keep their apricorn counts in wLegacyApricorns.
++; Move any that are there into wApricorns. Does nothing for newer saves.
++	ld hl, wLegacyApricorns
++	ld de, wApricorns
++	ld c, NUM_LEGACY_APRICORNS
++.loop
++	ld a, [hl]
++	and a
++	jr z, .next
++	ld [de], a
++	xor a
++	ld [hl], a
++.next
++	inc hl
++	inc de
++	dec c
++	jr nz, .loop
++	ret
++
+ LoadPokemonData:
+ 	ld a, BANK(sPokemonData)
+ 	call GetSRAMBank
+diff --git a/gfx/battle_balls/draco_ball.png b/gfx/battle_balls/draco_ball.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..48480aada3b803488807ae3f8c7c1d7a588302cc
+GIT binary patch
+literal 169
+zcmV;a09OBrP)<h;3K|Lk000e1NJLTq000mG001Zg00000m;pW90001RNkl<Zc-no<
+zy9t0m5QO0Y69vJ{2CfakHmtzFHtfPw1IrMup;Oa^aTYW%(BupD!4J|Vh{Xv`6l}o6
+z3M`nwn)KNRTT56yieV;>J{Mgg_Ej8NsRd8b#{2mBg&HOb%hXWUCUtG`Zt!mW?Y_7G
+X-86>CxS{F^00000NkvXXu0mjfyzW8U
+
+literal 0
+HcmV?d00001
+
+diff --git a/gfx/items.asm b/gfx/items.asm
+index 8d973995a..6c6c54c84 100644
+--- a/gfx/items.asm
++++ b/gfx/items.asm
+@@ -13,6 +13,7 @@ HerbBallIcon::     INCBIN "gfx/items/herb_ball.2bpp.lz"
+ FastBallIcon::     INCBIN "gfx/items/fast_ball.2bpp.lz"
+ GeodeIcon::        INCBIN "gfx/items/geode.2bpp.lz"
+ LoveBallIcon::     INCBIN "gfx/items/love_ball.2bpp.lz"
++DracoBallIcon::    INCBIN "gfx/items/draco_ball.2bpp.lz" ; todo: placeholder art (copy of safari_ball.png)
+ AbilityPatchIcon:: INCBIN "gfx/items/abilitypatch.2bpp.lz"
+ RepeatBallIcon::   INCBIN "gfx/items/repeat_ball.2bpp.lz"
+ TimerBallIcon::    INCBIN "gfx/items/timer_ball.2bpp.lz"
+@@ -300,8 +301,8 @@ MintLeafIcon::     INCBIN "gfx/items/mint_leaf.2bpp.lz"
+ FlowerMailIcon::   INCBIN "gfx/items/flower_mail.2bpp.lz" ; snail mail 
+ SurfMailIcon::
+ LiteBlueMailIcon:: INCBIN "gfx/items/mail.2bpp.lz"
+-WhtApriconIcon::
+-PnkApricornIcon:: INCBIN "gfx/items/apricorn.2bpp.lz" 
++WhtApricornIcon::
++PnkApricornIcon::  INCBIN "gfx/items/apricorn.2bpp.lz"
+ RadiantOpalIcon::  INCBIN "gfx/items/radiantopal.2bpp.lz"
+ ShoreFoamIcon::     INCBIN "gfx/items/shorefoam.2bpp.lz"
+ FixedChargeIcon::  INCBIN "gfx/items/fixedcharge.2bpp.lz"
+diff --git a/gfx/items/draco_ball.png b/gfx/items/draco_ball.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..37a898bb354199f4befcd5aff486111e55fe0709
+GIT binary patch
+literal 178
+zcmV;j08RgiP)<h;3K|Lk000e1NJLTq000;O000;Q00000kF0uy0001aNkl<Zc-mFY
+zu?c`c3<c1LGl+#7ID?Q8EJTaz1-X6B4TSTiu(q*t5N!kTpB9I|$SV@aCsssA-z2s?
+zB86vg4ND95*>#{g-2}=rcqOqWtW08T=)oM8$Y`Abb=FS+TVld3VQ3@NfFsu%+^R=>
+g#KP(Augh2P0mHLrM$#fwPyhe`07*qoM6N<$g1UY~y#N3J
+
+literal 0
+HcmV?d00001
+
+diff --git a/gfx/misc.asm b/gfx/misc.asm
+index eb956bf84..376b1faad 100644
+--- a/gfx/misc.asm
++++ b/gfx/misc.asm
+@@ -37,7 +37,7 @@ TradeScreenGFX:: INCBIN "gfx/trade/trade_screen.2bpp.lz"
+ 
+ SECTION "Stats Graphics", ROMX
+ 
+-GFX_Stats:: INCBIN "gfx/stats/stats_balls.2bpp.lz"
++GFX_Stats:: INCBIN "gfx/stats/stats_balls.2bpp.lz" ; todo: balls.png tile 13 (DRACO_BALL) is a placeholder copy of the Safari Ball tile
+ 
+ 
+ SECTION "Town Map Graphics", ROMX
+@@ -104,6 +104,7 @@ AnimObjFriendBallGFX::  INCBIN "gfx/battle_balls/friend_ball.2bpp.lz"
+ AnimObjFastBallGFX::    INCBIN "gfx/battle_balls/fast_ball.2bpp.lz"
+ AnimObjHeavyBallGFX::   INCBIN "gfx/battle_balls/heavy_ball.2bpp.lz"
+ AnimObjLoveBallGFX::    INCBIN "gfx/battle_balls/love_ball.2bpp.lz"
++AnimObjDracoBallGFX::   INCBIN "gfx/battle_balls/draco_ball.2bpp.lz" ; todo: placeholder art (copy of safari_ball.png)
+ AnimObjParkBallGFX::    INCBIN "gfx/battle_balls/park_ball.2bpp.lz"
+ AnimObjRepeatBallGFX::  INCBIN "gfx/battle_balls/repeat_ball.2bpp.lz"
+ AnimObjTimerBallGFX::   INCBIN "gfx/battle_balls/timer_ball.2bpp.lz"
+diff --git a/gfx/stats/balls.png b/gfx/stats/balls.png
+index 13bb72414bf297571c39b482a8fe7bda13ee9142..305fc9ad6597d2a3b8fd7eddb4522eaf5eba443d 100644
+GIT binary patch
+delta 397
+zcmV;80doHT0;dCzB!6y6L_t(|+HKFxD+FNx$MN5c8Fn9bcd!TYva82giX7OQRUG7{
+zag!4l%1ODhyLme}ZIa^j9B^<NN;%nQv+7Cy07`KaMN5Nan8$%g?e};39X}vUw+Pd%
+z(zKre{xK3K%+E%*OVeu9XK032*<)w{r@5xS5aIQOCILi*vVV>Y^!`VjtQ;6JYi8r?
+zQ;^Ds6UwT=MahSjs@4X3Nm6pjJ^nD8NvdhdK}FRf6;x0`b5u}4`Og!|F*4}J|56DR
+zfD%R+VH7QtCoGgNHuc?>{K<M{@6(b$M_t>sUHfIswOv~aICY0WL<HKe20mLKY7DJ#
+z-Rz6{qCREQkbl{-%LenYqSjP#gqwpM>;eE(l639ze9PSF%zaFWckM|&Kkua^Pb5Hd
+zRJ5IayOvicFRF8W<5Wy+sHu{DSf1z{_AJk6T!@XxU?hAiV<oafQDVQ0bKIM6ZHLZX
+rV#}#CIq>JuEg)zU2Iv-Hgna?cS)oY(1d`DJ0000<MFvhpu0mjfA*#K+
+
+delta 356
+zcmV-q0h|7(1OEb$B!5OpL_t(|+GF5az#0I;Y!f&aFfec?a5-=-;9L;3lx+fo)(X)O
+zsU>1lKu|?OHA0g?ZH87x)Kb+5hH2A6L!*{Xn-=|a)~c0RE3;NPtXj2l)v{SDvly00
+zg@~@u0>LGkV47iuS_YWKpnO88Mfn669s!dFpu7_dhYvS39e+jx&IdsxgNTTRh7DH0
+z!2f}30sjYV5Gci&z~}(<RRZ4z76GmWAPDj)*8&FnKPnQ84yqAiQ|$jRI_T|?TEf(z
+z83A_c|Nkqq3VpLy&RVwr9|Oa_eM_Sl7*>G+!yo%4QZ=?S)KVnZSTQ>M%wHna)U-lt
+zWtN5pgYg;V6I~z-@>koW^qay*JQI~qq|Ib%U_khz`Jmd2>(`qP%}jGXIBi-}69d8@
+zA|i|qmN_aCObsd$ni)U?5&mEeU|`_e0CY41#PI<2vZ<}(G+|}{0000<MNUMnLSTZo
+CZ<gf%
+
+diff --git a/home/header.asm b/home/header.asm
+index 3e900a01c..251852dc0 100644
+--- a/home/header.asm
++++ b/home/header.asm
+@@ -109,9 +109,7 @@ ItemIsMail::
+ ; Returns carry if item d is a mail.
+ 	ld a, d
+ ItemIsMail_a::
+-	cp FLOWER_MAIL
+-	ccf
+-	ret
++	jmp _ItemIsMail ; no room for the range check before $0048
+ 
+ 
+ SECTION "lcd", ROM0[$0048]
+diff --git a/home/item.asm b/home/item.asm
+index cc8e0744b..ccbce4628 100644
+--- a/home/item.asm
++++ b/home/item.asm
+@@ -1,3 +1,12 @@
++_ItemIsMail:
++; Returns carry if item a is a mail (FLOWER_MAIL through LITEBLUEMAIL).
++; Items after LITEBLUEMAIL (e.g. ABILITYPATCH) are not mail.
++	cp FLOWER_MAIL
++	ccf
++	ret nc
++	cp LITEBLUEMAIL + 1
++	ret
++
+ DoItemEffect::
+ 	farjp _DoItemEffect
+ 
+diff --git a/macros/scripts/maps.asm b/macros/scripts/maps.asm
+index 70ab4ff7f..341f5c2e9 100644
+--- a/macros/scripts/maps.asm
++++ b/macros/scripts/maps.asm
+@@ -127,6 +127,12 @@ cuttree_event: MACRO
+ ENDM
+ 
+ fruittree_event: MACRO
++; x, y, FRUITTREE_* spot, apricorn or berry, palette[, event flag]
++	if (\3) < FIRST_BERRY_TREE
++		assert (\4) >= 1 && (\4) <= NUM_APRICORNS, "\3 is an apricorn spot (before FIRST_BERRY_TREE) but holds \4"
++	else
++		assert (\4) > NUM_APRICORNS, "\3 is a berry spot (after FIRST_BERRY_TREE) but holds \4"
++	endc
+ 	if _NARG == 5
+ 		object_event \1, \2, SPRITE_BALL_CUT_FRUIT, SPRITEMOVEDATA_FRUIT, 0, \3 - 1, -1, -1, \5, OBJECTTYPE_COMMAND, fruittree, \3, \4, -1 ; this one is apricorns, I think
+ 	else
+diff --git a/main.asm b/main.asm
+index 0e72fb6b3..fe09d611c 100644
+--- a/main.asm
++++ b/main.asm
+@@ -305,6 +305,7 @@ INCLUDE "engine/pokemon/abilities.asm"
+ SECTION "Crystal Features 2", ROMX
+ 
+ INCLUDE "engine/events/kurt.asm"
++INCLUDE "engine/events/apricorn_bench.asm"
+ INCLUDE "engine/gfx/player_gfx.asm"
+ INCLUDE "engine/events/unown_walls.asm"
+ INCLUDE "engine/events/buena.asm"
+diff --git a/maps/AnarresStockroom.asm b/maps/AnarresStockroom.asm
+index 8a261bf7e..700963df1 100644
+--- a/maps/AnarresStockroom.asm
++++ b/maps/AnarresStockroom.asm
+@@ -14,7 +14,7 @@ AnarresStockroom_MapScriptHeader:
+ 
+ 
+ 	def_bg_events 
+-	bg_event  10,  2, BGEVENT_READ, ASApricornBenchScript ; this is really inefficient, maybe clean up some time
++	bg_event  10,  2, BGEVENT_JUMPSTD, apricornbench
+ 
+ 	def_object_events 
+ 	object_event  6,  5, SPRITE_MATRON, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_COMMAND, jumptextfaceplayer, AnarresStockroomNPC3Text, -1
+@@ -118,169 +118,8 @@ AnarresStockroomNPC3Text:
+ 	cont "you like!"
+ 	done
+ 
+-ASApricornBenchScript:
+-	opentext
+-	writetext ASCheckForApricornsText
+-	promptbutton
+-.ApricornBenchScript2:
+-	opentext
+-	checkevent EVENT_GAVE_KURT_RED_APRICORN
+-	iftrue .GiveLevelBall
+-	checkevent EVENT_GAVE_KURT_BLU_APRICORN
+-	iftrue .GiveLureBall
+-	checkevent EVENT_GAVE_KURT_YLW_APRICORN
+-	iftrue .GiveMoonBall
+-	checkevent EVENT_GAVE_KURT_GRN_APRICORN
+-	iftrue .GiveFriendBall
+-	checkevent EVENT_GAVE_KURT_WHT_APRICORN
+-	iftrue .GiveFastBall
+-	checkevent EVENT_GAVE_KURT_BLK_APRICORN
+-	iftrue .GiveHeavyBall
+-	checkevent EVENT_GAVE_KURT_PNK_APRICORN
+-	iftrue .GiveLoveBall
+-	callasm .CheckHaveAnyApricorns
+-	iftrue .AskApricorn
+-	jumpopenedtext ASThatsALetdownText
+-
+-.CheckHaveAnyApricorns:
+-	xor a
+-	ld hl, wApricorns
+-	or [hl]
+-rept NUM_APRICORNS - 1
+-	inc hl
+-	or [hl]
+-endr
+-	ldh [hScriptVar], a
+-	ret
+-
+-.AskApricorn:
+-	writetext ASYouHaveAnApricornText
+-	promptbutton
+-	special Special_SelectApricornForKurt
+-	iffalse_jumpopenedtext ASThatsALetdownText
+-	ifequal SHORE_FOAM, .Blu
+-	ifequal FIXED_CHARGE, .Ylw
+-	ifequal TOUGH_LEAVES, .Grn
+-	ifequal WHT_APRICORN, .Wht
+-	ifequal HOLLOW_ROCK, .Blk
+-	ifequal PNK_APRICORN, .Pnk
+-	setevent EVENT_GAVE_KURT_RED_APRICORN
+-	sjump .GaveKurtApricorns
+-
+-.Blu:
+-	setevent EVENT_GAVE_KURT_BLU_APRICORN
+-	sjump .GaveKurtApricorns
+-
+-.Ylw:
+-	setevent EVENT_GAVE_KURT_YLW_APRICORN
+-	sjump .GaveKurtApricorns
+-
+-.Grn:
+-	setevent EVENT_GAVE_KURT_GRN_APRICORN
+-	sjump .GaveKurtApricorns
+-
+-.Wht:
+-	setevent EVENT_GAVE_KURT_WHT_APRICORN
+-	sjump .GaveKurtApricorns
+-
+-.Blk:
+-	setevent EVENT_GAVE_KURT_BLK_APRICORN
+-	sjump .GaveKurtApricorns
+-
+-.Pnk:
+-	setevent EVENT_GAVE_KURT_PNK_APRICORN
+-.GaveKurtApricorns:
+-	writetext ASGetStartedText
+-	waitbutton
+-	closetext
+-	sjump .ApricornBenchScript2
+-
+-.ThatTurnedOutGreat:
+-	jumpopenedtext ASTurnedOutGreatText
+-
+-.GiveLevelBall:
+-	writetext ASJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar JEZE_BALL, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_RED_APRICORN
+-	sjump .ThatTurnedOutGreat
+-
+-.GiveLureBall:
+-	writetext ASJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar BUB_BALL, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_BLU_APRICORN
+-	sjump .ThatTurnedOutGreat
+-
+-.GiveMoonBall:
+-	writetext ASJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar DECI_BALL, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_YLW_APRICORN
+-	sjump .ThatTurnedOutGreat
+-
+-.GiveFriendBall:
+-	writetext ASJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar HERB_BALL, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_GRN_APRICORN
+-	sjump .ThatTurnedOutGreat
+ 
+-.GiveFastBall:
+-	writetext ASJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar FAST_BALL, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_WHT_APRICORN
+-	sjump .ThatTurnedOutGreat
+-
+-.GiveHeavyBall:
+-	writetext ASJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar GEODE, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_BLK_APRICORN
+-	sjump .ThatTurnedOutGreat
+-
+-.GiveLoveBall:
+-	writetext ASJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar LOVE_BALL, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_PNK_APRICORN
+-	sjump .ThatTurnedOutGreat
+-
+-ASGetStartedText:
+-	text "Time to work on"
+-	line "this."
+-	done
+-
+-ASJustFinishedYourBallText:
+-	text "All done!"
+-	done
+-
+-ASTurnedOutGreatText:
+-	text "Looks like a"
+-	line "good one!"
+-	done
+ 	
+-ASThatsALetdownText:
+-	text "Too bad. Need"
+-	line "to find some!"
+-	done
+-
+-ASYouHaveAnApricornText:
+-	text "Which one?"
+-	done
+-
+-ASCheckForApricornsText:
+-	text "Any items"
+-	line "in the Bag?"
+-	done
+ 
+ 
+ AnarresStockroomApricorn: ; 500 
+diff --git a/maps/DebugRoom.asm b/maps/DebugRoom.asm
+index da28a96e9..64a5ae67c 100644
+--- a/maps/DebugRoom.asm
++++ b/maps/DebugRoom.asm
+@@ -88,7 +88,7 @@ endr
+ 	iffalse .Medicines
+ 	; all items 
+ for x, POKE_BALL, CHERISH_BALL + 1
+-if x != PARK_BALL && x != SAFARI_BALL && x != MASTER_BALL && x != ABILITYPATCH
++if x != PARK_BALL && x != SAFARI_BALL && x != MASTER_BALL
+ 	giveitem x, 99
+ endc
+ endr
+@@ -167,6 +167,7 @@ endr
+ 	giveapricorn TOUGH_LEAVES, 99
+ 	giveapricorn PNK_APRICORN, 99
+ 	giveapricorn WHT_APRICORN, 99
++	giveapricorn DRACOMOULT, 99
+ 	waitbutton
+ .Done:
+ 	writethistext
+diff --git a/maps/DragonsDen.asm b/maps/DragonsDen.asm
+index deac80aed..ace7ba15c 100644
+--- a/maps/DragonsDen.asm
++++ b/maps/DragonsDen.asm
+@@ -26,6 +26,7 @@ DragonsDen_MapScriptHeader:
+ 
+ 	object_event  11,  11, SPRITE_CLAIR, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ClairScript, -1
+ 	pokemon_event 12,  11, DRAGONAIR, -1, -1, PAL_NPC_BLUE, DragonairText, -1
++	fruittree_event 14, 16, FRUITTREE_DRAGONS_DEN, DRACOMOULT, PAL_NPC_BLUE
+ 
+ 	object_const_def
+ 
+diff --git a/maps/EerieHamletStockroom.asm b/maps/EerieHamletStockroom.asm
+index 05c8587d4..8e425f6b2 100644
+--- a/maps/EerieHamletStockroom.asm
++++ b/maps/EerieHamletStockroom.asm
+@@ -13,7 +13,7 @@ EerieHamletStockroom_MapScriptHeader:
+ 
+ 
+ 	def_bg_events 
+-	bg_event  0,  2, BGEVENT_READ, EHApricornBenchScript
++	bg_event  0,  2, BGEVENT_JUMPSTD, apricornbench
+ 
+ 
+ 	def_object_events
+@@ -23,7 +23,6 @@ EerieHamletStockroom_MapScriptHeader:
+ 	object_event 9, 2, SPRITE_CLERK, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_COMMAND, pokemart, MARTTYPE_STANDARD, MART_EERIE_HAMLET, -1
+ 
+ 
+-
+ EHStockroomNPC1Text:
+ 	text "I'm going to miss"
+ 	line "our meetings with"
+@@ -44,167 +43,6 @@ EHStockroomNPC3Text:
+ 	done
+ 
+ 
+-EHApricornBenchScript:
+-	opentext
+-	writetext EHCheckForApricornsText
+-	promptbutton
+-.ApricornBenchScript2:
+-	opentext
+-	checkevent EVENT_GAVE_KURT_RED_APRICORN
+-	iftrue .GiveLevelBall
+-	checkevent EVENT_GAVE_KURT_BLU_APRICORN
+-	iftrue .GiveLureBall
+-	checkevent EVENT_GAVE_KURT_YLW_APRICORN
+-	iftrue .GiveMoonBall
+-	checkevent EVENT_GAVE_KURT_GRN_APRICORN
+-	iftrue .GiveFriendBall
+-	checkevent EVENT_GAVE_KURT_WHT_APRICORN
+-	iftrue .GiveFastBall
+-	checkevent EVENT_GAVE_KURT_BLK_APRICORN
+-	iftrue .GiveHeavyBall
+-	checkevent EVENT_GAVE_KURT_PNK_APRICORN
+-	iftrue .GiveLoveBall
+-	callasm .CheckHaveAnyApricorns
+-	iftrue .AskApricorn
+-	jumpopenedtext EHThatsALetdownText
+-
+-.CheckHaveAnyApricorns:
+-	xor a
+-	ld hl, wApricorns
+-	or [hl]
+-rept NUM_APRICORNS - 1
+-	inc hl
+-	or [hl]
+-endr
+-	ldh [hScriptVar], a
+-	ret
+-
+-.AskApricorn:
+-	writetext EHYouHaveAnApricornText
+-	promptbutton
+-	special Special_SelectApricornForKurt
+-	iffalse_jumpopenedtext EHThatsALetdownText
+-	ifequal SHORE_FOAM, .Blu
+-	ifequal FIXED_CHARGE, .Ylw
+-	ifequal TOUGH_LEAVES, .Grn
+-	ifequal WHT_APRICORN, .Wht
+-	ifequal HOLLOW_ROCK, .Blk
+-	ifequal PNK_APRICORN, .Pnk
+-;.Red yes this should be commented out
+-	setevent EVENT_GAVE_KURT_RED_APRICORN
+-	sjump .GaveKurtApricorns
+-
+-.Blu:
+-	setevent EVENT_GAVE_KURT_BLU_APRICORN
+-	sjump .GaveKurtApricorns
+-
+-.Ylw:
+-	setevent EVENT_GAVE_KURT_YLW_APRICORN
+-	sjump .GaveKurtApricorns
+-
+-.Grn:
+-	setevent EVENT_GAVE_KURT_GRN_APRICORN
+-	sjump .GaveKurtApricorns
+-
+-.Wht:
+-	setevent EVENT_GAVE_KURT_WHT_APRICORN
+-	sjump .GaveKurtApricorns
+-
+-.Blk:
+-	setevent EVENT_GAVE_KURT_BLK_APRICORN
+-	sjump .GaveKurtApricorns
+-
+-.Pnk:
+-	setevent EVENT_GAVE_KURT_PNK_APRICORN
+-.GaveKurtApricorns:
+-	writetext EHGetStartedText
+-	waitbutton
+-	closetext
+-	sjump .ApricornBenchScript2 ;Kurt1
+-
+-.ThatTurnedOutGreat:
+-	jumpopenedtext EHTurnedOutGreatText
+-
+-.GiveLevelBall:
+-	writetext EHJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar JEZE_BALL, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_RED_APRICORN
+-	sjump .ThatTurnedOutGreat
+-
+-.GiveLureBall:
+-	writetext EHJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar BUB_BALL, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_BLU_APRICORN
+-	sjump .ThatTurnedOutGreat
+-
+-.GiveMoonBall:
+-	writetext EHJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar DECI_BALL, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_YLW_APRICORN
+-	sjump .ThatTurnedOutGreat
+-
+-.GiveFriendBall:
+-	writetext EHJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar HERB_BALL, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_GRN_APRICORN
+-	sjump .ThatTurnedOutGreat
+-
+-.GiveFastBall:
+-	writetext EHJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar FAST_BALL, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_WHT_APRICORN
+-	sjump .ThatTurnedOutGreat
+-
+-.GiveHeavyBall:
+-	writetext EHJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar GEODE, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_BLK_APRICORN
+-	sjump .ThatTurnedOutGreat
+-
+-.GiveLoveBall:
+-	writetext EHJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar LOVE_BALL, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_PNK_APRICORN
+-	sjump .ThatTurnedOutGreat
+-
+-EHGetStartedText:
+-	text "Time to work on"
+-	line "this."
+-	done
+-
+-EHJustFinishedYourBallText:
+-	text "All done!"
+-	done
+-
+-EHTurnedOutGreatText:
+-	text "Looks like a"
+-	line "good one!"
+-	done
+ 	
+-EHThatsALetdownText:
+-	text "Too bad. Need"
+-	line "to find some!"
+-	done
+ 
+-EHYouHaveAnApricornText:
+-	text "Which one?"
+-	done
+ 
+-EHCheckForApricornsText:
+-	text "Any items"
+-	line "in the bag?"
+-	done
+diff --git a/maps/GauldenrodGuild.asm b/maps/GauldenrodGuild.asm
+index 9b8bf25c9..2ca295b6e 100644
+--- a/maps/GauldenrodGuild.asm
++++ b/maps/GauldenrodGuild.asm
+@@ -11,9 +11,9 @@ GauldenrodGuild_MapScriptHeader:
+ 	def_coord_events
+ 
+ 	def_bg_events
+-	bg_event  3,  2, BGEVENT_READ, GSApricornBenchScript
+-	bg_event  2,  2, BGEVENT_READ, GSApricornBenchScript
+-	bg_event  1,  2, BGEVENT_READ, GSApricornBenchScript
++	bg_event  3,  2, BGEVENT_JUMPSTD, apricornbench
++	bg_event  2,  2, BGEVENT_JUMPSTD, apricornbench
++	bg_event  1,  2, BGEVENT_JUMPSTD, apricornbench
+ 
+ 
+ 	def_object_events
+diff --git a/maps/GauldenrodStockroom.asm b/maps/GauldenrodStockroom.asm
+index d081ada9a..bcb53714b 100644
+--- a/maps/GauldenrodStockroom.asm
++++ b/maps/GauldenrodStockroom.asm
+@@ -10,8 +10,8 @@ GauldenrodStockroom_MapScriptHeader:
+ 	def_coord_events
+ 
+ 	def_bg_events
+-	bg_event  0,  2, BGEVENT_READ, GSApricornBenchScript
+-	bg_event  1,  2, BGEVENT_READ, GSApricornBenchScript
++	bg_event  0,  2, BGEVENT_JUMPSTD, apricornbench
++	bg_event  1,  2, BGEVENT_JUMPSTD, apricornbench
+ 
+ 	def_object_events
+ 	object_event 2, 3, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, GauldenrodStockroomNPC1Script, -1
+@@ -20,7 +20,6 @@ GauldenrodStockroom_MapScriptHeader:
+ 	object_event 7, 4, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, GauldenrodStockroomNPC4Script, -1
+ 
+ 
+-
+ GauldenrodStockroomNPC1Script:
+ 	jumptextfaceplayer GauldenrodStockroomNPC1Text
+ 
+@@ -128,167 +127,7 @@ GauldenrodStockroomNPC5Text:
+ 	cont "never to return!"
+ 	done
+ 
+-GSApricornBenchScript:
+-	opentext
+-	writetext GSCheckForApricornsText
+-	promptbutton
+-.ApricornBenchScript2:
+-	opentext
+-	checkevent EVENT_GAVE_KURT_RED_APRICORN
+-	iftrue .GiveLevelBall
+-	checkevent EVENT_GAVE_KURT_BLU_APRICORN
+-	iftrue .GiveLureBall
+-	checkevent EVENT_GAVE_KURT_YLW_APRICORN
+-	iftrue .GiveMoonBall
+-	checkevent EVENT_GAVE_KURT_GRN_APRICORN
+-	iftrue .GiveFriendBall
+-	checkevent EVENT_GAVE_KURT_WHT_APRICORN
+-	iftrue .GiveFastBall
+-	checkevent EVENT_GAVE_KURT_BLK_APRICORN
+-	iftrue .GiveHeavyBall
+-	checkevent EVENT_GAVE_KURT_PNK_APRICORN
+-	iftrue .GiveLoveBall
+-	callasm .CheckHaveAnyApricorns
+-	iftrue .AskApricorn
+-	jumpopenedtext GSThatsALetdownText
+-
+-.CheckHaveAnyApricorns:
+-	xor a
+-	ld hl, wApricorns
+-	or [hl]
+-rept NUM_APRICORNS - 1
+-	inc hl
+-	or [hl]
+-endr
+-	ldh [hScriptVar], a
+-	ret
+-
+-.AskApricorn:
+-	writetext GSYouHaveAnApricornText
+-	promptbutton
+-	special Special_SelectApricornForKurt
+-	iffalse_jumpopenedtext GSThatsALetdownText
+-	ifequal SHORE_FOAM, .Blu
+-	ifequal FIXED_CHARGE, .Ylw
+-	ifequal TOUGH_LEAVES, .Grn
+-	ifequal WHT_APRICORN, .Wht
+-	ifequal HOLLOW_ROCK, .Blk
+-	ifequal PNK_APRICORN, .Pnk
+-;.Red yes this should be commented out
+-	setevent EVENT_GAVE_KURT_RED_APRICORN
+-	sjump .GaveKurtApricorns
+-
+-.Blu:
+-	setevent EVENT_GAVE_KURT_BLU_APRICORN
+-	sjump .GaveKurtApricorns
+-
+-.Ylw:
+-	setevent EVENT_GAVE_KURT_YLW_APRICORN
+-	sjump .GaveKurtApricorns
+-
+-.Grn:
+-	setevent EVENT_GAVE_KURT_GRN_APRICORN
+-	sjump .GaveKurtApricorns
+-
+-.Wht:
+-	setevent EVENT_GAVE_KURT_WHT_APRICORN
+-	sjump .GaveKurtApricorns
+-
+-.Blk:
+-	setevent EVENT_GAVE_KURT_BLK_APRICORN
+-	sjump .GaveKurtApricorns
+-
+-.Pnk:
+-	setevent EVENT_GAVE_KURT_PNK_APRICORN
+-.GaveKurtApricorns:
+-	writetext GSGetStartedText
+-	waitbutton
+-	closetext
+-	sjump .ApricornBenchScript2 ;Kurt1
+-
+-.ThatTurnedOutGreat:
+-	jumpopenedtext GSTurnedOutGreatText
+-
+-.GiveLevelBall:
+-	writetext GSJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar JEZE_BALL, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_RED_APRICORN
+-	sjump .ThatTurnedOutGreat
+-
+-.GiveLureBall:
+-	writetext GSJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar BUB_BALL, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_BLU_APRICORN
+-	sjump .ThatTurnedOutGreat
+-
+-.GiveMoonBall:
+-	writetext GSJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar DECI_BALL, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_YLW_APRICORN
+-	sjump .ThatTurnedOutGreat
+-
+-.GiveFriendBall:
+-	writetext GSJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar HERB_BALL, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_GRN_APRICORN
+-	sjump .ThatTurnedOutGreat
+-
+-.GiveFastBall:
+-	writetext GSJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar FAST_BALL, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_WHT_APRICORN
+-	sjump .ThatTurnedOutGreat
+-
+-.GiveHeavyBall:
+-	writetext GSJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar GEODE, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_BLK_APRICORN
+-	sjump .ThatTurnedOutGreat
+-
+-.GiveLoveBall:
+-	writetext GSJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar LOVE_BALL, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_PNK_APRICORN
+-	sjump .ThatTurnedOutGreat
+-
+-GSGetStartedText:
+-	text "Time to work on"
+-	line "this."
+-	done
+-
+-GSJustFinishedYourBallText:
+-	text "All done!"
+-	done
+ 
+-GSTurnedOutGreatText:
+-	text "Looks like a"
+-	line "good one!"
+-	done
+ 	
+-GSThatsALetdownText:
+-	text "Too bad. Need"
+-	line "to find some!"
+-	done
+ 
+-GSYouHaveAnApricornText:
+-	text "Which one?"
+-	done
+ 
+-GSCheckForApricornsText:
+-	text "Any items"
+-	line "in the bag?"
+-	done
+diff --git a/maps/KajoCabin.asm b/maps/KajoCabin.asm
+index cf41ee280..ea8f81eff 100644
+--- a/maps/KajoCabin.asm
++++ b/maps/KajoCabin.asm
+@@ -12,7 +12,7 @@ KajoCabin_MapScriptHeader:
+ 
+ 
+ 	def_bg_events
+-	bg_event  6,  2, BGEVENT_READ, KaJoApricornBenchScript
++	bg_event  6,  2, BGEVENT_JUMPSTD, apricornbench
+ 
+ 
+ 	def_object_events
+@@ -174,168 +174,7 @@ KajoCabinSchoolgirlText:
+     done
+ 
+ 
+-KaJoApricornBenchScript:
+-	opentext
+-	writetext CheckForKaJoApricornsText
+-	promptbutton
+-.KaJoApricornBenchScript2:
+-	opentext
+-	checkevent EVENT_GAVE_KURT_RED_APRICORN
+-	iftrue .GiveLevelBall
+-	checkevent EVENT_GAVE_KURT_BLU_APRICORN
+-	iftrue .GiveLureBall
+-	checkevent EVENT_GAVE_KURT_YLW_APRICORN
+-	iftrue .GiveMoonBall
+-	checkevent EVENT_GAVE_KURT_GRN_APRICORN
+-	iftrue .GiveFriendBall
+-	checkevent EVENT_GAVE_KURT_WHT_APRICORN
+-	iftrue .GiveFastBall
+-	checkevent EVENT_GAVE_KURT_BLK_APRICORN
+-	iftrue .GiveHeavyBall
+-	checkevent EVENT_GAVE_KURT_PNK_APRICORN
+-	iftrue .GiveLoveBall
+-	callasm .CheckHaveAnyKaJoApricorns
+-	iftrue .AskKaJoApricorn
+-	jumpopenedtext KaJoThatsALetdownText
+-
+-.CheckHaveAnyKaJoApricorns:
+-	xor a
+-	ld hl, wApricorns
+-	or [hl]
+-rept NUM_APRICORNS - 1
+-	inc hl
+-	or [hl]
+-endr
+-	ldh [hScriptVar], a
+-	ret
+-
+-.AskKaJoApricorn:
+-	writetext KaJoAskYouHaveAnKaJoApricornText
+-	promptbutton
+-	special Special_SelectApricornForKurt
+-	iffalse_jumpopenedtext KaJoThatsALetdownText
+-	ifequal SHORE_FOAM, .Blu
+-	ifequal FIXED_CHARGE, .Ylw
+-	ifequal TOUGH_LEAVES, .Grn
+-	ifequal WHT_APRICORN, .Wht
+-	ifequal HOLLOW_ROCK, .Blk
+-	ifequal PNK_APRICORN, .Pnk
+-;.Red yes this should be commented out
+-	setevent EVENT_GAVE_KURT_RED_APRICORN
+-	sjump .GaveKurtKaJoApricorns
+-
+-.Blu:
+-	setevent EVENT_GAVE_KURT_BLU_APRICORN
+-	sjump .GaveKurtKaJoApricorns
+-
+-.Ylw:
+-	setevent EVENT_GAVE_KURT_YLW_APRICORN
+-	sjump .GaveKurtKaJoApricorns
+-
+-.Grn:
+-	setevent EVENT_GAVE_KURT_GRN_APRICORN
+-	sjump .GaveKurtKaJoApricorns
+-
+-.Wht:
+-	setevent EVENT_GAVE_KURT_WHT_APRICORN
+-	sjump .GaveKurtKaJoApricorns
+-
+-.Blk:
+-	setevent EVENT_GAVE_KURT_BLK_APRICORN
+-	sjump .GaveKurtKaJoApricorns
+-
+-.Pnk:
+-	setevent EVENT_GAVE_KURT_PNK_APRICORN
+-.GaveKurtKaJoApricorns:
+-	writetext KaJoGetStartedText
+-	waitbutton
+-	closetext
+-	sjump .KaJoApricornBenchScript2 ;Kurt1
+-
+-.ThatTurnedOutGreat:
+-	jumpopenedtext KaJoTurnedOutGreatText
+-
+-.GiveLevelBall:
+-	writetext KaJoJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar JEZE_BALL, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_RED_APRICORN
+-	sjump .ThatTurnedOutGreat
+-
+-.GiveLureBall:
+-	writetext KaJoJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar BUB_BALL, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_BLU_APRICORN
+-	sjump .ThatTurnedOutGreat
+-
+-.GiveMoonBall:
+-	writetext KaJoJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar DECI_BALL, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_YLW_APRICORN
+-	sjump .ThatTurnedOutGreat
+-
+-.GiveFriendBall:
+-	writetext KaJoJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar HERB_BALL, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_GRN_APRICORN
+-	sjump .ThatTurnedOutGreat
+-
+-.GiveFastBall:
+-	writetext KaJoJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar FAST_BALL, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_WHT_APRICORN
+-	sjump .ThatTurnedOutGreat
+-
+-.GiveHeavyBall:
+-	writetext KaJoJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar GEODE, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_BLK_APRICORN
+-	sjump .ThatTurnedOutGreat
+-
+-.GiveLoveBall:
+-	writetext KaJoJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar LOVE_BALL, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_PNK_APRICORN
+-	sjump .ThatTurnedOutGreat
+-
+-KaJoGetStartedText:
+-	text "Time to work on"
+-	line "this."
+-	done
+-
+-KaJoJustFinishedYourBallText:
+-	text "All done!"
+-	done
+-
+-KaJoTurnedOutGreatText:
+-	text "Looks like a"
+-	line "good one!"
+-	done
+ 	
+-KaJoThatsALetdownText:
+-	text "Too bad. Need"
+-	line "to find some!"
+-	done
+ 
+-KaJoAskYouHaveAnKaJoApricornText:
+-	text "Which one?"
+-	done
+ 
+-CheckForKaJoApricornsText:
+-	text "Any items"
+-	line "in the bag?"
+-	done
+ 	
+diff --git a/maps/KurtsHouse.asm b/maps/KurtsHouse.asm
+index d9245321b..486eef481 100644
+--- a/maps/KurtsHouse.asm
++++ b/maps/KurtsHouse.asm
+@@ -20,7 +20,7 @@ KurtsHouse_MapScriptHeader:
+ 	bg_event  5,  1, BGEVENT_READ, PokemonJournalProfWestwoodScript
+ ;	bg_event  2,  1, BGEVENT_READ, PokemonJournalProfWestwoodScript
+ ;	bg_event  3,  1, BGEVENT_READ, PokemonJournalProfWestwoodScript
+-	bg_event 14,  2, BGEVENT_READ, ApricornBenchScript
++	bg_event 14,  2, BGEVENT_JUMPSTD, apricornbench
+ 	bg_event  4,  1, BGEVENT_JUMPTEXT, KurtsHouseCelebiStatueText
+ 	bg_event  3,  1, BGEVENT_READ, KurtsHouseLavaPuzzleScript ; TEMP: lava puzzle test
+ 
+@@ -258,170 +258,8 @@ FillPokedex:
+ 	ret
+ 
+ 
+-
+-ApricornBenchScript:
+-	opentext
+-	writetext CheckForApricornsText
+-	promptbutton
+-.ApricornBenchScript2:
+-	opentext
+-	checkevent EVENT_GAVE_KURT_RED_APRICORN
+-	iftrue .GiveLevelBall
+-	checkevent EVENT_GAVE_KURT_BLU_APRICORN
+-	iftrue .GiveLureBall
+-	checkevent EVENT_GAVE_KURT_YLW_APRICORN
+-	iftrue .GiveMoonBall
+-	checkevent EVENT_GAVE_KURT_GRN_APRICORN
+-	iftrue .GiveFriendBall
+-	checkevent EVENT_GAVE_KURT_WHT_APRICORN
+-	iftrue .GiveFastBall
+-	checkevent EVENT_GAVE_KURT_BLK_APRICORN
+-	iftrue .GiveHeavyBall
+-	checkevent EVENT_GAVE_KURT_PNK_APRICORN
+-	iftrue .GiveLoveBall
+-	callasm .CheckHaveAnyApricorns
+-	iftrue .AskApricorn
+-	jumpopenedtext KurtsHouseKurtThatsALetdownText
+-
+-.CheckHaveAnyApricorns:
+-	xor a
+-	ld hl, wApricorns
+-	or [hl]
+-rept NUM_APRICORNS - 1
+-	inc hl
+-	or [hl]
+-endr
+-	ldh [hScriptVar], a
+-	ret
+-
+-.AskApricorn:
+-	writetext KurtsHouseKurtAskYouHaveAnApricornText
+-	promptbutton
+-	special Special_SelectApricornForKurt
+-	iffalse_jumpopenedtext KurtsHouseKurtThatsALetdownText
+-	ifequal SHORE_FOAM, .Blu
+-	ifequal FIXED_CHARGE, .Ylw
+-	ifequal TOUGH_LEAVES, .Grn
+-	ifequal WHT_APRICORN, .Wht
+-	ifequal HOLLOW_ROCK, .Blk
+-	ifequal PNK_APRICORN, .Pnk
+-	setevent EVENT_GAVE_KURT_RED_APRICORN
+-	sjump .GaveKurtApricorns
+-
+-.Blu:
+-	setevent EVENT_GAVE_KURT_BLU_APRICORN
+-	sjump .GaveKurtApricorns
+-
+-.Ylw:
+-	setevent EVENT_GAVE_KURT_YLW_APRICORN
+-	sjump .GaveKurtApricorns
+-
+-.Grn:
+-	setevent EVENT_GAVE_KURT_GRN_APRICORN
+-	sjump .GaveKurtApricorns
+-
+-.Wht:
+-	setevent EVENT_GAVE_KURT_WHT_APRICORN
+-	sjump .GaveKurtApricorns
+-
+-.Blk:
+-	setevent EVENT_GAVE_KURT_BLK_APRICORN
+-	sjump .GaveKurtApricorns
+-
+-.Pnk:
+-	setevent EVENT_GAVE_KURT_PNK_APRICORN
+-.GaveKurtApricorns:
+-	writetext KurtsHouseKurtGetStartedText
+-	waitbutton
+-	closetext
+-	sjump .ApricornBenchScript2 ;Kurt1
+-
+-.ThatTurnedOutGreat:
+-	jumpopenedtext KurtsHouseKurtTurnedOutGreatText
+-
+-.GiveLevelBall:
+-	writetext KurtsHouseKurtJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar JEZE_BALL, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_RED_APRICORN
+-	sjump .ThatTurnedOutGreat
+-
+-.GiveLureBall:
+-	writetext KurtsHouseKurtJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar BUB_BALL, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_BLU_APRICORN
+-	sjump .ThatTurnedOutGreat
+-
+-.GiveMoonBall:
+-	writetext KurtsHouseKurtJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar DECI_BALL, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_YLW_APRICORN
+-	sjump .ThatTurnedOutGreat
+-
+-.GiveFriendBall:
+-	writetext KurtsHouseKurtJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar HERB_BALL, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_GRN_APRICORN
+-	sjump .ThatTurnedOutGreat
+-
+-.GiveFastBall:
+-	writetext KurtsHouseKurtJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar FAST_BALL, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_WHT_APRICORN
+-	sjump .ThatTurnedOutGreat
+-
+-.GiveHeavyBall:
+-	writetext KurtsHouseKurtJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar GEODE, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_BLK_APRICORN
+-	sjump .ThatTurnedOutGreat
+-
+-.GiveLoveBall:
+-	writetext KurtsHouseKurtJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar LOVE_BALL, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_PNK_APRICORN
+-	sjump .ThatTurnedOutGreat
+-
+-KurtsHouseKurtGetStartedText:
+-	text "Time to work on"
+-	line "this."
+-	done
+-
+-KurtsHouseKurtJustFinishedYourBallText:
+-	text "All done!"
+-	done
+-
+-KurtsHouseKurtTurnedOutGreatText:
+-	text "Looks like a"
+-	line "good one!"
+-	done
+ 	
+-KurtsHouseKurtThatsALetdownText:
+-	text "Don't have any"
+-	line "materials!"
+-	done
+-
+-KurtsHouseKurtAskYouHaveAnApricornText:
+-	text "Which one?"
+-	done
+ 
+-CheckForApricornsText:
+-	text "Any items"
+-	line "in the bag?"
+-	done
+ 
+ ShuckieName:
+ 	rawchar "Shuckie@"
+diff --git a/maps/LandingStockroom.asm b/maps/LandingStockroom.asm
+index 49a3913a4..0ffb6b773 100644
+--- a/maps/LandingStockroom.asm
++++ b/maps/LandingStockroom.asm
+@@ -14,9 +14,8 @@ LandingStockroom_MapScriptHeader:
+ 	def_coord_events
+ 
+ 
+-
+ 	def_bg_events
+-	bg_event  0,  2, BGEVENT_READ, TLApricornBenchScript
++	bg_event  0,  2, BGEVENT_JUMPSTD, apricornbench
+ 
+ 
+ 	def_object_events
+@@ -30,7 +29,6 @@ LandingStockroom_MapScriptHeader:
+ 	object_const_def
+ 
+ 
+-
+ LandingStockroomNPC1Text:
+ 	text "I thought that"
+ 	line "these #balls"
+@@ -56,168 +54,7 @@ LandingStockroomNPC3Text:
+ 	line "my own way."
+ 	done
+ 
+-TLApricornBenchScript:
+-	opentext
+-	writetext TLCheckForApricornsText
+-	promptbutton
+-.ApricornBenchScript2:
+-	opentext
+-	checkevent EVENT_GAVE_KURT_RED_APRICORN
+-	iftrue .GiveLevelBall
+-	checkevent EVENT_GAVE_KURT_BLU_APRICORN
+-	iftrue .GiveLureBall
+-	checkevent EVENT_GAVE_KURT_YLW_APRICORN
+-	iftrue .GiveMoonBall
+-	checkevent EVENT_GAVE_KURT_GRN_APRICORN
+-	iftrue .GiveFriendBall
+-	checkevent EVENT_GAVE_KURT_WHT_APRICORN
+-	iftrue .GiveFastBall
+-	checkevent EVENT_GAVE_KURT_BLK_APRICORN
+-	iftrue .GiveHeavyBall
+-	checkevent EVENT_GAVE_KURT_PNK_APRICORN
+-	iftrue .GiveLoveBall
+-	callasm .CheckHaveAnyApricorns
+-	iftrue .AskApricorn
+-	jumpopenedtext TLThatsALetdownText
+-
+-.CheckHaveAnyApricorns:
+-	xor a
+-	ld hl, wApricorns
+-	or [hl]
+-rept NUM_APRICORNS - 1
+-	inc hl
+-	or [hl]
+-endr
+-	ldh [hScriptVar], a
+-	ret
+-
+-.AskApricorn:
+-	writetext TLYouHaveAnApricornText
+-	promptbutton
+-	special Special_SelectApricornForKurt
+-	iffalse_jumpopenedtext TLThatsALetdownText
+-	ifequal SHORE_FOAM, .Blu
+-	ifequal FIXED_CHARGE, .Ylw
+-	ifequal TOUGH_LEAVES, .Grn
+-	ifequal WHT_APRICORN, .Wht
+-	ifequal HOLLOW_ROCK, .Blk
+-	ifequal PNK_APRICORN, .Pnk
+-;.Red yes this should be commented out
+-	setevent EVENT_GAVE_KURT_RED_APRICORN
+-	sjump .GaveKurtApricorns
+-
+-.Blu:
+-	setevent EVENT_GAVE_KURT_BLU_APRICORN
+-	sjump .GaveKurtApricorns
+-
+-.Ylw:
+-	setevent EVENT_GAVE_KURT_YLW_APRICORN
+-	sjump .GaveKurtApricorns
+-
+-.Grn:
+-	setevent EVENT_GAVE_KURT_GRN_APRICORN
+-	sjump .GaveKurtApricorns
+-
+-.Wht:
+-	setevent EVENT_GAVE_KURT_WHT_APRICORN
+-	sjump .GaveKurtApricorns
+-
+-.Blk:
+-	setevent EVENT_GAVE_KURT_BLK_APRICORN
+-	sjump .GaveKurtApricorns
+-
+-.Pnk:
+-	setevent EVENT_GAVE_KURT_PNK_APRICORN
+-.GaveKurtApricorns:
+-	writetext TLGetStartedText
+-	waitbutton
+-	closetext
+-	sjump .ApricornBenchScript2 ;Kurt1
+-
+-.ThatTurnedOutGreat:
+-	jumpopenedtext TLTurnedOutGreatText
+-
+-.GiveLevelBall:
+-	writetext TLJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar JEZE_BALL, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_RED_APRICORN
+-	sjump .ThatTurnedOutGreat
+-
+-.GiveLureBall:
+-	writetext TLJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar BUB_BALL, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_BLU_APRICORN
+-	sjump .ThatTurnedOutGreat
+-
+-.GiveMoonBall:
+-	writetext TLJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar DECI_BALL, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_YLW_APRICORN
+-	sjump .ThatTurnedOutGreat
+-
+-.GiveFriendBall:
+-	writetext TLJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar HERB_BALL, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_GRN_APRICORN
+-	sjump .ThatTurnedOutGreat
+-
+-.GiveFastBall:
+-	writetext TLJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar FAST_BALL, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_WHT_APRICORN
+-	sjump .ThatTurnedOutGreat
+-
+-.GiveHeavyBall:
+-	writetext TLJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar GEODE, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_BLK_APRICORN
+-	sjump .ThatTurnedOutGreat
+-
+-.GiveLoveBall:
+-	writetext TLJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar LOVE_BALL, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_PNK_APRICORN
+-	sjump .ThatTurnedOutGreat
+-
+-TLGetStartedText:
+-	text "Time to work on"
+-	line "this."
+-	done
+-
+-TLJustFinishedYourBallText:
+-	text "All done!"
+-	done
+ 
+-TLTurnedOutGreatText:
+-	text "Looks like a"
+-	line "good one!"
+-	done
+ 	
+-TLThatsALetdownText:
+-	text "Too bad. Need"
+-	line "to find some!"
+-	done
+ 
+-TLYouHaveAnApricornText:
+-	text "Which one?"
+-	done
+-
+-TLCheckForApricornsText:
+-	text "Any items"
+-	line "in the bag?"
+-	done
+ 
+diff --git a/maps/RouteKajo.asm b/maps/RouteKajo.asm
+index 75d7d9aa5..7579c929b 100644
+--- a/maps/RouteKajo.asm
++++ b/maps/RouteKajo.asm
+@@ -25,6 +25,7 @@ RouteKajo_MapScriptHeader:
+ 	bg_event  4, 10, BGEVENT_ITEM + FULL_RESTORE, EVENT_ROUTE_KAJO_HIDDEN_FULL_RESTORE
+ 	bg_event 46, 12, BGEVENT_ITEM + REVIVE, EVENT_ROUTE_KAJO_HIDDEN_REVIVE
+ 	bg_event 52, 28, BGEVENT_ITEM + NUGGET, EVENT_ROUTE_KAJO_HIDDEN_NUGGET
++	bg_event 41, 24, BGEVENT_ITEM + SUPER_POTION, EVENT_KAJO_POTION2 ; was an item ball; made hidden to free an object slot for the Dracomoult spot
+ 	bg_event 16, 29, BGEVENT_JUMPTEXT, RouteKajoPetroglyph1
+ 	bg_event 24, 27, BGEVENT_JUMPTEXT, RouteKajoPetroglyph2
+ 	bg_event 36, 17, BGEVENT_JUMPTEXT, RouteKajoPetroglyph3
+@@ -48,12 +49,12 @@ RouteKajo_MapScriptHeader:
+ 	object_event 57,  6, SPRITE_POKEFAN_M, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, TrainerPokefan_MRobertScript, -1;
+ 	object_event 54, 17, SPRITE_SCHOOLGIRL, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, TrainerSchoolgirlFaithScript, -1;
+ 	itemball_event  7, 27, ODD_SOUVENIR, 1, EVENT_KAJO_REVIVE2 ;ok
+-	itemball_event 41, 24, SUPER_POTION, 1, EVENT_KAJO_POTION2 ;ok
+ 	itemball_event 32,  6, ETHER, 1, EVENT_KAJO_ETHER ;ok
+ 	itemball_event 33, 15, ELIXIR, 1, EVENT_KAJO_ELIXIR ;ok
+ 	tmhmball_event 50,  1, TM_STEEL_WING, EVENT_GOT_TM47_STEEL_WING ; ok
+ 	object_event 16, 30, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, RouteKajoHollowRockScript, -1
+ 	fruittree_event 18, 23, FRUITTREE_ROUTE_KAJO, HOLLOW_ROCK, PAL_NPC_RED; OK
++	fruittree_event 20, 11, FRUITTREE_ROUTE_KAJO_2, DRACOMOULT, PAL_NPC_BLUE
+ 	itemball_event 23, 8, DAWN_STONE, 1, EVENT_KAJO_DAWN_STONE
+ 
+ 	object_const_def
+diff --git a/maps/SinjohStockroom.asm b/maps/SinjohStockroom.asm
+index 1157dd789..6341031c2 100644
+--- a/maps/SinjohStockroom.asm
++++ b/maps/SinjohStockroom.asm
+@@ -13,9 +13,8 @@ SinjohStockroom_MapScriptHeader:
+ 	def_coord_events
+ 
+ 
+-
+ 	def_bg_events
+-	bg_event  0,  2, BGEVENT_READ, SCApricornBenchScript
++	bg_event  0,  2, BGEVENT_JUMPSTD, apricornbench
+ 
+ 
+ 	def_object_events
+@@ -90,167 +89,8 @@ SnorlaxText:
+ 	cont "food coma."
+ 	done
+ 	
+-SCApricornBenchScript:
+-	opentext
+-	writetext SCCheckForApricornsText
+-	promptbutton
+-.ApricornBenchScript2:
+-	opentext
+-	checkevent EVENT_GAVE_KURT_RED_APRICORN
+-	iftrue .GiveLevelBall
+-	checkevent EVENT_GAVE_KURT_BLU_APRICORN
+-	iftrue .GiveLureBall
+-	checkevent EVENT_GAVE_KURT_YLW_APRICORN
+-	iftrue .GiveMoonBall
+-	checkevent EVENT_GAVE_KURT_GRN_APRICORN
+-	iftrue .GiveFriendBall
+-	checkevent EVENT_GAVE_KURT_WHT_APRICORN
+-	iftrue .GiveFastBall
+-	checkevent EVENT_GAVE_KURT_BLK_APRICORN
+-	iftrue .GiveHeavyBall
+-	checkevent EVENT_GAVE_KURT_PNK_APRICORN
+-	iftrue .GiveLoveBall
+-	callasm .CheckHaveAnyApricorns
+-	iftrue .AskApricorn
+-	jumpopenedtext SCThatsALetdownText
+-
+-.CheckHaveAnyApricorns:
+-	xor a
+-	ld hl, wApricorns
+-	or [hl]
+-rept NUM_APRICORNS - 1
+-	inc hl
+-	or [hl]
+-endr
+-	ldh [hScriptVar], a
+-	ret
+-
+-.AskApricorn:
+-	writetext SCYouHaveAnApricornText
+-	promptbutton
+-	special Special_SelectApricornForKurt
+-	iffalse_jumpopenedtext SCThatsALetdownText
+-	ifequal SHORE_FOAM, .Blu
+-	ifequal FIXED_CHARGE, .Ylw
+-	ifequal TOUGH_LEAVES, .Grn
+-	ifequal WHT_APRICORN, .Wht
+-	ifequal HOLLOW_ROCK, .Blk
+-	ifequal PNK_APRICORN, .Pnk
+-;.Red yes this should be commented out
+-	setevent EVENT_GAVE_KURT_RED_APRICORN
+-	sjump .GaveKurtApricorns
+-
+-.Blu:
+-	setevent EVENT_GAVE_KURT_BLU_APRICORN
+-	sjump .GaveKurtApricorns
+-
+-.Ylw:
+-	setevent EVENT_GAVE_KURT_YLW_APRICORN
+-	sjump .GaveKurtApricorns
+-
+-.Grn:
+-	setevent EVENT_GAVE_KURT_GRN_APRICORN
+-	sjump .GaveKurtApricorns
+ 
+-.Wht:
+-	setevent EVENT_GAVE_KURT_WHT_APRICORN
+-	sjump .GaveKurtApricorns
+-
+-.Blk:
+-	setevent EVENT_GAVE_KURT_BLK_APRICORN
+-	sjump .GaveKurtApricorns
+-
+-.Pnk:
+-	setevent EVENT_GAVE_KURT_PNK_APRICORN
+-.GaveKurtApricorns:
+-	writetext SCGetStartedText
+-	waitbutton
+-	closetext
+-	sjump .ApricornBenchScript2 ;Kurt1
+-
+-.ThatTurnedOutGreat:
+-	jumpopenedtext SCTurnedOutGreatText
+-
+-.GiveLevelBall:
+-	writetext SCJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar JEZE_BALL, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_RED_APRICORN
+-	sjump .ThatTurnedOutGreat
+-
+-.GiveLureBall:
+-	writetext SCJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar BUB_BALL, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_BLU_APRICORN
+-	sjump .ThatTurnedOutGreat
+ 
+-.GiveMoonBall:
+-	writetext SCJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar DECI_BALL, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_YLW_APRICORN
+-	sjump .ThatTurnedOutGreat
+-
+-.GiveFriendBall:
+-	writetext SCJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar HERB_BALL, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_GRN_APRICORN
+-	sjump .ThatTurnedOutGreat
+-
+-.GiveFastBall:
+-	writetext SCJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar FAST_BALL, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_WHT_APRICORN
+-	sjump .ThatTurnedOutGreat
+-
+-.GiveHeavyBall:
+-	writetext SCJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar GEODE, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_BLK_APRICORN
+-	sjump .ThatTurnedOutGreat
+-
+-.GiveLoveBall:
+-	writetext SCJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar LOVE_BALL, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_PNK_APRICORN
+-	sjump .ThatTurnedOutGreat
+-
+-SCGetStartedText:
+-	text "Time to work on"
+-	line "this."
+-	done
+-
+-SCJustFinishedYourBallText:
+-	text "All done!"
+-	done
+-
+-SCTurnedOutGreatText:
+-	text "Looks like a"
+-	line "good one!"
+-	done
+ 	
+-SCThatsALetdownText:
+-	text "Too bad. Need"
+-	line "to find some!"
+-	done
+ 
+-SCYouHaveAnApricornText:
+-	text "Which one?"
+-	done
+ 
+-SCCheckForApricornsText:
+-	text "Any items"
+-	line "in the bag?"
+-	done
+diff --git a/maps/WesternCapitalStockroom.asm b/maps/WesternCapitalStockroom.asm
+index 89249283d..087fb3283 100644
+--- a/maps/WesternCapitalStockroom.asm
++++ b/maps/WesternCapitalStockroom.asm
+@@ -10,7 +10,7 @@ WesternCapitalStockroom_MapScriptHeader: ;	def_scene_scripts
+ 	def_coord_events
+ 
+ 	def_bg_events
+-	bg_event  0,  2, BGEVENT_READ, WCApricornBenchScript
++	bg_event  0,  2, BGEVENT_JUMPSTD, apricornbench
+ 
+ 	def_object_events
+ 	object_event 2, 3, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_COMMAND, jumptextfaceplayer, WesternCapitalStockroomNPC1Text, -1 
+@@ -39,167 +39,6 @@ WesternCapitalStockroomNPC2Text:
+ 	done
+ 
+ 
+-WCApricornBenchScript:
+-	opentext
+-	writetext WCCheckForApricornsText
+-	promptbutton
+-.ApricornBenchScript2:
+-	opentext
+-	checkevent EVENT_GAVE_KURT_RED_APRICORN
+-	iftrue .GiveLevelBall
+-	checkevent EVENT_GAVE_KURT_BLU_APRICORN
+-	iftrue .GiveLureBall
+-	checkevent EVENT_GAVE_KURT_YLW_APRICORN
+-	iftrue .GiveMoonBall
+-	checkevent EVENT_GAVE_KURT_GRN_APRICORN
+-	iftrue .GiveFriendBall
+-	checkevent EVENT_GAVE_KURT_WHT_APRICORN
+-	iftrue .GiveFastBall
+-	checkevent EVENT_GAVE_KURT_BLK_APRICORN
+-	iftrue .GiveHeavyBall
+-	checkevent EVENT_GAVE_KURT_PNK_APRICORN
+-	iftrue .GiveLoveBall
+-	callasm .CheckHaveAnyApricorns
+-	iftrue .AskApricorn
+-	jumpopenedtext WCThatsALetdownText
+-
+-.CheckHaveAnyApricorns:
+-	xor a
+-	ld hl, wApricorns
+-	or [hl]
+-rept NUM_APRICORNS - 1
+-	inc hl
+-	or [hl]
+-endr
+-	ldh [hScriptVar], a
+-	ret
+-
+-.AskApricorn:
+-	writetext WCYouHaveAnApricornText
+-	promptbutton
+-	special Special_SelectApricornForKurt
+-	iffalse_jumpopenedtext WCThatsALetdownText
+-	ifequal SHORE_FOAM, .Blu
+-	ifequal FIXED_CHARGE, .Ylw
+-	ifequal TOUGH_LEAVES, .Grn
+-	ifequal WHT_APRICORN, .Wht
+-	ifequal HOLLOW_ROCK, .Blk
+-	ifequal PNK_APRICORN, .Pnk
+-;.Red yes this should be commented out
+-	setevent EVENT_GAVE_KURT_RED_APRICORN
+-	sjump .GaveKurtApricorns
+-
+-.Blu:
+-	setevent EVENT_GAVE_KURT_BLU_APRICORN
+-	sjump .GaveKurtApricorns
+-
+-.Ylw:
+-	setevent EVENT_GAVE_KURT_YLW_APRICORN
+-	sjump .GaveKurtApricorns
+-
+-.Grn:
+-	setevent EVENT_GAVE_KURT_GRN_APRICORN
+-	sjump .GaveKurtApricorns
+-
+-.Wht:
+-	setevent EVENT_GAVE_KURT_WHT_APRICORN
+-	sjump .GaveKurtApricorns
+-
+-.Blk:
+-	setevent EVENT_GAVE_KURT_BLK_APRICORN
+-	sjump .GaveKurtApricorns
+-
+-.Pnk:
+-	setevent EVENT_GAVE_KURT_PNK_APRICORN
+-.GaveKurtApricorns:
+-	writetext WCGetStartedText
+-	waitbutton
+-	closetext
+-	sjump .ApricornBenchScript2 ;Kurt1
+-
+-.ThatTurnedOutGreat:
+-	jumpopenedtext WCTurnedOutGreatText
+-
+-.GiveLevelBall:
+-	writetext WCJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar JEZE_BALL, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_RED_APRICORN
+-	sjump .ThatTurnedOutGreat
+-
+-.GiveLureBall:
+-	writetext WCJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar BUB_BALL, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_BLU_APRICORN
+-	sjump .ThatTurnedOutGreat
+-
+-.GiveMoonBall:
+-	writetext WCJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar DECI_BALL, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_YLW_APRICORN
+-	sjump .ThatTurnedOutGreat
+-
+-.GiveFriendBall:
+-	writetext WCJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar HERB_BALL, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_GRN_APRICORN
+-	sjump .ThatTurnedOutGreat
+-
+-.GiveFastBall:
+-	writetext WCJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar FAST_BALL, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_WHT_APRICORN
+-	sjump .ThatTurnedOutGreat
+-
+-.GiveHeavyBall:
+-	writetext WCJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar GEODE, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_BLK_APRICORN
+-	sjump .ThatTurnedOutGreat
+-
+-.GiveLoveBall:
+-	writetext WCJustFinishedYourBallText
+-	promptbutton
+-	verbosegiveitemvar LOVE_BALL, VAR_KURT_APRICORNS
+-	iffalse_endtext
+-	clearevent EVENT_GAVE_KURT_PNK_APRICORN
+-	sjump .ThatTurnedOutGreat
+-
+-WCGetStartedText:
+-	text "Time to work on"
+-	line "this."
+-	done
+-
+-WCJustFinishedYourBallText:
+-	text "All done!"
+-	done
+-
+-WCTurnedOutGreatText:
+-	text "Looks like a"
+-	line "good one!"
+-	done
+ 	
+-WCThatsALetdownText:
+-	text "Too bad. Need"
+-	line "to find some!"
+-	done
+ 
+-WCYouHaveAnApricornText:
+-	text "Which one?"
+-	done
+ 
+-WCCheckForApricornsText:
+-	text "Any items"
+-	line "in the bag?"
+-	done
+diff --git a/ram/wramx.asm b/ram/wramx.asm
+index 30c2add63..0b4c6930d 100644
+--- a/ram/wramx.asm
++++ b/ram/wramx.asm
+@@ -1009,7 +1009,9 @@ wNumPCItems:: db
+ wPCItems:: ds MAX_PC_ITEMS * 2 + 1
+ wPCItemsEnd::
+ 
+-wApricorns:: ds NUM_APRICORNS
++wLegacyApricorns:: ds NUM_LEGACY_APRICORNS
++; Apricorn counts from saves made before DRACOMOULT. Kept here so the save layout
++; doesn't shift; MigrateLegacyApricorns moves them to wApricorns on load.
+ 
+ wPokegearFlags::
+ ; bit 0: map
+@@ -1163,7 +1165,11 @@ wCurBox:: db
+ 
+ wLevelCap:: db ; hard level cap; 0 = none. Only enforced if LEVEL_CAP_OPT is set.
+ 
+-	ds 125 ; unused
++wApricorns:: ds NUM_APRICORNS ; indexed by apricorn - 1
++
++wFruitTreeFlags:: flag_array NUM_FRUIT_TREES ; cleared every day
++
++	ds 125 - NUM_APRICORNS - (NUM_FRUIT_TREES + 7) / 8 ; unused
+ 
+ wCelebiEvent:: db
+ 
+@@ -1214,7 +1220,7 @@ wWeeklyFlags2:: db
+ wSwarmFlags:: db
+ wTimerEventStartDay:: db
+ 
+-wFruitTreeFlags:: flag_array NUM_FRUIT_TREES
++	ds 5 ; unused (old wFruitTreeFlags; moved so it could grow. Old saves may have bits set here)
+ 
+ wNuzlockeLandmarkFlags:: flag_array NUM_LANDMARKS
+ 

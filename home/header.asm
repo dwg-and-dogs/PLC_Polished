@@ -109,9 +109,7 @@ ItemIsMail::
 ; Returns carry if item d is a mail.
 	ld a, d
 ItemIsMail_a::
-	cp FLOWER_MAIL
-	ccf
-	ret
+	jmp _ItemIsMail ; no room for the range check before $0048
 
 
 SECTION "lcd", ROM0[$0048]

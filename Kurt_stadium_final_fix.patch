@@ -1,0 +1,13 @@
+diff --git a/maps/StadiumGroundsFacility.asm b/maps/StadiumGroundsFacility.asm
+index f39f60a..9b42c61 100644
+--- a/maps/StadiumGroundsFacility.asm
++++ b/maps/StadiumGroundsFacility.asm
+@@ -3671,7 +3671,7 @@ StadiumFacility_TrainersEndlessEvent:
+ 	appear STADIUM_FACILITY_KURTF
+ 	applymovement STADIUM_FACILITY_KURTF, BossTrainerWalkTowardMovement
+ 	winlosstext FacilityWinTextKurtFinal, FacilityLossTextKurtFinal
+-	loadtrainer AMOS, AMOS_STADIUM_FINAL
++	loadtrainer KURT_FINAL, KURT_FINAL_STADIUM_FINAL
+ 	showtext KurtStadiumFinalText
+ 	startbattle
+ 	reloadmapafterbattle

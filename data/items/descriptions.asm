@@ -12,7 +12,7 @@ ItemDescriptions:
 	dw FastBallDesc
 	dw GeodeDesc
 	dw LoveBallDesc
-	dw AbilityPatchDesc
+	dw DracoBallDesc
 	dw RepeatBallDesc
 	dw TimerBallDesc
 	dw NestBallDesc
@@ -247,13 +247,13 @@ ItemDescriptions:
 	dw FlowerMailDesc ; snail mail 
 	dw SurfMailDesc
 	dw LiteBlueMailDesc
-	dw PortraitMailDesc ; shouldn't be able to access this. 
-	dw LovelyMailDesc ; shouldn't be able to access this. 
-	dw EonMailDesc ; shouldn't be able to access this. 
-	dw MorphMailDesc ; shouldn't be able to access this. 
-	dw BlueSkyMailDesc ; shouldn't be able to access this. 
-	dw MusicMailDesc ; shouldn't be able to access this. 
-	dw MirageMailDesc ; shouldn't be able to access this. 
+	dw AbilityPatchDesc
+	dw DummyItemDesc ; DUMMY_ITEM_1
+	dw DummyItemDesc ; DUMMY_ITEM_2
+	dw DummyItemDesc ; DUMMY_ITEM_3
+	dw DummyItemDesc ; DUMMY_ITEM_4
+	dw DummyItemDesc ; DUMMY_ITEM_5
+	dw DummyItemDesc ; DUMMY_ITEM_6
 	assert_table_length NUM_ITEMS
 
 KeyItemDescriptions:
@@ -338,6 +338,13 @@ GeodeDesc:
 LoveBallDesc:
 	db   "Both platonic"
 	next "and romantic.@"
+
+DummyItemDesc:
+	db   "?@"
+
+DracoBallDesc:
+	db   "Fitting for a"
+	next "dragon-type.@"
 
 AbilityPatchDesc:
 	db   "Switches to a"
@@ -1175,34 +1182,6 @@ SurfMailDesc:
 LiteBlueMailDesc:
 	db   "A blank canvas"
 	next "for young love.@"
-
-PortraitMailDesc:
-	db   "Mail featuring the"
-	next "holder's likeness.@"
-
-LovelyMailDesc:
-	db   "Heart-print Mail."
-	next "(Hold)@"
-
-EonMailDesc:
-	db   "Eevee-print Mail."
-	next "(Hold)@"
-
-MorphMailDesc:
-	db   "Ditto-print Mail."
-	next "(Hold)@"
-
-BlueSkyMailDesc:
-	db   "Sky-print Mail."
-	next "(Hold)@"
-
-MusicMailDesc:
-	db   "Natu-print Mail."
-	next "(Hold)@"
-	
-MirageMailDesc:
-	db   "Now you see it."
-	next "Now you don't.@"
 
 EjectButtonDesc:
 	db   "Switches out when"

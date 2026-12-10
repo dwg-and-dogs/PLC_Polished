@@ -1,3 +1,12 @@
+_ItemIsMail:
+; Returns carry if item a is a mail (FLOWER_MAIL through LITEBLUEMAIL).
+; Items after LITEBLUEMAIL (e.g. ABILITYPATCH) are not mail.
+	cp FLOWER_MAIL
+	ccf
+	ret nc
+	cp LITEBLUEMAIL + 1
+	ret
+
 DoItemEffect::
 	farjp _DoItemEffect
 

@@ -26,6 +26,7 @@ DragonsDen_MapScriptHeader:
 
 	object_event  11,  11, SPRITE_CLAIR, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ClairScript, -1
 	pokemon_event 12,  11, DRAGONAIR, -1, -1, PAL_NPC_BLUE, DragonairText, -1
+	fruittree_event 14, 16, FRUITTREE_DRAGONS_DEN, DRACOMOULT, PAL_NPC_BLUE
 
 	object_const_def
 

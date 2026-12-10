@@ -192,50 +192,56 @@ EMOTE_FROM_MEM EQU -1
 ;Geode		HOLLOW ROCK		xx		Yy
 ;Love Ball	PNK APRICORN	xxx
 
-; fruittree arguments -- seems like it can go in any order?
-; FruitTreeItems indexes (see data/items/fruit_trees.asm) ; not sure where this is?... 
+; fruittree arguments
+; wFruitTreeFlags bit indexes (minus 1), one per tree object placed with fruittree_event.
+; Apricorn spots come first, then berry trees: SetFacingFruit picks the sprite from this order,
+; and fruittree_event asserts that each spot holds the right kind of item.
 	const_def 1
-; Apricorn trees come first, then Berry trees
-	const FRUITTREE_AZALEA_TOWN     ; 01 wht apricorn
-	const FRUITTREE_ROUTE_37_1      ; 02 tough leaves 
-	const FRUITTREE_ROUTE_37_2      ; 03 wht apricorn
-	const FRUITTREE_ROUTE_37_3      ; 04 shore foam 
-	const FRUITTREE_CALM_COAST_3    ; 05 pnk apricorn
-	const FRUITTREE_ROUTE_32        ; 06 fixed charge
-	const FRUITTREE_GAULDENROD      ; 07 radiant opal
-	const FRUITTREE_ILEX_FOREST     ; 08 shore foam
-	const FRUITTREE_UNION_CAVE      ; 09 hollow rock
-	const FRUITTREE_HOLLYS_HOLT     ; 0a tough leaves
-	const FRUITTREE_MISTYBASIN      ; 0b radiant opal
+	const FRUITTREE_AZALEA_TOWN        ; 01 WHT_APRICORN (AzaleaTown), PNK_APRICORN (AnarresTown)
+	const FRUITTREE_ROUTE_37_1         ; 02 PNK_APRICORN (Route37)
+	const FRUITTREE_ROUTE_37_2         ; 03 WHT_APRICORN (Route37)
+	const FRUITTREE_ROUTE_37_3         ; 04 TOUGH_LEAVES (Route37)
+	const FRUITTREE_CALM_COAST_3       ; 05 PNK_APRICORN (CalmCoast)
+	const FRUITTREE_ROUTE_32           ; 06 FIXED_CHARGE (Route32)
+	const FRUITTREE_GAULDENROD         ; 07 RADIANT_OPAL (Gauldenrod)
+	const FRUITTREE_ILEX_FOREST        ; 08 SHORE_FOAM (IlexForest)
+	const FRUITTREE_UNION_CAVE         ; 09 HOLLOW_ROCK (UnionCave1F)
+	const FRUITTREE_HOLLYS_HOLT        ; 0a TOUGH_LEAVES (HollysHolt)
+	const FRUITTREE_MISTYBASIN         ; 0b RADIANT_OPAL (MistyBasinB1F)
+	const FRUITTREE_VIOLET_CITY        ; 0c PNK_APRICORN (VioletCity)
+	const FRUITTREE_ROUTE_35           ; 0d TOUGH_LEAVES (Route35)
+	const FRUITTREE_ROUTE_36           ; 0e WHT_APRICORN (Route36)
+	const FRUITTREE_WESTERN_CAPITAL    ; 0f FIXED_CHARGE (WesternCapital)
+	const FRUITTREE_ROUTE_39           ; 10 PNK_APRICORN (Route39)
+	const FRUITTREE_UNION_CAVE_2       ; 11 HOLLOW_ROCK (UnionCaveB1FNorth)
+	const FRUITTREE_LAKE_OF_RAGE       ; 12 TOUGH_LEAVES (LakeOfRage)
+	const FRUITTREE_KAJO_ACQUIFER      ; 13 RADIANT_OPAL (KajoAcquifer)
+	const FRUITTREE_ROUTE_KAJO         ; 14 HOLLOW_ROCK (RouteKajo)
+	const FRUITTREE_EMPERORS_GARDEN_1  ; 15 WHT_APRICORN (EmperorsGarden)
+	const FRUITTREE_CIANWOOD_COVE      ; 16 SHORE_FOAM (CianwoodCove)
+	const FRUITTREE_TRANQIL_TARN_1     ; 17 TOUGH_LEAVES (TranquilTarn)
+	const FRUITTREE_TRANQIL_TARN_2     ; 18 RADIANT_OPAL (TranquilTarn)
+	const FRUITTREE_GOLDENROD_CITY     ; 19 FIXED_CHARGE (GoldenrodCity)
+	const FRUITTREE_ROUTE_42           ; 1a HOLLOW_ROCK (Route42)
+	const FRUITTREE_ROUTE_KAJO_2       ; 1b DRACOMOULT (RouteKajo)
+	const FRUITTREE_DRAGONS_DEN        ; 1c DRACOMOULT (DragonsDen)
+; reserved apricorn spots, not placed on a map yet
+	const FRUITTREE_APRICORN_SPARE_1   ; 1d
+	const FRUITTREE_APRICORN_SPARE_2   ; 1e
+	const FRUITTREE_APRICORN_SPARE_3   ; 1f
+	const FRUITTREE_APRICORN_SPARE_4   ; 20
+	const FRUITTREE_APRICORN_SPARE_5   ; 21
+	const FRUITTREE_APRICORN_SPARE_6   ; 22
 FIRST_BERRY_TREE EQU const_value
-;	const FRUITTREE_ROUTE_29        ;
-;	const FRUITTREE_ROUTE_30_1      ; 
-;	const FRUITTREE_ROUTE_30_2      ; 
-;	const FRUITTREE_ROUTE_31        ; 
-	const FRUITTREE_VIOLET_CITY     	; 0c pnk apricorn 
-	const FRUITTREE_ROUTE_33  			; 0d lum berry  
-	const FRUITTREE_CATTLE_CULL_39  	; 0e sitrus berry 
-	const FRUITTREE_ROUTE_35        	; 0f shore foam
-	const FRUITTREE_ROUTE_36        	; 10 wht apricorn
-	const FRUITTREE_WESTERN_CAPITAL     ; 11 fixed charge on brass tower exterior in western capital 
-	const FRUITTREE_ROUTE_39        	; 12 pnk apricorn
-	const FRUITTREE_ROUTE_43        	; 13 lum berry 
-	const FRUITTREE_UNION_CAVE_2       	; 14 hollow rock in Union Cave B1F North 
-	const FRUITTREE_LAKE_OF_RAGE        ; 15 tough leaves at lake of rage
-	const FRUITTREE_KAJO_ACQUIFER     	; 16 radiant opal  
-	const FRUITTREE_ROUTE_KAJO      	; 17 hollow rock 
-	const FRUITTREE_EMPERORS_GARDEN_1 	; 18 wht apricorn 
-	const FRUITTREE_EMPERORS_GARDEN_2   ; 19 lum berry 
-	const FRUITTREE_EMPERORS_GARDEN_3   ; 1a sitrus berry
-	const FRUITTREE_CIANWOOD_COVE       ; 1b shore foam  
-	const FRUITTREE_TRANQIL_TARN_1    	; 1c tough leaves 
-	const FRUITTREE_TRANQIL_TARN_2   	; 1d radiant opal
-	const FRUITTREE_GOLDENROD_CITY   	; 1e fixed charge
-	const FRUITTREE_SADDLE_1         	; 1f salac berry on shimmer saddle
-	const FRUITTREE_ROUTE_42         	; 20 hollow rock at route 40 outside mount mortar
-	const FRUITTREE_SADDLE_2    	    ; 21 liechi berry on shimmer saddle 
-	const FRUITTREE_CALM_COAST_1 		; 22 sitrus berry
-	const FRUITTREE_CALM_COAST_2        ; 23 lum berry
+	const FRUITTREE_ROUTE_33           ; 23 PECHA_BERRY (Route33)
+	const FRUITTREE_CATTLE_CULL_39     ; 24 SITRUS_BERRY (CattleCull39)
+	const FRUITTREE_ROUTE_43           ; 25 LUM_BERRY (Route43)
+	const FRUITTREE_EMPERORS_GARDEN_2  ; 26 LUM_BERRY (EmperorsGarden)
+	const FRUITTREE_EMPERORS_GARDEN_3  ; 27 SITRUS_BERRY (EmperorsGarden)
+	const FRUITTREE_SADDLE_1           ; 28 LIECHI_BERRY (ShimmerSaddle)
+	const FRUITTREE_SADDLE_2           ; 29 SALAC_BERRY (ShimmerSaddle)
+	const FRUITTREE_CALM_COAST_1       ; 2a SITRUS_BERRY (CalmCoast)
+	const FRUITTREE_CALM_COAST_2       ; 2b LUM_BERRY (CalmCoast)
 NUM_FRUIT_TREES EQU const_value - 1
 
 ; hidden grottoes

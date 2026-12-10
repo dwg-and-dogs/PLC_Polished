@@ -11,9 +11,9 @@ GauldenrodGuild_MapScriptHeader:
 	def_coord_events
 
 	def_bg_events
-	bg_event  3,  2, BGEVENT_READ, GSApricornBenchScript
-	bg_event  2,  2, BGEVENT_READ, GSApricornBenchScript
-	bg_event  1,  2, BGEVENT_READ, GSApricornBenchScript
+	bg_event  3,  2, BGEVENT_JUMPSTD, apricornbench
+	bg_event  2,  2, BGEVENT_JUMPSTD, apricornbench
+	bg_event  1,  2, BGEVENT_JUMPSTD, apricornbench
 
 
 	def_object_events

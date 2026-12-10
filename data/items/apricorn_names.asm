@@ -8,4 +8,5 @@ ApricornNames:: ; these do not have at signs. 080324
 	li "Wht Apricorn" ; white
 	li "Hollow Rock" ; black
 	li "Pnk Apricorn" ; pink
+	li "Dracomoult"
 	assert_list_length NUM_APRICORNS + 1

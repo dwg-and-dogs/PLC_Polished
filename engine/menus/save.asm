@@ -390,6 +390,7 @@ TryLoadSaveFile:
 	jr nz, .backup
 	call LoadPlayerData
 	call LoadPokemonData
+	call MigrateLegacyApricorns
 
 	; If a mid-save was aborted but main save data is good, finish it.
 	call WasMidSaveAborted
@@ -407,6 +408,7 @@ TryLoadSaveFile:
 	jr nz, .corrupt
 	call LoadBackupPlayerData
 	call LoadBackupPokemonData
+	call MigrateLegacyApricorns
 	farcall RestorePartyMonMail
 	call LoadStorageSystem
 	call SaveGameData
@@ -535,6 +537,26 @@ LoadPlayerData:
 	ld bc, wCurMapDataEnd - wCurMapData
 	rst CopyBytes
 	jmp CloseSRAM
+
+MigrateLegacyApricorns:
+; Saves from before DRACOMOULT keep their apricorn counts in wLegacyApricorns.
+; Move any that are there into wApricorns. Does nothing for newer saves.
+	ld hl, wLegacyApricorns
+	ld de, wApricorns
+	ld c, NUM_LEGACY_APRICORNS
+.loop
+	ld a, [hl]
+	and a
+	jr z, .next
+	ld [de], a
+	xor a
+	ld [hl], a
+.next
+	inc hl
+	inc de
+	dec c
+	jr nz, .loop
+	ret
 
 LoadPokemonData:
 	ld a, BANK(sPokemonData)

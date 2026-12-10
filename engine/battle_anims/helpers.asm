@@ -183,7 +183,7 @@ endr
 	dba AnimObjFastBallGFX
 	dba AnimObjHeavyBallGFX
 	dba AnimObjLoveBallGFX
-	dba AnimObjPokeBallGFX ; ABILITYPATCH
+	dba AnimObjDracoBallGFX
 	dba AnimObjRepeatBallGFX
 	dba AnimObjTimerBallGFX
 	dba AnimObjNestBallGFX

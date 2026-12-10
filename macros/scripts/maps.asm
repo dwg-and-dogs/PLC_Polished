@@ -127,6 +127,12 @@ cuttree_event: MACRO
 ENDM
 
 fruittree_event: MACRO
+; x, y, FRUITTREE_* spot, apricorn or berry, palette[, event flag]
+	if (\3) < FIRST_BERRY_TREE
+		assert (\4) >= 1 && (\4) <= NUM_APRICORNS, "\3 is an apricorn spot (before FIRST_BERRY_TREE) but holds \4"
+	else
+		assert (\4) > NUM_APRICORNS, "\3 is a berry spot (after FIRST_BERRY_TREE) but holds \4"
+	endc
 	if _NARG == 5
 		object_event \1, \2, SPRITE_BALL_CUT_FRUIT, SPRITEMOVEDATA_FRUIT, 0, \3 - 1, -1, -1, \5, OBJECTTYPE_COMMAND, fruittree, \3, \4, -1 ; this one is apricorns, I think
 	else

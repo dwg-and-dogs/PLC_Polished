@@ -469,7 +469,8 @@
 	const EVENT_NEXUS_B2F_FALLS_SWITCH ; move 
 	const EVENT_NEXUS_HIDDEN_CALCIUM
 	const EVENT_NEXUS_HIDDEN_PROTEIN
-; Kurt Apricorn events
+; Kurt Apricorn events -- unused since the shared apricorn bench script (engine/events/apricorn_bench.asm).
+; Old saves may still have them set, so clear them first if you reuse them.
 	const EVENT_GAVE_KURT_RED_APRICORN
 	const EVENT_GAVE_KURT_BLU_APRICORN
 	const EVENT_GAVE_KURT_YLW_APRICORN

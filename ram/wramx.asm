@@ -1009,7 +1009,9 @@ wNumPCItems:: db
 wPCItems:: ds MAX_PC_ITEMS * 2 + 1
 wPCItemsEnd::
 
-wApricorns:: ds NUM_APRICORNS
+wLegacyApricorns:: ds NUM_LEGACY_APRICORNS
+; Apricorn counts from saves made before DRACOMOULT. Kept here so the save layout
+; doesn't shift; MigrateLegacyApricorns moves them to wApricorns on load.
 
 wPokegearFlags::
 ; bit 0: map
@@ -1163,7 +1165,11 @@ wCurBox:: db
 
 wLevelCap:: db ; hard level cap; 0 = none. Only enforced if LEVEL_CAP_OPT is set.
 
-	ds 125 ; unused
+wApricorns:: ds NUM_APRICORNS ; indexed by apricorn - 1
+
+wFruitTreeFlags:: flag_array NUM_FRUIT_TREES ; cleared every day
+
+	ds 125 - NUM_APRICORNS - (NUM_FRUIT_TREES + 7) / 8 ; unused
 
 wCelebiEvent:: db
 
@@ -1214,7 +1220,7 @@ wWeeklyFlags2:: db
 wSwarmFlags:: db
 wTimerEventStartDay:: db
 
-wFruitTreeFlags:: flag_array NUM_FRUIT_TREES
+	ds 5 ; unused (old wFruitTreeFlags; moved so it could grow. Old saves may have bits set here)
 
 wNuzlockeLandmarkFlags:: flag_array NUM_LANDMARKS
 

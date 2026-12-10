@@ -37,7 +37,7 @@ TradeScreenGFX:: INCBIN "gfx/trade/trade_screen.2bpp.lz"
 
 SECTION "Stats Graphics", ROMX
 
-GFX_Stats:: INCBIN "gfx/stats/stats_balls.2bpp.lz"
+GFX_Stats:: INCBIN "gfx/stats/stats_balls.2bpp.lz" ; todo: balls.png tile 13 (DRACO_BALL) is a placeholder copy of the Safari Ball tile
 
 
 SECTION "Town Map Graphics", ROMX
@@ -104,6 +104,7 @@ AnimObjFriendBallGFX::  INCBIN "gfx/battle_balls/friend_ball.2bpp.lz"
 AnimObjFastBallGFX::    INCBIN "gfx/battle_balls/fast_ball.2bpp.lz"
 AnimObjHeavyBallGFX::   INCBIN "gfx/battle_balls/heavy_ball.2bpp.lz"
 AnimObjLoveBallGFX::    INCBIN "gfx/battle_balls/love_ball.2bpp.lz"
+AnimObjDracoBallGFX::   INCBIN "gfx/battle_balls/draco_ball.2bpp.lz" ; todo: placeholder art (copy of safari_ball.png)
 AnimObjParkBallGFX::    INCBIN "gfx/battle_balls/park_ball.2bpp.lz"
 AnimObjRepeatBallGFX::  INCBIN "gfx/battle_balls/repeat_ball.2bpp.lz"
 AnimObjTimerBallGFX::   INCBIN "gfx/battle_balls/timer_ball.2bpp.lz"

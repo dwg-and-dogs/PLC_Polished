@@ -55,6 +55,7 @@ StdScripts::
 	dba VendingMachineScript
 	dba TreeGrottoScript
 	dba CaveGrottoScript
+	dba ApricornBenchScript
 
 PokeCenterNurseScript:
 	opentext

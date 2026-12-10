@@ -38,11 +38,11 @@ _UpdateKeyItemIcon:
 	farcall LoadKeyItemIconPalette
 	jmp SetPalettes
 
-;LoadApricornIconForOverworld:
-;	ld hl, ApricornIcon
-;	lb bc, BANK(ApricornIcon), 9
-;	ld de, vTiles1 tile $6d
-;	jmp DecompressRequest2bpp
+LoadApricornIconForOverworld::
+; a = apricorn (RADIANT_OPAL, SHORE_FOAM, ...)
+	dec a
+	ld hl, ApricornIconPointers
+	jr _LoadItemOrKeyItemIconForOverworld
 
 LoadKeyItemIconForOverworld::
 	ld hl, KeyItemIconPointers

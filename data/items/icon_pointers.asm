@@ -13,7 +13,7 @@ ItemIconPointers:
 	dba FastBallIcon
 	dba GeodeIcon
 	dba LoveBallIcon
-	dba AbilityPatchIcon
+	dba DracoBallIcon
 	dba RepeatBallIcon
 	dba TimerBallIcon
 	dba NestBallIcon
@@ -248,14 +248,27 @@ ItemIconPointers:
 	dba FlowerMailIcon
 	dba SurfMailIcon
 	dba LiteBlueMailIcon
-	dba RadiantOpalIcon
-	dba ShoreFoamIcon
-	dba FixedChargeIcon
-	dba ToughLeavesIcon
-	dba WhtApriconIcon
-	dba HollowRockIcon
-	dba PnkApricornIcon
-	assert_table_length NUM_ITEMS + 1 
+	dba AbilityPatchIcon
+	dba NoItemIcon ; DUMMY_ITEM_1
+	dba NoItemIcon ; DUMMY_ITEM_2
+	dba NoItemIcon ; DUMMY_ITEM_3
+	dba NoItemIcon ; DUMMY_ITEM_4
+	dba NoItemIcon ; DUMMY_ITEM_5
+	dba NoItemIcon ; DUMMY_ITEM_6
+	assert_table_length NUM_ITEMS + 1
+
+ApricornIconPointers:
+; overworld pickup icons, indexed by apricorn - 1
+	table_width 3, ApricornIconPointers
+	dba RadiantOpalIcon ; RADIANT_OPAL
+	dba ShoreFoamIcon   ; SHORE_FOAM
+	dba FixedChargeIcon ; FIXED_CHARGE
+	dba ToughLeavesIcon ; TOUGH_LEAVES
+	dba WhtApricornIcon ; WHT_APRICORN
+	dba HollowRockIcon  ; HOLLOW_ROCK
+	dba PnkApricornIcon ; PNK_APRICORN
+	dba ShedShellIcon   ; DRACOMOULT
+	assert_table_length NUM_APRICORNS
 
 KeyItemIconPointers:
 	dba BicycleIcon

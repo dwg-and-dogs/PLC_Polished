@@ -13,6 +13,7 @@ HerbBallIcon::     INCBIN "gfx/items/herb_ball.2bpp.lz"
 FastBallIcon::     INCBIN "gfx/items/fast_ball.2bpp.lz"
 GeodeIcon::        INCBIN "gfx/items/geode.2bpp.lz"
 LoveBallIcon::     INCBIN "gfx/items/love_ball.2bpp.lz"
+DracoBallIcon::    INCBIN "gfx/items/draco_ball.2bpp.lz" ; todo: placeholder art (copy of safari_ball.png)
 AbilityPatchIcon:: INCBIN "gfx/items/abilitypatch.2bpp.lz"
 RepeatBallIcon::   INCBIN "gfx/items/repeat_ball.2bpp.lz"
 TimerBallIcon::    INCBIN "gfx/items/timer_ball.2bpp.lz"
@@ -300,8 +301,8 @@ MintLeafIcon::     INCBIN "gfx/items/mint_leaf.2bpp.lz"
 FlowerMailIcon::   INCBIN "gfx/items/flower_mail.2bpp.lz" ; snail mail 
 SurfMailIcon::
 LiteBlueMailIcon:: INCBIN "gfx/items/mail.2bpp.lz"
-WhtApriconIcon::
-PnkApricornIcon:: INCBIN "gfx/items/apricorn.2bpp.lz" 
+WhtApricornIcon::
+PnkApricornIcon::  INCBIN "gfx/items/apricorn.2bpp.lz"
 RadiantOpalIcon::  INCBIN "gfx/items/radiantopal.2bpp.lz"
 ShoreFoamIcon::     INCBIN "gfx/items/shorefoam.2bpp.lz"
 FixedChargeIcon::  INCBIN "gfx/items/fixedcharge.2bpp.lz"

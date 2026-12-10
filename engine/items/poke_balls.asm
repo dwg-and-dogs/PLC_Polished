@@ -208,6 +208,7 @@ BallMultiplierFunctionTable: ;could do revise this according to the table.
 	dbw FAST_BALL,   FastBallMultiplier
 	dbw GEODE,       GeodeMultiplier
 	dbw LOVE_BALL,   LoveBallMultiplier
+	dbw DRACO_BALL,  DracoBallMultiplier
 	dbw PARK_BALL,   ParkBallMultiplier
 	dbw REPEAT_BALL, RepeatBallMultiplier
 	dbw TIMER_BALL,  TimerBallMultiplier
@@ -589,6 +590,19 @@ HerbBallMultiplier:
 	ln a, 7, 2 ; x3.5
 	jmp MultiplyAndDivide
 	
+DracoBallMultiplier:
+; multiply catch rate by 3.5 if mon is dragon type
+	ld a, [wEnemyMonType1]
+	cp DRAGON
+	jr z, .ok
+	ld a, [wEnemyMonType2]
+	cp DRAGON
+	ret nz
+
+.ok
+	ln a, 7, 2 ; x3.5
+	jmp MultiplyAndDivide
+
 GeodeMultiplier:
 ; multiply catch rate by 3.5 if mon is rock, ground, steel type
 	ld a, [wEnemyMonType1]

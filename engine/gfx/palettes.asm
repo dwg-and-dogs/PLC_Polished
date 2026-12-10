@@ -259,6 +259,7 @@ endc
 ItemIconPalettes:
 CaughtBallPals:
 if !DEF(MONOCHROME)
+	table_width 4, ItemIconPalettes
 ; PARK BALL
 	RGB 00, 10, 10
 	RGB 14, 20, 05
@@ -298,9 +299,9 @@ if !DEF(MONOCHROME)
 ; LOVE BALL
 	RGB 31, 16, 19
 	RGB 31, 25, 26
-; ABILITYPATCH
-	RGB 17, 28, 31
-	RGB 08, 20, 22
+; DRACO BALL
+	RGB 00, 17, 25 ; todo: placeholder, Great Ball colors
+	RGB 30, 10, 06 ; todo
 ; REPEAT BALL
 	RGB 30, 10, 06
 	RGB 31, 30, 08
@@ -1003,27 +1004,28 @@ if !DEF(MONOCHROME)
 ; LITEBLUEMAIL
 	RGB 24, 17, 31
 	RGB 08, 11, 31
-; RED APRICORN / radiant opal - looks OK
-	RGB 31, 08, 06
-	RGB 08, 06, 31
-; BLU APRICORN / lake foam
-	RGB 06, 15, 30 ; blue
-	RGB 02, 10, 15 ; blue green
-; YLW APRICORN / fixed charge
-	RGB 30, 26, 06 ; yellow
-	RGB 23, 25, 27 ; silver?
-; GRN APRICORN / tough leaves
-	RGB 07, 24, 12 ; green
-	RGB 02, 15, 06 ; dark green
-; WHT APRICORN- as original
-	RGB 23, 25, 27
-	RGB 21, 12, 05
-; BLK APRICORN / hollow rock
-	RGB 12, 12, 12 ; black
-	RGB 05, 04, 05 ; blacker
-; PNK APRICORN- as original
-	RGB 31, 18, 23
-	RGB 21, 12, 05
+; ABILITYPATCH
+	RGB 17, 28, 31
+	RGB 08, 20, 22
+; DUMMY_ITEM_1
+	RGB 31, 31, 31
+	RGB 31, 31, 31
+; DUMMY_ITEM_2
+	RGB 31, 31, 31
+	RGB 31, 31, 31
+; DUMMY_ITEM_3
+	RGB 31, 31, 31
+	RGB 31, 31, 31
+; DUMMY_ITEM_4
+	RGB 31, 31, 31
+	RGB 31, 31, 31
+; DUMMY_ITEM_5
+	RGB 31, 31, 31
+	RGB 31, 31, 31
+; DUMMY_ITEM_6
+	RGB 31, 31, 31
+	RGB 31, 31, 31
+	assert_table_length NUM_ITEMS + 1
 else
 rept NUM_ITEMS + 1
 	MONOCHROME_RGB_TWO
@@ -1225,7 +1227,9 @@ endr
 endc
 
 ApricornIconPalettes:
+; indexed by apricorn - 1
 if !DEF(MONOCHROME)
+	table_width 4, ApricornIconPalettes
 ; RED APRICORN / radiant opal - need to edit the 
 	RGB 31, 08, 06
 	RGB 25, 06, 04
@@ -1247,8 +1251,12 @@ if !DEF(MONOCHROME)
 ; PNK APRICORN- as original
 	RGB 31, 18, 23
 	RGB 21, 12, 05
+; DRACOMOULT (Dragonair colors)
+	RGB 17, 19, 31
+	RGB 05, 14, 23
+	assert_table_length NUM_APRICORNS
 else
-rept 7
+rept NUM_APRICORNS
 	MONOCHROME_RGB_TWO
 endr
 endc

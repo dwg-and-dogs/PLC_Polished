@@ -23,8 +23,7 @@
 	const FAST_BALL    ; 0a KEEP
 	const GEODE        ; 0b FROM HEAVY BALL
 	const LOVE_BALL    ; 0c KEEP
-
-	const ABILITYPATCH ; 0d
+	const DRACO_BALL   ; 0d crafted from DRACOMOULT (was ABILITYPATCH; balls must stay below $20, see CAUGHT_BALL_MASK)
 
 	const REPEAT_BALL  ; 0e
 	const TIMER_BALL   ; 0f
@@ -291,13 +290,15 @@
 	const SURF_MAIL    ; f6
 	const LITEBLUEMAIL ; f7
 
-	const RADIANT_OPAL_dummy  ; f8
-	const SHORE_FOAM_dummy     ; f9
-	const FIXED_CHARGE_dummy   ; fa
-	const WHT_APRICORN_dummy ; fb
-	const TOUGH_LEAVES_dummy ; fc
-	const HOLLOW_ROCK_dummy   ; fd
-	const PNK_APRICORN_dummy  ; fe ; this is the max number!
+	const ABILITYPATCH ; f8 (moved here from $0d to make room for DRACO_BALL)
+
+; free item slots: placeholders in every item table, ready to be renamed and reused
+	const DUMMY_ITEM_1 ; f9
+	const DUMMY_ITEM_2 ; fa
+	const DUMMY_ITEM_3 ; fb
+	const DUMMY_ITEM_4 ; fc
+	const DUMMY_ITEM_5 ; fd
+	const DUMMY_ITEM_6 ; fe ; this is the max number! ($ff is ITEM_FROM_MEM)
 
 NUM_ITEMS EQU const_value - 1
 
@@ -357,6 +358,7 @@ endc
 	const NAM_DIRE_HIT
 	const NAM_DIVE_BALL
 	const NAM_DOME_FOSSIL
+	const NAM_DRACO_BALL
 	const NAM_DRAGON_FANG
 	const NAM_DRAGON_SCALE
 	const NAM_DREAM_BALL
@@ -561,24 +563,31 @@ endc
 	const NAM_X_SPEED
 	const NAM_ZINC
 	const NAM_ZOOM_LENS
-	const NAM_RADIANT_OPAL ; 1
-	const NAM_SHORE_FOAM ; 2
-	const NAM_FIXED_CHARGE ; 3
-	const NAM_TOUGH_LEAVES ; 4
-	const NAM_WHT_APRICORN ; 5
-	const NAM_HOLLOW_ROCK ; 6
-	const NAM_PNK_APRICORN ; 7
+	const NAM_DUMMY_ITEM_1
+	const NAM_DUMMY_ITEM_2
+	const NAM_DUMMY_ITEM_3
+	const NAM_DUMMY_ITEM_4
+	const NAM_DUMMY_ITEM_5
+	const NAM_DUMMY_ITEM_6
 
 
 ; APRICORN_BOX contents
+; indexes for:
+; - ApricornNames (see data/items/apricorn_names.asm)
+; - ApricornBalls (see data/items/apricorn_balls.asm)
+; - ApricornIconPointers (see data/items/icon_pointers.asm)
+; - ApricornIconPalettes (see engine/gfx/palettes.asm)
+; - wApricorns
 	const_def 1
 	const RADIANT_OPAL ; 1
-	const SHORE_FOAM ; 2
+	const SHORE_FOAM   ; 2
 	const FIXED_CHARGE ; 3
 	const TOUGH_LEAVES ; 4
 	const WHT_APRICORN ; 5
-	const HOLLOW_ROCK ; 6
+	const HOLLOW_ROCK  ; 6
 	const PNK_APRICORN ; 7
+NUM_LEGACY_APRICORNS EQU const_value - 1 ; saves made before DRACOMOULT stored this many (see MigrateLegacyApricorns)
+	const DRACOMOULT   ; 8
 NUM_APRICORNS EQU const_value - 1
 
 ; key item ids

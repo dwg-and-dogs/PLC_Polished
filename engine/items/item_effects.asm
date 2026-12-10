@@ -24,7 +24,7 @@ ItemEffects:
 	dw PokeBallEffect     ; FAST_BALL
 	dw PokeBallEffect     ; HEAVY_BALL
 	dw PokeBallEffect     ; LOVE_BALL
-	dw AbilityPatch       ; ABILITYPATCH
+	dw PokeBallEffect     ; DRACO_BALL
 	dw PokeBallEffect     ; REPEAT_BALL
 	dw PokeBallEffect     ; TIMER_BALL
 	dw PokeBallEffect     ; NEST_BALL
@@ -259,13 +259,13 @@ ItemEffects:
 	dw IsntTheTimeMessage ; FLOWER_MAIL
 	dw IsntTheTimeMessage ; SURF_MAIL
 	dw IsntTheTimeMessage ; LITEBLUEMAIL
-	dw IsntTheTimeMessage ; PORTRAITMAIL
-	dw IsntTheTimeMessage ; LOVELY_MAIL
-	dw IsntTheTimeMessage ; EON_MAIL
-	dw IsntTheTimeMessage ; MORPH_MAIL
-	dw IsntTheTimeMessage ; BLUESKY_MAIL
-	dw IsntTheTimeMessage ; MUSIC_MAIL
-	dw IsntTheTimeMessage ; MIRAGE_MAIL
+	dw AbilityPatch       ; ABILITYPATCH
+	dw IsntTheTimeMessage ; DUMMY_ITEM_1
+	dw IsntTheTimeMessage ; DUMMY_ITEM_2
+	dw IsntTheTimeMessage ; DUMMY_ITEM_3
+	dw IsntTheTimeMessage ; DUMMY_ITEM_4
+	dw IsntTheTimeMessage ; DUMMY_ITEM_5
+	dw IsntTheTimeMessage ; DUMMY_ITEM_6
 	assert_table_length NUM_ITEMS + 1 ; count PARK_BALL
 
 DoKeyItemEffect::
@@ -2009,8 +2009,8 @@ ApricornBox:
 	next1 "   ×     ×"
 	next1 " Wht   Roc"
 	next1 "   ×     ×"
-	next1 " Pnk"
-	next1 "   ×"
+	next1 " Pnk   Drc"
+	next1 "   ×     ×"
 	done
 
 PrintAprValues:
@@ -2029,6 +2029,9 @@ PrintAprValues:
 	hlcoord 16, 8
 	call .print
 	hlcoord 10, 10
+	call .print
+	hlcoord 16, 10
+	assert NUM_APRICORNS == 8, "update ApricornBox for the new apricorn count"
 .print
 	inc de
 	jmp PrintNum

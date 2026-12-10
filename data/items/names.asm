@@ -16,7 +16,7 @@ ItemNames::
 	li "Fast Ball"
 	li "Geode"
 	li "Love Ball"
-	li "AbilityPatch"
+	li "Draco Ball"
 	li "Repeat Ball"
 	li "Timer Ball"
 	li "Nest Ball"
@@ -259,14 +259,13 @@ endc
 	li "Snail Mail" ; flower mail 
 	li "Surf Mail"
 	li "LiteBlueMail"
-	
-	li "Radiant Opal"
-	li "Shore Foam"
-	li "Fixed Charge"
-	li "Wht Apricorn"
-	li "Tough Leaves"
-	li "Hollow Rock"
-	li "Pnk Apricorn"
+	li "AbilityPatch"
+	li "Dummy Item 1"
+	li "Dummy Item 2"
+	li "Dummy Item 3"
+	li "Dummy Item 4"
+	li "Dummy Item 5"
+	li "Dummy Item 6"
 
 	assert_list_length NUM_ITEMS + 1
 

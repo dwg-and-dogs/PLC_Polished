@@ -88,7 +88,7 @@ endr
 	iffalse .Medicines
 	; all items 
 for x, POKE_BALL, CHERISH_BALL + 1
-if x != PARK_BALL && x != SAFARI_BALL && x != MASTER_BALL && x != ABILITYPATCH
+if x != PARK_BALL && x != SAFARI_BALL && x != MASTER_BALL
 	giveitem x, 99
 endc
 endr
@@ -167,6 +167,7 @@ endr
 	giveapricorn TOUGH_LEAVES, 99
 	giveapricorn PNK_APRICORN, 99
 	giveapricorn WHT_APRICORN, 99
+	giveapricorn DRACOMOULT, 99
 	waitbutton
 .Done:
 	writethistext

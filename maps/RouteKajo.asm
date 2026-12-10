@@ -25,6 +25,7 @@ RouteKajo_MapScriptHeader:
 	bg_event  4, 10, BGEVENT_ITEM + FULL_RESTORE, EVENT_ROUTE_KAJO_HIDDEN_FULL_RESTORE
 	bg_event 46, 12, BGEVENT_ITEM + REVIVE, EVENT_ROUTE_KAJO_HIDDEN_REVIVE
 	bg_event 52, 28, BGEVENT_ITEM + NUGGET, EVENT_ROUTE_KAJO_HIDDEN_NUGGET
+	bg_event 41, 24, BGEVENT_ITEM + SUPER_POTION, EVENT_KAJO_POTION2 ; was an item ball; made hidden to free an object slot for the Dracomoult spot
 	bg_event 16, 29, BGEVENT_JUMPTEXT, RouteKajoPetroglyph1
 	bg_event 24, 27, BGEVENT_JUMPTEXT, RouteKajoPetroglyph2
 	bg_event 36, 17, BGEVENT_JUMPTEXT, RouteKajoPetroglyph3
@@ -48,12 +49,12 @@ RouteKajo_MapScriptHeader:
 	object_event 57,  6, SPRITE_POKEFAN_M, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, TrainerPokefan_MRobertScript, -1;
 	object_event 54, 17, SPRITE_SCHOOLGIRL, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 1, TrainerSchoolgirlFaithScript, -1;
 	itemball_event  7, 27, ODD_SOUVENIR, 1, EVENT_KAJO_REVIVE2 ;ok
-	itemball_event 41, 24, SUPER_POTION, 1, EVENT_KAJO_POTION2 ;ok
 	itemball_event 32,  6, ETHER, 1, EVENT_KAJO_ETHER ;ok
 	itemball_event 33, 15, ELIXIR, 1, EVENT_KAJO_ELIXIR ;ok
 	tmhmball_event 50,  1, TM_STEEL_WING, EVENT_GOT_TM47_STEEL_WING ; ok
 	object_event 16, 30, SPRITE_HIKER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, RouteKajoHollowRockScript, -1
 	fruittree_event 18, 23, FRUITTREE_ROUTE_KAJO, HOLLOW_ROCK, PAL_NPC_RED; OK
+	fruittree_event 20, 11, FRUITTREE_ROUTE_KAJO_2, DRACOMOULT, PAL_NPC_BLUE
 	itemball_event 23, 8, DAWN_STONE, 1, EVENT_KAJO_DAWN_STONE
 
 	object_const_def

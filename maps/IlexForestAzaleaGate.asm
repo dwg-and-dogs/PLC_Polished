@@ -28,7 +28,7 @@ ProfOaksAide1Script:
 	waitbutton
 	countseencaught
 	readvar VAR_DEXCAUGHT
-	ifgreater 5, .HereYouGo
+	ifgreater 4, .HereYouGo
 .UhOh
 	jumpopenedtext ProfOaksAide1UhOhText
 
@@ -55,7 +55,7 @@ ProfOaksAide1HiText:
 	text "Hello there! I'm"
 	line "Prof.Oak's aide."
 
-	para "If you caught 6"
+	para "If you caught 5"
 	line "kinds of #mon,"
 
 	para "I'm supposed to"
@@ -64,7 +64,7 @@ ProfOaksAide1HiText:
 	para "So, <PLAYER>,"
 	line "have you caught"
 
-	para "at least 6 kinds"
+	para "at least 5 kinds"
 	line "of #mon?"
 	done
 
@@ -79,7 +79,7 @@ ProfOaksAide1UhOhText:
 
 	para "Come back and see"
 	line "me when you catch"
-	cont "6 kinds."
+	cont "5 kinds."
 	done
 
 ProfOaksAide1HereYouGoText:
