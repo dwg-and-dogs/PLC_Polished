@@ -132,20 +132,20 @@ DayCareText_GotEviolite:
 	line "still evolve."
     done
 
-DayCareNatureLadyIntroText: ; todo: dialogue
+DayCareNatureLadyIntroText:
 	text "Hello! I just love"
 	line "nurturing #mon."
 
 	para "Do you?"
 	done
 
-DayCareNatureLadyRudeText: ; todo: dialogue
+DayCareNatureLadyRudeText: 
 	text "Why, what a"
 	line "terrible thing"
 	cont "to say!"
 	done
 
-DayCareNatureLadyExplainText: ; todo: dialogue
+DayCareNatureLadyExplainText:
 	text "What a wonderful"
 	line "young person you"
 	cont "are!"
@@ -162,19 +162,19 @@ DayCareNatureLadyExplainText: ; todo: dialogue
 	cont "choose carefully!"
 	done
 
-DayCareNatureLadyNotHappyText: ; todo: dialogue
+DayCareNatureLadyNotHappyText:
 	text "Oh, it still has a"
 	line "way to go."
 
 	para "Come back later."
 	done
 
-DayCareNatureLadyCancelText: ; todo: dialogue
+DayCareNatureLadyCancelText: 
 	text "Take your time."
 	line "Choose carefully!"
 	done
 
-DayCareNatureLadyDoneText: ; todo: dialogue
+DayCareNatureLadyDoneText: 
 	text "With the right"
 	line "nurturing, you can"
 
@@ -186,7 +186,7 @@ DayCareNatureLadyDoneText: ; todo: dialogue
 	cont "care of it!"
 	done
 
-DayCareNatureLadyAlreadyUsedText: ; todo: dialogue
+DayCareNatureLadyAlreadyUsedText: 
 	text "How is your"
 	line "#mon doing?"
 
@@ -197,7 +197,7 @@ DayCareNatureLadyAlreadyUsedText: ; todo: dialogue
 	line "your #mon!"
 	done
 
-DayCareNatureLadyDisabledText: ; todo: dialogue
+DayCareNatureLadyDisabledText: 
 	text "Hm… Natures don't"
 	line "seem to matter in"
 	cont "this world."

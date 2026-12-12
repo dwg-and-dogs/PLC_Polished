@@ -67,6 +67,10 @@ UnnerveAbility:
 	jr NotificationAbilities
 NeutralizingGasAbility:
 	ld hl, NotifyNeutralizingGas
+	call NotificationAbilities
+	; Neutralizing Gas suppresses Illusion, which ends the disguise
+	farjp BreakOpponentIllusion
+
 NotificationAbilities:
 	push hl
 	call DisableAnimations
@@ -149,6 +153,8 @@ TraceAbility:
 	cp TRACE
 	jr z, .trace_failure
 	cp IMPOSTER
+	jr z, .trace_failure
+	cp ILLUSION
 	jr z, .trace_failure
 	; just in case
 	cp NEUTRALIZING_GAS
@@ -307,6 +313,13 @@ ImposterAbility:
 	call GetOpponentAbility
 	inc a
 	ret z
+	; Can't transform into a mon disguised by Illusion
+	ld a, [wPlayerIllusion]
+	ld b, a
+	ld a, [wEnemyIllusion]
+	or b
+	and ILLUSION_SLOT_MASK
+	ret nz
 
 	call DisableAnimations
 	; flags for the transform wave anim to not affect slideouts
@@ -698,6 +711,13 @@ CuteCharmAbility:
 	call DisableAnimations
 	; this runs ShowAbilityActivation when relevant
 	farcall BattleCommand_attract
+	jmp EnableAnimations
+
+IllusionWoreOffMessage:
+	call DisableAnimations
+	call ShowAbilityActivation
+	ld hl, IllusionWoreOffText
+	call StdBattleTextbox
 	jmp EnableAnimations
 
 RoughSkinAbility:

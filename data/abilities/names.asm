@@ -156,6 +156,7 @@ AbilityNames:
 	dw ArmorTail
 	dw CudChew
 	dw LongReach
+	dw Illusion
 	assert_table_length NUM_ABILITIES
 
 NoAbility:       rawchar "---@"
@@ -314,3 +315,4 @@ Bulletproof:     rawchar "Bulletproof@"
 ArmorTail:       rawchar "Armor Tail@"
 CudChew:         rawchar "Cud Chew@"
 LongReach:       rawchar "Long Reach@"
+Illusion:        rawchar "Illusion@"

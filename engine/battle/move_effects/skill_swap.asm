@@ -43,4 +43,5 @@ BattleCommand_skillswap:
 SkillSwapExcepts:
 	db NO_ABILITY
 	db NEUTRALIZING_GAS
+	db ILLUSION
 	db -1

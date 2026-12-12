@@ -156,4 +156,5 @@
 	const ARMOR_TAIL
 	const CUD_CHEW
 	const LONG_REACH
+	const ILLUSION
 NUM_ABILITIES EQU const_value

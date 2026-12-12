@@ -831,6 +831,11 @@ RegainedHealthText:
 	line "regained health!"
 	prompt
 
+IllusionWoreOffText:
+	text "<USER>'s"
+	line "illusion wore off!"
+	prompt
+
 IsHurtText:
 	text "<USER>"
 	line "is hurt!"

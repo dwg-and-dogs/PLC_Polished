@@ -463,7 +463,8 @@ wDamageTaken::
 ; Format: $xy yy, x = total multihit hits, y = total damage
 	dw
 
-	ds 2 ; unused
+wPlayerIllusion:: db
+wEnemyIllusion:: db
 
 wBattleReward:: ds 3
 wBattleAnimParam::
@@ -550,7 +551,8 @@ wSafariMonEating:: db
 
 wAlreadyDisobeyed:: db
 
-	ds 1 ; unused
+; what the AI believes the disguised player mon is (swapped in during AI turns)
+wIllusionViewType1:: db
 
 wAlreadySawWeather:: db
 
@@ -560,7 +562,7 @@ wWhichMonFaintedFirst:: db
 wLastPlayerCounterMove:: db
 wLastEnemyCounterMove:: db
 
-	ds 1 ; unused
+wIllusionViewType2:: db
 
 wAlreadyExecuted:: db
 
@@ -568,7 +570,7 @@ wTrickRoom:: db
 
 wBattleLowHealthAlarm:: db
 
-	ds 1 ; unused
+wIllusionViewAbility:: db
 
 wPlayerHazards::
 ; bit

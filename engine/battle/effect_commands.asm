@@ -2497,6 +2497,9 @@ BattleCommand_applydamage:
 	ret
 
 GetFailureResultText:
+	ld a, [wTypeModifier]
+	and a
+	call z, AISeesThroughIllusion
 	ld hl, DoesntAffectText
 	ld a, [wTypeModifier]
 	and a
@@ -2534,6 +2537,19 @@ GetFailureResultText:
 	call LoadMoveAnim
 	ld c, $1
 	jmp TakeOpponentDamage
+
+AISeesThroughIllusion:
+; The enemy's move didn't affect the disguised player mon at all, so the AI
+; works out that it's an Illusion and uses the real types and ability from now on.
+	ldh a, [hBattleTurn]
+	and a
+	ret z
+	ld hl, wPlayerIllusion
+	ld a, [hl]
+	and ILLUSION_SLOT_MASK
+	ret z
+	set ILLUSION_AI_SEEN_F, [hl]
+	ret
 
 FailText_CheckOpponentProtect:
 ; Print an appropriate failure message, usually wAttackMissed.
@@ -2965,6 +2981,8 @@ BattleCommand_posthiteffects:
 	and a
 	ret nz
 
+	; Direct damage from a move ends an Illusion disguise
+	farcall BreakOpponentIllusion
 	farcall RunHitAbilities
 
 	; Burst air balloons

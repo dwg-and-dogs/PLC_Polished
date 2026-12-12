@@ -156,6 +156,7 @@ AbilityDescriptions:
 	dw ArmorTailDescription
 	dw CudChewDescription
 	dw LongReachDescription
+	dw IllusionDescription
 	assert_table_length NUM_ABILITIES
 
 NoAbilityDescription:
@@ -766,3 +767,7 @@ CudChewDescription:
 LongReachDescription:
 	db    "Moves don't make"
 	next1 "contact.@"
+
+IllusionDescription:
+	db    "Appears as the"
+	next1 "last party member.@"

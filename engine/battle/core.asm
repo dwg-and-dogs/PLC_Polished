@@ -211,8 +211,10 @@ BattleTurn:
 	call SetEnemyTurn
 	call CheckLockedIn
 	jr nz, .skip_ai_move
+	call SwapIllusionAIView
 	farcall AIChooseMove
 	farcall AI_MaybeSwitch
+	call SwapIllusionAIView
 	call TryEnemyFlee
 .skip_ai_move
 	call SetPlayerTurn
@@ -257,7 +259,7 @@ BattleTurn:
 	ld a, [wBattleEnded]
 	and a
 	ret nz
-	jr .loop
+	jmp .loop
 
 .do_move
 	call PerformMove
@@ -1084,7 +1086,9 @@ GetEnemySwitchTarget:
 	sub BATTLEACTION_SWITCH1 - 1 ; -1 to get the switch offset
 	jr .done
 .ai_switch
+	call SwapIllusionAIView
 	farcall GetSwitchScores
+	call SwapIllusionAIView
 	ld a, [wEnemySwitchMonParam]
 	inc a ; switchtarget is 1-indexed
 .done
@@ -1330,6 +1334,7 @@ endr
 .enemy_ability
 	call ResetEnemyAbility
 .done_ability
+	call SetUpIllusion
 	; Wild Pokémon are already out
 	ldh a, [hBattleTurn]
 	and a
@@ -1533,7 +1538,13 @@ GetParticipantVar::
 	ret
 
 GetEnemyMonVariant:
+; Uses the Illusion disguise's form if the enemy mon is disguised
+	call GetEnemyMonDisplaySlot
+	jr _GetEnemyMonVariant
+
+GetEnemyMonRealVariant:
 	ld a, [wCurOTMon]
+_GetEnemyMonVariant:
 	ld hl, wOTPartyMon1Form
 	call GetPartyLocation
 	predef_jump GetVariant
@@ -1543,7 +1554,8 @@ GetCurPartyMonVariant:
 	jr _GetPlayerMonVariant
 
 GetBattleMonVariant:
-	ld a, [wCurBattleMon]
+; Uses the Illusion disguise's form if the player's mon is disguised
+	call GetBattleMonDisplaySlot
 _GetPlayerMonVariant:
 	ld hl, wPartyMon1Form
 	call GetPartyLocation
@@ -2825,6 +2837,7 @@ OfferSwitch:
 	ld de, wEnemyMonNickname
 	ld bc, MON_NAME_LENGTH
 	rst CopyBytes
+	call OfferSwitchIllusionName
 
 	; Actually print the message
 	ld a, [wOptions2]
@@ -2939,6 +2952,7 @@ NewEnemyMonStatus:
 	ld [wEnemyEncoreCount], a
 	ld [wEnemyProtectCount], a
 	ld [wEnemyCudChewCount], a
+	ld [wEnemyIllusion], a
 	ld [wEnemyToxicCount], a
 	ld [wEnemyPerishCount], a
 	ld [wPlayerWrapCount], a
@@ -3020,6 +3034,7 @@ CheckIfCurPartyMonIsFitToFight:
 	ret
 
 BattleCheckPlayerShininess:
+; The DV and personality getters below follow an Illusion disguise (they are used for looks)
 	call GetPartyMonPersonality
 	jr BattleCheckShininess
 
@@ -3033,25 +3048,347 @@ BattleCheckShininess:
 
 GetPartyMonDVs:
 	ld hl, wPartyMon1DVs
-	ld a, [wCurBattleMon]
+	call GetBattleMonDisplaySlot
 	jmp GetPartyLocation
 
 GetEnemyMonDVs:
 	ld hl, wOTPartyMon1DVs
-	ld a, [wCurOTMon]
+	call GetEnemyMonDisplaySlot
 	jmp GetPartyLocation
 
 GetPartyMonPersonality:
 	ld hl, wPartyMon1Personality
-	ld a, [wCurBattleMon]
+	call GetBattleMonDisplaySlot
 	jmp GetPartyLocation
 
 GetEnemyMonPersonality:
 	ld hl, wOTPartyMon1Personality
-	ld a, [wCurOTMon]
+	call GetEnemyMonDisplaySlot
 	jmp GetPartyLocation
 
+; Illusion: a disguised mon shows the name, pics, cry, shininess and gender of
+; another party member. Its battle data (species, types, stats, ability) stay real.
+; wPlayerIllusion/wEnemyIllusion hold the disguise's party index + 1 (0 = none).
+
+GetBattleMonDisplaySlot:
+; a = party index the player's active mon looks like
+	ld a, [wPlayerIllusion]
+	and ILLUSION_SLOT_MASK
+	jr z, .real
+	dec a
+	ret
+.real
+	ld a, [wCurBattleMon]
+	ret
+
+GetEnemyMonDisplaySlot:
+; a = party index the enemy's active mon looks like
+	ld a, [wEnemyIllusion]
+	and ILLUSION_SLOT_MASK
+	jr z, .real
+	dec a
+	ret
+.real
+	ld a, [wCurOTMon]
+	ret
+
+GetBattleMonDisplaySpecies:
+	ld a, [wPlayerIllusion]
+	and ILLUSION_SLOT_MASK
+	ld a, [wBattleMonSpecies]
+	ret z
+	ld a, [wTempBattleMonSpecies]
+	ret
+
+GetEnemyMonDisplaySpecies:
+	ld a, [wEnemyIllusion]
+	and ILLUSION_SLOT_MASK
+	ld a, [wEnemyMonSpecies]
+	ret z
+	ld a, [wTempEnemyMonSpecies]
+	ret
+
+GetIllusionAddr:
+; hl = the user's Illusion byte
+	ld hl, wPlayerIllusion
+	ldh a, [hBattleTurn]
+	and a
+	ret z
+	inc hl ; wEnemyIllusion
+	ret
+
+IllusionPartyField:
+; hl = wPartyMon1<field>, a = party index, b = side (0 = player, 1 = enemy).
+; Returns hl pointing at that side's field. Preserves bc and de.
+	push bc
+	push af
+	ld a, b
+	and a
+	jr z, .got_side
+	ld bc, wOTPartyMon1Species - wPartyMon1Species
+	add hl, bc
+.got_side
+	pop af
+	call GetPartyLocation
+	pop bc
+	ret
+
+FindIllusionDisguise:
+; b = side (0 = player, 1 = enemy), e = the Illusion mon's party index, d = its species.
+; Returns carry and a = disguise's party index: the last party member that isn't
+; itself, an Egg or fainted. As in Gen 5, there's no disguise if that member is
+; the same species. Preserves b and de.
+	ld a, b
+	and a
+	ld a, [wPartyCount]
+	jr z, .got_count
+	ld a, [wOTPartyCount]
+.got_count
+	ld c, a
+.loop
+	ld a, c
+	and a
+	ret z ; no carry: nobody left to copy
+	dec c
+	ld a, c
+	cp e
+	jr z, .loop
+	ld hl, wPartyMon1HP
+	call IllusionPartyField
+	ld a, [hli]
+	or [hl]
+	jr z, .loop
+	ld a, c
+	ld hl, wPartyMon1Personality + 1 ; MON_IS_EGG
+	call IllusionPartyField
+	bit MON_IS_EGG_F, [hl]
+	jr nz, .loop
+	ld a, c
+	ld hl, wPartyMon1Species
+	call IllusionPartyField
+	ld a, [hl]
+	cp d
+	ret z ; same species: no disguise (z implies no carry)
+	ld a, c
+	scf
+	ret
+
+SetUpIllusion:
+; Runs on every switch-in once the user's ability is set. Disguises an Illusion user.
+	call GetTrueUserAbility
+	cp ILLUSION
+	ret nz
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .player
+	; wild Pokémon never come out disguised
+	ld a, [wBattleMode]
+	dec a
+	ret z
+	ld b, 1
+	ld a, [wCurOTMon]
+	ld e, a
+	ld a, [wEnemyMonSpecies]
+	jr .find
+.player
+	ld b, 0
+	ld a, [wCurBattleMon]
+	ld e, a
+	ld a, [wBattleMonSpecies]
+.find
+	ld d, a
+	call FindIllusionDisguise
+	ret nc
+	ld c, a ; disguise's party index
+	call GetIllusionAddr
+	ld a, c
+	inc a
+	ld [hl], a
+
+	; species shown by pics, cries, palettes and the HUD
+	ld a, c
+	ld hl, wPartyMon1Species
+	call IllusionPartyField
+	ld d, [hl]
+	ld a, b
+	and a
+	ld hl, wTempBattleMonSpecies
+	jr z, .got_temp_species
+	ld hl, wTempEnemyMonSpecies
+.got_temp_species
+	ld [hl], d
+
+	; name used by every battle message
+	ld a, b
+	and a
+	ld hl, wPartyMonNicknames
+	ld de, wBattleMonNickname
+	jr z, .got_names
+	ld hl, wOTPartyMonNicknames
+	ld de, wEnemyMonNickname
+.got_names
+	push bc
+	ld a, c
+	call SkipNames
+	ld bc, MON_NAME_LENGTH
+	rst CopyBytes
+	pop bc
+	ld a, b
+	and a
+	ret nz
+	; fallthrough
+
+SetIllusionAIView:
+; c = disguise's party index (player side). Stores the types and ability the AI
+; will believe the disguised player mon has.
+	ld a, [wCurSpecies]
+	push af
+	ld a, [wCurPartySpecies]
+	push af
+	ld a, [wCurForm]
+	push af
+
+	ld a, c
+	push bc
+	ld hl, wPartyMon1Species
+	call GetPartyLocation
+	ld a, [hl]
+	ld [wCurSpecies], a
+	ld [wCurPartySpecies], a
+	pop bc
+	push bc
+	ld a, c
+	call _GetPlayerMonVariant ; sets [wCurForm]
+	call GetBaseData
+	ld a, [wBaseType1]
+	ld [wIllusionViewType1], a
+	ld a, [wBaseType2]
+	ld [wIllusionViewType2], a
+	pop bc
+	ld a, c
+	ld hl, wPartyMon1Personality
+	call GetPartyLocation
+	ld a, [wCurSpecies]
+	ld c, a
+	call GetAbility
+	ld a, b
+	ld [wIllusionViewAbility], a
+
+	pop af
+	ld [wCurForm], a
+	pop af
+	ld [wCurPartySpecies], a
+	pop af
+	ld [wCurSpecies], a
+	jmp GetBaseData ; back to the real mon's base data
+
+SwapIllusionAIView:
+; While the player's mon is disguised (and the AI hasn't seen through it), swap
+; the player's types and ability with the disguise's. Call it before and after
+; the AI makes its decisions.
+	ld a, [wPlayerIllusion]
+	bit ILLUSION_AI_SEEN_F, a
+	ret nz
+	and ILLUSION_SLOT_MASK
+	ret z
+	ld hl, wBattleMonType1
+	ld de, wIllusionViewType1
+	call .swap
+	ld hl, wBattleMonType2
+	ld de, wIllusionViewType2
+	call .swap
+	ld hl, wPlayerAbility
+	ld de, wIllusionViewAbility
+.swap
+	ld a, [de]
+	ld b, [hl]
+	ld [hl], a
+	ld a, b
+	ld [de], a
+	ret
+
+OfferSwitchIllusionName:
+; "<TRAINER> is about to use <MON>": name the disguise if that mon will come out
+; disguised.
+	ld a, [wEnemySwitchTarget]
+	dec a
+	ld e, a
+	ld hl, wOTPartyMon1Species
+	call GetPartyLocation
+	ld d, [hl]
+	ld bc, MON_PERSONALITY - MON_SPECIES
+	add hl, bc
+	ld c, d
+	push de
+	call GetAbility
+	pop de
+	ld a, b
+	cp ILLUSION
+	ret nz
+	; Neutralizing Gas on the player's side stops Illusion
+	ld a, [wPlayerAbility]
+	cp NEUTRALIZING_GAS
+	ret z
+	ld b, 1
+	call FindIllusionDisguise
+	ret nc
+	ld hl, wOTPartyMonNicknames
+	call SkipNames
+	ld de, wEnemyMonNickname
+	ld bc, MON_NAME_LENGTH
+	rst CopyBytes
+	ret
+
+BreakOpponentIllusion::
+	call CallOpponentTurn
+BreakUserIllusion::
+; Ends the user's disguise: the real name, pic, palette and HUD come back,
+; followed by the ability popup and "<USER>'s illusion wore off!"
+	call GetIllusionAddr
+	ld a, [hl]
+	and ILLUSION_SLOT_MASK
+	ret z
+	ld [hl], 0
+	ldh a, [hBattleTurn]
+	and a
+	jr nz, .enemy
+	ld hl, wPartyMonNicknames
+	ld a, [wCurBattleMon]
+	call SkipNames
+	ld de, wBattleMonNickname
+	ld bc, MON_NAME_LENGTH
+	rst CopyBytes
+	ld a, [wBattleMonSpecies]
+	ld [wTempBattleMonSpecies], a
+	ld a, [wPlayerSubStatus4]
+	bit SUBSTATUS_SUBSTITUTE, a
+	call z, DropPlayerSub
+	jr .redraw
+
+.enemy
+	ld hl, wOTPartyMonNicknames
+	ld a, [wCurOTMon]
+	call SkipNames
+	ld de, wEnemyMonNickname
+	ld bc, MON_NAME_LENGTH
+	rst CopyBytes
+	ld a, [wEnemyMonSpecies]
+	ld [wTempEnemyMonSpecies], a
+	ld a, [wEnemySubStatus4]
+	bit SUBSTATUS_SUBSTITUTE, a
+	call z, DropEnemySub
+
+.redraw
+	ld a, CGB_BATTLE_COLORS
+	call GetCGBLayout
+	call SetPalettes
+	call UpdateBattleHuds
+	farjp IllusionWoreOffMessage
+
 SendOutPlayerMon:
+	; the back pic and cry follow an Illusion disguise
+	ld a, [wTempBattleMonSpecies]
+	ld [wCurPartySpecies], a
 	call GetBattleMonVariant
 	hlcoord 1, 5
 	lb bc, 7, 8
@@ -3124,6 +3461,7 @@ endr
 	ld [wPlayerEncoreCount], a
 	ld [wPlayerProtectCount], a
 	ld [wPlayerCudChewCount], a
+	ld [wPlayerIllusion], a
 	ld [wPlayerToxicCount], a
 	ld [wPlayerPerishCount], a
 	ld [wEnemyWrapCount], a
@@ -3848,7 +4186,8 @@ PrintPlayerHUD:
 
 	push bc
 
-	ld a, [wCurBattleMon]
+	; DVs, shininess, gender and species follow an Illusion disguise
+	call GetBattleMonDisplaySlot
 	ld hl, wPartyMon1DVs
 	call GetPartyLocation
 	ld de, wTempMonDVs
@@ -3863,7 +4202,7 @@ endr
 	ld de, wTempMonLevel
 	ld bc, wTempMonEnd - wTempMonLevel
 	rst CopyBytes
-	ld a, [wCurBattleMon]
+	call GetBattleMonDisplaySlot
 	ld hl, wPartyMon1Species
 	call GetPartyLocation
 	ld a, [hl]
@@ -3876,6 +4215,11 @@ endr
 	dec hl
 
 	ld bc, wBattleMonShiny
+	ld a, [wPlayerIllusion]
+	and ILLUSION_SLOT_MASK
+	jr z, .got_shiny_ptr
+	ld bc, wTempMonShiny ; disguise's personality, copied above
+.got_shiny_ptr
 	farcall CheckShininess
 	jr nc, .not_own_shiny
 	ld a, "<STAR>"
@@ -4016,6 +4360,11 @@ endr
 	ld [de], a
 
 	ld bc, wEnemyMonShiny
+	ld a, [wEnemyIllusion]
+	and ILLUSION_SLOT_MASK
+	jr z, .got_shiny_ptr
+	ld bc, wTempMonShiny ; disguise's personality, copied above
+.got_shiny_ptr
 	farcall CheckShininess
 	jr nc, .not_shiny
 	ld a, "<STAR>"
@@ -7084,7 +7433,7 @@ GiveBattleEVs:
 	ld a, MON_SPECIES
 	call OTPartyAttr
 	ld [wCurSpecies], a
-	call GetEnemyMonVariant
+	call GetEnemyMonRealVariant
 	pop hl
 	call GetBaseData
 	; EV yield format:
@@ -7814,7 +8163,7 @@ DropPlayerSub:
 	jr nz, GetBackpic_DoAnim
 	ld a, [wCurPartySpecies]
 	push af
-	ld a, [wBattleMonSpecies]
+	call GetBattleMonDisplaySpecies
 	ld [wCurPartySpecies], a
 	call GetBattleMonVariant
 	ld de, vTiles2 tile $31
@@ -7848,7 +8197,7 @@ DropEnemySub:
 
 	ld a, [wCurPartySpecies]
 	push af
-	ld a, [wEnemyMonSpecies]
+	call GetEnemyMonDisplaySpecies
 	ld [wCurSpecies], a
 	ld [wCurPartySpecies], a
 	call GetEnemyMonVariant

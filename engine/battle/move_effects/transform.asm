@@ -1,6 +1,14 @@
 BattleCommand_transform:
 	call ClearLastMove
 
+	; Fails if either side is disguised by Illusion
+	ld a, [wPlayerIllusion]
+	ld b, a
+	ld a, [wEnemyIllusion]
+	or b
+	and ILLUSION_SLOT_MASK
+	jmp nz, BattleEffect_ButItFailed
+
 	ld a, BATTLE_VARS_SUBSTATUS2_OPP
 	call GetBattleVarAddr
 	bit SUBSTATUS_TRANSFORMED, [hl]

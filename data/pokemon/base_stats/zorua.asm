@@ -8,7 +8,7 @@
 	db NO_ITEM ; item 2
 	dn GENDER_F50, 3 ; gender ratio, step cycles to hatch
 	INCBIN "gfx/pokemon/zorua/front.dimensions"
-	abilities_for ZORUA, INSOMNIA, COMPOUND_EYES, IMPOSTER
+	abilities_for ZORUA, ILLUSION, ILLUSION, IMPOSTER
 	db GROWTH_MEDIUM_SLOW ; growth rate
 	dn EGG_GROUND, EGG_GROUND ; egg groups
 

@@ -283,6 +283,12 @@ GUARD_MIST      EQU %11110000
 	const ATKFAIL_ACCMISS ; missed from accuracy
 	const ATKFAIL_CUSTOM  ; custom message
 
+; wPlayerIllusion / wEnemyIllusion
+; bits 0-2: party index of the disguise + 1 (0 = not disguised)
+; bit 7 (player side only): the AI has seen through the disguise
+ILLUSION_SLOT_MASK EQU %00000111
+ILLUSION_AI_SEEN_F EQU 7
+
 ; wDeferredSwitch
 	const_def
 	const SWITCH_DEFERRED
