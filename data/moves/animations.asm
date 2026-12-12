@@ -159,7 +159,7 @@ BattleAnimations::
 	dw BattleAnim_TripleArrows;Bonemerang
 	dw BattleAnim_Rest
 	dw BattleAnim_RockSlide
-	dw BattleAnim_HyperFang
+	dw BattleAnim_BodyPress
 	dw BattleAnim_BulkUp
 	dw BattleAnim_Conversion
 	dw BattleAnim_TriAttack
@@ -218,7 +218,7 @@ BattleAnimations::
 	dw BattleAnim_SleepTalk
 	dw BattleAnim_HealBell
 	dw BattleAnim_Return
-	dw BattleAnim_Psystrike
+	dw BattleAnim_StealthRock
 	dw BattleAnim_BugBuzz
 	dw BattleAnim_Safeguard
 	dw BattleAnim_PainSplit
@@ -903,16 +903,6 @@ BattleAnim_FocusBlast:
 	anim_bgp $e4
 	anim_ret
 
-BattleAnim_HyperFang:
-	anim_1gfx ANIM_GFX_HIT
-	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $20, $1, $0
-	anim_sound 0, 1, SFX_BITE
-	anim_obj ANIM_OBJ_FANG, -15, 0,   7, 0, $0
-	anim_wait 6
-	anim_obj ANIM_OBJ_HIT_YFIX, -15, 0,   7, 0, $0
-	anim_wait 16
-	anim_ret
-
 BattleAnim_SuperFang:
 	anim_1gfx ANIM_GFX_HIT
 	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $40, $2, $0
@@ -1487,6 +1477,25 @@ BattleAnim_Acid:
 	anim_1gfx ANIM_GFX_POISON
 	anim_call BattleAnimSub_Acid
 	anim_wait 64
+	anim_ret
+
+BattleAnim_StealthRock:
+; Small rocks drop onto the foe's side and stay there for a moment.
+	anim_1gfx ANIM_GFX_ROCKS
+	anim_bgeffect ANIM_BG_SHAKE_SCREEN_X, $60, $1, $0
+	anim_sound 0, 1, SFX_STRENGTH
+	anim_obj ANIM_OBJ_STEALTH_ROCK, -15, 4,   8, 0, $30
+	anim_wait 6
+	anim_sound 0, 1, SFX_STRENGTH
+	anim_obj ANIM_OBJ_STEALTH_ROCK, -13, 4,   8, 4, $30
+	anim_wait 6
+	anim_sound 0, 1, SFX_STRENGTH
+	anim_obj ANIM_OBJ_STEALTH_ROCK,  16, 0,   8, 2, $30
+	anim_wait 6
+	anim_sound 0, 1, SFX_STRENGTH
+	anim_obj ANIM_OBJ_STEALTH_ROCK, -14, 2,   8, 6, $30
+	anim_wait 96
+	anim_wait 48
 	anim_ret
 
 BattleAnim_RockThrow:
@@ -2394,6 +2403,30 @@ BattleAnim_Tackle:
 	anim_sound 0, 1, SFX_TACKLE
 	anim_obj ANIM_OBJ_HIT_BIG_YFIX, -15, 0,   6, 0, $0
 	anim_wait 8
+	anim_call BattleAnim_ShowMon_0
+	anim_ret
+
+BattleAnim_BodyPress:
+; Return's happy hop, then Body Slam.
+	anim_1gfx ANIM_GFX_HIT
+	anim_call BattleAnim_FollowPlayerHead_0
+	anim_bgeffect ANIM_BG_BOUNCE_DOWN, $0, $1, $0
+	anim_sound 0, 0, SFX_RETURN
+	anim_wait 64
+	anim_incbgeffect ANIM_BG_BOUNCE_DOWN
+	anim_wait 32
+	anim_bgeffect ANIM_BG_BOUNCE_DOWN, $0, $1, $0
+	anim_wait 32
+	anim_incbgeffect ANIM_BG_BOUNCE_DOWN
+	anim_wait 4
+	anim_bgeffect ANIM_BG_BODY_SLAM, $0, $1, $0
+	anim_wait 3
+	anim_sound 0, 1, SFX_TACKLE
+	anim_obj ANIM_OBJ_HIT_YFIX, -15, 0,   6, 0, $0
+	anim_wait 6
+	anim_sound 0, 1, SFX_TACKLE
+	anim_obj ANIM_OBJ_HIT_YFIX, -14, 0,   6, 0, $0
+	anim_wait 3
 	anim_call BattleAnim_ShowMon_0
 	anim_ret
 
@@ -4644,27 +4677,6 @@ BattleAnim_Return:
 	anim_obj ANIM_OBJ_HIT_BIG, -15, 0,   5, 0, $0
 	anim_wait 8
 	anim_call BattleAnim_ShowMon_0
-	anim_ret
-
-BattleAnim_Psystrike: ; formerly Kinesis
-	anim_2gfx ANIM_GFX_MISC, ANIM_GFX_NOISE
-	anim_bgeffect ANIM_BG_CYCLE_OBPALS_GRAY_AND_YELLOW, $0, $2, $0
-	anim_obj ANIM_OBJ_KINESIS,  10, 0,   9, 4, $0
-	anim_bgp $1b
-	anim_wait 8
-.loop
-	anim_sound 0, 0, SFX_AEROBLAST
-	anim_obj ANIM_OBJ_SOUND,   8, 0,  11, 0, $0
-	anim_wait 32
-	anim_loop 3, .loop
-	anim_wait 48
-	anim_sound 0, 0, SFX_PLACE_PUZZLE_PIECE_DOWN
-	anim_wait 10
-	anim_sound 0, 0, SFX_PLACE_PUZZLE_PIECE_DOWN
-	anim_wait 10
-	anim_sound 0, 0, SFX_PLACE_PUZZLE_PIECE_DOWN
-	anim_wait 28
-	anim_bgp $e4
 	anim_ret
 
 BattleAnim_Safeguard:

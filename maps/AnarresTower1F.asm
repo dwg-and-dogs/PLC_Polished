@@ -88,5 +88,5 @@ BugCatcherBennySeenText:
 
 BugCatcherBennyBeatenText:
 	text "Maybe I need"
-	line "even more..."
+	line "even more…"
 	done

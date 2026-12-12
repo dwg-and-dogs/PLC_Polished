@@ -387,6 +387,7 @@ NidorinaEvosAttacks:
 
 NidoqueenEvosAttacks:
 	db 0 ; no more evolutions
+	db 1, STEALTH_ROCK
 	db 1, CLOSE_COMBAT ; Superpower → similar move
 	db 1, TACKLE
 	db 1, LEER ; Tail Whip → similar move
@@ -418,6 +419,7 @@ NidorinoEvosAttacks:
 
 NidokingEvosAttacks:
 	db 0 ; no more evolutions
+	db 1, STEALTH_ROCK
 	db 1, MEGAHORN
 	db 1, PECK
 	db 1, FOCUS_ENERGY
@@ -865,6 +867,7 @@ ArcanineEvosAttacks:
 
 Arcanine_HisuianEvosAttacks:
 	db 0 ; no more evolutions
+	db 1, STEALTH_ROCK
 	db 1, DRAGON_DANCE ; new move
 	db 1, GROWL
 	db 1, BITE
@@ -1188,7 +1191,7 @@ GeodudeEvosAttacks:
 	db 18, ANCIENTPOWER ; Smack Down → HGSS tutor move
 	db 22, BULLDOZE
 	db 24, ROCK_BLAST ; Self-Destruct → Rock Blast
-	db 28, SANDSTORM ; Stealth Rock → TM move
+	db 28, STEALTH_ROCK
 	db 30, ROCK_SLIDE ; Rock Blast → TM move
 	db 34, EARTHQUAKE
 	db 36, EXPLOSION
@@ -1200,6 +1203,8 @@ GravelerEvosAttacks:
 	db EVOLVE_LEVEL, 40, GOLEM
 	db EVOLVE_ITEM, ODD_SOUVENIR, GOLEM
 	db 0 ; no more evolutions
+	db 1, BODY_PRESS
+	db 1, STEALTH_ROCK
 	db 1, TACKLE
 	db 1, DEFENSE_CURL
 	db 4, MUD_SLAP ; Mud Sport → TM move
@@ -1210,7 +1215,8 @@ GravelerEvosAttacks:
 	db 18, ANCIENTPOWER ; Smack Down → HGSS tutor move
 	db 22, BULLDOZE
 	db 24, ROCK_BLAST ; Self-Destruct → Rock Blast
-	db 30, SANDSTORM ; Stealth Rock → TM move
+	db 30, STEALTH_ROCK
+	db 32, BODY_PRESS
 	db 34, ROCK_SLIDE ; Rock Blast → TM move
 	db 40, EARTHQUAKE
 	db 44, EXPLOSION
@@ -1220,6 +1226,8 @@ GravelerEvosAttacks:
 
 GolemEvosAttacks:
 	db 0 ; no more evolutions
+	db 1, BODY_PRESS
+	db 1, STEALTH_ROCK
 	db 1, TACKLE
 	db 1, DEFENSE_CURL
 	db 4, MUD_SLAP ; Mud Sport → TM move
@@ -1230,7 +1238,8 @@ GolemEvosAttacks:
 	db 18, ANCIENTPOWER ; Smack Down → HGSS tutor move
 	db 22, BULLDOZE
 	db 24, ROCK_BLAST ; Self-Destruct → Rock Blast
-	db 30, SANDSTORM ; Stealth Rock → TM move
+	db 30, STEALTH_ROCK
+	db 32, BODY_PRESS
 	db 34, ROCK_SLIDE ; Rock Blast → TM move
 	db 40, EARTHQUAKE
 	db 44, EXPLOSION
@@ -1253,7 +1262,7 @@ Geodude_AlolanEvosAttacks:
 	db 18, ANCIENTPOWER ; Smack Down → HGSS tutor move
 	db 22, THUNDERPUNCH
 	db 24, ROCK_BLAST ; Self-Destruct → Rock Blast
-	db 28, SANDSTORM ; Stealth Rock → TM move
+	db 28, STEALTH_ROCK
 	db 30, ROCK_SLIDE ; Rock Blast → TM move
 	db 34, WILD_CHARGE ; Discharge → new move
 	db 36, EXPLOSION
@@ -1264,6 +1273,7 @@ Geodude_AlolanEvosAttacks:
 Graveler_AlolanEvosAttacks:
 	db EVOLVE_LEVEL, 40, GOLEM
 	db 0 ; no more evolutions
+	db 1, STEALTH_ROCK
 	db 1, TACKLE
 	db 1, DEFENSE_CURL
 	db 4, THUNDERSHOCK ; Charge → new move
@@ -1274,7 +1284,8 @@ Graveler_AlolanEvosAttacks:
 	db 18, ANCIENTPOWER ; Smack Down → HGSS tutor move
 	db 22, THUNDERPUNCH
 	db 24, ROCK_BLAST ; Self-Destruct → Rock Blast
-	db 30, SANDSTORM ; Stealth Rock → TM move
+	db 30, STEALTH_ROCK
+	db 32, BODY_PRESS
 	db 34, ROCK_SLIDE ; Rock Blast → TM move
 	db 40, WILD_CHARGE ; Discharge → new move
 	db 44, EXPLOSION
@@ -1284,6 +1295,8 @@ Graveler_AlolanEvosAttacks:
 
 Golem_AlolanEvosAttacks:
 	db 0 ; no more evolutions
+	db 1, BODY_PRESS
+	db 1, STEALTH_ROCK
 	db 1, TACKLE
 	db 1, DEFENSE_CURL
 	db 4, THUNDERSHOCK ; Charge → new move
@@ -1294,7 +1307,8 @@ Golem_AlolanEvosAttacks:
 	db 18, ANCIENTPOWER ; Smack Down → HGSS tutor move
 	db 22, THUNDERPUNCH
 	db 24, ROCK_BLAST ; Self-Destruct → Rock Blast
-	db 30, SANDSTORM ; Stealth Rock → TM move
+	db 30, STEALTH_ROCK
+	db 32, BODY_PRESS
 	db 34, ROCK_SLIDE ; Rock Blast → TM move
 	db 40, WILD_CHARGE ; Discharge → new move
 	db 44, EXPLOSION
@@ -1410,6 +1424,7 @@ SlowpokeEvosAttacks:
 
 SlowbroEvosAttacks:
 	db 0 ; no more evolutions
+	db 1, BODY_PRESS
 	db 1, DEFENSE_CURL ; Withdraw → similar move ; evolution move
 	db 1, CURSE
 	db 1, TACKLE
@@ -1473,6 +1488,7 @@ Slowpoke_GalarianEvosAttacks:
 
 Slowbro_GalarianEvosAttacks:
 	db 0 ; no more evolutions
+	db 1, BODY_PRESS
 	db 1, GUNK_SHOT ; Shell Side Arm → similar move ; evolution move
 	db 1, CURSE
 	db 1, TACKLE
@@ -1539,6 +1555,7 @@ MagnemiteEvosAttacks:
 MagnetonEvosAttacks:
 	db EVOLVE_ITEM, THUNDERSTONE, MAGNEZONE 
 	db 0 ; no more evolutions
+	db 1, STEALTH_ROCK
 	db 1, TRI_ATTACK ; evolution move
 	db 1, SUPERSONIC
 	db 1, TACKLE
@@ -1562,6 +1579,8 @@ MagnetonEvosAttacks:
 	
 MagnezoneEvosAttacks:
 	db 0 ; no more evolutions
+	db 1, BODY_PRESS
+	db 1, STEALTH_ROCK
 	db 1, TRI_ATTACK ; evolution move
 	db 1, MIRROR_COAT
 	db 1, BARRIER
@@ -1737,12 +1756,13 @@ OnixEvosAttacks:
 	db 8, ROCK_THROW
 	db 10, RAGE
 	db 13, ROCK_BLAST ; Rock Tomb → egg move
-	db 16, BULLDOZE ; Stealth Rock → TM move
+	db 16, STEALTH_ROCK
 	db 19, SANDSTORM ; Rock Polish → Sandstorm
 	db 22, MAGNITUDE ; Smack Down → HGSS tutor move
 	db 25, DRAGONBREATH
 	db 28, HEADBUTT ; Slam → tutor move
 	db 31, SCREECH
+	db 32, BODY_PRESS
 	db 34, ROCK_SLIDE
 	db 37, CRUNCH ; Sand Tomb → Steelix move
 	db 40, IRON_TAIL
@@ -1754,6 +1774,7 @@ OnixEvosAttacks:
 	
 SteelixEvosAttacks:
 	db 0 ; no more evolutions
+	db 1, STEALTH_ROCK
 	db 1, IRON_TAIL ; evolution move
 	db 1, TACKLE
 	db 1, DEFENSE_CURL ; Harden → similar move
@@ -1762,12 +1783,13 @@ SteelixEvosAttacks:
 	db 7, ROCK_THROW
 	db 10, RAGE
 	db 13, ROCK_BLAST ; Rock Tomb → egg move
-	db 16, BULLDOZE ; Stealth Rock → TM move
+	db 16, STEALTH_ROCK
 	db 19, SANDSTORM ; Autotomize → Sandstorm
 	db 22, ANCIENTPOWER ; Smack Down → HGSS tutor move
 	db 25, DRAGONBREATH
 	db 28, HEADBUTT ; Slam → tutor move
 	db 31, SCREECH
+	db 32, BODY_PRESS
 	db 34, ROCK_SLIDE
 	db 37, CRUNCH
 	db 40, IRON_HEAD
@@ -2033,6 +2055,7 @@ Weezing_GalarianEvosAttacks:
 RhyhornEvosAttacks:
 	db EVOLVE_LEVEL, 30, RHYDON
 	db 0 ; no more evolutions
+	db 1, BODY_PRESS
 	db 1, TACKLE
 	db 1, MUD_SLAP ; Sand-Attack → similar move
 	db 1, LEER ; Tail Whip → similar move
@@ -2055,6 +2078,8 @@ RhyhornEvosAttacks:
 RhydonEvosAttacks:
 	db EVOLVE_HOLDING, PROTECTOR, RHYPERIOR
 	db 0 ; no more evolutions
+	db 1, BODY_PRESS
+	db 1, STEALTH_ROCK
 	db 1, OUTRAGE ; Hammer Arm → HGSS tutor move ; evolution move
 	db 1, TACKLE
 	db 1, MUD_SLAP ; Sand-Attack → similar move
@@ -2067,6 +2092,7 @@ RhydonEvosAttacks:
 	db 21, BULLDOZE
 	db 25, ANCIENTPOWER ; Chip Away → HGSS tutor move
 	db 29, ROCK_BLAST
+	db 32, BODY_PRESS
 	db 33, DOUBLE_EDGE ; Drill Run → event move
 	db 37, TAKE_DOWN
 	db 41, STONE_EDGE
@@ -2077,6 +2103,8 @@ RhydonEvosAttacks:
 	
 RhyperiorEvosAttacks:
 	db 0 ; no more evolutions
+	db 1, BODY_PRESS
+	db 1, STEALTH_ROCK
 	db 1, OUTRAGE ; Hammer Arm → HGSS tutor move ; evolution move
 	db 1, POISON_JAB
 	db 1, TACKLE
@@ -2090,6 +2118,7 @@ RhyperiorEvosAttacks:
 	db 21, BULLDOZE
 	db 25, ANCIENTPOWER ; Chip Away → HGSS tutor move
 	db 29, ROCK_BLAST
+	db 32, BODY_PRESS
 	db 33, DOUBLE_EDGE ; Drill Run → event move
 	db 37, TAKE_DOWN
 	db 41, STONE_EDGE
@@ -2262,6 +2291,7 @@ ScytherEvosAttacks:
 
 ScizorEvosAttacks:
 	db 0 ; no more evolutions
+	db 1, STEALTH_ROCK
 	db 1, METAL_CLAW ; evolution move
 	db 1, BULLET_PUNCH
 	db 1, QUICK_ATTACK
@@ -2283,6 +2313,7 @@ ScizorEvosAttacks:
 	
 KleavorEvosAttacks:
 	db 0 ; no more evolutions
+	db 1, STEALTH_ROCK
 	db 1, ROCK_BLAST ; evolution move
 	db 1, DEFENSE_CURL
 	db 1, QUICK_ATTACK
@@ -2293,7 +2324,7 @@ KleavorEvosAttacks:
 	db 17, AGILITY
 	db 21, WING_ATTACK
 	db 25, BUG_BITE ; Fury Cutter → similar move
-	db 29, STONE_EDGE
+	db 29, STONE_AXE
 	db 33, ROCK_SLIDE ; Razor Wind → egg move
 	db 37, ANCIENTPOWER ; Iron Defense → similar move
 	db 41, X_SCISSOR
@@ -2494,6 +2525,7 @@ GyaradosEvosAttacks:
 	
 LaprasEvosAttacks:
 	db 0 ; no more evolutions
+	db 1, BODY_PRESS
 	db 1, ANCIENTPOWER ; HGSS tutor move
 	db 1, DRAGONBREATH ; GSC TM move
 	db 1, SING
@@ -2755,6 +2787,7 @@ Porygon_ZEvosAttacks:
 
 SnorlaxEvosAttacks:
 	db 0 ; no more evolutions
+	db 1, BODY_PRESS
 	db 1, TACKLE
 	db 4, DEFENSE_CURL
 	db 9, AMNESIA
@@ -2763,7 +2796,8 @@ SnorlaxEvosAttacks:
 	db 20, TAKE_DOWN ; Yawn → RBY TM move
 	db 25, BODY_SLAM
 	db 28, REST
-;	db 33, SLEEP_TALK
+	db 32, BODY_PRESS
+	db 33, SLEEP_TALK
 	db 36, ROLLOUT
 	db 41, OUTRAGE ; Block → HGSS tutor move
 	db 44, BELLY_DRUM
@@ -2819,6 +2853,7 @@ BayleefEvosAttacks:
 
 MeganiumEvosAttacks:
 	db 0 ; no more evolutions
+	db 1, BODY_PRESS
 	db 1, PETAL_DANCE ; evolution move
 	db 1, TACKLE
 	db 1, GROWL
@@ -3209,6 +3244,7 @@ Xatu_AncestorEvosAttacks:
 	db 17, HYPNOSIS ; Stored Power → new move
 	db 20, PAIN_SPLIT ; Ominous Wind → HGSS tutor move
 	db 23, CONFUSE_RAY
+	db 25, STEALTH_ROCK ; static encounter (Timeless Tapestry, Lv25) gets it
 	db 29, POWER_GEM ; Wish → similar move
 	db 35, ROCK_SLIDE
 	db 39, ANCIENTPOWER ; Miracle Eye → egg move
@@ -3323,6 +3359,7 @@ AzumarillEvosAttacks:
 
 SudowoodoEvosAttacks:
 	db 0 ; no more evolutions
+	db 1, BODY_PRESS
 	db 1, SUBSTITUTE ; Copycat → event move
 	db 5, REVERSAL ; Flail → similar move
 	db 8, LOW_KICK
@@ -3332,6 +3369,7 @@ SudowoodoEvosAttacks:
 	db 22, ANCIENTPOWER ; Rock Tomb → new move
 	db 26, PROTECT ; Block → TM move
 	db 29, ROCK_SLIDE
+	db 32, BODY_PRESS
 	db 33, COUNTER
 	db 36, SUCKER_PUNCH
 	db 40, DOUBLE_EDGE
@@ -3462,6 +3500,8 @@ WooperEvosAttacks:
 
 QuagsireEvosAttacks:
 	db 0 ; no more evolutions
+	db 1, BODY_PRESS
+	db 1, STEALTH_ROCK
 	db 1, ANCIENTPOWER ; evolution move
 	db 1, WATER_GUN
 	db 1, LEER ; Tail Whip → similar move
@@ -3666,6 +3706,8 @@ PinecoEvosAttacks:
 
 ForretressEvosAttacks:
 	db 0 ; no more evolutions
+	db 1, BODY_PRESS
+	db 1, STEALTH_ROCK
 	db 1, FLASH_CANNON ; Mirror Shot → TM move ; evolution move
 	db 1, AGILITY ; Autotomize → similar move
 	db 1, TOXIC_SPIKES
@@ -3678,6 +3720,7 @@ ForretressEvosAttacks:
 	db 20, DEFENSE_CURL ; Bide → TM move
 	db 23, TAKE_DOWN ; Natural Gift → Take Down
 	db 28, SPIKES
+	db 31, BODY_PRESS
 	db 32, REVERSAL ; Payback → new move
 	db 36, EXPLOSION
 	db 42, REFLECT ; Iron Defense → egg move
@@ -3715,6 +3758,7 @@ DunsparceEvosAttacks:
 	
 DudunsparceEvosAttacks:
 	db 0 ; no more evolutions
+	db 1, BODY_PRESS
 	db 1, RAGE
 	db 1, DEFENSE_CURL
 	db 3, ROLLOUT
@@ -3763,6 +3807,7 @@ GligarEvosAttacks:
 
 GliscorEvosAttacks:
 	db 0 ; no more evolutions
+	db 1, STEALTH_ROCK
 	db 1, POISON_JAB
 	db 4, MUD_SLAP ; Sand Attack → similar move
 	db 7, DEFENSE_CURL ; Harden → similar move
@@ -3895,6 +3940,7 @@ ShuckleEvosAttacks:
 	db 23, ROCK_THROW
 	db 27, ACID ; Gastro Acid → egg move
 	db 31, DISABLE ; Power Trick → new move
+	db 32, BODY_PRESS
 	db 34, SHELL_SMASH
 	db 38, ROCK_BLAST ; Rock Slide → Sw/Sh move
 	db 42, BUG_BITE
@@ -4050,6 +4096,8 @@ UrsaringEvosAttacks:
 
 UrsalunaEvosAttacks:
 	db 0 ; no more evolutions
+	db 1, BODY_PRESS
+	db 1, STEALTH_ROCK
 	db 1, EARTH_POWER
 	db 1, GUNK_SHOT ; HGSS tutor move
 	db 1, THIEF ; Covet → TM move
@@ -4072,6 +4120,7 @@ UrsalunaEvosAttacks:
 
 Ursaluna_BloodmoonEvosAttacks:
 	db 0 ; no more evolutions
+	db 1, BODY_PRESS
 	db 1, EARTHQUAKE 
 	db 1, RECOVER ; HGSS tutor move
 	db 1, THIEF ; Covet → TM move
@@ -4116,6 +4165,7 @@ SlugmaEvosAttacks:
 
 MagcargoEvosAttacks:
 	db 0 ; no more evolutions
+	db 1, STEALTH_ROCK
 	db 1, SHELL_SMASH ; evolution move
 	db 1, MUD_SLAP ; Smog → TM move
 	db 6, SCREECH
@@ -4126,6 +4176,7 @@ MagcargoEvosAttacks:
 	db 22, ROCK_THROW
 	db 27, SCALD ; Flame Burst → TM move
 	db 29, ROCK_SLIDE
+	db 32, BODY_PRESS
 	db 34, PAIN_SPLIT ; Lava Plume → HGSS tutor move
 	db 36, AMNESIA
 	db 43, BODY_SLAM
@@ -4143,6 +4194,7 @@ Magcargo_AncestorEvosAttacks:
 	db 1, GYRO_BALL ; Incinerate → new move
 	db 25, ACID
 	db 27, IRON_TAIL ; Flame Burst → TM move
+	db 32, BODY_PRESS
 	db 34, POISON_JAB ; Lava Plume → HGSS tutor move
 	db 36, AMNESIA
 	db 43, FLASH_CANNON
@@ -4175,6 +4227,7 @@ SwinubEvosAttacks:
 PiloswineEvosAttacks:
 	db EVOLVE_MOVE, ANCIENTPOWER, MAMOSWINE
 	db 0 ; no more evolutions
+	db 1, STEALTH_ROCK
 	db 1, ANCIENTPOWER
 	db 1, ICICLE_SPEAR
 	db 1, FURY_STRIKES ; evolution move (Fury Attack)
@@ -4197,6 +4250,8 @@ PiloswineEvosAttacks:
 
 MamoswineEvosAttacks:
 	db 0 ; no more evolutions
+	db 1, BODY_PRESS
+	db 1, STEALTH_ROCK
 	db 1, ICICLE_SPEAR
 	db 1, ANCIENTPOWER
 	db 1, PECK
@@ -4331,6 +4386,7 @@ MantineEvosAttacks:
 
 SkarmoryEvosAttacks:
 	db 0 ; no more evolutions
+	db 1, BODY_PRESS
 	db 1, LEER
 	db 1, PECK
 	db 6, MUD_SLAP ; Sand Attack → similar move
@@ -4341,6 +4397,7 @@ SkarmoryEvosAttacks:
 	db 23, SWIFT
 	db 28, SPIKES
 	db 31, AGILITY
+	db 32, BODY_PRESS
 	db 34, STEEL_WING
 	db 39, SLASH
 	db 42, SCREECH ; Metal Sound → similar move
@@ -4410,6 +4467,8 @@ PhanpyEvosAttacks:
 
 DonphanEvosAttacks:
 	db 0 ; no more evolutions
+	db 1, BODY_PRESS
+	db 1, STEALTH_ROCK
 	db 1, FURY_STRIKES ; evolution move
 	db 1, GUNK_SHOT ; HGSS tutor move
 	db 1, HORN_ATTACK
@@ -4422,6 +4481,7 @@ DonphanEvosAttacks:
 	db 19, KNOCK_OFF
 	db 24, ANCIENTPOWER ; Slam → HGSS tutor move
 	db 30, MAGNITUDE
+	db 32, BODY_PRESS
 	db 37, SCARY_FACE
 	db 43, EARTHQUAKE
 	db 50, GIGA_IMPACT
@@ -4604,6 +4664,8 @@ CranidosEvosAttacks:
 	
 RampardosEvosAttacks:
 	db 0 ; no more Evolutions
+	db 1, BODY_PRESS
+	db 1, STEALTH_ROCK
 	db 1, HEADBUTT
 	db 1, LEER
 	db 1, FOCUS_ENERGY
@@ -4635,6 +4697,7 @@ ShieldonEvosAttacks: ;
 	db 24, ENDURE
 	db 28, STOMP
 	db 30, SCREECH
+	db 32, BODY_PRESS
 	db 35, CURSE
 	db 35, IRON_HEAD
 	db 35, COUNTER
@@ -4647,6 +4710,8 @@ ShieldonEvosAttacks: ;
 		
 BastiodonEvosAttacks:
 	db 0 ; no more Evolutions
+	db 1, BODY_PRESS
+	db 1, STEALTH_ROCK
 	db 1, TACKLE
 	db 1, PROTECT
 	db 5, ANCIENTPOWER
@@ -4657,6 +4722,7 @@ BastiodonEvosAttacks:
 	db 24, ENDURE
 	db 28, STOMP
 	db 30, SCREECH
+	db 32, BODY_PRESS
 	db 35, CURSE
 	db 35, IRON_HEAD
 	db 35, COUNTER
@@ -4752,11 +4818,14 @@ BronzorEvosAttacks:
 
 BronzongEvosAttacks:
 	db 0 ; no more Evolutions
+	db 1, BODY_PRESS
+	db 1, STEALTH_ROCK
 	db 1, RAIN_DANCE
 	db 1, CONFUSION
 	db 18, HYPNOSIS
 	db 23, EXTRASENSORY
 	db 28, FLASH_CANNON
+	db 32, BODY_PRESS
 	db 36, MIRROR_COAT
 	db 39, GYRO_BALL
 	db 42, FUTURE_SIGHT
@@ -4768,8 +4837,8 @@ SpiritombEvosAttacks:;encounter at lv 35
 	db 0 ; no more evolutions
 	db 1, ASTONISH
 	db 10, REST
+	db 10, SLEEP_TALK
 	db 15, POWER_GEM
-;	db 10, SLEEP_TALK
 	db 20, DARK_PULSE
 	db 25, CALM_MIND
 	db 36, CURSE
@@ -4799,6 +4868,7 @@ GibleEvosAttacks: ;
 GabiteEvosAttacks:
 	db EVOLVE_LEVEL, 48, GARCHOMP
 	db 0 ; no more Evolutions
+	db 1, STEALTH_ROCK
 	db 1, DRAGONBREATH
 	db 14, BULLDOZE
 	db 18, BITE
@@ -4812,6 +4882,7 @@ GabiteEvosAttacks:
 	
 GarchompEvosAttacks:
 	db 0 ; no more Evolutions
+	db 1, STEALTH_ROCK
 	db 1, DRAGONBREATH
 	db 9, DRAGONBREATH
 	db 14, BULLDOZE
@@ -4843,6 +4914,7 @@ RioluEvosAttacks:
 
 LucarioEvosAttacks:
 	db 0 ; no more Evolutions
+	db 1, STEALTH_ROCK
 	db 1, BULLET_PUNCH
 	db 1, MACH_PUNCH
 	db 1, CRUNCH
@@ -4863,6 +4935,7 @@ LucarioEvosAttacks:
 HippopotasEvosAttacks: ; evolution 
 	db EVOLVE_LEVEL, 28, HIPPOWDON
 	db 0 ; no more Evolutions
+	db 1, BODY_PRESS
 	db 1, TACKLE
 	db 1, MUD_SLAP
 	db 7, BITE
@@ -4877,6 +4950,8 @@ HippopotasEvosAttacks: ; evolution
 
 HippowdonEvosAttacks:
 	db 0 ; no more Evolutions
+	db 1, BODY_PRESS
+	db 1, STEALTH_ROCK
 	db 1, TACKLE
 	db 1, MUD_SLAP
 	db 7, BITE
@@ -4884,6 +4959,7 @@ HippowdonEvosAttacks:
 	db 19, TAKE_DOWN
 	db 25, BULLDOZE
 	db 31, CRUNCH
+	db 32, BODY_PRESS
 	db 37, EARTHQUAKE
 	db 44, DOUBLE_EDGE
 	db 48, FRESH_SNACK
@@ -4941,6 +5017,7 @@ SnoverEvosAttacks:
 	
 AbomasnowEvosAttacks:
 	db 0 ; no more Evolutions
+	db 1, BODY_PRESS
 	db 1, LEER
 	db 1, HAIL
 	db 1, ICY_WIND
@@ -5078,6 +5155,8 @@ BergmiteEvosAttacks:
 
 AvaluggEvosAttacks:
 	db 0 ; no more Evolutions
+	db 1, BODY_PRESS
+	db 1, STEALTH_ROCK
 	db 1, DEFENSE_CURL
 	db 1, TACKLE
 	db 6, RAPID_SPIN
@@ -5088,6 +5167,7 @@ AvaluggEvosAttacks:
 	db 21, BITE
 	db 24, RECOVER
 	db 30, ICE_SHARD
+	db 32, BODY_PRESS
 	db 36, TAKE_DOWN
 	db 40, ICICLE_CRASH
 	db 43, ROCK_SLIDE
@@ -5224,7 +5304,7 @@ GalladeEvosAttacks:
 	db 35, SWORDS_DANCE
 	db 40, ZEN_HEADBUTT
 	db 45, SEED_BOMB
-	db 50, DRAIN_PUNCH
+	db 50, NIGHT_SLASH ; was Drain Punch (still a TM)
 	db 55, AGILITY
 	db 0 ; no more levelups
 
@@ -5248,6 +5328,7 @@ GoomyEvosAttacks:
 SliggooEvosAttacks:
 	db EVOLVE_LEVEL, 50, GOODRA
 	db 0 ; no more Evolutions
+	db 1, STEALTH_ROCK
 	db 1, IRON_HEAD
 	db 1, TACKLE
 	db 1, DEFENSE_CURL
@@ -5266,6 +5347,8 @@ SliggooEvosAttacks:
 
 GoodraEvosAttacks:
 	db 0 ; no more Evolutions
+	db 1, BODY_PRESS
+	db 1, STEALTH_ROCK
 	db 1, WATER_PULSE
 	db 1, PROTECT
 	db 1, IRON_HEAD
@@ -5362,6 +5445,7 @@ DragonairEvosAttacks:
 
 DragoniteEvosAttacks:
 	db 0 ; no more evolutions
+	db 1, BODY_PRESS
 	db 1, HURRICANE
 	db 1, CLOSE_COMBAT
 	db 1, FIRE_PUNCH
@@ -5409,6 +5493,7 @@ LarvitarEvosAttacks:
 PupitarEvosAttacks:
 	db EVOLVE_LEVEL, 55, TYRANITAR
 	db 0 ; no more evolutions
+	db 1, STEALTH_ROCK
 	db 1, DEFENSE_CURL ; evolution move
 	db 1, TACKLE ; Sw/Sh move
 	db 1, BITE
@@ -5431,6 +5516,8 @@ PupitarEvosAttacks:
 
 TyranitarEvosAttacks:
 	db 0 ; no more evolutions
+	db 1, BODY_PRESS
+	db 1, STEALTH_ROCK
 	db 1, STOMP ; evolution move
 	db 1, LOW_KICK ; HGSS tutor move
 	db 1, DRAGONBREATH ; GSC TM move
@@ -5515,6 +5602,7 @@ SuicuneEvosAttacks:
 	
 HeatranEvosAttacks:
 	db 0 ; no more evolutions
+	db 1, BODY_PRESS
 	db 1, CRUNCH
 	db 1, METAL_CLAW
 	db 1, FLASH_CANNON

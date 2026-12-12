@@ -1386,6 +1386,26 @@ loadbasilisk: MACRO
 	db "{_BASILISK_NAME}" ; nickname
 ENDM
 
+	const badgepic_command
+; Show a badge in a small box at the top middle of the screen, above the
+; player, in its trainer card colors. Meant to be used while a text box is
+; open; remove it with closebadgepic before closetext.
+; Usage: badgepic ZEPHYRBADGE ... badgepic SOULBADGE
+;        (or the Inheritance names GROWTHBADGE, SONDERBADGE, HEAVENSBADGE,
+;        VORTEXBADGE, LEGACYBADGE, VISIONBADGE)
+badgepic: MACRO
+	assert DEF(ENGINE_\1), "badgepic: unknown badge \1"
+	assert ENGINE_\1 >= ENGINE_ZEPHYRBADGE && ENGINE_\1 <= ENGINE_SOULBADGE, \
+		"badgepic: \1 has no trainer card graphic"
+	db badgepic_command
+	db ENGINE_\1 - ENGINE_ZEPHYRBADGE ; 0-7 Johto, 8-13 Kanto slots
+ENDM
+
+	const closebadgepic_command
+closebadgepic: MACRO
+	db closebadgepic_command
+ENDM
+
 NUM_EVENT_COMMANDS EQU const_value
 
 ; Raise the hard level cap (wLevelCap) to \1. Never lowers it.

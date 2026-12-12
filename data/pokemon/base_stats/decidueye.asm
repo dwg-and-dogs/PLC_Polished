@@ -8,7 +8,7 @@
 	db NO_ITEM ; item 2
 	dn GENDER_F50, 3 ; gender ratio, step cycles to hatch
 	INCBIN "gfx/pokemon/decidueye/front.dimensions"
-	abilities_for DECIDUEYE, OVERGROW, OVERCOAT, SNIPER
+	abilities_for DECIDUEYE, OVERGROW, OVERCOAT, LONG_REACH
 	db GROWTH_MEDIUM_SLOW ; growth rate
 	dn EGG_FLYING, EGG_FLYING ; egg groups
 

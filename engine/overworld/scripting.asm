@@ -271,6 +271,8 @@ ScriptCommandTable:
 	dw Script_readdifficultymode		; d1 
 	dw Script_checkmove					; d2 
 	dw Script_loadbasilisk				; d3
+	dw Script_badgepic                   ; d4
+	dw Script_closebadgepic              ; d5
 	assert_table_length NUM_EVENT_COMMANDS
 
 StartScript:
@@ -530,6 +532,13 @@ Script_pokepic:
 
 Script_closepokepic:
 	farjp ClosePokepic
+
+Script_badgepic:
+	call GetScriptByte
+	farjp Badgepic
+
+Script_closebadgepic:
+	farjp CloseBadgepic
 	
 Script_pokepic2:
 	call GetScriptByte

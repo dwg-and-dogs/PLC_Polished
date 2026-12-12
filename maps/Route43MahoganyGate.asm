@@ -153,9 +153,9 @@ CynthiaScript:
 CynthiaPreBattleText:
 	text "So you have seen"
 	line "it? My theories"
-	cont "were correct?..."
+	cont "were correct?…"
 
-	para "..."
+	para "…"
 	
 	para "Incredible! Its"
 	line "ancestor was the"

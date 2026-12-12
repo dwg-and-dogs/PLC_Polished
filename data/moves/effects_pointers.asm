@@ -158,4 +158,6 @@ MoveEffectsPointers:
 	dw CeaselessEdge
 	dw TripleArrows
 	dw InfernalParade
+	dw StealthRock
+	dw StoneAxe
 	assert_table_length NUM_MOVE_EFECTS

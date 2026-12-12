@@ -8,7 +8,7 @@
 	db NO_ITEM ; item 2
 	dn GENDER_F50, 3 ; gender ratio, step cycles to hatch
 	INCBIN "gfx/pokemon/kleavor/front.dimensions"
-	abilities_for KLEAVOR, SWARM, SHEER_FORCE, STEADFAST
+	abilities_for KLEAVOR, SWARM, SHEER_FORCE, SHARPNESS
 	db GROWTH_MEDIUM_FAST ; growth rate
 	dn EGG_BUG, EGG_BUG ; egg groups
 

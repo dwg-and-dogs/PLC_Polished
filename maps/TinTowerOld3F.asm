@@ -351,6 +351,7 @@ TinTower3FSamsaraScript:
 	reloadmapafterbattle
 	setevent EVENT_BEAT_SAMSARA
 	opentext
+	badgepic HEAVENSBADGE
 	writetext ReceivedHeavensBadgeText ; 
 	givetmhm HM_SURF
 	playsound SFX_GET_BADGE
@@ -358,6 +359,7 @@ TinTower3FSamsaraScript:
 	setflag ENGINE_THUNDERBADGE
 	levelcap LEVEL_CAP_DOCKS
 	promptbutton
+	closebadgepic
 	verbosegivetmhm TM_SHADOW_CLAW
 	jumpopenedtext SamsaraAfterText
 
@@ -485,7 +487,7 @@ TinTowerHaunterScript:
 	done
 
 TinTowerHaunterText:
-	text "..."
+	text "…"
 	done
 
 TinTowerHTyphlosionScript:

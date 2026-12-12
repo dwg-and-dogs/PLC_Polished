@@ -61,7 +61,7 @@ Text_RolloutIntro:
 	line "is rolled out"
 	cont "in Slowpoke Well!"
 
-	para "...?"
+	para "…?"
 	
 	para "What's that? You"
 	line "don't like Azalea"

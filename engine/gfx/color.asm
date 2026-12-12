@@ -553,6 +553,35 @@ LoadPokemonPalette:
 	ld bc, 4
 	jmp FarCopyColorWRAM
 
+LoadBadgepicPalette:
+; Load the trainer card colors of badge a (0-7 Johto, 8-15 Kanto slots)
+; into the middle two colors of the text box palette, like LoadPokemonPalette.
+; The old colors are kept in wBadgepicSavedColors for CloseBadgepic.
+	push af
+	ld hl, wBGPals1 palette PAL_BG_TEXT + 2
+	ld de, wBadgepicSavedColors
+	ld bc, 4
+	call FarCopyColorWRAM
+	pop af
+	ld e, a
+	ld d, 0
+	ld hl, .PaletteIndexes
+	add hl, de
+	ld a, [hl]
+	ld hl, JohtoBadgePalettes + 2 ; skip color 0
+	ld bc, 1 palettes
+	rst AddNTimes
+	ld de, wBGPals1 palette PAL_BG_TEXT + 2
+	ld bc, 4
+	jmp FarCopyColorWRAM
+
+.PaletteIndexes:
+; Badge order -> palette order. JohtoBadgePalettes stores Storm before
+; Mineral, the same swap TrainerCard_JohtoBadgesOAM makes.
+	db 0, 1, 2, 3, 5, 4, 6, 7 ; Johto
+	db 8, 9, 10, 11, 12, 13, 14, 15 ; Kanto
+	assert KantoBadgePalettes == JohtoBadgePalettes + NUM_JOHTO_BADGES palettes
+
 LoadPartyMonPalette:
 	; bc = personality
 	ld hl, wPartyMon1Personality

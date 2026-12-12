@@ -141,13 +141,13 @@ Text_BigMushroomQuestion:
 TextReadingTheTeaLeaves:
 	text "Hot water, Toe of"
 	line "Politoed, Big"
-	cont "Mushroom..."
+	cont "Mushroom…"
 	
 	para "The broth is now"
-	line "a lite blue..."
+	line "a lite blue…"
 		
 	para "Dunk the papers"
-	line "in the broth..."
+	line "in the broth…"
 
 	para "Oh? It's blank."
 	done

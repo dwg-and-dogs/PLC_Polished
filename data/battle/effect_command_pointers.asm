@@ -146,6 +146,7 @@ BattleCommandPointers:
 	command lowkick
 	command brickbreak
 	command trickroom
+	command stealthrock
 
 	; The following commands have an argument: stat to raise/lower.
 	; (raise|lower)stat: can miss, silent

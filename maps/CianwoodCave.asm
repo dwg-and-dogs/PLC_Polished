@@ -62,5 +62,5 @@ CianwoodCaveScript:
 	end
 
 AlakazamTextCave:
-	text "..."
+	text "…"
 	done

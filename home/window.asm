@@ -34,6 +34,7 @@ CloseText::
 	ret
 
 .CloseText:
+	call BadgepicStopSpin ; in case a script left a badgepic open
 	call ClearWindowData
 	xor a
 	ldh [hBGMapMode], a

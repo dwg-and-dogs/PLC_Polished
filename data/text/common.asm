@@ -1337,7 +1337,7 @@ _NPCTradeIntroText2::
 SECTION "_NPCTradeCancelText2", ROMX ; 
 _NPCTradeCancelText2::
 	text "Now I'll never"
-	line "find one..."
+	line "find one…"
 	done
 
 SECTION "_NPCTradeWrongText2", ROMX
@@ -2786,7 +2786,7 @@ _PokecenterPCCantUseText::
 SECTION "_PlayersPCTurnOnText", ROMX
 _PlayersPCTurnOnText::
 	text "Accessing"
-	line "the PC..."
+	line "the PC…"
 	prompt
 
 SECTION "_PlayersPCAskWhatDoText", ROMX
@@ -2850,7 +2850,7 @@ _PlayersPCNoRoomDepositText::
 
 SECTION "_PokecenterPCTurnOnText", ROMX
 _PokecenterPCTurnOnText::
-	text "..."
+	text "…"
 	prompt
 
 SECTION "_PokecenterPCWhoseText", ROMX

@@ -108,7 +108,7 @@ AdrinnaSeenText0:
 	para "What do you say?"
 	line "Join me."
 	
-	para "...? You take the"
+	para "…? You take the"
 	line "side of the Kami?"
 	cont "I misjudged you!"
 	done

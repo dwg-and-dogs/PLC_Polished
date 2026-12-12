@@ -354,7 +354,7 @@ UnownEC_NoTimeTravelText:
 	done
 
 UnownEC_YesTimeTravelText:
-	text "..."
+	text "…"
 	done
 
 EC_Unown_NotAllowed:

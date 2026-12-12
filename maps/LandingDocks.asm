@@ -176,12 +176,14 @@ PickupDocksScene:
 	opentext
 	writetext Docks_Text12
 	waitbutton
+	badgepic VORTEXBADGE
 	writetext Docks_Text12_Badge
-	waitbutton
-	closetext
 	playsound SFX_GET_BADGE
+	waitsfx
 	setflag ENGINE_RAINBOWBADGE
-	waitsfx 
+	waitbutton
+	closebadgepic
+	closetext
 	applyonemovement LANDING_DOCKS_BARBEAU, step_up
 	turnobject LANDING_DOCKS_BARBEAU, DOWN
 	turnobject LANDING_DOCKS_KURT, LEFT

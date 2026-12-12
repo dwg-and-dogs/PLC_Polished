@@ -377,7 +377,7 @@ EG_Bobesh_Text1_2:
 	
 	para "If we had an even"
 	line "bigger stadium,"
-	cont "we could've..."
+	cont "we could've…"
 	done
 
 EG_Bobesh_Text1_3:
@@ -573,7 +573,7 @@ EG_AdrinnaText1:
 	next
 	text_start
 	text "<PLAYER>!"
-	line "Fufufu..."
+	line "Fufufu…"
 	cont "Enjoying the"
 	cont "garden?"
 

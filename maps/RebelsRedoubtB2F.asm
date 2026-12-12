@@ -202,12 +202,14 @@ RedoubtAmosScript:
 	startbattle
 	reloadmapafterbattle
 	opentext
+	badgepic VISIONBADGE
 	writetext Text_ReceivedVisionBadge
 	playsound SFX_GET_BADGE
 	waitsfx
 	setflag ENGINE_SOULBADGE
 	levelcap LEVEL_CAP_ANDREA
 	setevent EVENT_BEAT_AMOS
+	closebadgepic
 .FightDone:
 	setevent EVENT_BEAT_NINJA7
 	setevent EVENT_BEAT_NINJA8

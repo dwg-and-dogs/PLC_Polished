@@ -154,7 +154,7 @@ BrassTowerKurtJournalText:
 	cont "last time I was"
 	cont "here."
 	
-	para "..."
+	para "…"
 	
 	para "Hm? He hasn't"
 	line "finished it."

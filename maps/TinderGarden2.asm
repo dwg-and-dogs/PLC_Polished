@@ -29,7 +29,7 @@ TinderGarden2_MapScriptHeader:
 	const TINDER_GARDEN_2_PRYCE	
 	
 TG2Text:
-	text "..."
+	text "…"
 	end
 
 TinderGarden2Script:

@@ -149,10 +149,12 @@ EcruteakGymMortyScript:
 	reloadmapafterbattle
 	setevent EVENT_BEAT_MORTY_GYM
 	opentext
+	badgepic FOGBADGE
 	writetext Text_ReceivedFogBadge
 	playsound SFX_GET_BADGE
 	waitsfx
 	setflag ENGINE_FOGBADGE
+	closebadgepic
 .FightDone:
 	checkevent EVENT_GOT_TM30_SHADOW_BALL
 	iftrue_jumpopenedtext MortyFightDoneText

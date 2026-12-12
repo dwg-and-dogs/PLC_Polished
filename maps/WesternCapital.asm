@@ -335,5 +335,5 @@ UnownWC_NoTimeTravelText:
 	done
 
 UnownWC_YesTimeTravelText:
-	text "..."
+	text "…"
 	done

@@ -8,7 +8,7 @@
 	db NO_ITEM ; item 2
 	dn GENDER_F50, 4 ; gender ratio, step cycles to hatch
 	INCBIN "gfx/pokemon/rowlet/front.dimensions"
-	abilities_for ROWLET, OVERGROW, OVERCOAT, SNIPER
+	abilities_for ROWLET, OVERGROW, OVERCOAT, LONG_REACH
 	db GROWTH_MEDIUM_SLOW ; growth rate
 	dn EGG_FLYING, EGG_FLYING ; egg groups
 

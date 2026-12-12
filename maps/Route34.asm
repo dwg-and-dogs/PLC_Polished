@@ -383,7 +383,7 @@ PicnickerGina1BeatenText:
     text "I guess I'll go"
     line "shopping instead."
     cont "So much for"
-    cont "nature..."
+    cont "nature…"
     done
 
 PicnickerGina1SeenText:

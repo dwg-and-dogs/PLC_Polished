@@ -146,7 +146,7 @@ FirebreatherLyleSeenText:
 
 FirebreatherLyleBeatenText:
 	text "Now you scared"
-	line "me..."
+	line "me…"
 	done
 
 

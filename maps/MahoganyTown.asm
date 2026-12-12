@@ -145,7 +145,7 @@ NeedASurfMailText:
 	para "from the mud at"
 	line "the quarry."
 	
-	para "Sigh... "	
+	para "Sigh… "	
 	done
 
 Text_SurfMailQuestion:

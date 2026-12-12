@@ -163,7 +163,7 @@
 	const TRIPLE_ARROWS   ; $9b
 	const REST         ; $9c
 	const ROCK_SLIDE   ; $9d
-	const HYPER_FANG   ; $9e
+	const BODY_PRESS   ; $9e
 	const BULK_UP      ; $9f
 	const CONVERSION   ; $a0
 	const TRI_ATTACK   ; $a1
@@ -222,7 +222,7 @@
 	const SLEEP_TALK   ; $d6
 	const HEAL_BELL    ; $d7
 	const RETURN       ; $d8
-	const PSYSTRIKE    ; $d9
+	const STEALTH_ROCK ; $d9
 	const BUG_BUZZ     ; $da
 	const SAFEGUARD    ; $db
 	const PAIN_SPLIT   ; $dc

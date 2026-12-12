@@ -263,7 +263,7 @@ TapestryTextAmos:
 	line "Ho-Oh to remind"
 	cont "us of that day."
 	
-	para "..."
+	para "…"
 
 	para "What will you "
 	line "inscribe here?"

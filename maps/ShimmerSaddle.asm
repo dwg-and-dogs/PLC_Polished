@@ -109,7 +109,7 @@ ShimmerSaddleBoulders:
 	
 	para "There's a sound"
 	line "of water filling"
-	cont "up a basin..."
+	cont "up a basin…"
 	done
 
 ShimmerSaddleSignText:
@@ -398,7 +398,7 @@ ShimmerText4:
 	para "red shadow?"
 	line "My elder hasn't"
 	para "seen any #mon"
-	line "like it..."
+	line "like it…"
 	done
 
 ShimmerSaddleGramps2Script:

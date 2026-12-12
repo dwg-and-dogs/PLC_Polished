@@ -46,7 +46,7 @@ GenericTrainerTwinsToriandtil2:
 GenericTrainerPsychicGreg:
 	generictrainer PSYCHIC_T, GREG, EVENT_BEAT_PSYCHIC_GREG, PsychicGregSeenText, PsychicGregBeatenText
 
-	text "Zzz..."
+	text "Zzz…"
 	line "Time for a nap!"
 	done
 
@@ -146,10 +146,10 @@ TwinsToriandtil1SeenText:
 TwinsToriandtil1BeatenText:
 TwinsToriandtil2BeatenText:
 	text "Lea: No, they"
-	line "are down..."
+	line "are down…"
 	
 	para "Leah: Noh, they"
-	line "are down..."
+	line "are down…"
 	done
 
 
@@ -168,7 +168,7 @@ PsychicGregSeenText:
 	done
 
 PsychicGregBeatenText:
-	text "Zzz..."
+	text "Zzz…"
 	
 	para "Perfect time for"
 	line "a nap."

@@ -444,20 +444,13 @@ GetFixedCategory::
 DisappearUser::
 	farjp _DisappearUser
 
-ApplyPhysicalDefenseDamageMod::
-	push bc
-	ld c, a
-	ld a, BATTLE_VARS_MOVE_EFFECT
-	call GetBattleVar
-	cp EFFECT_PSYSTRIKE
-	ld a, c
-	pop bc
-	jr z, ApplySpecialAttackDamageMod
 ; Damage modifiers. a contains $xy where damage is multiplied by x, then divided by y
+ApplyPhysicalDefenseDamageMod::
 ApplyPhysicalAttackDamageMod::
 	push bc
 	ld b, PHYSICAL
 	jr ApplyAttackDamageMod
+ApplySpecialDefenseDamageMod::
 ApplySpecialAttackDamageMod::
 	push bc
 	ld b, SPECIAL
@@ -470,17 +463,6 @@ ApplyAttackDamageMod::
 	pop bc
 	ret nz
 	jmp MultiplyAndDivide
-
-ApplySpecialDefenseDamageMod::
-	push bc
-	ld c, a
-	ld a, BATTLE_VARS_MOVE_EFFECT
-	call GetBattleVar
-	cp EFFECT_PSYSTRIKE
-	ld a, c
-	pop bc
-	ret z
-	jr ApplySpecialAttackDamageMod
 
 GetOpponentAbility::
 	ld a, BATTLE_VARS_ABILITY_OPP

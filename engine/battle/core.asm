@@ -2938,6 +2938,7 @@ NewEnemyMonStatus:
 	ld [wEnemyDisableCount], a
 	ld [wEnemyEncoreCount], a
 	ld [wEnemyProtectCount], a
+	ld [wEnemyCudChewCount], a
 	ld [wEnemyToxicCount], a
 	ld [wEnemyPerishCount], a
 	ld [wPlayerWrapCount], a
@@ -3122,6 +3123,7 @@ endr
 	ld [wPlayerDisableCount], a
 	ld [wPlayerEncoreCount], a
 	ld [wPlayerProtectCount], a
+	ld [wPlayerCudChewCount], a
 	ld [wPlayerToxicCount], a
 	ld [wPlayerPerishCount], a
 	ld [wEnemyWrapCount], a
@@ -3242,6 +3244,26 @@ SpikesDamage_GotAbility:
 ; Input: b: ability, c: 0 if forced out, 1 otherwise
 	push bc
 	call SetParticipant
+	predef GetUserItemAfterUnnerve
+	ld a, b
+	pop bc
+	cp HELD_HEAVY_BOOTS
+	ret z
+
+	; Stealth Rock also hits Flying types, Levitate and Air Balloon.
+	push bc
+	ldh a, [hBattleTurn]
+	and a
+	ld hl, wPlayerHazards
+	jr z, .got_rock_side
+	ld hl, wEnemyHazards
+.got_rock_side
+	farcall StealthRockDamage
+	call HasUserFainted
+	pop bc
+	ret z
+
+	push bc
 	call HandleAirBalloon
 	pop bc
 	ret z
@@ -3249,9 +3271,7 @@ SpikesDamage_GotAbility:
 	push bc
 	predef GetUserItemAfterUnnerve
 	ld a, b
-	cp HELD_HEAVY_BOOTS
 	pop bc
-	ret z
 	cp HELD_IRON_BALL
 	jr z, .iron_ball
 
@@ -3398,6 +3418,55 @@ PursuitSwitch:
 	call GetBattleVarAddr
 	ld [hl], 0
 	ret
+
+CudChewEatBerry:
+; Apply the effect of the Berry in the user's item slot without consuming it.
+; Like Bug Bite, the Berry's usual trigger condition is ignored.
+	farcall GetUserItem
+	ld a, b
+	cp HELD_ENIGMA_BERRY
+	jr nz, .not_enigma
+	ld b, HELD_BERRY
+.not_enigma
+	ld a, b
+	cp HELD_DEFEND_HIT
+	jr nz, .not_defend_hit
+	ld b, HELD_RAISE_STAT
+	ld a, c
+	cp PHYSICAL
+	ld c, DEFENSE
+	jr z, .not_defend_hit
+	ld c, SP_DEFENSE
+.not_defend_hit
+	push hl
+	push bc
+	call _HeldConfusionHealingItem
+	pop bc
+	pop hl
+	jr nz, .update
+	push hl
+	push bc
+	call _HeldStatusHealingItem
+	pop bc
+	pop hl
+	jr nz, .update
+	ld a, b
+	cp HELD_BERRY
+	jr nz, .not_hp
+	push hl
+	push bc
+	call CheckFullHP
+	pop bc
+	pop hl
+	ret z
+	call _HeldHPHealingItem
+	jr .update
+.not_hp
+	jmp _HeldStatBoostBerry
+
+.update
+	call UpdateUserInParty
+	jmp RefreshBattleHuds
 
 StealDefendHitBerry:
 ; treat it as a stat boost berry

@@ -88,7 +88,7 @@ TangelaVioletText:
 
 ParasectVioletText:
 	text "Portobela: "
-	line "... "
+	line "… "
 	
 	para "It waddles with a"
 	line "vacant smile."
@@ -175,12 +175,12 @@ NeedRageCandyBarText:
 	para "Without water to"
 	line "grow crops, we"
 	para "might have to eat"
-	line "...MUSHROOMS."
+	line "…MUSHROOMS."
     done
 
 Text_BarQuestion:
     text "Wait, I smell"
-	line "it! Is that..."
+	line "it! Is that…"
 	
 	para "Ragecandybar?"
 	line "Please, I'll give"
@@ -192,7 +192,7 @@ Text_BarQuestion:
     done
 
 Text_NoCandyBar:
-    text "Ugh..."
+    text "Ugh…"
     done
 
 GiveBigMushroomText:

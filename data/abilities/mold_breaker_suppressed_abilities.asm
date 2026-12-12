@@ -1,6 +1,8 @@
 MoldBreakerSuppressedAbilities:
+	db ARMOR_TAIL
 	db BATTLE_ARMOR
 	db BIG_PECKS
+	db BULLETPROOF
 	db CLEAR_BODY
 	db CONTRARY
 	db DAMP
@@ -8,6 +10,7 @@ MoldBreakerSuppressedAbilities:
 	db FILTER
 	db FLASH_FIRE
 	db FUR_COAT
+	db HEATPROOF
 	db HYPER_CUTTER
 	db IMMUNITY
 	db INNER_FOCUS
@@ -15,12 +18,13 @@ MoldBreakerSuppressedAbilities:
 	db KEEN_EYE
 	db LEAF_GUARD
 	db LEVITATE
-	db LIGHT_METAL
 	db LIGHTNING_ROD
+	db LIGHT_METAL
 	db LIMBER
 	db MAGIC_BOUNCE
 	db MAGMA_ARMOR
 	db MARVEL_SCALE
+	db MINDS_EYE
 	db MOTOR_DRIVE
 	db MULTISCALE
 	db OBLIVIOUS

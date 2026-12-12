@@ -275,5 +275,5 @@ CC_NoTimeTravelText:
 	done
 
 CC_YesTimeTravelText:
-	text "..."
+	text "…"
 	done

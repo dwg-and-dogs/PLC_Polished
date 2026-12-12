@@ -644,7 +644,7 @@ CradleAdrinnaText2:
 	cont "should do."
 	
 	para "Your only limit"
-	line "is ... ?"
+	line "is … ?"
 
 	done
 	

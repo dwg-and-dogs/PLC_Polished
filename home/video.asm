@@ -412,6 +412,18 @@ WriteVTileSourceAndDestinationAndReturn:
 	ld sp, hl
 	ret
 
+BadgepicStopSpin::
+; Stop the badgepic spin animation (closebadgepic, closetext).
+	ldh a, [rSVBK]
+	push af
+	ld a, BANK(wBadgepicFace)
+	ldh [rSVBK], a
+	xor a
+	ld [wBadgepicFace + 1], a
+	pop af
+	ldh [rSVBK], a
+	ret
+
 AnimateTileset::
 ; Only call during the first fifth of VBlank
 	ldh a, [hMapAnims]
@@ -435,11 +447,17 @@ AnimateTileset::
 	inc a
 	ldh [rSVBK], a
 
+	ld a, BANK(BadgepicSpin)
+	rst Bankswitch
+	call BadgepicSpin ; far-ok
+	jr c, .done ; a badgepic frame used this VBlank
+
 	ld a, BANK(_AnimateTileset)
 	rst Bankswitch
 
 	call _AnimateTileset ; far-ok
 
+.done
 	pop af
 	ldh [rVBK], a
 	pop af

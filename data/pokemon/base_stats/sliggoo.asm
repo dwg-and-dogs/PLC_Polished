@@ -8,7 +8,7 @@
 	db NO_ITEM ; item 2
 	dn GENDER_F50, 3 ; gender ratio, step cycles to hatch
 	INCBIN "gfx/pokemon/sliggoo/front.dimensions"
-	abilities_for SLIGGOO, SHELL_ARMOR, SHELL_ARMOR, SAP_SIPPER
+	abilities_for SLIGGOO, SHELL_ARMOR, GOOEY, SAP_SIPPER
 	db GROWTH_SLOW ; growth rate
 	dn EGG_DRAGON, EGG_DRAGON ; egg groups
 

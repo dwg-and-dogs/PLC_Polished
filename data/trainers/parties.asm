@@ -6552,7 +6552,7 @@ AmosGroup:
 		db ROOST, ENERGY_BALL, WING_ATTACK, RAZOR_LEAF
 	db 30, DEWOTT, MYSTIC_WATER, DVS_HP_DARK, "Bulwark@"
 		db AQUA_TAIL, SLASH, HEADBUTT, WATER_PULSE
-	db 32, GALLADE, NO_ITEM,FAKE_PERFECT_DVS,  "Oathkeeper@"
+	db 32, GALLADE, NO_ITEM,FAKE_PERFECT_DVS,  "Oathkeeper@" ; todo: revise learnset (Night Slash, X-Scissor, Aerial Ace, Sharpness now available)
 		db PSYBEAM, KARATE_CHOP, CALM_MIND, BULK_UP
 	db -1 ; end
 
@@ -6606,7 +6606,7 @@ AmosGroup:
 		db INFERNAL_PARADE, FIRE_BLAST, EARTH_POWER, THUNDERPUNCH
 	db 49, SAMUROTT, MYSTIC_WATER, DVS_HP_DARK, ABILITY_1 | NAT_NEUTRAL, MALE | HISUIAN_FORM,  "Bulwark@"
 		db SWORDS_DANCE, CEASELESS_EDGE, WATERFALL, SLASH
-	db 51, GALLADE, SITRUS_BERRY,FAKE_PERFECT_DVS, ABILITY_1 | NAT_NEUTRAL, MALE,  "Oathkeeper@"
+	db 51, GALLADE, SITRUS_BERRY,FAKE_PERFECT_DVS, ABILITY_1 | NAT_NEUTRAL, MALE,  "Oathkeeper@" ; todo: revise learnset (Night Slash, X-Scissor, Aerial Ace, Sharpness now available)
 		db ZEN_HEADBUTT, HI_JUMP_KICK, AGILITY, SWORDS_DANCE
 	db -1 ; end
 

@@ -181,6 +181,12 @@ Minor fixes:
 
 * Release 1.3.0 
 
+TODO: 
+* Stadium team fixes
+* Stadium switch
+* day care Dialogue
+
+
 Compatibility with 1.1 and 1.2:
 * Ability patches will be turned into a pokeball, so use them up 
 * Full party EXP Share can be obtained from the aide in Azalea-Ilex Gate  
@@ -201,6 +207,9 @@ Bugs:
 * Dialogue and grammar fixes 
 * Stadium Facility calling wrong team for Kurt 
 * Many other stale updates from Polished Crystal 
+
+
+
 
 ##########
 # Planned Updates

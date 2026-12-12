@@ -446,7 +446,7 @@ wPlayerDisableCount:: db
 wPlayerEncoreCount:: db ; also for choice-locking
 wPlayerPerishCount:: db
 wPlayerProtectCount:: db
-	ds 1
+wPlayerCudChewCount:: db
 
 wEnemyAbility:: db
 wEnemyRolloutCount:: db
@@ -456,7 +456,7 @@ wEnemyDisableCount:: db
 wEnemyEncoreCount:: db
 wEnemyPerishCount:: db
 wEnemyProtectCount:: db
-	ds 1
+wEnemyCudChewCount:: db
 wBattleSubStatusWRAMEnd::
 
 wDamageTaken::
@@ -574,7 +574,8 @@ wPlayerHazards::
 ; bit
 ; 6-7 toxic spikes
 ; 4-5 spikes
-; 0-3 unused
+; 1-3 unused
+; 0 stealth rock
 	db
 
 wEnemyHazards::

@@ -8,7 +8,7 @@
 	db NO_ITEM ; item 2
 	dn GENDER_UNKNOWN, 7 ; gender ratio, step cycles to hatch
 	INCBIN "gfx/pokemon/bronzor/front.dimensions"
-	abilities_for BRONZOR, LEVITATE, LEVITATE, DRIZZLE
+	abilities_for BRONZOR, LEVITATE, HEATPROOF, DRIZZLE
 	db GROWTH_MEDIUM_FAST ; growth rate
 	dn EGG_MINERAL, EGG_MINERAL ; egg groups
 	

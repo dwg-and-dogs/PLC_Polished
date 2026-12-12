@@ -100,7 +100,7 @@ RolandBeatenText:
 	cont "#Center,"
 	para "and it'll be too"
 	line "late to make any"
-	cont "s'mores..."
+	cont "s'mores…"
 	done
 
 RolandSeenText:

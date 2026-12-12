@@ -72,6 +72,7 @@ HandleBetweenTurnEffects:
 	; Things below do not exist in 7gen -- it's here to avoid some quirks
 	call HandleLeppaBerry
 	call HandleHealingItems
+	call HandleCudChew
 
 	; these run even if the user switched at endturn
 	ld hl, wPlayerSubStatus4
@@ -589,6 +590,21 @@ DoPoisonBurnDamage:
 	ld b, h
 	ld c, l
 .did_toxic
+	; Heatproof halves burn damage (minimum 1)
+	ld a, BATTLE_VARS_STATUS
+	call GetBattleVar
+	and 1 << BRN
+	jr z, .not_heatproof
+	call GetTrueUserAbility
+	cp HEATPROOF
+	jr nz, .not_heatproof
+	srl b
+	rr c
+	ld a, b
+	or c
+	jr nz, .not_heatproof
+	inc c
+.not_heatproof
 	predef_jump SubtractHPFromUser
 
 IncrementToxic:
@@ -962,6 +978,19 @@ GetTurnAndPlacePrefix:
 	db "Your@"
 .Foe:
 	db "Foe@"
+
+HandleCudChew:
+	call SetFastestTurn
+	call .do_it
+	call SwitchTurn
+
+.do_it
+	call HasUserFainted
+	ret z
+	call GetTrueUserAbility
+	cp CUD_CHEW
+	ret nz
+	farjp CudChewAbility
 
 HandleHealingItems:
 	call SetFastestTurn

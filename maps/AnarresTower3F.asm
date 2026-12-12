@@ -93,8 +93,10 @@ AnarresTower3FEvent:
 	applyonemovement ANARRES_TOWER_HOLLIS, step_left
 	turnobject ANARRES_TOWER_HOLLIS, UP
 	opentext
+	badgepic GROWTHBADGE
 	writetext SilasCongratulates
 	waitbutton
+	closebadgepic
 	verbosegivetmhm HM_CUT
 	setevent EVENT_GOT_HM01_CUT
 	setevent EVENT_BEAT_HOLLIS
@@ -363,7 +365,7 @@ AmosSaysHelloText:
 	next
 	text_start
 	text "A flunkie?"
-	para "..."
+	para "…"
 	para "No, you're not one"
 	line "of his guards."
 
@@ -385,7 +387,7 @@ AmosSaysHelloText:
 	para "cocoon, afraid of"
 	line "a changing world."
 
-	para "..."
+	para "…"
 
 	para "I won't give up"
 	line "on him. I hope"

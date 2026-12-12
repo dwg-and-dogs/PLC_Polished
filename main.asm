@@ -574,3 +574,8 @@ INCLUDE "engine/events/kimono_hidden_power.asm"
 SECTION "Nature Changer", ROMX
 
 INCLUDE "engine/events/nature_changer.asm"
+
+
+SECTION "Badgepic", ROMX, ALIGN[4] ; tile data is read by GDMA
+
+INCLUDE "engine/events/badgepic.asm"

@@ -8,7 +8,7 @@
 	db SITRUS_BERRY ; item 2
 	dn GENDER_F50, 3 ; gender ratio, step cycles to hatch
 	INCBIN "gfx/pokemon/ursaluna/front.dimensions"
-	abilities_for URSALUNA, GUTS, QUICK_FEET, TOUGH_CLAWS
+	abilities_for URSALUNA, GUTS, BULLETPROOF, TOUGH_CLAWS
 	db GROWTH_MEDIUM_FAST ; growth rate
 	dn EGG_GROUND, EGG_GROUND ; egg groups
 

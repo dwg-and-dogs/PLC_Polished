@@ -49,11 +49,13 @@ MahoganyGymPryceScript:
 	reloadmapafterbattle
 	setevent EVENT_BEAT_PRYCE
 	opentext
+	badgepic GLACIERBADGE
 	writetext Text_ReceivedGlacierBadge
 	playsound SFX_GET_BADGE
 	waitsfx
 	setflag ENGINE_GLACIERBADGE
 	levelcap LEVEL_CAP_PETRA
+	closebadgepic
 .FightDone:
 	checkevent EVENT_GOT_TM_CALM_MIND
 	iftrue_jumpopenedtext PryceText_MeetYouAtTheLake

@@ -4,6 +4,9 @@ _CheckContactMove::
 	ld a, b
 	cp HELD_PROTECTIVE_PADS
 	jr z, .protective_pads
+	call GetTrueUserAbility
+	cp LONG_REACH
+	jr z, .protective_pads
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
 	ld hl, ContactMoves

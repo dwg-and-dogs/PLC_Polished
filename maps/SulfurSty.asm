@@ -190,7 +190,7 @@ Ninja3Text:
 	done
 
 StyGranbullText:
-	text "Grrr...!"
+	text "Grrr…!"
 	done
 
 Brigader3Text:

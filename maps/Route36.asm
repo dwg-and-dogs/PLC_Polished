@@ -218,7 +218,7 @@ Route36PicnickerSeenText:
 Route36PicnickerBeatenText:
 	text "Oh no, now I've"
 	line "got to go back"
-	cont "and heal..."
+	cont "and heal…"
 	
 	para "I hope Roland"
 	line "doesn't get"

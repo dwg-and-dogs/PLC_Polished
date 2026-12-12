@@ -87,7 +87,7 @@ GardenEngineerText2:
 	done
 	
 Celebi2Text:
-	text "..."
+	text "…"
 	done
 
 GardenEngineerText3:

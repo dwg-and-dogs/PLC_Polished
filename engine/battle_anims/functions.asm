@@ -89,6 +89,7 @@ DoBattleAnimFrame:
 	dw BattleAnimFunction_PowerGem
 	dw BattleAnimFunction_Moon
 	dw BattleAnimFunction_PokeBall_BG
+	dw BattleAnimFunction_DropAndStay
 
 BattleAnim_AnonJumptable:
 	ld hl, BATTLEANIMSTRUCT_JUMPTABLE_INDEX
@@ -514,6 +515,61 @@ BattleAnimFunction_07:
 
 .done
 	jmp DeinitBattleAnimation
+
+
+BattleAnimFunction_DropAndStay:
+; Like BattleAnimFunction_07 (Rock Throw's bouncing drop), but the object
+; stays where it landed instead of disappearing (Stealth Rock).
+	call BattleAnim_AnonJumptable
+.anon_dw
+	dw .zero
+	dw .one
+	dw .landed
+.zero
+	call BattleAnim_IncAnonJumptableIndex
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld a, $30
+	ld [hli], a
+	ld [hl], $48
+.one
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld a, [hli]
+	ld d, [hl]
+	call Sine
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	ld [hl], a
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	inc [hl]
+	ld a, [hl]
+	and $3f
+	ret nz
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld [hl], $20
+	ld hl, BATTLEANIMSTRUCT_VAR2
+	add hl, bc
+	ld a, [hl]
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	sub [hl]
+	jr z, .land
+	jr c, .land
+	ld hl, BATTLEANIMSTRUCT_VAR2
+	add hl, bc
+	ld [hl], a
+	ret
+
+.land
+	call BattleAnim_IncAnonJumptableIndex
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	ld [hl], 0
+.landed
+	ret
 
 BattleAnimFunction_08:
 	call BattleAnim_AnonJumptable

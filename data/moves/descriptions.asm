@@ -158,7 +158,7 @@ MoveDescriptions::
 	dw TripleArrowsDescription;BonemerangDescription
 	dw RestDescription
 	dw RockSlideDescription
-	dw HyperFangDescription
+	dw BodyPressDescription
 	dw BulkUpDescription
 	dw ConversionDescription
 	dw TriAttackDescription
@@ -217,7 +217,7 @@ MoveDescriptions::
 	dw SleepTalkDescription
 	dw HealBellDescription
 	dw ReturnDescription
-	dw PsystrikeDescription
+	dw StealthRockDescription
 	dw BugBuzzDescription
 	dw SafeguardDescription
 	dw PainSplitDescription
@@ -332,7 +332,6 @@ BiteDescription:
 LowKickDescription:
 WaterfallDescription:
 RockSlideDescription:
-HyperFangDescription:
 AirSlashDescription:
 IronHeadDescription:
 ZenHeadbuttDescription:
@@ -860,8 +859,8 @@ RageDescription:
 	next "the user is hit.@"
 
 StoneAxeDescription:
-	db   "Strike spreads"
-	next "spikes.@"
+	db   "Strike leaves"
+	next "pointed stones.@"
 
 TeleportDescription:
 	db   "A move for fleeing"
@@ -1019,9 +1018,13 @@ ReturnDescription:
 	db   "An attack that is"
 	next "based on loyalty.@"
 
-PsystrikeDescription:
-	db   "A wave that does"
-	next "physical damage.@"
+StealthRockDescription:
+	db   "Rocks hurt foes"
+	next "that switch in.@"
+
+BodyPressDescription:
+	db   "Uses own Defense"
+	next "to deal damage.@"
 
 PainSplitDescription:
 	db   "Adds user & foe's"

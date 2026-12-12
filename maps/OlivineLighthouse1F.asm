@@ -212,11 +212,11 @@ LighthouseRivalBeforeText_3:
 
 
 LighthouseRivalWinText:
-    text "All my plans..."
+    text "All my plans…"
     done
 
 LighthouseRivalLossText:
-    text "..."
+    text "…"
     done
 
 LighthouseRivalAfterText:

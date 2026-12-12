@@ -26,6 +26,23 @@ BattleCommand_bugbite:
 	cp BERRIES
 	ret nz
 
+	; A stolen Berry wasn't eaten by its holder, so it can't trigger Cud Chew
+	ldh a, [hBattleTurn]
+	and a
+	ld hl, wEnemyCudChewCount
+	jr z, .got_cud_chew
+	ld hl, wPlayerCudChewCount
+.got_cud_chew
+	ld a, [hl]
+	push hl
+	push af
+	call .eat
+	pop af
+	pop hl
+	ld [hl], a
+	ret
+
+.eat
 	; OK, we will eat the berry. Done by reusing item effect functions,
 	; and if the opponent still has an item, eating it with no effect
 	farcall StealConfusionHealingItem

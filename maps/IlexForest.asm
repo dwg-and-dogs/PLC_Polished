@@ -230,7 +230,7 @@ GenericTrainerEngineerSmith:
 	EngineerSmithBeatenText:
 	text "I thought it"
 	line "would make a"
-	cont "Magneton..."
+	cont "Magneton…"
 	done
 	
 GenericTrainerOfficerMKeith:	

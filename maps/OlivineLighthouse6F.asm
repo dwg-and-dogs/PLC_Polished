@@ -151,12 +151,14 @@ Lighthouse6FScene1:
 	reloadmapafterbattle
 	setevent EVENT_BEAT_CHUCK
 	opentext
+	badgepic STORMBADGE
 	writetext GetStormBadgeText
 	playsound SFX_GET_BADGE
 	waitsfx
 	setflag ENGINE_STORMBADGE
 	levelcap LEVEL_CAP_PRYCE
 	promptbutton
+	closebadgepic
 	turnobject LIGHTHOUSE_CHUCK, LEFT
 	opentext
 	writetext LighthouseJasmineText3
@@ -296,7 +298,7 @@ LighthouseChuckLeavesMovement:
 	step_end
 
 SlowkingLighthouseText:
-	text "OMLAS: ..."
+	text "OMLAS: …"
 	done
 	
 TentacruelLighthouseText:
@@ -389,7 +391,7 @@ Lighthouse6FScientistScript:
 	line "windows persist"
 	cont "for Y, then we "
 
-	para "need ... how many"
+	para "need … how many"
 	line "Tentacruels for"
 	cont "the forecast?"
 	done

@@ -631,7 +631,7 @@ AzaleaBlackbeltPostgateText:
 	line "the forest is"
 	cont "logged."
 
-	para "..."
+	para "…"
 	
 	para "I just want to"
 	line "know he's OK."	

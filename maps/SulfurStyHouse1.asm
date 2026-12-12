@@ -61,9 +61,9 @@ GiveStoneEdgeText:
 	done
 	
 MachampStoneText:
-	text "Ma... Macha.."
+	text "Ma… Macha.."
 
 	para "Its face is blue,"
-	line "and wheezing..."
+	line "and wheezing…"
 	done
 	

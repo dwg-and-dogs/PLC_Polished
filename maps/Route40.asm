@@ -427,7 +427,7 @@ GenericTrainerSwimmermRandall:
 	done
 
 .SeenText3:
-	text "Gasp... Gasp..."
+	text "Gasp… Gasp…"
 	line "I'm exhausted but"
 	cont "I'll battle!"
 	done

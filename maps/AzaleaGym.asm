@@ -61,7 +61,7 @@ NoWarpText:
 	done
 
 WarpingDebugText:
-	text "Warping..."
+	text "Warping…"
 	done
 
 AzaleaGymBugsyScript:
@@ -90,6 +90,7 @@ AzaleaGymBugsyScript:
 	reloadmapafterbattle
 	setevent EVENT_BEAT_BUGSY
 	opentext
+	badgepic HIVEBADGE
 	writethistext
 		text "<PLAYER> received"
 		line "the Hive Badge."
@@ -97,6 +98,7 @@ AzaleaGymBugsyScript:
 	playsound SFX_GET_BADGE
 	waitsfx
 	setflag ENGINE_HIVEBADGE
+	closebadgepic
 	writethistext
 		text "Here, I also want"
 		line "you to have this."

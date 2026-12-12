@@ -1579,7 +1579,13 @@ wColorVaryShiny:: db
 wPalFadeDelayFrames:: db
 wPalFadeDelay:: db
 
-	ds 100 ; unused
+wBadgepicSavedColors:: ds 2 * 2 ; text box colors 1-2 while badgepic is shown
+wBadgepicSpinTimer:: db ; hVBlankCounter at the last spin step
+wBadgepicSpinFrame:: db ; 0-7, as on the trainer card
+wBadgepicFace:: dw ; badge face tiles; high byte 0 = no badge spinning
+wBadgepicFace2:: dw ; face for the second spin (mirrored for Fog and Storm)
+
+	ds 90 ; unused
 
 wLYOverridesBackup:: ds SCREEN_HEIGHT_PX
 wLYOverridesBackupEnd::

@@ -8,7 +8,7 @@
 	db NO_ITEM ; item 2
 	dn GENDER_F50, 3 ; gender ratio, step cycles to hatch
 	INCBIN "gfx/pokemon/samurott_hisuian/front.dimensions"
-	abilities_for SAMUROTT_HISUIAN, TORRENT, SHELL_ARMOR, TECHNICIAN
+	abilities_for SAMUROTT_HISUIAN, TORRENT, SHELL_ARMOR, SHARPNESS
 	db GROWTH_MEDIUM_SLOW ; growth rate
 	dn EGG_GROUND, EGG_GROUND ; egg groups
 

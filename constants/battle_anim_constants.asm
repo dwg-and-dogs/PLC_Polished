@@ -253,6 +253,7 @@ BATTLEANIM_BASE_TILE EQU 7 * 7  ; Maximum size of a pokemon picture
 	const ANIM_OBJ_STAT_UP
 	const ANIM_OBJ_STAT_DOWN
 	const ANIM_OBJ_POKE_BALL_BG
+	const ANIM_OBJ_STEALTH_ROCK
 NUM_ANIM_OBJS EQU const_value
 
 ; DoBattleAnimFrame arguments (see engine/battle_anims/functions.asm)
@@ -341,6 +342,7 @@ NUM_ANIM_OBJS EQU const_value
 	const BATTLEANIMFUNC_POWER_GEM
 	const BATTLEANIMFUNC_MOON
 	const BATTLEANIMFUNC_POKE_BALL_BG
+	const BATTLEANIMFUNC_DROP_AND_STAY
 NUM_BATTLEANIMFUNCS EQU const_value
 
 ; BattleAnimFrameData indexes (see data/battle_anims/framesets.asm)

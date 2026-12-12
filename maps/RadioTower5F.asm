@@ -56,8 +56,10 @@ WhitneyScriptRadioTower5F:
     startbattle
     reloadmapafterbattle
 	opentext
+	badgepic PLAINBADGE
 	writetext WhitneyAttractText
 	waitbutton
+	closebadgepic
 	verbosegivetmhm TM_ATTRACT
 	waitbutton
 	closetext

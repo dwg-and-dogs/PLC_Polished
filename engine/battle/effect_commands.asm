@@ -1523,6 +1523,8 @@ _CheckTypeMatchup:
 	jr nz, .end
 	call GetTrueUserAbility
 	cp SCRAPPY
+	jr z, .end
+	cp MINDS_EYE
 	jr nz, .TypesLoop
 .end
 	pop hl
@@ -1783,6 +1785,8 @@ BattleCommand_checkhit:
 	jr nz, .avoid_evasion_boost
 	call GetTrueUserAbility
 	cp KEEN_EYE
+	jr z, .avoid_evasion_boost
+	cp MINDS_EYE
 	jr nz, .check_opponent_unaware
 .avoid_evasion_boost
 	ld a, c
@@ -2795,6 +2799,8 @@ ConsumeUserItem::
 	ld hl, wOTPartyMon1Item
 .got_item_pointers
 	call GetPartyLocation
+	ld a, [de]
+	call ScheduleCudChew
 
 	; Air Balloons are consumed permanently, so don't write it to UsedItems
 	ld a, [de]
@@ -2849,6 +2855,39 @@ ConsumeUserItem::
 	ld a, BATTLE_VARS_SUBSTATUS1
 	call GetBattleVarAddr
 	set SUBSTATUS_UNBURDEN, [hl]
+	ret
+
+ScheduleCudChew:
+; a = item being consumed. If the user has Cud Chew and it is a Berry,
+; eat it again at the end of the next turn. Preserves bc, de, hl.
+	push hl
+	push de
+	push bc
+	ld b, a
+	call GetTrueUserAbility
+	cp CUD_CHEW
+	jr nz, .done
+	ld a, [wCurItem]
+	push af
+	ld a, b
+	ld [wCurItem], a
+	farcall CheckItemPocket
+	pop af
+	ld [wCurItem], a
+	ld a, [wItemAttributeParamBuffer]
+	cp BERRIES
+	jr nz, .done
+	ld hl, wPlayerCudChewCount
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .got_count
+	ld hl, wEnemyCudChewCount
+.got_count
+	ld [hl], 2
+.done
+	pop bc
+	pop de
+	pop hl
 	ret
 
 BattleCommand_postfainteffects:
@@ -3482,6 +3521,12 @@ if !DEF(FAITHFUL)
 endc
 
 	ld hl, wBattleMonAttack
+	ld a, BATTLE_VARS_MOVE_EFFECT
+	call GetBattleVar
+	cp EFFECT_BODY_PRESS
+	jr nz, .got_atk_stat
+	ld hl, wBattleMonDefense
+.got_atk_stat
 	call GetUserMonAttr
 	call GetFutureSightUser
 	jr z, .atk_ok
@@ -3496,11 +3541,6 @@ endc
 	jr .thickcluborlightball
 
 .special
-	ld a, BATTLE_VARS_MOVE_EFFECT
-	call GetBattleVar
-	cp EFFECT_PSYSTRIKE
-	jr z, .psystrike
-
 	ld hl, wBattleMonSpclDef
 	call GetOpponentMonAttr
 	ld a, [hli]
@@ -3509,16 +3549,6 @@ endc
 
 	call SandstormSpDefBoost
 
-	jr .lightscreen
-
-.psystrike
-	ld hl, wBattleMonDefense
-	call GetOpponentMonAttr
-	ld a, [hli]
-	ld b, a
-	ld c, [hl]
-
-.lightscreen
 	ld hl, wBattleMonSpclAtk
 	call GetUserMonAttr
 	call GetFutureSightUser
@@ -3728,6 +3758,10 @@ ApplySpecialAttackBoosts:
 	ld hl, wPlayerSAtkLevel
 	ld de, wEnemySAtkLevel
 	jr ApplyStatBoostDamageAfterUnaware
+ApplyBodyPressBoosts:
+	ld hl, wPlayerDefLevel
+	ld de, wEnemyDefLevel
+	jr ApplyStatBoostDamageAfterUnaware
 
 ApplyDefenseBoosts:
 	ld hl, wEnemyDefLevel
@@ -3846,8 +3880,8 @@ BattleCommand_damagecalc:
 	push de
 	ld a, BATTLE_VARS_MOVE_EFFECT
 	call GetBattleVar
-	cp EFFECT_PSYSTRIKE
-	jr z, .psystrike_mod
+	cp EFFECT_BODY_PRESS
+	jr z, .body_press_mod
 	ld a, BATTLE_VARS_MOVE_CATEGORY
 	call GetBattleVar
 	cp SPECIAL
@@ -3859,8 +3893,9 @@ BattleCommand_damagecalc:
 	call ApplySpecialAttackBoosts
 	call ApplySpecialDefenseBoosts
 	jr .stat_boosts_done
-.psystrike_mod
-	call ApplySpecialAttackBoosts
+.body_press_mod
+	; Body Press uses the user's Defense stages in place of its Attack stages
+	call ApplyBodyPressBoosts
 	call ApplyDefenseBoosts
 
 .stat_boosts_done

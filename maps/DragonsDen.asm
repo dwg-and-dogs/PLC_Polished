@@ -149,6 +149,7 @@ ClairScript:
 	reloadmapafterbattle
 	setevent EVENT_BEAT_CLAIR
 	opentext
+	badgepic RISINGBADGE
 	writethistext
 		text "<PLAYER> received"
 		line "the Rising Badge."
@@ -161,6 +162,7 @@ ClairScript:
 	setevent EVENT_BEAT_DRAGON_TAMER_PAUL
 
 	promptbutton
+	closebadgepic
 	verbosegivetmhm TM_DRAGON_CLAW
 ;	setevent EVENT_GOT_TM69_U_TURN ?? must have been a mistake 
 	jumptext .AfterClairText

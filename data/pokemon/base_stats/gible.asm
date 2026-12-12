@@ -8,7 +8,7 @@
 	db NO_ITEM ; item 2
 	dn GENDER_F50, 3 ; gender ratio, step cycles to hatch
 	INCBIN "gfx/pokemon/gible/front.dimensions"
-	abilities_for GIBLE, SAND_RUSH, SAND_RUSH, DRY_SKIN
+	abilities_for GIBLE, SAND_RUSH, ROUGH_SKIN, DRY_SKIN
 	db GROWTH_SLOW ; growth rate
 	dn EGG_MONSTER, EGG_DRAGON ; egg groups
 

@@ -146,6 +146,16 @@ AbilityNames:
 	dw NeutralizingGas
 	dw PastelVeil
 	dw QuickDraw
+	dw Gooey
+	dw RoughSkin
+	dw Sharpness
+	dw Heatproof
+	dw FlareBoost
+	dw MindsEye
+	dw Bulletproof
+	dw ArmorTail
+	dw CudChew
+	dw LongReach
 	assert_table_length NUM_ABILITIES
 
 NoAbility:       rawchar "---@"
@@ -294,3 +304,13 @@ GorillaTactics:  rawchar "Gorilla Tactics@"
 NeutralizingGas: rawchar "Neutralizing Gas@"
 PastelVeil:      rawchar "Pastel Veil@"
 QuickDraw:       rawchar "Quick Draw@"
+Gooey:           rawchar "Gooey@"
+RoughSkin:       rawchar "Rough Skin@"
+Sharpness:       rawchar "Sharpness@"
+Heatproof:       rawchar "Heatproof@"
+FlareBoost:      rawchar "Flare Boost@"
+MindsEye:        rawchar "Mind's Eye@"
+Bulletproof:     rawchar "Bulletproof@"
+ArmorTail:       rawchar "Armor Tail@"
+CudChew:         rawchar "Cud Chew@"
+LongReach:       rawchar "Long Reach@"

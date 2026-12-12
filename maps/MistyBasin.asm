@@ -187,7 +187,7 @@ TammySeenText:
 	
 	para "Why are you here?"
 	
-	para "..."
+	para "…"
 	
 	para "I see. You're also"
 	line "trying to get his"

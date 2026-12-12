@@ -28,6 +28,17 @@ BattleCommand_clearhazards:
 	pop hl
 .no_spikes
 	ld a, [hl]
+	and HAZARDS_STEALTH_ROCK
+	jr z, .no_stealth_rock
+	ld a, [hl]
+	and ~HAZARDS_STEALTH_ROCK
+	ld [hl], a
+	push hl
+	ld hl, BlewStealthRockText
+	call StdBattleTextbox
+	pop hl
+.no_stealth_rock
+	ld a, [hl]
 	and HAZARDS_TOXIC_SPIKES
 	jr z, .no_toxic_spikes
 	xor a

@@ -82,7 +82,7 @@ KurtLugiaText2: ; need to have kurt go to the top floor and tell the player here
 	
 	para "Let's go."
 	
-	para "..."
+	para "…"
 	done
 
 KurtLeavesMovement:

@@ -165,11 +165,11 @@ Route42EusineScript:
 	next
 	text_start
 
-	text "Do do do doooo..."
-	line "Re re re ree..."
+	text "Do do do doooo…"
+	line "Re re re ree…"
 	
-	para "Mi mi mi meee..."
-	line "La la la laaaa..."
+	para "Mi mi mi meee…"
+	line "La la la laaaa…"
 	
 	para "What is the right"
 	line "frequency?"
@@ -218,7 +218,7 @@ EusineFoughtEnteiText:
 	text "You fought Entei?"
 	line "What was it like?"
 	
-	para "..."
+	para "…"
 	
 	para "Magnificent!"
 	line "There is beauty"

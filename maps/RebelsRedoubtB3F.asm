@@ -180,7 +180,7 @@ SandraRedoubtText_Intro:
 
 
 SandraRedoubtText_Impressed:
-	text "Mmm... I knew you"
+	text "Mmm… I knew you"
 	line "were true."
 	done
 

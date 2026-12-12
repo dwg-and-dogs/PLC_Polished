@@ -152,12 +152,14 @@ PickupGlacierScene:
 	setevent EVENT_BEAT_KANNA
 	applyonemovement GLACIER_B2F_ADRINNA, step_up
 	opentext
+	badgepic LEGACYBADGE
 	writetext KannaWaterfallText
 	waitbutton
 	playsound SFX_GET_BADGE
 	waitsfx
 	setflag ENGINE_MARSHBADGE
 	levelcap LEVEL_CAP_AMOS
+	closebadgepic
 	verbosegivetmhm HM_WATERFALL	
 	writetext KannaTellAmosText	
 	waitbutton

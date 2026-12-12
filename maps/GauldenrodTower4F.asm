@@ -54,8 +54,10 @@ GauldenrodTower4FSandraScript:
 	reloadmapafterbattle
 	disappear GAULDENRODTOWER4F_CLEFAIRY
 	opentext
+	badgepic SONDERBADGE
 	writetext SandraAfterText
 	waitbutton
+	closebadgepic
 	verbosegivetmhm TM_DAZZLINGLEAM
 	waitbutton
 	setflag ENGINE_CASCADEBADGE
@@ -136,7 +138,7 @@ SandraIntroText:
 	line "not perched here"
 	cont "in some time."
 	
-	para "..."
+	para "…"
 	
 	para "Ah, you seek to"
 	line "stop outside"
@@ -249,7 +251,7 @@ AmosText:
 	line "have you seen"
 	cont "Sandra?"
 	
-	para "..."
+	para "…"
 
 	para "Oh, you were"
 	line "with her before"
@@ -263,7 +265,7 @@ AmosText:
 	cont "my conversation"
 	cont "with Silas."
 	
-	para "..."
+	para "…"
 
 	para "I'd better leave"
 	line "before Tyrus's"

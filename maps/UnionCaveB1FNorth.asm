@@ -44,7 +44,7 @@ HikerLeonardSeenText:
 
 HikerLeonardBeatenText:
 	text "Guess I can't"
-	line "work, now..."
+	line "work, now…"
 	done
 
 GenericTrainerFirebreatherOtis:
@@ -140,8 +140,8 @@ RampardosText:
 	
 BastiodonText:
 
-	text "Munch..."
-	line "Munch..."
+	text "Munch…"
+	line "Munch…"
 	
 	para "Shieldon is"
 	line "eating rocks."

@@ -681,6 +681,8 @@ TargetContactAbilities:
 	dbw STATIC, StaticAbility
 	dbw CUTE_CHARM, CuteCharmAbility
 	dbw TANGLING_HAIR, TanglingHairAbility
+	dbw GOOEY, TanglingHairAbility
+	dbw ROUGH_SKIN, RoughSkinAbility
 	dbw -1, -1
 
 CuteCharmAbility:
@@ -697,6 +699,25 @@ CuteCharmAbility:
 	; this runs ShowAbilityActivation when relevant
 	farcall BattleCommand_attract
 	jmp EnableAnimations
+
+RoughSkinAbility:
+; Hurts the attacker by 1/8 of its max HP. Works even if the holder fainted.
+	call HasOpponentFainted
+	ret z
+	call SwitchTurn
+	call GetTrueUserAbility
+	call SwitchTurn
+	cp MAGIC_GUARD
+	ret z
+	call DisableAnimations
+	call ShowAbilityActivation
+	call SwitchTurn
+	call GetEighthMaxHP
+	predef SubtractHPFromUser
+	ld hl, IsHurtText
+	call StdBattleTextbox
+	call EnableAnimations
+	jmp SwitchTurn
 
 TanglingHairAbility:
 	call HasOpponentFainted
@@ -799,6 +820,10 @@ CheckNullificationAbilities:
 	jr z, .damp
 	cp SOUNDPROOF
 	jr z, .soundproof
+	cp BULLETPROOF
+	jr z, .bulletproof
+	cp ARMOR_TAIL
+	jr z, .armor_tail
 	cp FLASH_FIRE
 	jr z, .flash_fire
 	cp LIGHTNING_ROD
@@ -837,9 +862,21 @@ CheckNullificationAbilities:
 	ret
 
 .soundproof
+	ld hl, SoundMoves
+	jr .check_move_list
+
+.armor_tail
+	; Blocks moves with raised priority (including Prankster-boosted ones)
+	farcall GetMovePriority
+	cp $80 + 1 ; priority is returned xor $80
+	jr nc, .check_forcedmiss
+	ret
+
+.bulletproof
+	ld hl, BallBombMoves
+.check_move_list
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
-	ld hl, SoundMoves
 	call IsInByteArray
 	jr c, .ability_ok
 	ret
@@ -869,6 +906,8 @@ CheckNullificationAbilities:
 
 INCLUDE "data/abilities/type_nullification_abilities.asm"
 
+INCLUDE "data/moves/ball_bomb_moves.asm"
+
 RunEnemyNullificationAbilities:
 ; At this point, we are already certain that the ability will activate, so no additional
 ; checks are required.
@@ -896,6 +935,7 @@ NullificationAbilities:
 	dbw VOLT_ABSORB, VoltAbsorbAbility
 	dbw WATER_ABSORB, WaterAbsorbAbility
 	dbw DAMP, DampAbility
+	dbw ARMOR_TAIL, DampAbility ; same "<TARGET> cannot use <MOVE>!" message
 	dbw -1, -1
 
 DampAbility:
@@ -1236,6 +1276,48 @@ EndturnAbilityTableB:
 	dbw SPEED_BOOST, SpeedBoostAbility
 	dbw -1, -1
 
+CudChewAbility:
+; At the end of the turn after eating a Berry, eat it again.
+; Runs last at endturn (HandleCudChew), after Berries eaten by HandleHealingItems.
+	ld hl, wPlayerCudChewCount
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .got_count
+	ld hl, wEnemyCudChewCount
+.got_count
+	ld a, [hl]
+	and a
+	ret z
+	dec [hl]
+	ret nz
+
+	call GetUsedItemAddr
+	ld a, [hl]
+	and a
+	ret z
+	ld e, a
+
+	; Hold the Berry for a moment so the normal Berry code can read it
+	push de
+	farcall GetUserItem
+	pop de
+	ld a, [hl]
+	push af
+	push hl
+	ld [hl], e
+	call DisableAnimations
+	call ShowAbilityActivation
+	farcall GetUserItem
+	call GetCurItemName
+	ld hl, BattleText_UserAteItem
+	call StdBattleTextbox
+	farcall CudChewEatBerry
+	call EnableAnimations
+	pop hl
+	pop af
+	ld [hl], a
+	ret
+
 HarvestAbility:
 ; At end of turn, re-harvest an used up Berry (100% in sun, 50% otherwise)
 	call GetWeatherAfterUserUmbrella
@@ -1514,6 +1596,8 @@ OffensiveDamageAbilities:
 	dbw PIXILATE, PixilateAbility
 	dbw GALVANIZE, GalvanizeAbility
 	dbw GORILLA_TACTICS, GorillaTacticsAbility
+	dbw SHARPNESS, SharpnessAbility
+	dbw FLARE_BOOST, FlareBoostAbility
 	dbw -1, -1
 
 DefensiveDamageAbilities:
@@ -1522,6 +1606,7 @@ DefensiveDamageAbilities:
 	dbw THICK_FAT, EnemyThickFatAbility
 	dbw DRY_SKIN, EnemyDrySkinAbility
 	dbw FUR_COAT, EnemyFurCoatAbility
+	dbw HEATPROOF, EnemyHeatproofAbility
 	dbw -1, -1
 
 TechnicianAbility:
@@ -1633,6 +1718,14 @@ IronFistAbility:
 
 INCLUDE "data/moves/punching_moves.asm"
 
+SharpnessAbility:
+; 150% damage for slicing moves
+	ld hl, SlicingMoves
+	ln b, 3, 2 ; x1.5
+	jr MoveBoostAbility
+
+INCLUDE "data/moves/slicing_moves.asm"
+
 MoveBoostAbility:
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
@@ -1692,6 +1785,22 @@ GutsAbility:
 	ld a, $32
 	jmp ApplyPhysicalAttackDamageMod
 
+FlareBoostAbility:
+; 150% special attack if user is burned
+	farcall GetFutureSightUser
+	jr z, .not_external
+	ld a, MON_STATUS
+	call TrueUserPartyAttr
+	jr .got_status
+.not_external
+	ld a, BATTLE_VARS_STATUS
+	call GetBattleVar
+.got_status
+	bit BRN, a
+	ret z
+	ld a, $32
+	jmp ApplySpecialAttackDamageMod
+
 PixilateAbility:
 	ld b, FAIRY
 	jr AteAbilities
@@ -1747,6 +1856,15 @@ EnemyThickFatAbility:
 	cp ICE
 	ret nz
 .ok
+	ln a, 1, 2 ; x0.5
+	jmp MultiplyAndDivide
+
+EnemyHeatproofAbility:
+; 50% damage for Fire-type moves. Burn damage is halved in HandleBurn.
+	ld a, BATTLE_VARS_MOVE_TYPE
+	call GetBattleVar
+	cp FIRE
+	ret nz
 	ln a, 1, 2 ; x0.5
 	jmp MultiplyAndDivide
 

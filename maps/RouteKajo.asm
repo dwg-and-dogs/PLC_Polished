@@ -288,7 +288,7 @@ LostKajoGirlText:
 	line "Do you know the"
 	cont "way back?"
 	
-	para "..."
+	para "…"
 	
 	para "Thanks so much!"
 	line "I'm headed home."

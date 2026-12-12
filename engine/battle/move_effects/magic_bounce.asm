@@ -17,6 +17,20 @@ BattleCommand_bounceback:
 
 .prankster_done
 	call GetOpponentAbilityAfterMoldBreaker
+	cp ARMOR_TAIL
+	jr nz, .armor_tail_done
+	farcall GetMovePriority
+	cp $80 + 1 ; priority is returned xor $80
+	jr c, .armor_tail_done
+	ld hl, wAttackMissed
+	ld a, [hl]
+	and a
+	ret nz
+	ld [hl], ATKFAIL_ABILITY
+	ret
+
+.armor_tail_done
+	call GetOpponentAbilityAfterMoldBreaker
 	cp MAGIC_BOUNCE
 	ret nz
 

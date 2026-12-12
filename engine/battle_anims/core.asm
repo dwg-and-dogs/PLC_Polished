@@ -235,23 +235,20 @@ InitBattleAnimBuffer:
 	ld d, a
 	ld a, [wBattleAnimTemp1]
 	cp $ff
-	jr nz, .check_psystrike_freshsnack
+	jr nz, .check_freshsnack
 	ld a, 5 * 8
 	add d
 	jr .done
 
-.check_psystrike_freshsnack
+.check_freshsnack
 	sub d
 	push af
 	ld a, [wFXAnimIDHi]
 	or a
 	jr nz, .no_sub
 	ld a, [wFXAnimIDLo]
-	cp PSYSTRIKE
-	jr z, .sub_8
 	cp FRESH_SNACK
 	jr nz, .no_sub
-.sub_8
 	pop af
 	sub 1 * 8
 	jr .done

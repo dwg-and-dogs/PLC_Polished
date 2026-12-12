@@ -74,9 +74,9 @@ Route41SageImpressedText:
 	para "each protected by"
 	line "a vortex?"
 	
-	para "..."
+	para "…"
 	
-	para "Is that..."
+	para "Is that…"
 	line "A Silver Wing?"
 	done
 

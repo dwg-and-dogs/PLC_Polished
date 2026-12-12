@@ -309,7 +309,7 @@ WasThatCelebiText:
     text " Kurt: "
 	next
 	text_start 
-	text "Was that..."
+	text "Was that…"
 	line "Celebi?"
 	
 	para "And there are"
@@ -657,7 +657,7 @@ KurtDontLoseItText:
 	text "Let's hope that"
 	line "he doesn't lose"
 	cont "this one in the"
-	cont "forest..."
+	cont "forest…"
 	
 	para "Now to go rebuild"
 	line "the shrine!"

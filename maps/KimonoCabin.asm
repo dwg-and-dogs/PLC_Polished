@@ -187,7 +187,7 @@ Kimono2AskHelpText:
 
 Kimono2DeclinedText:
 	text "Piper: No?"
-	line "Figures..."
+	line "Figures…"
 	done
 	
 Kimono2ThanksForHelpingText:
@@ -236,7 +236,7 @@ Kimono3NotStrongEnoughText:
 	cont "up there."
 
 	para "Oh, you look"
-	line "pretty green..."
+	line "pretty green…"
 	para "I doubt you"
 	line "could help."
 	done
@@ -335,7 +335,7 @@ Kimono4NotStrongEnoughText:
 	para "Oh, but you're not"
 	line "strong enough."
 
-	para "..."
+	para "…"
 
 	para "Maybe this move"
 	line "was a bad idea."

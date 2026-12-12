@@ -109,8 +109,10 @@ FarChangeStat:
 	cp BIG_PECKS
 	ld c, DEFENSE
 	jr z, .ability_check
-	cp KEEN_EYE
+	cp MINDS_EYE
 	ld c, ACCURACY
+	jr z, .ability_check
+	cp KEEN_EYE
 	jr nz, .ability_done
 .ability_check
 	ld a, [wChangedStat]

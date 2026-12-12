@@ -21,7 +21,7 @@ LakeOfRageMagikarpHouse_MapScriptHeader:
 QuagsireEarthPowerText:
 	text "Quag! Quag!"
 	
-	para "...What's that"
+	para "…What's that"
 	line "smell?"
 	done
 

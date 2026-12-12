@@ -290,7 +290,7 @@ WeirdTextKurtsHouse:
 	para "It's scattered"
 	line "all over."
 
-	para "Trying to read..."
+	para "Trying to read…"
 	done
 
 IlexExcelsiorV5Text:

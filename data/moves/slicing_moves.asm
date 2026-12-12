@@ -1,0 +1,11 @@
+SlicingMoves:
+	db AERIAL_ACE
+	db AIR_SLASH
+	db CEASELESS_EDGE
+	db CUT
+	db NIGHT_SLASH
+	db RAZOR_LEAF
+	db SLASH
+	db STONE_AXE
+	db X_SCISSOR
+	db -1

@@ -29,7 +29,7 @@ NightSlash:
 Peck:
 PowerGem:
 PowerWhip:
-Psystrike:
+BodyPress:
 QuickAttack:
 RazorLeaf:
 RockThrow:
@@ -202,7 +202,6 @@ Bite:
 DarkPulse:
 Extrasensory:
 Headbutt:
-HyperFang:
 IcicleCrash:
 IronHead:
 RockSlide:
@@ -2257,4 +2256,34 @@ InfernalParade:
 	postfainteffects
 	posthiteffects
 	burntarget
+	endmove
+
+StealthRock:
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	bounceback
+	stealthrock
+	endmove
+
+StoneAxe:
+	checkobedience
+	usedmovetext
+	doturn
+	hastarget
+	checkhit
+	critical
+	damagestats
+	damagecalc
+	stab
+	damagevariation
+	moveanim
+	failuretext
+	applydamage
+	criticaltext
+	supereffectivetext
+	postfainteffects
+	posthiteffects
+	stealthrock
 	endmove

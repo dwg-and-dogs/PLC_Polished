@@ -1818,6 +1818,10 @@ AI_Smart_RapidSpin:
 	jr nz, .asm_39097
 
 	ld a, [wEnemyHazards]
+	and HAZARDS_STEALTH_ROCK
+	jr nz, .asm_39097
+
+	ld a, [wEnemyHazards]
 	and HAZARDS_SPIKES
 	cp HAZARDS_SPIKES
 	ret nz

@@ -146,4 +146,14 @@
 	const NEUTRALIZING_GAS
 	const PASTEL_VEIL
 	const QUICK_DRAW
+	const GOOEY
+	const ROUGH_SKIN
+	const SHARPNESS
+	const HEATPROOF
+	const FLARE_BOOST
+	const MINDS_EYE
+	const BULLETPROOF
+	const ARMOR_TAIL
+	const CUD_CHEW
+	const LONG_REACH
 NUM_ABILITIES EQU const_value

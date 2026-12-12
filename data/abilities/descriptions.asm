@@ -146,6 +146,16 @@ AbilityDescriptions:
 	dw NeutralizingGasDescription
 	dw PastelVeilDescription
 	dw QuickDrawDescription
+	dw GooeyDescription
+	dw RoughSkinDescription
+	dw SharpnessDescription
+	dw HeatproofDescription
+	dw FlareBoostDescription
+	dw MindsEyeDescription
+	dw BulletproofDescription
+	dw ArmorTailDescription
+	dw CudChewDescription
+	dw LongReachDescription
 	assert_table_length NUM_ABILITIES
 
 NoAbilityDescription:
@@ -716,3 +726,43 @@ NeutralizingGasDescription:
 QuickDrawDescription:
 	db    "Moves first"
 	next1 "occasionally.@"
+
+GooeyDescription:
+	db    "Contact lowers"
+	next1 "the foe's Speed.@"
+
+RoughSkinDescription:
+	db    "Contact hurts"
+	next1 "the attacker.@"
+
+SharpnessDescription:
+	db    "Boosts power of"
+	next1 "slicing moves.@"
+
+HeatproofDescription:
+	db    "Halves Fire and"
+	next1 "burn damage.@"
+
+FlareBoostDescription:
+	db    "Boosts Spcl.Atk"
+	next1 "when burned.@"
+
+MindsEyeDescription:
+	db    "Ignores evasion,"
+	next1 "hits Ghost-types.@"
+
+BulletproofDescription:
+	db    "Gives immunity to"
+	next1 "ball/bomb moves.@"
+
+ArmorTailDescription:
+	db    "Blocks foes'"
+	next1 "priority moves.@"
+
+CudChewDescription:
+	db    "Eats a used Berry"
+	next1 "again next turn.@"
+
+LongReachDescription:
+	db    "Moves don't make"
+	next1 "contact.@"

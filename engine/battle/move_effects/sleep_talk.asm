@@ -74,17 +74,21 @@ BattleCommand_sleeptalk:
 	jmp PopBCDEHL
 
 .check_has_usable_move
+; hl = user's moves + 1, d = disabled move slot ($ff if none)
 	dec hl
+	ld b, 0 ; no disabled move
+	inc d
+	jr z, .got_disabled_move
+	dec d
 	push hl
 	ld c, d
-	ld b, 0
 	add hl, bc
 	ld b, [hl]
 	pop hl
+.got_disabled_move
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
 	ld c, a
-	dec hl
 	ld d, NUM_MOVES
 .loop2
 	ld a, [hl]
