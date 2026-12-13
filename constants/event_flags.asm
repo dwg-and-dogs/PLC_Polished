@@ -2339,6 +2339,7 @@
 	const EVENT_ECRUTEAK_CITY_HIDDEN_ULTRA_BALL
 	const EVENT_ECRUTEAK_CITY_HIDDEN_ETHER
 	const EVENT_DAYCARE_NATURE_LADY_USED ; new: Day Care pokefan's one-time nature change
+	const EVENT_FACILITY_PETRA ; new: Stadium special challenger object
 
 	const_next $8ff
 NUM_EVENTS EQU const_value ; 2303

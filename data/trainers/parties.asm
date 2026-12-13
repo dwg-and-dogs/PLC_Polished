@@ -8695,6 +8695,13 @@ KannaGroup:
 		db POISON_JAB, NIGHT_SLASH, SLASH, LOW_KICK
 	db -1 ; end
 
+	; Kanna
+	db "Petra@" ; Stadium special challenger (KANNA_STADIUM_RANDOM)
+	; placeholder: ReadTrainerParty rolls her real team (engine/events/petra_challenger.asm)
+	db TRAINERTYPE_NORMAL
+	db 100, ABOMASNOW
+	db -1 ; end
+
 
 ; ================
 ; ================================

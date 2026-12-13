@@ -18,6 +18,15 @@ ReadTrainerParty:
 	xor a
 	rst ByteFill
 
+	; Petra's Stadium team is rolled fresh each battle
+	ld a, [wOtherTrainerClass]
+	cp KANNA
+	jr nz, .not_petra
+	ld a, [wOtherTrainerID]
+	cp KANNA_STADIUM_RANDOM
+	jmp z, ReadPetraStadiumParty
+.not_petra
+
 	call FindTrainerData
 
 	call GetNextTrainerDataByte
@@ -301,6 +310,26 @@ endr
 	pop hl
 .no_stat_recalc
 	jmp .loop2
+
+ReadPetraStadiumParty:
+; Build each of Petra's six mons as a one-mon trainer entry in WRAM
+; (engine/events/petra_challenger.asm), then read it like normal party data.
+	ld a, TRAINERTYPE_ITEM | TRAINERTYPE_EVS | TRAINERTYPE_PERSONALITY | TRAINERTYPE_MOVES
+	ld [wOtherTrainerType], a
+	farcall PetraPickTeam
+	xor a
+.loop
+	ld [wPetraMonIndex], a
+	farcall PetraBuildTrainerEntry
+	ldh a, [hROMBank]
+	ld [wTrainerGroupBank], a ; any bank works: the entry is in WRAM
+	ld hl, wPetraTrainerEntry
+	call ReadTrainerParty.loop2
+	ld a, [wPetraMonIndex]
+	inc a
+	cp PARTY_LENGTH
+	jr nz, .loop
+	ret
 
 Battle_GetTrainerName::
 	ld a, [wInBattleTowerBattle]

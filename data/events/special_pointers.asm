@@ -182,3 +182,6 @@ SpecialsPointers::
 	add_special Special_DebugRandomMon
 	add_special Special_DebugGiveAllSpecies
 	add_special Special_DebugGiveAllVariants
+	add_special PetraRewardMenu
+	add_special PetraChooseBoxMon
+	add_special PetraGiveReward

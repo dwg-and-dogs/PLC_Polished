@@ -171,7 +171,9 @@ StadiumGroundsFaciltyPrepClerkScript:
 	setevent EVENT_FACILITY_AMOS
 	setevent EVENT_FACILITY_VESPER
 	setevent EVENT_FACILITY_KURT
+	setevent EVENT_FACILITY_PETRA
 	setevent EVENT_STADIUM_HEALED
+	loadmem wPetraSetCounter, 0
 	
 	playsound SFX_WARP_TO
 	special FadeOutPalettes

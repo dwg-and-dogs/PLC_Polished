@@ -834,6 +834,7 @@ KRIS EQU __trainer_class__ ;
 	const KANNA_NORMAL
 	const KANNA_HARD
 	const KANNA_FACILITY
+	const KANNA_STADIUM_RANDOM ; Stadium special challenger; team rolled by ReadTrainerParty
 
 	trainerclass PKMN_TRAINER_HF_FACILITY ; 88 
 

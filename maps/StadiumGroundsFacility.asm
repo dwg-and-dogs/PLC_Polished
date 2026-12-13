@@ -43,6 +43,7 @@ StadiumGroundsFacility_MapScriptHeader:
 	object_event 19, 17, SPRITE_AMOS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_FACILITY_AMOS ; RAIKOU TEAM 
 	object_event 19, 17, SPRITE_KURT, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_FACILITY_KURT ; CELEBI TEAM 
 	object_event 19, 17, SPRITE_MEJIMI, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_FACILITY_VESPER ; HEATRAN TEAM 
+	object_event 19, 17, SPRITE_KANNA, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_FACILITY_PETRA ; special challenger, random team
 ; always present
  	object_event 14, 15, SPRITE_RECEPTIONIST, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, FacilityClerkRetireScript, -1	
  	object_event 14,  9, SPRITE_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, RandomGiftGiverScript, -1 ; option to give you a master ball if you are on the last round AND you "get lucky" ie the value of one of your random numbers is exactly 0, which is 17/20 to not get it 
@@ -66,6 +67,7 @@ StadiumGroundsFacility_MapScriptHeader:
  	const STADIUM_FACILITY_AMOS
  	const STADIUM_FACILITY_KURTF
  	const STADIUM_FACILITY_MEJIMI
+ 	const STADIUM_FACILITY_PETRA
 
 FacilityClerkRetireScript:
 	faceplayer
@@ -517,7 +519,7 @@ StadiumFacility_Pokemon1Event:
 	
 ; ====================================================================
 ; ====================================================================
-;   STADIUM FACILITY - POKEMON 2 EVENT  (28 mons)
+;   STADIUM FACILITY - POKEMON 2 EVENT  (29 mons)
 ; ====================================================================
 ; ====================================================================
 StadiumFacility_Pokemon2Event:
@@ -529,7 +531,7 @@ StadiumFacility_Pokemon2Event:
 	iffalse_jumptext FacilityGetReadyText
 	writetext FacilityExplainBallText
 	waitbutton
-;	setval 28                      ; N = 28 mons
+;	setval 29                      ; N = 29 mons
 ;	special FacilityThreeRandoms   ; rolls 3 distinct values into First/Second/Third
 
 ; ---- step 2: announce mon1, mon2, "or random" ----
@@ -626,7 +628,8 @@ StadiumFacility_Pokemon2Event:
 	ifequal 24, .CallPokemon1_24
 	ifequal 25, .CallPokemon1_25
 	ifequal 26, .CallPokemon1_26
-	loadwildmon GOLEM, ALOLAN_FORM, 100    ; index 27
+	ifequal 27, .CallPokemon1_27
+	loadwildmon RAIKOU, 100               ; index 28
 	sjump .AfterPokemon1
 .CallPokemon1_0:
 	loadwildmon CLEFABLE, 100
@@ -708,6 +711,9 @@ StadiumFacility_Pokemon2Event:
 	sjump .AfterPokemon1
 .CallPokemon1_26:
 	loadwildmon RAPIDASH, GALARIAN_FORM, 100 ; GRapidash
+	sjump .AfterPokemon1
+.CallPokemon1_27:
+	loadwildmon GOLEM, ALOLAN_FORM, 100    ; AGolem
 ;	fallthrough
 .AfterPokemon1:
 	startbattle
@@ -761,8 +767,9 @@ StadiumFacility_Pokemon2Event:
 	ifequal 24, .Name_24
 	ifequal 25, .Name_25
 	ifequal 26, .Name_26
+	ifequal 27, .Name_27
 	writethistext
-		text "Alolan Golem."
+		text "Raikou."
 		done
 	sjump .NamePrinted
 .Name_0:
@@ -898,6 +905,11 @@ StadiumFacility_Pokemon2Event:
 .Name_26:
 	writethistext
 		text "Galarian Rapidash."
+		done
+	sjump .NamePrinted
+.Name_27:
+	writethistext
+		text "Alolan Golem."
 		done
 ;	fallthrough
 .NamePrinted:
@@ -1618,7 +1630,7 @@ StadiumFacility_Pokemon4Event:
 	sjump .NamePrinted
 .Name_22:
 	writethistext
-		text "Galarian Exeggutor."
+		text "Alolan Exeggutor."
 		done
 	sjump .NamePrinted
 .Name_23:
@@ -2376,7 +2388,7 @@ StadiumFacility_Trainers1Event:
 	setscene $2 
 	applyonemovement PLAYER, step_left
 	; for pokemon2event 
-	setval 28                      ; N = 28 mons
+	setval 29                      ; N = 29 mons
 	special FacilityThreeRandoms   ; rolls 3 distinct values into First/Second/Third
 	end
 
@@ -3306,6 +3318,7 @@ StadiumFacility_Trainers5Event:
 		done
 	waitbutton
 	closetext
+	scall StadiumFacility_PetraOffer
 	setscene 10
 	setevent EVENT_STADIUM_HEALED
 	applyonemovement PLAYER, step_left
@@ -3693,11 +3706,84 @@ StadiumFacility_TrainersEndlessEvent:
 	writetext StadiumFacilityClerkPostRoundText
 	waitbutton
 	closetext
+	; Petra comes back every 6th endless set (streak 49, or 50 if she was beaten each time)
+	readmem wPetraSetCounter
+	addval 1
+	writemem wPetraSetCounter
+	ifless 6, .NoPetraOffer
+	scall StadiumFacility_PetraOffer
+.NoPetraOffer:
 	setevent EVENT_STADIUM_HEALED
 	applyonemovement PLAYER, step_left
 ; trainers for next time 
 	setval 30                       ; N = how many mons to choose among. setval passes the number to the next ... 
 	special FacilityThreeRandoms   ; rolls 3 distinct values 0..N-1 into the 3 RAM bytes
+	end
+
+; =================
+; Petra, the special challenger: offered at the end of round 5 and every
+; 6th endless set. Her team is rolled by ReadTrainerParty
+; (engine/events/petra_challenger.asm). Beating her counts toward the streak
+; and lets the player take any Stadium encounter at Lv100.
+; Called with scall while the clerk stands at 19, 15, facing the player.
+; =================
+StadiumFacility_PetraOffer:
+	loadmem wPetraSetCounter, 0
+	opentext
+	writetext FacilityPetraOfferText
+	yesorno
+	iffalse_jumpopenedtext FacilityPetraDeclinedText
+	closetext
+	applymovement STADIUM_FACILITY_CLERK, ClerkWalkAwayMovement
+	appear STADIUM_FACILITY_PETRA
+	applymovement STADIUM_FACILITY_PETRA, BossTrainerWalkTowardMovement
+	showtext FacilityPetraStadiumIntroText
+	winlosstext FacilityPetraStadiumWinText, FacilityPetraStadiumLossText
+	loadtrainer KANNA, KANNA_STADIUM_RANDOM
+	startbattle
+	reloadmapafterbattle
+	applymovement STADIUM_FACILITY_PETRA, BossTrainerWalkAwayMovement
+	setevent EVENT_FACILITY_PETRA
+	disappear STADIUM_FACILITY_PETRA
+	special UpdateStadiumStreak
+	playmusic MUSIC_HEAL
+	special HealParty
+	pause 60
+	special RestartMapMusic
+	applymovement STADIUM_FACILITY_CLERK, ClerkWalkTowardsMovement
+	opentext
+	writetext FacilityCurrentStreakText
+	waitbutton
+.ChooseBoxMon:
+	readvar VAR_PARTYCOUNT
+	ifless PARTY_LENGTH, .ChooseReward
+	writetext FacilityPetraChooseBoxMonText
+	waitbutton
+	special PetraChooseBoxMon
+	iffalse .AskSkip
+.ChooseReward:
+	writetext FacilityPetraChooseRewardText
+	special PetraRewardMenu
+	iffalse .AskSkip
+	readvar VAR_PARTYCOUNT
+	ifless PARTY_LENGTH, .ConfirmAdd
+	writetext FacilityPetraConfirmSwapText
+	sjump .Confirm
+.ConfirmAdd:
+	writetext FacilityPetraConfirmAddText
+.Confirm:
+	yesorno
+	iffalse .ChooseBoxMon
+	special PetraGiveReward ; prints "received" and asks for a nickname
+	iffalse_jumpopenedtext FacilityPetraBoxFullText
+	closetext
+	end
+
+.AskSkip:
+	writetext FacilityPetraSkipRewardText
+	yesorno
+	iffalse .ChooseBoxMon
+	closetext
 	end
 
 ; =================
@@ -4771,3 +4857,80 @@ PatronGaveText:
 	text "Enjoy the gift"
 	line "from your patron!"
 	done
+
+FacilityPetraOfferText:
+	text "There's a special"
+	line "challenger, here"
+	cont "to see the best"
+	cont "of Johto."
+
+	para "If you defeat"
+	line "them, you can swap"
+	cont "one of your team"
+	cont "members for any"
+	cont "other #mon."
+
+	para "Will you battle?"
+	done
+
+FacilityPetraDeclinedText:
+	text "Very well. They'll"
+	line "be watching."
+	done
+
+FacilityPetraStadiumIntroText:
+	text "CAN YOU CLIMB"
+	line "THE WATERFALL"
+	done
+
+FacilityPetraStadiumWinText:
+	text "YOUR NAME WILL"
+	line "BE KNOWN FOR"
+	cont "GENERATIONS"
+	done
+
+FacilityPetraStadiumLossText:
+	text "WHAT WOULD YOUR"
+	line "ANCESTORS SAY"
+	done
+
+FacilityPetraChooseBoxMonText:
+	text "First, choose a"
+	line "#mon to send"
+	cont "to the PC."
+	done
+
+FacilityPetraChooseRewardText:
+	text "Which #mon"
+	line "would you like?"
+	done
+
+FacilityPetraConfirmSwapText:
+	text "Swap "
+	text_ram wStringBuffer4
+	text_start
+	line "for "
+	text_ram wStringBuffer3
+	text "?"
+	done
+
+FacilityPetraConfirmAddText:
+	text "Take "
+	text_ram wStringBuffer3
+	text_start
+	line "at Lv100?"
+	done
+
+FacilityPetraSkipRewardText:
+	text "Give up your"
+	line "reward?"
+	done
+
+FacilityPetraBoxFullText:
+	text "Oh, there's no"
+	line "room in the PC!"
+
+	para "Please make room"
+	line "next time."
+	done
+

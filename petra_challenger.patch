@@ -915,13 +915,13 @@ index 0000000..a2654e1
 +	db 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142
 +	db -1
 diff --git a/data/events/special_pointers.asm b/data/events/special_pointers.asm
-index ee49b49..657831c 100644
+index f604a7a..466647f 100644
 --- a/data/events/special_pointers.asm
 +++ b/data/events/special_pointers.asm
-@@ -178,3 +178,6 @@ SpecialsPointers::
- 	add_special Special_NatureChanger
- 	add_special Special_NatureChangerHappy
- 	add_special Special_LavaPuzzle
+@@ -182,3 +182,6 @@ SpecialsPointers::
+ 	add_special Special_DebugRandomMon
+ 	add_special Special_DebugGiveAllSpecies
+ 	add_special Special_DebugGiveAllVariants
 +	add_special PetraRewardMenu
 +	add_special PetraChooseBoxMon
 +	add_special PetraGiveReward
@@ -1381,11 +1381,11 @@ index 0000000..6e5dc15
 +	ldh [hScriptVar], a
 +	ret
 diff --git a/main.asm b/main.asm
-index ff89427..6615684 100644
+index 23c20c8..e085092 100644
 --- a/main.asm
 +++ b/main.asm
-@@ -576,6 +576,11 @@ SECTION "Nature Changer", ROMX
- INCLUDE "engine/events/nature_changer.asm"
+@@ -581,6 +581,11 @@ SECTION "Debug Room", ROMX
+ INCLUDE "engine/events/debug_room.asm"
  
  
 +SECTION "Petra Challenger", ROMX
@@ -1397,10 +1397,10 @@ index ff89427..6615684 100644
  
  INCLUDE "engine/events/badgepic.asm"
 diff --git a/maps/DebugRoom.asm b/maps/DebugRoom.asm
-index 64a5ae6..077af46 100644
+index 3fdec54..da362fc 100644
 --- a/maps/DebugRoom.asm
 +++ b/maps/DebugRoom.asm
-@@ -187,6 +187,10 @@ VendorYesText:
+@@ -170,6 +170,10 @@ VendorYesText:
  	done
  
  
@@ -1411,7 +1411,7 @@ index 64a5ae6..077af46 100644
  Breeder1Script:
  	faceplayer
  	opentext
-@@ -195,22 +199,22 @@ Breeder1Script:
+@@ -178,22 +182,22 @@ Breeder1Script:
  	iffalse_jumpopenedtext Breeder1SayNoText
  	writetext Breeder1Text	
  	; good party
@@ -1438,7 +1438,7 @@ index 64a5ae6..077af46 100644
  	loadmem wPartyMon4Moves+0, STONE_AXE
  	loadmem wPartyMon4Moves+1, X_SCISSOR
  	loadmem wPartyMon4Moves+2, AGILITY
-@@ -225,12 +229,12 @@ Breeder1Script:
+@@ -208,12 +212,12 @@ Breeder1Script:
  ;	loadmem wPartyMon4DVs+1, $ff
  ;	loadmem wPartyMon4DVs+2, $ff
  
@@ -1453,7 +1453,7 @@ index 64a5ae6..077af46 100644
  ;	loadmem wPartyMon6Moves+0, FLASH_CANNON
  ;	loadmem wPartyMon6Moves+1, FLAMETHROWER
  ;	loadmem wPartyMon6Moves+2, FLASH
-@@ -240,7 +244,7 @@ Breeder1Script:
+@@ -223,7 +227,7 @@ Breeder1Script:
  	end
  
  Breeder1QuestionText:

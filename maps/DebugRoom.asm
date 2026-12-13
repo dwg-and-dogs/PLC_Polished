@@ -170,6 +170,10 @@ VendorYesText:
 	done
 
 
+; Above MAX_LEVEL on purpose, to cruise through battles while testing.
+; Mons over MAX_LEVEL gain no Exp. (same rule as the level cap).
+DEF DEBUG_SUPERTEAM_LEVEL EQU 200
+
 Breeder1Script:
 	faceplayer
 	opentext
@@ -178,22 +182,22 @@ Breeder1Script:
 	iffalse_jumpopenedtext Breeder1SayNoText
 	writetext Breeder1Text	
 	; good party
-	givepoke TYPHLOSION, HISUIAN_FORM, 100, LEFTOVERS
+	givepoke TYPHLOSION, HISUIAN_FORM, DEBUG_SUPERTEAM_LEVEL, LEFTOVERS
 ;	loadmem wPartyMon1Moves+0, FLAMETHROWER
 ;	loadmem wPartyMon1Moves+1, SHADOW_BALL
 ;	loadmem wPartyMon1Moves+2, EARTH_POWER
 ;	loadmem wPartyMon1Moves+3, EXPLOSION
-	givepoke SAMUROTT, HISUIAN_FORM, 100, LEFTOVERS
+	givepoke SAMUROTT, HISUIAN_FORM, DEBUG_SUPERTEAM_LEVEL, LEFTOVERS
 ;	loadmem wPartyMon2Moves+0, SURF
 ;	loadmem wPartyMon2Moves+1, CRUNCH
 ;	loadmem wPartyMon2Moves+2, STRENGTH
 ;	loadmem wPartyMon2Moves+3, WATERFALL
-	givepoke DECIDUEYE, HISUIAN_FORM, 100, LEFTOVERS
+	givepoke DECIDUEYE, HISUIAN_FORM, DEBUG_SUPERTEAM_LEVEL, LEFTOVERS
 	loadmem wPartyMon3Moves+0, TRIPLE_ARROWS
 	loadmem wPartyMon3Moves+1, BULK_UP
 	loadmem wPartyMon3Moves+2, STRENGTH
 	loadmem wPartyMon3Moves+3, FLY
-	givepoke KLEAVOR, NO_FORM, 100, LEFTOVERS
+	givepoke KLEAVOR, NO_FORM, DEBUG_SUPERTEAM_LEVEL, LEFTOVERS
 	loadmem wPartyMon4Moves+0, STONE_AXE
 	loadmem wPartyMon4Moves+1, X_SCISSOR
 	loadmem wPartyMon4Moves+2, AGILITY
@@ -208,12 +212,12 @@ Breeder1Script:
 ;	loadmem wPartyMon4DVs+1, $ff
 ;	loadmem wPartyMon4DVs+2, $ff
 
-	givepoke SUICUNE, NO_FORM, 100, LEFTOVERS  
+	givepoke SUICUNE, NO_FORM, DEBUG_SUPERTEAM_LEVEL, LEFTOVERS  
 ;	loadmem wPartyMon5Moves+0, SURF
 ;	loadmem wPartyMon5Moves+1, PSYCHIC
 ;	loadmem wPartyMon5Moves+2, HURRICANE
 ;	loadmem wPartyMon5Moves+3, WHIRLPOOL
-	givepoke HEATRAN, NO_FORM, 100, LEFTOVERS  
+	givepoke HEATRAN, NO_FORM, DEBUG_SUPERTEAM_LEVEL, LEFTOVERS  
 ;	loadmem wPartyMon6Moves+0, FLASH_CANNON
 ;	loadmem wPartyMon6Moves+1, FLAMETHROWER
 ;	loadmem wPartyMon6Moves+2, FLASH
@@ -223,7 +227,7 @@ Breeder1Script:
 	end
 
 Breeder1QuestionText:
-	text "Lv 100"
+	text "Lv 200"
 	line "superteam?"
 	done
 

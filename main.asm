@@ -581,6 +581,11 @@ SECTION "Debug Room", ROMX
 INCLUDE "engine/events/debug_room.asm"
 
 
+SECTION "Petra Challenger", ROMX
+
+INCLUDE "engine/events/petra_challenger.asm"
+
+
 SECTION "Badgepic", ROMX, ALIGN[4] ; tile data is read by GDMA
 
 INCLUDE "engine/events/badgepic.asm"

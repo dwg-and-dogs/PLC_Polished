@@ -303,6 +303,13 @@ wAIMoves:: ds 4 ; enemy moves excluding unusable moves
 wAIMoveScore:: ds 4 ; score for each move
 wAIFlags:: ds 2 ; modified from trainer struct as player get more badges
 NEXTU
+; Petra's Stadium team, only while ReadTrainerParty builds it
+; (engine/events/petra_challenger.asm). Starts past wAIFlags to leave it alone.
+	ds 10
+wPetraTrainerEntry:: ds 11 ; one mon in trainer-party format, then $ff
+wPetraPicks:: ds PARTY_LENGTH ; PetraMons indexes
+wPetraMonIndex:: db
+NEXTU
 ; Most of this data is tracked in SRAM to last between saves.
 ; It's only moved here as part of battle initialization, mostly.
 ; Thus, it's OK for it to reuse other WRAM space.
@@ -917,7 +924,9 @@ wStadiumFacilitySecondTrainer:: db ; second trainer choice, from a selection of 
 wStadiumFacilityThirdTrainer:: db ; second trainer choice, from a selection of 0 - 30, not the same as the first one 
 wStadiumFacilitySceneID:: db ; 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 
 wFacilityLoopStage:: db ; 0, 1, 2, 3 
-	ds 3 ; unused
+wPetraSetCounter:: db ; endless sets since Petra's last offer
+wPetraRewardChoice:: db ; 1-based PetraRewardMons index picked after beating Petra
+wPetraBoxSlot:: db ; party slot (0-based) to send to the PC for the reward
 
 wMapObjects::
 wPlayerObject:: map_object wPlayer
