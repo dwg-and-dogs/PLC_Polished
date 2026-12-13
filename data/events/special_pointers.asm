@@ -178,3 +178,7 @@ SpecialsPointers::
 	add_special Special_NatureChanger
 	add_special Special_NatureChangerHappy
 	add_special Special_LavaPuzzle
+	add_special Special_DebugRandomTypeMon
+	add_special Special_DebugRandomMon
+	add_special Special_DebugGiveAllSpecies
+	add_special Special_DebugGiveAllVariants

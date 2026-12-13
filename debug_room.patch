@@ -1,0 +1,2061 @@
+diff --git a/data/events/special_pointers.asm b/data/events/special_pointers.asm
+index ee49b491f..f604a7a5f 100644
+--- a/data/events/special_pointers.asm
++++ b/data/events/special_pointers.asm
+@@ -178,3 +178,7 @@ SpecialsPointers::
+ 	add_special Special_NatureChanger
+ 	add_special Special_NatureChangerHappy
+ 	add_special Special_LavaPuzzle
++	add_special Special_DebugRandomTypeMon
++	add_special Special_DebugRandomMon
++	add_special Special_DebugGiveAllSpecies
++	add_special Special_DebugGiveAllVariants
+diff --git a/engine/events/debug_room.asm b/engine/events/debug_room.asm
+new file mode 100644
+index 000000000..16af53bdd
+--- /dev/null
++++ b/engine/events/debug_room.asm
+@@ -0,0 +1,579 @@
++; Debug Room specials.
++;
++; Special_DebugRandomTypeMon  - type slider (like the nature changer); A gives
++;                               a random Lv5 mon of that type, B quits
++; Special_DebugRandomMon      - one random Lv5 mon, Cyndaquil to Celebi
++; Special_DebugGiveAllSpecies - every species Cyndaquil to Celebi, Lv5
++; Special_DebugGiveAllVariants - every regional/other form in .Variants, Lv5
++;
++; The two "give all" specials use GivePokeQuietly: no received text, sound or
++; nickname prompt per mon, so they finish in a few seconds.
++;
++; All of them return hScriptVar = FALSE if a mon couldn't be given because the
++; party and every box are full, TRUE otherwise.
++
++DEBUG_GIFT_LEVEL      EQU 5
++NUM_DEBUG_GIVER_TYPES EQU 18
++
++Special_DebugRandomMon:
++	ld a, CELEBI - CYNDAQUIL + 1
++	call RandomRange
++	add CYNDAQUIL
++	ld [wCurPartySpecies], a
++	ld a, PLAIN_FORM ; same as the old "givepoke x, 5"
++	ld [wCurForm], a
++	call DebugRoom_SetUpGift
++	farcall GivePoke
++	jr DebugRoom_ReturnGiveResult
++
++Special_DebugGiveAllSpecies:
++	ld a, CYNDAQUIL
++.loop
++	push af
++	ld [wCurPartySpecies], a
++	xor a ; NO_FORM
++	ld [wCurForm], a
++	call DebugRoom_SetUpGift
++	farcall GivePokeQuietly
++	pop af
++	inc b
++	dec b
++	jr z, DebugRoom_ReturnGiveResult ; no room
++	cp CELEBI
++	jr z, DebugRoom_ReturnGiveResult
++	inc a
++	jr .loop
++
++Special_DebugGiveAllVariants:
++	ld hl, DebugRoomVariants
++.loop
++	ld a, [hli]
++	and a
++	jr z, .done
++	ld [wCurPartySpecies], a
++	ld a, [hli]
++	ld [wCurForm], a
++	push hl
++	call DebugRoom_SetUpGift
++	farcall GivePokeQuietly
++	pop hl
++	inc b
++	dec b
++	jr nz, .loop
++	jr DebugRoom_ReturnGiveResult ; no room
++
++.done
++	ld b, TRUE
++	; fallthrough
++
++DebugRoom_ReturnGiveResult:
++; b = GivePoke result: 0 = no room, 1 = party, 2 = box
++	ld a, b
++	and a
++	jr z, .got_result
++	ld a, TRUE
++.got_result
++	ldh [hScriptVar], a
++	ret
++
++DebugRoomVariants:
++	; Alolan
++	dp RAICHU, ALOLAN_FORM
++	dp VULPIX, ALOLAN_FORM
++	dp NINETALES, ALOLAN_FORM
++	dp GEODUDE, ALOLAN_FORM
++	dp GRAVELER, ALOLAN_FORM
++	dp GOLEM, ALOLAN_FORM
++	dp GRIMER, ALOLAN_FORM
++	dp MUK, ALOLAN_FORM
++	dp EXEGGUTOR, ALOLAN_FORM
++	; Galarian
++	dp PONYTA, GALARIAN_FORM
++	dp RAPIDASH, GALARIAN_FORM
++	dp SLOWPOKE, GALARIAN_FORM
++	dp SLOWBRO, GALARIAN_FORM
++	dp SLOWKING, GALARIAN_FORM
++	dp WEEZING, GALARIAN_FORM
++	dp CORSOLA, GALARIAN_FORM
++	; Hisuian
++	dp GROWLITHE, HISUIAN_FORM
++	dp ARCANINE, HISUIAN_FORM
++	dp VOLTORB, HISUIAN_FORM
++	dp ELECTRODE, HISUIAN_FORM
++	dp TYPHLOSION, HISUIAN_FORM
++	dp QWILFISH, HISUIAN_FORM
++	dp SNEASEL, HISUIAN_FORM
++	dp SAMUROTT, HISUIAN_FORM
++	dp DECIDUEYE, HISUIAN_FORM
++	; other forms
++	dp NOCTOWL, OTHER_FORM ; Immortal
++	dp URSALUNA, OTHER_FORM ; Bloodmoon
++	dp FERALIGATR, OTHER_FORM ; Swamp King
++	dp MEGANIUM, OTHER_FORM ; Sauro
++	dp MAGCARGO, OTHER_FORM ; Deep Crust
++	dp XATU, OTHER_FORM ; Tower
++	dp LEDIAN, OTHER_FORM
++	dp ALAKAZAM, OTHER_FORM
++	db 0 ; end
++
++DebugRoom_SetUpGift:
++; Everything givepoke sets except species and form: Lv5, no item, Poké Ball,
++; no extra move, no trainer data (b = 0).
++	ld a, DEBUG_GIFT_LEVEL
++	ld [wCurPartyLevel], a
++	xor a
++	ld [wCurItem], a ; NO_ITEM
++	ld [wCurPlayerMove], a ; NO_MOVE
++	ld b, a
++	ld a, POKE_BALL
++	ld [wGiftMonBall], a
++	ret
++
++Special_DebugRandomTypeMon:
++; wBuffer1 = slider position (index into .SliderTypes)
++	xor a
++	ld [wBuffer1], a
++
++.choose_type
++	ld hl, .WhichTypeText
++	call PrintText
++
++	ld hl, .SliderMenuHeader
++	call LoadMenuHeader
++	call .Slider
++	push af
++	call CloseWindow
++	pop af
++	jr c, .closed
++
++	ld a, [wBuffer1]
++	push af ; GivePoke can overwrite wBuffer1
++	call .GiveRandomMon
++	pop af
++	ld [wBuffer1], a
++	ld a, b
++	and a
++	jr nz, .choose_type
++	jmp DebugRoom_ReturnGiveResult ; no room
++
++.closed
++	ld b, TRUE
++	jmp DebugRoom_ReturnGiveResult
++
++.Slider:
++; Returns nc with the chosen type in wBuffer1, or c if B was pressed.
++.redraw
++	call .DrawSlider
++.joy_loop
++	call JoyTextDelay_ForcehJoyDown ; buttons in c
++	ld a, c
++	bit A_BUTTON_F, a
++	jr nz, .a_button
++	bit B_BUTTON_F, a
++	jr nz, .b_button
++	and D_RIGHT | D_DOWN
++	jr nz, .next
++	ld a, c
++	and D_LEFT | D_UP
++	jr nz, .prev
++	jr .joy_loop
++
++.next
++	ld hl, wBuffer1
++	ld a, [hl]
++	inc a
++	cp NUM_DEBUG_GIVER_TYPES
++	jr c, .got_next
++	xor a
++.got_next
++	ld [hl], a
++	jr .redraw
++
++.prev
++	ld hl, wBuffer1
++	ld a, [hl]
++	and a
++	jr nz, .got_prev
++	ld a, NUM_DEBUG_GIVER_TYPES
++.got_prev
++	dec a
++	ld [hl], a
++	jr .redraw
++
++.a_button
++	and a
++	ret
++
++.b_button
++	scf
++	ret
++
++.DrawSlider:
++	call MenuBox ; redraw the box with a blank interior
++
++	hlcoord 4, 7
++	ld [hl], "◀"
++	hlcoord 15, 7
++	ld [hl], "▶"
++
++	ld a, [wBuffer1]
++	ld e, a
++	ld d, 0
++	ld hl, .SliderTypes
++	add hl, de
++	ld a, [hl]
++	ld [wNamedObjectIndex], a
++	farcall GetTypeName ; -> wStringBuffer1
++	ld de, wStringBuffer1
++	hlcoord 6, 7
++	rst PlaceString
++
++	call UpdateSprites ; hide sprites under the box
++	jmp ApplyAttrAndTilemapInVBlank
++
++.GiveRandomMon:
++; Returns b from GivePoke: 0 = no room, 1 = party, 2 = box.
++	; de = first entry of the pool, a = number of entries
++	ld a, [wBuffer1]
++	add a
++	ld e, a
++	ld d, 0
++	ld hl, .Pools
++	add hl, de
++	ld a, [hli]
++	ld e, a
++	ld a, [hli]
++	ld d, a
++	ld a, [hli]
++	ld h, [hl]
++	ld l, a
++	; every pool is well under 256 bytes, so the low bytes are enough
++	ld a, l
++	sub e
++	srl a ; 2 bytes per entry
++
++	call RandomRange ; a = 0 to count - 1
++	add a
++	ld l, a
++	ld h, 0
++	add hl, de
++	ld a, [hli]
++	ld [wCurPartySpecies], a
++	ld a, [hl] ; extspecies bit | form, same as givepoke's second byte
++	ld [wCurForm], a
++	call DebugRoom_SetUpGift
++	farjp GivePoke
++
++.SliderMenuHeader:
++	db $40 ; flags
++	db 06, 03 ; start coords
++	db 08, 16 ; end coords
++	dw DoNothing
++	db 0 ; default option
++
++.WhichTypeText:
++	text "Pick a type for a"
++	line "random #mon!"
++	done
++
++.SliderTypes:
++; slider order; .Pools must list the same types in the same order
++	db BUG
++	db DARK
++	db DRAGON
++	db ELECTRIC
++	db FAIRY
++	db FIGHTING
++	db FIRE
++	db FLYING
++	db GHOST
++	db GRASS
++	db GROUND
++	db ICE
++	db NORMAL
++	db POISON
++	db PSYCHIC
++	db ROCK
++	db STEEL
++	db WATER
++	assert @ - .SliderTypes == NUM_DEBUG_GIVER_TYPES, "SliderTypes length"
++
++.Pools:
++; One entry more than the number of types: each pool ends where the next begins.
++	dw .Bug
++	dw .Dark
++	dw .Dragon
++	dw .Electric
++	dw .Fairy
++	dw .Fighting
++	dw .Fire
++	dw .Flying
++	dw .Ghost
++	dw .Grass
++	dw .Ground
++	dw .Ice
++	dw .Normal
++	dw .Poison
++	dw .Psychic
++	dw .Rock
++	dw .Steel
++	dw .Water
++	dw .PoolsEnd
++	assert (@ - .Pools) / 2 == NUM_DEBUG_GIVER_TYPES + 1, "Pools and SliderTypes have different lengths"
++
++.Bug:
++	dp LEDYBA, NO_FORM
++	dp SPINARAK, NO_FORM
++	dp PARAS, NO_FORM
++	dp PINECO, NO_FORM
++	dp YANMA, NO_FORM
++	dp SCYTHER, NO_FORM
++	dp PINSIR, NO_FORM
++	dp HERACROSS, NO_FORM
++	dp SHUCKLE, NO_FORM
++
++.Dark:
++	dp OSHAWOTT, NO_FORM
++	dp PINSIR, NO_FORM
++	dp GRIMER, ALOLAN_FORM
++	dp GIRAFARIG, NO_FORM
++	dp QWILFISH, HISUIAN_FORM
++	dp EEVEE, NO_FORM
++	dp MURKROW, NO_FORM
++	dp HOUNDOUR, NO_FORM
++	dp SNEASEL, NO_FORM
++	dp SPIRITOMB, NO_FORM
++	dp LARVITAR, NO_FORM
++
++.Dragon:
++	dp DUNSPARCE, NO_FORM
++	dp EXEGGCUTE, NO_FORM
++	dp HORSEA, NO_FORM
++	dp SHINX, NO_FORM
++	dp DRATINI, NO_FORM
++	dp GIBLE, NO_FORM
++	dp GOOMY, NO_FORM
++	dp YANMA, NO_FORM
++
++.Electric:
++	dp PIKACHU, NO_FORM
++	dp GEODUDE, ALOLAN_FORM
++	dp MAREEP, NO_FORM
++	dp MAGNEMITE, NO_FORM
++	dp VOLTORB, NO_FORM
++	dp ELECTABUZZ, NO_FORM
++	dp CHINCHOU, NO_FORM
++	dp EEVEE, NO_FORM
++	dp SHINX, NO_FORM
++	dp ROTOM, NO_FORM
++
++.Fairy:
++	dp CLEFAIRY, NO_FORM
++	dp TOGETIC, NO_FORM
++	dp KOFFING, NO_FORM
++	dp MARILL, NO_FORM
++	dp SNUBBULL, NO_FORM
++	dp EEVEE, NO_FORM
++	dp PONYTA, GALARIAN_FORM
++	dp MISDREAVUS, NO_FORM
++	dp CHIKORITA, NO_FORM
++	dp RALTS, NO_FORM
++
++.Fighting:
++	dp ROWLET, NO_FORM
++	dp POLIWAG, NO_FORM
++	dp HERACROSS, NO_FORM
++	dp MANKEY, NO_FORM
++	dp MACHOP, NO_FORM
++	dp HITMONLEE, NO_FORM
++	dp HITMONCHAN, NO_FORM
++	dp HITMONTOP, NO_FORM
++	dp SNEASEL, HISUIAN_FORM
++	dp RIOLU, NO_FORM
++	dp CROAGUNK, NO_FORM
++	dp RALTS, NO_FORM
++
++.Fire:
++	dp CYNDAQUIL, NO_FORM
++	dp SUNKERN, NO_FORM
++	dp VULPIX, NO_FORM
++	dp GROWLITHE, NO_FORM
++	dp GROWLITHE, HISUIAN_FORM
++	dp MAGMAR, NO_FORM
++	dp REMORAID, NO_FORM
++	dp EEVEE, NO_FORM
++	dp PONYTA, NO_FORM
++	dp HOUNDOUR, NO_FORM
++	dp SLUGMA, NO_FORM
++
++.Flying:
++	dp ROWLET, NO_FORM
++	dp HOOTHOOT, NO_FORM
++	dp LEDYBA, NO_FORM
++	dp ZUBAT, NO_FORM
++	dp TOGETIC, NO_FORM
++	dp HOPPIP, NO_FORM
++	dp MAGIKARP, NO_FORM
++	dp YANMA, NO_FORM
++	dp NATU, NO_FORM
++	dp GLIGAR, NO_FORM
++	dp MANTINE, NO_FORM
++	dp SKARMORY, NO_FORM
++	dp MURKROW, NO_FORM
++	dp STARLY, NO_FORM
++	dp DRIFLOON, NO_FORM
++	dp DRATINI, NO_FORM
++	dp RUFFLET, NO_FORM
++
++.Ghost:
++	dp CYNDAQUIL, NO_FORM
++	dp ROWLET, NO_FORM
++	dp HOOTHOOT, NO_FORM
++	dp GASTLY, NO_FORM
++	dp MANKEY, NO_FORM
++	dp CORSOLA, GALARIAN_FORM
++	dp MISDREAVUS, NO_FORM
++	dp DRIFLOON, NO_FORM
++	dp SPIRITOMB, NO_FORM
++	dp DUSKULL, NO_FORM
++	dp SNORUNT, NO_FORM
++	dp ROTOM, NO_FORM
++	dp ZORUA, NO_FORM
++	dp BASCULIN, NO_FORM
++
++.Grass:
++	dp ROWLET, NO_FORM
++	dp BELLSPROUT, NO_FORM
++	dp HOPPIP, NO_FORM
++	dp PARAS, NO_FORM
++	dp ODDISH, NO_FORM
++	dp SUNKERN, NO_FORM
++	dp EXEGGCUTE, NO_FORM
++	dp VOLTORB, HISUIAN_FORM
++	dp TANGELA, NO_FORM
++	dp EEVEE, NO_FORM
++	dp CHIKORITA, NO_FORM
++	dp SNOVER, NO_FORM
++
++.Ground:
++	dp GEODUDE, NO_FORM
++	dp WOOPER, NO_FORM
++	dp ONIX, NO_FORM
++	dp NIDORAN, NO_FORM
++	dp GLIGAR, NO_FORM
++	dp SWINUB, NO_FORM
++	dp TEDDIURSA, NO_FORM
++	dp PHANPY, NO_FORM
++	dp RHYHORN, NO_FORM
++	dp HIPPOPOTAS, NO_FORM
++	dp LARVITAR, NO_FORM
++	dp GIBLE, NO_FORM
++
++.Ice:
++	dp VULPIX, ALOLAN_FORM
++	dp JYNX, NO_FORM
++	dp EEVEE, NO_FORM
++	dp SWINUB, NO_FORM
++	dp SNEASEL, NO_FORM
++	dp LAPRAS, NO_FORM
++	dp SNOVER, NO_FORM
++	dp SNORUNT, NO_FORM
++	dp BERGMITE, NO_FORM
++
++.Normal:
++	dp HOOTHOOT, NO_FORM
++	dp SENTRET, NO_FORM
++	dp DUNSPARCE, NO_FORM
++	dp DITTO, NO_FORM
++	dp AIPOM, NO_FORM
++	dp STANTLER, NO_FORM
++	dp TAUROS, NO_FORM
++	dp MILTANK, NO_FORM
++	dp EEVEE, NO_FORM
++	dp TEDDIURSA, NO_FORM
++	dp PORYGON, NO_FORM
++	dp CHANSEY, NO_FORM
++	dp STARLY, NO_FORM
++	dp ZORUA, NO_FORM
++	dp SNORLAX, NO_FORM
++	dp RUFFLET, NO_FORM
++
++.Poison:
++	dp SPINARAK, NO_FORM
++	dp ZUBAT, NO_FORM
++	dp GASTLY, NO_FORM
++	dp BELLSPROUT, NO_FORM
++	dp SLOWPOKE, GALARIAN_FORM
++	dp ODDISH, NO_FORM
++	dp NIDORAN, NO_FORM
++	dp KOFFING, NO_FORM
++	dp GRIMER, NO_FORM
++	dp GRIMER, ALOLAN_FORM
++	dp QWILFISH, NO_FORM
++	dp QWILFISH, HISUIAN_FORM
++	dp TENTACOOL, NO_FORM
++	dp SLUGMA, NO_FORM
++	dp SNEASEL, HISUIAN_FORM
++	dp CROAGUNK, NO_FORM
++
++.Psychic:
++	dp PIKACHU, NO_FORM
++	dp UNOWN, NO_FORM
++	dp SLOWPOKE, NO_FORM
++	dp ABRA, NO_FORM
++	dp EXEGGCUTE, NO_FORM
++	dp STANTLER, NO_FORM
++	dp GIRAFARIG, NO_FORM
++	dp JYNX, NO_FORM
++	dp NATU, NO_FORM
++	dp EEVEE, NO_FORM
++	dp PONYTA, GALARIAN_FORM
++	dp BRONZOR, NO_FORM
++	dp RALTS, NO_FORM
++	dp RUFFLET, NO_FORM
++
++.Rock:
++	dp GEODUDE, NO_FORM
++	dp ONIX, NO_FORM
++	dp SUDOWOODO, NO_FORM
++	dp GROWLITHE, HISUIAN_FORM
++	dp NATU, NO_FORM
++	dp SHUCKLE, NO_FORM
++	dp CORSOLA, NO_FORM
++	dp RHYHORN, NO_FORM
++	dp SLUGMA, NO_FORM
++	dp CRANIDOS, NO_FORM
++	dp SHIELDON, NO_FORM
++	dp BERGMITE, NO_FORM
++	dp LARVITAR, NO_FORM
++
++.Steel:
++	dp ONIX, NO_FORM
++	dp PINECO, NO_FORM
++	dp MAGNEMITE, NO_FORM
++	dp SKARMORY, NO_FORM
++	dp SLUGMA, NO_FORM
++	dp SHIELDON, NO_FORM
++	dp BRONZOR, NO_FORM
++	dp RIOLU, NO_FORM
++	dp GOOMY, NO_FORM
++
++.Water:
++	dp OSHAWOTT, NO_FORM
++	dp WOOPER, NO_FORM
++	dp POLIWAG, NO_FORM
++	dp MAGIKARP, NO_FORM
++	dp SLOWPOKE, NO_FORM
++	dp MARILL, NO_FORM
++	dp QWILFISH, NO_FORM
++	dp TENTACOOL, NO_FORM
++	dp CORSOLA, NO_FORM
++	dp REMORAID, NO_FORM
++	dp CHINCHOU, NO_FORM
++	dp EEVEE, NO_FORM
++	dp HORSEA, NO_FORM
++	dp MANTINE, NO_FORM
++	dp LAPRAS, NO_FORM
++	dp TOTODILE, NO_FORM
++	dp BASCULIN, NO_FORM
++.PoolsEnd:
+diff --git a/engine/pokemon/move_mon.asm b/engine/pokemon/move_mon.asm
+index 1ba8e0ffc..7ab5d001e 100644
+--- a/engine/pokemon/move_mon.asm
++++ b/engine/pokemon/move_mon.asm
+@@ -1405,7 +1405,16 @@ GetNatureStatMultiplier::
+ 	pop de
+ 	ret
+ 
++GivePokeQuietly::
++; Same as GivePoke, but without the "received" text, sound, nickname prompt,
++; or "sent to PC" text. Used by the Debug Room bulk givers.
++	ld c, TRUE
++	jr _GivePoke
++
+ GivePoke::
++	ld c, FALSE
++_GivePoke:
++; c = TRUE to give quietly (kept on the stack with b)
+ 	push de
+ 	push bc
+ 	ld a, [wCurPartySpecies]
+@@ -1493,6 +1502,14 @@ GivePoke::
+ 
+ .added
+ 	push de
++	ld hl, sp+2 ; c from the start (pushed with b)
++	ld a, [hl]
++	and a
++	jr z, .announce
++	pop bc ; b = PARTYMON or BOXMON, like the nickname path below
++	jr .skip_nickname
++
++.announce
+ 	ld a, [wCurPartySpecies]
+ 	ld [wNamedObjectIndex], a
+ 	call GetPokemonName
+@@ -1558,6 +1575,9 @@ GivePoke::
+ 	and a
+ 	ld b, 2
+ 	ret nz
++	ld a, e ; quiet
++	and a
++	ret nz
+ 
+ 	farcall CurBoxFullCheck
+ 	jr z, .box_not_full
+diff --git a/main.asm b/main.asm
+index ff8942729..23c20c807 100644
+--- a/main.asm
++++ b/main.asm
+@@ -576,6 +576,11 @@ SECTION "Nature Changer", ROMX
+ INCLUDE "engine/events/nature_changer.asm"
+ 
+ 
++SECTION "Debug Room", ROMX
++
++INCLUDE "engine/events/debug_room.asm"
++
++
+ SECTION "Badgepic", ROMX, ALIGN[4] ; tile data is read by GDMA
+ 
+ INCLUDE "engine/events/badgepic.asm"
+diff --git a/maps/DebugRoom.asm b/maps/DebugRoom.asm
+index 64a5ae67c..3fdec5407 100644
+--- a/maps/DebugRoom.asm
++++ b/maps/DebugRoom.asm
+@@ -39,26 +39,9 @@ Breeder6Script: ;
+ 	writetext RandomPokemonQuestionText
+ 	yesorno
+ 	iffalse_jumpopenedtext BreederSayNoText
+-	; Generate a random number from 0 to (CELEBI - CYNDAQUIL)
+-	; which covers the full range of pokemon
+-	random CELEBI - CYNDAQUIL + 1
+-	addval CYNDAQUIL
+-
+-	; Now $1 holds a random pokemon constant.
+-	; Since there's no MON_FROM_MEM / givepoke-from-variable,
+-	; we check each value and jump to the matching givepoke.
+-
+-for x, CYNDAQUIL, CELEBI + 1
+-	ifequal x, .Give_{d:x}
+-endr
+-	; fallback (should never happen)
+-	jumpopenedtext BreederSayNoText
+-
+-for x, CYNDAQUIL, CELEBI + 1
+-.Give_{d:x}:
+-	givepoke x, 5
++	special Special_DebugRandomMon
++	iffalse_jumpopenedtext DebugRoomFullText
+ 	jumpopenedtext BreederText
+-endr
+ 
+ RandomPokemonQuestionText:
+ 	text "Want a random"
+@@ -421,59 +404,19 @@ Breeder2Script:
+ 	writetext BreederQuestionText
+ 	yesorno
+ 	iffalse_jumpopenedtext BreederSayNoText
+-	writetext BreederText	
+-	; a buncha mons
+-	givepoke RAICHU, ALOLAN_FORM, 5, NO_ITEM
+-	givepoke VULPIX, ALOLAN_FORM, 5, NO_ITEM
+-	givepoke NINETALES, ALOLAN_FORM, 5, NO_ITEM
+-	givepoke GEODUDE, ALOLAN_FORM, 5, NO_ITEM
+-	givepoke GRAVELER, ALOLAN_FORM, 5, NO_ITEM
+-	givepoke GOLEM, ALOLAN_FORM, 5, NO_ITEM
+-	givepoke GRIMER, ALOLAN_FORM, 5, NO_ITEM
+-	givepoke MUK, ALOLAN_FORM, 5, NO_ITEM
+-	givepoke EXEGGUTOR, ALOLAN_FORM, 5, NO_ITEM
+-	; galarian 	
+-	givepoke PONYTA,    GALARIAN_FORM, 5, NO_ITEM
+-	givepoke RAPIDASH,  GALARIAN_FORM, 5, NO_ITEM
+-	givepoke SLOWPOKE, GALARIAN_FORM, 5, NO_ITEM
+-	givepoke SLOWBRO, GALARIAN_FORM, 5, NO_ITEM
+-	givepoke SLOWKING, GALARIAN_FORM, 5, NO_ITEM
+-	givepoke WEEZING, GALARIAN_FORM, 5, NO_ITEM
+-	givepoke CORSOLA, GALARIAN_FORM, 5, NO_ITEM
+-	; HISUIAN 
+-	givepoke GROWLITHE, HISUIAN_FORM, 5, NO_ITEM
+-	givepoke ARCANINE, HISUIAN_FORM, 5, NO_ITEM
+-	givepoke VOLTORB,   HISUIAN_FORM, 5, NO_ITEM
+-	givepoke ELECTRODE, HISUIAN_FORM, 5, NO_ITEM
+-	givepoke TYPHLOSION, HISUIAN_FORM, 5, NO_ITEM
+-	givepoke QWILFISH, HISUIAN_FORM, 5, NO_ITEM
+-	givepoke SNEASEL, HISUIAN_FORM, 5, NO_ITEM
+-	givepoke SAMUROTT, HISUIAN_FORM, 5, NO_ITEM
+-	givepoke DECIDUEYE, HISUIAN_FORM, 5, NO_ITEM
+-	; OTHERS
+-	givepoke NOCTOWL, OTHER_FORM, 5, NO_ITEM ; IMMORTAL 
+-	givepoke URSALUNA, OTHER_FORM, 5, NO_ITEM ; BLOODMOON 
+-	givepoke FERALIGATR, OTHER_FORM, 5, NO_ITEM ; SWAMP KING 
+-	givepoke MEGANIUM, OTHER_FORM, 5, NO_ITEM ; SAURO FORM 
+-	givepoke MAGCARGO, OTHER_FORM , 5, NO_ITEM; DEEP CRUST 
+-	givepoke XATU, OTHER_FORM, 5, NO_ITEM ; TOWER FORM 
+-	givepoke LEDIAN, OTHER_FORM, 5, NO_ITEM
+-	givepoke ALAKAZAM, OTHER_FORM, 5, NO_ITEM
+-	closetext
+-	end
+-	
++	special Special_DebugGiveAllVariants
++	iffalse_jumpopenedtext DebugRoomFullText
++	jumpopenedtext BreederText
++
+ Breeder5Script:
+ 	faceplayer
+ 	opentext
+ 	writetext BreederQuestionAllText
+ 	yesorno
+ 	iffalse_jumpopenedtext BreederSayNoText
+-	writetext BreederText	
+-for x, CYNDAQUIL, CELEBI + 1
+-	givepoke x, NO_FORM, 5, NO_ITEM
+-endr
+-	closetext
+-	end
++	special Special_DebugGiveAllSpecies
++	iffalse_jumpopenedtext DebugRoomFullText
++	jumpopenedtext BreederText
+ 
+ BreederQuestionText:
+ 	text "All variants?"
+@@ -481,9 +424,7 @@ BreederQuestionText:
+ 
+ BreederQuestionAllText:
+ 	text "All species?"
+-	line "10 mins of"
+-	cont "mashing buttons."
+-	
++
+ 	para "Fills up most"
+ 	line "of your PC."
+ 	done
+@@ -504,1282 +445,17 @@ BreederText:
+ 
+ 
+ BreederTypeScript:
+-RandomTypeNPCScript:
+ 	faceplayer
+ 	opentext
+- 
+-.AskGroup0:
+-	writetext WantBugText
+-	yesorno
+-	iffalse .AskGroup1
+- 
+-	random 9
+-	ifequal 0, .GiveBug_0
+-	ifequal 1, .GiveBug_1
+-	ifequal 2, .GiveBug_2
+-	ifequal 3, .GiveBug_3
+-	ifequal 4, .GiveBug_4
+-	ifequal 5, .GiveBug_5
+-	ifequal 6, .GiveBug_6
+-	ifequal 7, .GiveBug_7
+-	givepoke SHUCKLE, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveBug_0:
+-	givepoke LEDYBA, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveBug_1:
+-	givepoke SPINARAK, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveBug_2:
+-	givepoke PARAS, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveBug_3:
+-	givepoke PINECO, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveBug_4:
+-	givepoke YANMA, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveBug_5:
+-	givepoke SCYTHER, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveBug_6:
+-	givepoke PINSIR, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveBug_7:
+-	givepoke HERACROSS, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.AskGroup1:
+-	writetext WantDarkText
+-	yesorno
+-	iffalse .AskGroup2
+- 
+-	random 11
+-	ifequal 0, .GiveDark_0
+-	ifequal 1, .GiveDark_1
+-	ifequal 2, .GiveDark_2
+-	ifequal 3, .GiveDark_3
+-	ifequal 4, .GiveDark_4
+-	ifequal 5, .GiveDark_5
+-	ifequal 6, .GiveDark_6
+-	ifequal 7, .GiveDark_7
+-	ifequal 8, .GiveDark_8
+-	ifequal 9, .GiveDark_9
+-	givepoke LARVITAR, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveDark_0:
+-	givepoke OSHAWOTT, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveDark_1:
+-	givepoke PINSIR, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveDark_2:
+-	givepoke GRIMER, ALOLAN_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveDark_3:
+-	givepoke GIRAFARIG, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveDark_4:
+-	givepoke QWILFISH, HISUIAN_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveDark_5:
+-	givepoke EEVEE, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveDark_6:
+-	givepoke MURKROW, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveDark_7:
+-	givepoke HOUNDOUR, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveDark_8:
+-	givepoke SNEASEL, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveDark_9:
+-	givepoke SPIRITOMB, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.AskGroup2:
+-	writetext WantDragonText
+-	yesorno
+-	iffalse .AskGroup3
+- 
+-	random 8
+-	ifequal 0, .GiveDragon_0
+-	ifequal 1, .GiveDragon_1
+-	ifequal 2, .GiveDragon_2
+-	ifequal 3, .GiveDragon_3
+-	ifequal 4, .GiveDragon_4
+-	ifequal 5, .GiveDragon_5
+-	ifequal 6, .GiveDragon_6
+-	givepoke YANMA, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveDragon_0:
+-	givepoke DUNSPARCE, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveDragon_1:
+-	givepoke EXEGGCUTE, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveDragon_2:
+-	givepoke HORSEA, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveDragon_3:
+-	givepoke SHINX, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveDragon_4:
+-	givepoke DRATINI, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveDragon_5:
+-	givepoke GIBLE, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveDragon_6:
+-	givepoke GOOMY, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.AskGroup3:
+-	writetext WantElectricText
+-	yesorno
+-	iffalse .AskGroup4
+- 
+-	random 10
+-	ifequal 0, .GiveElectric_0
+-	ifequal 1, .GiveElectric_1
+-	ifequal 2, .GiveElectric_2
+-	ifequal 3, .GiveElectric_3
+-	ifequal 4, .GiveElectric_4
+-	ifequal 5, .GiveElectric_5
+-	ifequal 6, .GiveElectric_6
+-	ifequal 7, .GiveElectric_7
+-	ifequal 8, .GiveElectric_8
+-	givepoke ROTOM, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveElectric_0:
+-	givepoke PIKACHU, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveElectric_1:
+-	givepoke GEODUDE, ALOLAN_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveElectric_2:
+-	givepoke MAREEP, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveElectric_3:
+-	givepoke MAGNEMITE, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveElectric_4:
+-	givepoke VOLTORB, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveElectric_5:
+-	givepoke ELECTABUZZ, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveElectric_6:
+-	givepoke CHINCHOU, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveElectric_7:
+-	givepoke EEVEE, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveElectric_8:
+-	givepoke SHINX, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.AskGroup4:
+-	writetext WantFairyText
+-	yesorno
+-	iffalse .AskGroup5
+- 
+-	random 10
+-	ifequal 0, .GiveFairy_0
+-	ifequal 1, .GiveFairy_1
+-	ifequal 2, .GiveFairy_2
+-	ifequal 3, .GiveFairy_3
+-	ifequal 4, .GiveFairy_4
+-	ifequal 5, .GiveFairy_5
+-	ifequal 6, .GiveFairy_6
+-	ifequal 7, .GiveFairy_7
+-	ifequal 8, .GiveFairy_8
+-	givepoke RALTS, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveFairy_0:
+-	givepoke CLEFAIRY, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveFairy_1:
+-	givepoke TOGETIC, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveFairy_2:
+-	givepoke KOFFING, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveFairy_3:
+-	givepoke MARILL, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveFairy_4:
+-	givepoke SNUBBULL, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveFairy_5:
+-	givepoke EEVEE, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveFairy_6:
+-	givepoke PONYTA, GALARIAN_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveFairy_7:
+-	givepoke MISDREAVUS, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveFairy_8:
+-	givepoke CHIKORITA, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.AskGroup5:
+-	writetext WantFightingText
+-	yesorno
+-	iffalse .AskGroup6
+- 
+-	random 12
+-	ifequal 0, .GiveFighting_0
+-	ifequal 1, .GiveFighting_1
+-	ifequal 2, .GiveFighting_2
+-	ifequal 3, .GiveFighting_3
+-	ifequal 4, .GiveFighting_4
+-	ifequal 5, .GiveFighting_5
+-	ifequal 6, .GiveFighting_6
+-	ifequal 7, .GiveFighting_7
+-	ifequal 8, .GiveFighting_8
+-	ifequal 9, .GiveFighting_9
+-	ifequal 10, .GiveFighting_10
+-	givepoke RALTS, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveFighting_0:
+-	givepoke ROWLET, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveFighting_1:
+-	givepoke POLIWAG, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveFighting_2:
+-	givepoke HERACROSS, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveFighting_3:
+-	givepoke MANKEY, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveFighting_4:
+-	givepoke MACHOP, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveFighting_5:
+-	givepoke HITMONLEE, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveFighting_6:
+-	givepoke HITMONCHAN, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveFighting_7:
+-	givepoke HITMONTOP, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveFighting_8:
+-	givepoke SNEASEL, HISUIAN_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveFighting_9:
+-	givepoke RIOLU, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveFighting_10:
+-	givepoke CROAGUNK, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.AskGroup6:
+-	writetext WantFireText
+-	yesorno
+-	iffalse .AskGroup7
+- 
+-	random 11
+-	ifequal 0, .GiveFire_0
+-	ifequal 1, .GiveFire_1
+-	ifequal 2, .GiveFire_2
+-	ifequal 3, .GiveFire_3
+-	ifequal 4, .GiveFire_4
+-	ifequal 5, .GiveFire_5
+-	ifequal 6, .GiveFire_6
+-	ifequal 7, .GiveFire_7
+-	ifequal 8, .GiveFire_8
+-	ifequal 9, .GiveFire_9
+-	givepoke SLUGMA, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveFire_0:
+-	givepoke CYNDAQUIL, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveFire_1:
+-	givepoke SUNKERN, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveFire_2:
+-	givepoke VULPIX, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveFire_3:
+-	givepoke GROWLITHE, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveFire_4:
+-	givepoke GROWLITHE, HISUIAN_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveFire_5:
+-	givepoke MAGMAR, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveFire_6:
+-	givepoke REMORAID, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveFire_7:
+-	givepoke EEVEE, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveFire_8:
+-	givepoke PONYTA, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveFire_9:
+-	givepoke HOUNDOUR, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.AskGroup7:
+-	writetext WantFlyingText
+-	yesorno
+-	iffalse .AskGroup8
+- 
+-	random 17
+-	ifequal 0, .GiveFlying_0
+-	ifequal 1, .GiveFlying_1
+-	ifequal 2, .GiveFlying_2
+-	ifequal 3, .GiveFlying_3
+-	ifequal 4, .GiveFlying_4
+-	ifequal 5, .GiveFlying_5
+-	ifequal 6, .GiveFlying_6
+-	ifequal 7, .GiveFlying_7
+-	ifequal 8, .GiveFlying_8
+-	ifequal 9, .GiveFlying_9
+-	ifequal 10, .GiveFlying_10
+-	ifequal 11, .GiveFlying_11
+-	ifequal 12, .GiveFlying_12
+-	ifequal 13, .GiveFlying_13
+-	ifequal 14, .GiveFlying_14
+-	ifequal 15, .GiveFlying_15
+-	givepoke RUFFLET, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveFlying_0:
+-	givepoke ROWLET, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveFlying_1:
+-	givepoke HOOTHOOT, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveFlying_2:
+-	givepoke LEDYBA, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveFlying_3:
+-	givepoke ZUBAT, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveFlying_4:
+-	givepoke TOGETIC, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveFlying_5:
+-	givepoke HOPPIP, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveFlying_6:
+-	givepoke MAGIKARP, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveFlying_7:
+-	givepoke YANMA, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveFlying_8:
+-	givepoke NATU, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveFlying_9:
+-	givepoke GLIGAR, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveFlying_10:
+-	givepoke MANTINE, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveFlying_11:
+-	givepoke SKARMORY, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveFlying_12:
+-	givepoke MURKROW, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveFlying_13:
+-	givepoke STARLY, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveFlying_14:
+-	givepoke DRIFLOON, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveFlying_15:
+-	givepoke DRATINI, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.AskGroup8:
+-	writetext WantGhostText
+-	yesorno
+-	iffalse .AskGroup9
+- 
+-	random 14
+-	ifequal 0, .GiveGhost_0
+-	ifequal 1, .GiveGhost_1
+-	ifequal 2, .GiveGhost_2
+-	ifequal 3, .GiveGhost_3
+-	ifequal 4, .GiveGhost_4
+-	ifequal 5, .GiveGhost_5
+-	ifequal 6, .GiveGhost_6
+-	ifequal 7, .GiveGhost_7
+-	ifequal 8, .GiveGhost_8
+-	ifequal 9, .GiveGhost_9
+-	ifequal 10, .GiveGhost_10
+-	ifequal 11, .GiveGhost_11
+-	ifequal 12, .GiveGhost_12
+-	givepoke BASCULIN, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveGhost_0:
+-	givepoke CYNDAQUIL, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveGhost_1:
+-	givepoke ROWLET, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveGhost_2:
+-	givepoke HOOTHOOT, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveGhost_3:
+-	givepoke GASTLY, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveGhost_4:
+-	givepoke MANKEY, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveGhost_5:
+-	givepoke CORSOLA, GALARIAN_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveGhost_6:
+-	givepoke MISDREAVUS, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveGhost_7:
+-	givepoke DRIFLOON, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveGhost_8:
+-	givepoke SPIRITOMB, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveGhost_9:
+-	givepoke DUSKULL, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveGhost_10:
+-	givepoke SNORUNT, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveGhost_11:
+-	givepoke ROTOM, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveGhost_12:
+-	givepoke ZORUA, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.AskGroup9:
+-	writetext WantGrassText
+-	yesorno
+-	iffalse .AskGroup10
+- 
+-	random 12
+-	ifequal 0, .GiveGrass_0
+-	ifequal 1, .GiveGrass_1
+-	ifequal 2, .GiveGrass_2
+-	ifequal 3, .GiveGrass_3
+-	ifequal 4, .GiveGrass_4
+-	ifequal 5, .GiveGrass_5
+-	ifequal 6, .GiveGrass_6
+-	ifequal 7, .GiveGrass_7
+-	ifequal 8, .GiveGrass_8
+-	ifequal 9, .GiveGrass_9
+-	ifequal 10, .GiveGrass_10
+-	givepoke SNOVER, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveGrass_0:
+-	givepoke ROWLET, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveGrass_1:
+-	givepoke BELLSPROUT, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveGrass_2:
+-	givepoke HOPPIP, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveGrass_3:
+-	givepoke PARAS, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveGrass_4:
+-	givepoke ODDISH, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveGrass_5:
+-	givepoke SUNKERN, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveGrass_6:
+-	givepoke EXEGGCUTE, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveGrass_7:
+-	givepoke VOLTORB, HISUIAN_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveGrass_8:
+-	givepoke TANGELA, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveGrass_9:
+-	givepoke EEVEE, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveGrass_10:
+-	givepoke CHIKORITA, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.AskGroup10:
+-	writetext WantGroundText
+-	yesorno
+-	iffalse .AskGroup11
+- 
+-	random 12
+-	ifequal 0, .GiveGround_0
+-	ifequal 1, .GiveGround_1
+-	ifequal 2, .GiveGround_2
+-	ifequal 3, .GiveGround_3
+-	ifequal 4, .GiveGround_4
+-	ifequal 5, .GiveGround_5
+-	ifequal 6, .GiveGround_6
+-	ifequal 7, .GiveGround_7
+-	ifequal 8, .GiveGround_8
+-	ifequal 9, .GiveGround_9
+-	ifequal 10, .GiveGround_10
+-	givepoke GIBLE, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveGround_0:
+-	givepoke GEODUDE, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveGround_1:
+-	givepoke WOOPER, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveGround_2:
+-	givepoke ONIX, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveGround_3:
+-	givepoke NIDORAN, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveGround_4:
+-	givepoke GLIGAR, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveGround_5:
+-	givepoke SWINUB, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveGround_6:
+-	givepoke TEDDIURSA, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveGround_7:
+-	givepoke PHANPY, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveGround_8:
+-	givepoke RHYHORN, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveGround_9:
+-	givepoke HIPPOPOTAS, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveGround_10:
+-	givepoke LARVITAR, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.AskGroup11:
+-	writetext WantIceText
+-	yesorno
+-	iffalse .AskGroup12
+- 
+-	random 9
+-	ifequal 0, .GiveIce_0
+-	ifequal 1, .GiveIce_1
+-	ifequal 2, .GiveIce_2
+-	ifequal 3, .GiveIce_3
+-	ifequal 4, .GiveIce_4
+-	ifequal 5, .GiveIce_5
+-	ifequal 6, .GiveIce_6
+-	ifequal 7, .GiveIce_7
+-	givepoke BERGMITE, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveIce_0:
+-	givepoke VULPIX, ALOLAN_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveIce_1:
+-	givepoke JYNX, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveIce_2:
+-	givepoke EEVEE, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveIce_3:
+-	givepoke SWINUB, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveIce_4:
+-	givepoke SNEASEL, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveIce_5:
+-	givepoke LAPRAS, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveIce_6:
+-	givepoke SNOVER, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveIce_7:
+-	givepoke SNORUNT, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.AskGroup12:
+-	writetext WantNormalText
+-	yesorno
+-	iffalse .AskGroup13
+- 
+-	random 16
+-	ifequal 0, .GiveNormal_0
+-	ifequal 1, .GiveNormal_1
+-	ifequal 2, .GiveNormal_2
+-	ifequal 3, .GiveNormal_3
+-	ifequal 4, .GiveNormal_4
+-	ifequal 5, .GiveNormal_5
+-	ifequal 6, .GiveNormal_6
+-	ifequal 7, .GiveNormal_7
+-	ifequal 8, .GiveNormal_8
+-	ifequal 9, .GiveNormal_9
+-	ifequal 10, .GiveNormal_10
+-	ifequal 11, .GiveNormal_11
+-	ifequal 12, .GiveNormal_12
+-	ifequal 13, .GiveNormal_13
+-	ifequal 14, .GiveNormal_14
+-	givepoke RUFFLET, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveNormal_0:
+-	givepoke HOOTHOOT, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveNormal_1:
+-	givepoke SENTRET, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveNormal_2:
+-	givepoke DUNSPARCE, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveNormal_3:
+-	givepoke DITTO, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveNormal_4:
+-	givepoke AIPOM, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveNormal_5:
+-	givepoke STANTLER, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveNormal_6:
+-	givepoke TAUROS, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveNormal_7:
+-	givepoke MILTANK, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveNormal_8:
+-	givepoke EEVEE, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveNormal_9:
+-	givepoke TEDDIURSA, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveNormal_10:
+-	givepoke PORYGON, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveNormal_11:
+-	givepoke CHANSEY, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveNormal_12:
+-	givepoke STARLY, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveNormal_13:
+-	givepoke ZORUA, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveNormal_14:
+-	givepoke SNORLAX, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.AskGroup13:
+-	writetext WantPoisonText
+-	yesorno
+-	iffalse .AskGroup14
+- 
+-	random 16
+-	ifequal 0, .GivePoison_0
+-	ifequal 1, .GivePoison_1
+-	ifequal 2, .GivePoison_2
+-	ifequal 3, .GivePoison_3
+-	ifequal 4, .GivePoison_4
+-	ifequal 5, .GivePoison_5
+-	ifequal 6, .GivePoison_6
+-	ifequal 7, .GivePoison_7
+-	ifequal 8, .GivePoison_8
+-	ifequal 9, .GivePoison_9
+-	ifequal 10, .GivePoison_10
+-	ifequal 11, .GivePoison_11
+-	ifequal 12, .GivePoison_12
+-	ifequal 13, .GivePoison_13
+-	ifequal 14, .GivePoison_14
+-	givepoke CROAGUNK, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GivePoison_0:
+-	givepoke SPINARAK, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GivePoison_1:
+-	givepoke ZUBAT, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GivePoison_2:
+-	givepoke GASTLY, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GivePoison_3:
+-	givepoke BELLSPROUT, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GivePoison_4:
+-	givepoke SLOWPOKE, GALARIAN_FORM, 5
+-	jumpopenedtext GaveMonText
+- 
+-.GivePoison_5:
+-	givepoke ODDISH, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GivePoison_6:
+-	givepoke NIDORAN, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GivePoison_7:
+-	givepoke KOFFING, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GivePoison_8:
+-	givepoke GRIMER, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GivePoison_9:
+-	givepoke GRIMER, ALOLAN_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GivePoison_10:
+-	givepoke QWILFISH, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GivePoison_11:
+-	givepoke QWILFISH, HISUIAN_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GivePoison_12:
+-	givepoke TENTACOOL, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GivePoison_13:
+-	givepoke SLUGMA, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GivePoison_14:
+-	givepoke SNEASEL, HISUIAN_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.AskGroup14:
+-	writetext WantPsychicText
+-	yesorno
+-	iffalse .AskGroup15
+- 
+-	random 14
+-	ifequal 0, .GivePsychic_0
+-	ifequal 1, .GivePsychic_1
+-	ifequal 2, .GivePsychic_2
+-	ifequal 3, .GivePsychic_3
+-	ifequal 4, .GivePsychic_4
+-	ifequal 5, .GivePsychic_5
+-	ifequal 6, .GivePsychic_6
+-	ifequal 7, .GivePsychic_7
+-	ifequal 8, .GivePsychic_8
+-	ifequal 9, .GivePsychic_9
+-	ifequal 10, .GivePsychic_10
+-	ifequal 11, .GivePsychic_11
+-	ifequal 12, .GivePsychic_12
+-	givepoke RUFFLET, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GivePsychic_0:
+-	givepoke PIKACHU, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GivePsychic_1:
+-	givepoke UNOWN, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GivePsychic_2:
+-	givepoke SLOWPOKE, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GivePsychic_3:
+-	givepoke ABRA, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GivePsychic_4:
+-	givepoke EXEGGCUTE, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GivePsychic_5:
+-	givepoke STANTLER, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GivePsychic_6:
+-	givepoke GIRAFARIG, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GivePsychic_7:
+-	givepoke JYNX, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GivePsychic_8:
+-	givepoke NATU, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GivePsychic_9:
+-	givepoke EEVEE, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GivePsychic_10:
+-	givepoke PONYTA, GALARIAN_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GivePsychic_11:
+-	givepoke BRONZOR, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GivePsychic_12:
+-	givepoke RALTS, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.AskGroup15:
+-	writetext WantRockText
+-	yesorno
+-	iffalse .AskGroup16
+- 
+-	random 13
+-	ifequal 0, .GiveRock_0
+-	ifequal 1, .GiveRock_1
+-	ifequal 2, .GiveRock_2
+-	ifequal 3, .GiveRock_3
+-	ifequal 4, .GiveRock_4
+-	ifequal 5, .GiveRock_5
+-	ifequal 6, .GiveRock_6
+-	ifequal 7, .GiveRock_7
+-	ifequal 8, .GiveRock_8
+-	ifequal 9, .GiveRock_9
+-	ifequal 10, .GiveRock_10
+-	ifequal 11, .GiveRock_11
+-	givepoke LARVITAR, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveRock_0:
+-	givepoke GEODUDE, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveRock_1:
+-	givepoke ONIX, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveRock_2:
+-	givepoke SUDOWOODO, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveRock_3:
+-	givepoke GROWLITHE, HISUIAN_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveRock_4:
+-	givepoke NATU, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveRock_5:
+-	givepoke SHUCKLE, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveRock_6:
+-	givepoke CORSOLA, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveRock_7:
+-	givepoke RHYHORN, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveRock_8:
+-	givepoke SLUGMA, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveRock_9:
+-	givepoke CRANIDOS, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveRock_10:
+-	givepoke SHIELDON, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveRock_11:
+-	givepoke BERGMITE, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.AskGroup16:
+-	writetext WantSteelText
+-	yesorno
+-	iffalse .AskGroup17
+- 
+-	random 9
+-	ifequal 0, .GiveSteel_0
+-	ifequal 1, .GiveSteel_1
+-	ifequal 2, .GiveSteel_2
+-	ifequal 3, .GiveSteel_3
+-	ifequal 4, .GiveSteel_4
+-	ifequal 5, .GiveSteel_5
+-	ifequal 6, .GiveSteel_6
+-	ifequal 7, .GiveSteel_7
+-	givepoke GOOMY, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveSteel_0:
+-	givepoke ONIX, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveSteel_1:
+-	givepoke PINECO, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveSteel_2:
+-	givepoke MAGNEMITE, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveSteel_3:
+-	givepoke SKARMORY, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveSteel_4:
+-	givepoke SLUGMA, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveSteel_5:
+-	givepoke SHIELDON, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveSteel_6:
+-	givepoke BRONZOR, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveSteel_7:
+-	givepoke RIOLU, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.AskGroup17:
+-	writetext WantWaterText
+-	yesorno
+-	iffalse .NoThanks
+- 
+-	random 17
+-	ifequal 0, .GiveWater_0
+-	ifequal 1, .GiveWater_1
+-	ifequal 2, .GiveWater_2
+-	ifequal 3, .GiveWater_3
+-	ifequal 4, .GiveWater_4
+-	ifequal 5, .GiveWater_5
+-	ifequal 6, .GiveWater_6
+-	ifequal 7, .GiveWater_7
+-	ifequal 8, .GiveWater_8
+-	ifequal 9, .GiveWater_9
+-	ifequal 10, .GiveWater_10
+-	ifequal 11, .GiveWater_11
+-	ifequal 12, .GiveWater_12
+-	ifequal 13, .GiveWater_13
+-	ifequal 14, .GiveWater_14
+-	ifequal 15, .GiveWater_15
+-	givepoke BASCULIN, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveWater_0:
+-	givepoke OSHAWOTT, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveWater_1:
+-	givepoke WOOPER, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveWater_2:
+-	givepoke POLIWAG, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveWater_3:
+-	givepoke MAGIKARP, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveWater_4:
+-	givepoke SLOWPOKE, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveWater_5:
+-	givepoke MARILL, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveWater_6:
+-	givepoke QWILFISH, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveWater_7:
+-	givepoke TENTACOOL, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveWater_8:
+-	givepoke CORSOLA, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveWater_9:
+-	givepoke REMORAID, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveWater_10:
+-	givepoke CHINCHOU, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveWater_11:
+-	givepoke EEVEE, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveWater_12:
+-	givepoke HORSEA, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveWater_13:
+-	givepoke MANTINE, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveWater_14:
+-	givepoke LAPRAS, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.GiveWater_15:
+-	givepoke TOTODILE, NO_FORM, 5, NO_ITEM
+-	jumpopenedtext GaveMonText
+- 
+-.NoThanks:
+-	writetext NoThanksText
+-	closetext
+-	end
+- 
+-WantBugText:
+-	text "Want a random"
+-	line "Bug-type?"
+-	done
+- 
+-WantDarkText:
+-	text "Want a random"
+-	line "Dark-type?"
+-	done
+- 
+-WantDragonText:
+-	text "Want a random"
+-	line "Dragon-type?"
+-	done
+- 
+-WantElectricText:
+-	text "Want a random"
+-	line "Electric-type?"
+-	done
+- 
+-WantFairyText:
+-	text "Want a random"
+-	line "Fairy-type?"
+-	done
+- 
+-WantFightingText:
+-	text "Want a random"
+-	line "Fighting-type?"
+-	done
+- 
+-WantFireText:
+-	text "Want a random"
+-	line "Fire-type?"
+-	done
+- 
+-WantFlyingText:
+-	text "Want a random"
+-	line "Flying-type?"
+-	done
+- 
+-WantGhostText:
+-	text "Want a random"
+-	line "Ghost-type?"
+-	done
+- 
+-WantGrassText:
+-	text "Want a random"
+-	line "Grass-type?"
+-	done
+- 
+-WantGroundText:
+-	text "Want a random"
+-	line "Ground-type?"
+-	done
+- 
+-WantIceText:
+-	text "Want a random"
+-	line "Ice-type?"
+-	done
+- 
+-WantNormalText:
+-	text "Want a random"
+-	line "Normal-type?"
+-	done
+- 
+-WantPoisonText:
+-	text "Want a random"
+-	line "Poison-type?"
+-	done
+- 
+-WantPsychicText:
+-	text "Want a random"
+-	line "Psychic-type?"
+-	done
+- 
+-WantRockText:
+-	text "Want a random"
+-	line "Rock-type?"
+-	done
+- 
+-WantSteelText:
+-	text "Want a random"
+-	line "Steel-type?"
+-	done
+- 
+-WantWaterText:
+-	text "Want a random"
+-	line "Water-type?"
+-	done
+- 
+-GaveMonText:
+-	text "Take good care"
+-	line "of it!"
++	special Special_DebugRandomTypeMon
++	iffalse_jumpopenedtext DebugRoomFullText
++	jumpopenedtext BreederSayNoText
++
++DebugRoomFullText:
++	text "Your party and"
++	line "box are full!"
+ 	done
+- 
++
+ NoThanksText:
+ 	text "Maybe next time!"
+ 	done

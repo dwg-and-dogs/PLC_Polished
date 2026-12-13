@@ -1405,7 +1405,16 @@ GetNatureStatMultiplier::
 	pop de
 	ret
 
+GivePokeQuietly::
+; Same as GivePoke, but without the "received" text, sound, nickname prompt,
+; or "sent to PC" text. Used by the Debug Room bulk givers.
+	ld c, TRUE
+	jr _GivePoke
+
 GivePoke::
+	ld c, FALSE
+_GivePoke:
+; c = TRUE to give quietly (kept on the stack with b)
 	push de
 	push bc
 	ld a, [wCurPartySpecies]
@@ -1493,6 +1502,14 @@ GivePoke::
 
 .added
 	push de
+	ld hl, sp+2 ; c from the start (pushed with b)
+	ld a, [hl]
+	and a
+	jr z, .announce
+	pop bc ; b = PARTYMON or BOXMON, like the nickname path below
+	jr .skip_nickname
+
+.announce
 	ld a, [wCurPartySpecies]
 	ld [wNamedObjectIndex], a
 	call GetPokemonName
@@ -1557,6 +1574,9 @@ GivePoke::
 	ld a, d
 	and a
 	ld b, 2
+	ret nz
+	ld a, e ; quiet
+	and a
 	ret nz
 
 	farcall CurBoxFullCheck

@@ -6,7 +6,7 @@ You can report bugs on the discord or to me on Reddit by DM, u/dwg6m9.
 
 ### Which file do I need to play?
 
-Patches are hosted on HackDex and in the ["releases" folder.](todo)
+Patches are hosted on HackDex and in the ["releases" folder.](https://github.com/dwg-and-dogs/PLC_Polished/tree/postgame/screenshots/releases)
 
 If you don't have a gbc file, the ROM you should use for patching:
 
@@ -152,9 +152,9 @@ The game's [documentation](screenshots/documentation/v110) contains:
 * [100% Guide](screenshots/documentation/v110/Completionist_CrystalInheritance_v110.pdf)
 
 Trainer Guides:
-* [Easy](screenshots/documentation/v110/trainer_guide_easy.pdf) TODO 
-* [Easy](screenshots/documentation/v110/trainer_guide_normal.pdf)
-* [Easy](screenshots/documentation/v110/trainer_guide_hard.pdf)
+* [Easy](screenshots/documentation/v110/trainer_guide_easy.pdf) 
+* [Normal](screenshots/documentation/v110/trainer_guide_normal.pdf)
+* [Hard](screenshots/documentation/v110/trainer_guide_hard.pdf)
 
 You may also be interested in:
 * [Full Dex](screenshots/documentation/v110/Pokedex_CrystalInheritance_v110.png)
