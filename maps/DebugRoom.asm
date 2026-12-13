@@ -136,6 +136,7 @@ endr
 	givekeyitem COIN_CASE
 	givekeyitem ITEMFINDER
 	givekeyitem SHINY_CHARM
+	givekeyitem EXP_SHARE_K
 .Apricorns:
 	writethistext
 		text "All apricorns?"
