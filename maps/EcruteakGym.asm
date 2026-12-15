@@ -149,6 +149,8 @@ EcruteakGymMortyScript:
 	reloadmapafterbattle
 	setevent EVENT_BEAT_MORTY_GYM
 	opentext
+	writetext MortyTakeFogBadgeText
+	waitbutton
 	badgepic FOGBADGE
 	writetext Text_ReceivedFogBadge
 	playsound SFX_GET_BADGE
@@ -191,9 +193,14 @@ MortyWinLossText:
 	line "than I thought."
 	done
 
-Text_ReceivedFogBadge:
+MortyTakeFogBadgeText:
 	text "Take this Fog"
 	line "Badge."
+	done
+
+Text_ReceivedFogBadge:
+	text "<PLAYER> received"
+	line "the Fog Badge."
 	done
 	
 MortyText_FogBadgeSpeech:

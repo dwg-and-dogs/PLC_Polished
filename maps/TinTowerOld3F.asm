@@ -351,15 +351,18 @@ TinTower3FSamsaraScript:
 	reloadmapafterbattle
 	setevent EVENT_BEAT_SAMSARA
 	opentext
+	writetext SamsaraTakeHeavensBadgeText
+	waitbutton
 	badgepic HEAVENSBADGE
-	writetext ReceivedHeavensBadgeText ; 
+	writetext ReceivedHeavensBadgeText
 	givetmhm HM_SURF
 	playsound SFX_GET_BADGE
 	waitsfx
 	setflag ENGINE_THUNDERBADGE
 	levelcap LEVEL_CAP_DOCKS
-	promptbutton
 	closebadgepic
+	writetext SamsaraHeavensBadgeText
+	waitbutton
 	verbosegivetmhm TM_SHADOW_CLAW
 	jumpopenedtext SamsaraAfterText
 
@@ -389,11 +392,18 @@ TinTower3FStudyHarderText:
 	done
 
 
-ReceivedHeavensBadgeText:
+SamsaraTakeHeavensBadgeText:
 	text "Now, take this"
 	line "Heavens Badge."
-	
-	para "It symbolizes the"
+	done
+
+ReceivedHeavensBadgeText:
+	text "<PLAYER> received"
+	line "the Heavens Badge."
+	done
+
+SamsaraHeavensBadgeText:
+	text "It symbolizes the"
 	line "duality present"
 	cont "in all things."
 	

@@ -54,10 +54,15 @@ GauldenrodTower4FSandraScript:
 	reloadmapafterbattle
 	disappear GAULDENRODTOWER4F_CLEFAIRY
 	opentext
-	badgepic SONDERBADGE
 	writetext SandraAfterText
 	waitbutton
+	badgepic SONDERBADGE
+	writetext ReceivedSonderBadgeText
+	playsound SFX_GET_BADGE
+	waitsfx
 	closebadgepic
+	writetext SandraSonderBadgeText
+	waitbutton
 	verbosegivetmhm TM_DAZZLINGLEAM
 	waitbutton
 	setflag ENGINE_CASCADEBADGE
@@ -168,10 +173,21 @@ SandraAfterText:
 	next
 	text_start
 	text "Take this."
-	
-	para "It's the Sonder"
-	line "Badge. It reminds"
-	cont "you of everyone's"
+	done
+
+ReceivedSonderBadgeText:
+	text "<PLAYER> received"
+	line "the Sonder Badge."
+	done
+
+SandraSonderBadgeText:
+	text_high
+    text " Sandra: "
+	next
+	text_start
+	text "The Sonder Badge"
+	line "reminds you of"
+	cont "everyone's"
 	cont "dignity."
 
 	para "There is an"

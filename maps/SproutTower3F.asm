@@ -112,13 +112,14 @@ VioletGymFalknerScript:
 	reloadmapafterbattle	
 	setevent EVENT_BEAT_FALKNER
 	opentext
+	writetext FalknerTakeZephyrBadgeText
+	waitbutton
 	badgepic ZEPHYRBADGE
 	writetext ReceivedZephyrBadgeText
 	playsound SFX_GET_BADGE
 	waitsfx
 	setflag ENGINE_ZEPHYRBADGE
 	levelcap LEVEL_CAP_SYBIL
-	promptbutton
 	closebadgepic
 	verbosegivetmhm TM_AERIAL_ACE
 	setscene $1 ; incremented for celebi call , dummy 
@@ -174,10 +175,15 @@ FalknerWinLossText:
 	done
 
 
-ReceivedZephyrBadgeText:
+FalknerTakeZephyrBadgeText:
 	text "Please, take this"
 	line "TM and the"
 	cont "Zephyr Badge."
+	done
+
+ReceivedZephyrBadgeText:
+	text "<PLAYER> received"
+	line "the Zephyr Badge."
 	done
 
 FalknerAfterText:

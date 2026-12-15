@@ -93,10 +93,15 @@ AnarresTower3FEvent:
 	applyonemovement ANARRES_TOWER_HOLLIS, step_left
 	turnobject ANARRES_TOWER_HOLLIS, UP
 	opentext
-	badgepic GROWTHBADGE
 	writetext SilasCongratulates
 	waitbutton
+	badgepic GROWTHBADGE
+	writetext ReceivedGrowthBadgeText
+	playsound SFX_GET_BADGE
+	waitsfx
 	closebadgepic
+	writetext SilasGrowthBadgeText
+	waitbutton
 	verbosegivetmhm HM_CUT
 	setevent EVENT_GOT_HM01_CUT
 	setevent EVENT_BEAT_HOLLIS
@@ -291,8 +296,19 @@ SilasCongratulates:
 
 	para "I grant you the"
 	line "Growth Badge."
-	
-	para "It symbolizes how"
+	done
+
+ReceivedGrowthBadgeText:
+	text "<PLAYER> received"
+	line "the Growth Badge."
+	done
+
+SilasGrowthBadgeText:
+	text_high
+    text " Silas: "
+	next
+	text_start
+	text "It symbolizes how"
 	line "a tree grows, one"
 	para "ring over another"
 	line "towards the sky."

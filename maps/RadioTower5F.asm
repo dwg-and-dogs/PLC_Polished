@@ -56,10 +56,15 @@ WhitneyScriptRadioTower5F:
     startbattle
     reloadmapafterbattle
 	opentext
-	badgepic PLAINBADGE
 	writetext WhitneyAttractText
 	waitbutton
+	badgepic PLAINBADGE
+	writetext ReceivedPlainBadgeText
+	playsound SFX_GET_BADGE
+	waitsfx
 	closebadgepic
+	writetext WhitneyPlainBadgeText
+	waitbutton
 	verbosegivetmhm TM_ATTRACT
 	waitbutton
 	closetext
@@ -167,8 +172,19 @@ WhitneyAttractText:
 	text "<PLAYER>, please,"
 	line "take this TM and"
 	cont "the Plain Badge."
-	
-	para "You reminded me"
+	done
+
+ReceivedPlainBadgeText:
+	text "<PLAYER> received"
+	line "the Plain Badge."
+	done
+
+WhitneyPlainBadgeText:
+	text_high
+    text " Whitney: "
+	next
+	text_start
+	text "You reminded me"
 	line "that I should try"
 	cont "to see the good"
 	cont "in others."

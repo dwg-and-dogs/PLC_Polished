@@ -151,13 +151,14 @@ Lighthouse6FScene1:
 	reloadmapafterbattle
 	setevent EVENT_BEAT_CHUCK
 	opentext
-	badgepic STORMBADGE
 	writetext GetStormBadgeText
+	waitbutton
+	badgepic STORMBADGE
+	writetext ReceivedStormBadgeText
 	playsound SFX_GET_BADGE
 	waitsfx
 	setflag ENGINE_STORMBADGE
 	levelcap LEVEL_CAP_PRYCE
-	promptbutton
 	closebadgepic
 	turnobject LIGHTHOUSE_CHUCK, LEFT
 	opentext
@@ -238,6 +239,11 @@ GetStormBadgeText:
 	
 	para "You deserve the"
 	line "Storm Badge."
+	done
+
+ReceivedStormBadgeText:
+	text "<PLAYER> received"
+	line "the Storm Badge."
 	done
 	
 LighthouseJasmineText3:

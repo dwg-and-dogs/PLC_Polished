@@ -152,9 +152,10 @@ PickupGlacierScene:
 	setevent EVENT_BEAT_KANNA
 	applyonemovement GLACIER_B2F_ADRINNA, step_up
 	opentext
-	badgepic LEGACYBADGE
 	writetext KannaWaterfallText
 	waitbutton
+	badgepic LEGACYBADGE
+	writetext ReceivedLegacyBadgeText
 	playsound SFX_GET_BADGE
 	waitsfx
 	setflag ENGINE_MARSHBADGE
@@ -412,6 +413,11 @@ KannaWaterfallText:
 	line "can have this HM"
 	para "and the Legacy"
 	line "Badge."
+	done
+
+ReceivedLegacyBadgeText:
+	text "<PLAYER> received"
+	line "the Legacy Badge."
 	done
 
 KannaTellAmosText:

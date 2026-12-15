@@ -202,6 +202,8 @@ RedoubtAmosScript:
 	startbattle
 	reloadmapafterbattle
 	opentext
+	writetext AmosTakeVisionBadgeText
+	waitbutton
 	badgepic VISIONBADGE
 	writetext Text_ReceivedVisionBadge
 	playsound SFX_GET_BADGE
@@ -271,14 +273,19 @@ AmosText_Impressed:
 	cont "#mon."
 	done
 
-Text_ReceivedVisionBadge:
+AmosTakeVisionBadgeText:
 	text_high
-    text " Amos: " 
+    text " Amos: "
 	next
 	text_start
 	text "As proof of my"
 	line "acceptance, take"
 	cont "the Vision Badge."
+	done
+
+Text_ReceivedVisionBadge:
+	text "<PLAYER> received"
+	line "the Vision Badge."
 	done
 
 	

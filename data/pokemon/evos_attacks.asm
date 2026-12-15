@@ -387,6 +387,7 @@ NidorinaEvosAttacks:
 
 NidoqueenEvosAttacks:
 	db 0 ; no more evolutions
+	db 1, BODY_PRESS
 	db 1, STEALTH_ROCK
 	db 1, CLOSE_COMBAT ; Superpower → similar move
 	db 1, TACKLE
@@ -419,6 +420,7 @@ NidorinoEvosAttacks:
 
 NidokingEvosAttacks:
 	db 0 ; no more evolutions
+	db 1, BODY_PRESS
 	db 1, STEALTH_ROCK
 	db 1, MEGAHORN
 	db 1, PECK
@@ -434,6 +436,7 @@ NidokingEvosAttacks:
 ClefairyEvosAttacks:
 	db EVOLVE_ITEM, MOON_STONE, CLEFABLE
 	db 0 ; no more evolutions
+	db 1, STEALTH_ROCK
 	db 1, DISARM_VOICE
 	db 1, TACKLE ; Pound → similar move
 	db 1, GROWL
@@ -459,6 +462,7 @@ ClefairyEvosAttacks:
 
 ClefableEvosAttacks:
 	db 0 ; no more evolutions
+	db 1, STEALTH_ROCK
 	db 1, HEALINGLIGHT ; Moonlight → similar move
 	db 1, DISARM_VOICE
 	db 1, PLAY_ROUGH ; Let's Go TM move
@@ -755,6 +759,7 @@ MankeyEvosAttacks:
 PrimeapeEvosAttacks:
 	db EVOLVE_MOVE, OUTRAGE, ANNIHILAPE
 	db 0 ; no more evolutions
+	db 1, STEALTH_ROCK
 	db 1, RAGE
 	db 1, TACKLE
 	db 1, LOW_KICK
@@ -777,6 +782,7 @@ PrimeapeEvosAttacks:
 
 AnnihilapeEvosAttacks:
 	db 0 ; no more evolutions
+	db 1, STEALTH_ROCK
 	db 1, RAGE
 	db 1, TACKLE
 	db 1, LOW_KICK
@@ -826,6 +832,7 @@ GrowlitheEvosAttacks:
 Growlithe_HisuianEvosAttacks:
 	db EVOLVE_LEVEL, 25, ARCANINE
 	db 0 ; no more evolutions
+	db 1, STEALTH_ROCK
 	db 1, GROWL
 	db 1, BITE
 	db 1, ROAR
@@ -1749,6 +1756,7 @@ GengarEvosAttacks:
 OnixEvosAttacks:
 	db EVOLVE_HOLDING, METAL_COAT, STEELIX
 	db 0 ; no more evolutions
+	db 1, BODY_PRESS
 	db 1, TACKLE
 	db 1, DEFENSE_CURL ; Harden → similar move
 	db 1, WRAP ; Bind → similar move
@@ -1774,6 +1782,7 @@ OnixEvosAttacks:
 	
 SteelixEvosAttacks:
 	db 0 ; no more evolutions
+	db 1, BODY_PRESS
 	db 1, STEALTH_ROCK
 	db 1, IRON_TAIL ; evolution move
 	db 1, TACKLE
@@ -2055,6 +2064,7 @@ Weezing_GalarianEvosAttacks:
 RhyhornEvosAttacks:
 	db EVOLVE_LEVEL, 30, RHYDON
 	db 0 ; no more evolutions
+	db 1, STEALTH_ROCK
 	db 1, BODY_PRESS
 	db 1, TACKLE
 	db 1, MUD_SLAP ; Sand-Attack → similar move
@@ -2131,6 +2141,7 @@ RhyperiorEvosAttacks:
 ChanseyEvosAttacks:
 	db EVOLVE_HAPPINESS, TR_ANYTIME, BLISSEY
 	db 0 ; no more evolutions
+	db 1, STEALTH_ROCK
 	db 1, DEFENSE_CURL
 	db 1, TACKLE ; Pound → similar move
 	db 1, GROWL
@@ -2152,6 +2163,7 @@ ChanseyEvosAttacks:
 
 BlisseyEvosAttacks:
 	db 0 ; no more evolutions
+	db 1, STEALTH_ROCK
 	db 1, DEFENSE_CURL
 	db 1, TACKLE ; Pound → similar move
 	db 1, GROWL
@@ -2439,6 +2451,7 @@ MagmortarEvosAttacks:
 PinsirEvosAttacks:
 	db EVOLVE_ITEM, DUSK_STONE, MINSIR
 	db 0 ; no more evolutions
+	db 1, STEALTH_ROCK
 	db 1, FURY_STRIKES ; Vice Grip → new move
 	db 1, FOCUS_ENERGY
 	db 4, WRAP ; Bind → similar move
@@ -2877,6 +2890,7 @@ MeganiumEvosAttacks:
 
 Meganium_AncestorEvosAttacks:  
 	db 0 ; no more evolutions
+	db 1, BODY_PRESS
 	db 1, PETAL_DANCE ; evolution move
 	db 22, DISARM_VOICE ; Magical Leaf → new move
 	db 30, ANCIENTPOWER ; Sweet Scent → HGSS tutor move
@@ -3359,6 +3373,7 @@ AzumarillEvosAttacks:
 
 SudowoodoEvosAttacks:
 	db 0 ; no more evolutions
+	db 1, STEALTH_ROCK
 	db 1, BODY_PRESS
 	db 1, SUBSTITUTE ; Copycat → event move
 	db 5, REVERSAL ; Flail → similar move
@@ -3484,6 +3499,7 @@ SunfloraEvosAttacks:
 WooperEvosAttacks:
 	db EVOLVE_LEVEL, 20, QUAGSIRE
 	db 0 ; no more evolutions
+	db 1, STEALTH_ROCK
 	db 1, WATER_GUN
 	db 1, LEER ; Tail Whip → similar move
 	db 5, MUD_SLAP ; Mud Sport → TM move
@@ -3688,6 +3704,7 @@ FarigirafEvosAttacks:
 PinecoEvosAttacks:
 	db EVOLVE_LEVEL, 25, FORRETRESS
 	db 0 ; no more evolutions
+	db 1, STEALTH_ROCK
 	db 1, TACKLE
 	db 1, PROTECT
 	db 6, FOCUS_ENERGY ; Self-Destruct → TCG move
@@ -3733,6 +3750,7 @@ ForretressEvosAttacks:
 DunsparceEvosAttacks:
 	db EVOLVE_LEVEL, 32, DUDUNSPARCE ; preserve pre-evo form
 	db 0 ; no more evolutions
+	db 1, STEALTH_ROCK
 	db 1, RAGE
 	db 1, DEFENSE_CURL
 	db 3, ROLLOUT
@@ -3758,6 +3776,7 @@ DunsparceEvosAttacks:
 	
 DudunsparceEvosAttacks:
 	db 0 ; no more evolutions
+	db 1, STEALTH_ROCK
 	db 1, BODY_PRESS
 	db 1, RAGE
 	db 1, DEFENSE_CURL
@@ -3788,6 +3807,7 @@ DudunsparceEvosAttacks:
 GligarEvosAttacks:
 	db EVOLVE_HOLDING, RAZOR_FANG, GLISCOR
 	db 0 ; no more evolutions
+	db 1, STEALTH_ROCK
 	db 1, POISON_STING
 	db 4, MUD_SLAP ; Sand Attack → similar move
 	db 7, DEFENSE_CURL ; Harden → similar move
@@ -3929,6 +3949,7 @@ OverqwilEvosAttacks:
 
 ShuckleEvosAttacks:
 	db 0 ; no more evolutions
+	db 1, STEALTH_ROCK
 	db 1, MUD_SLAP ; Constrict → GSC TM move
 	db 1, DEFENSE_CURL ; Withdraw → similar move
 	db 1, WRAP
@@ -4146,6 +4167,7 @@ SlugmaEvosAttacks:
 	db EVOLVE_ITEM, ODD_SOUVENIR, MAGCARGO
 	db EVOLVE_LEVEL, 24, MAGCARGO
 	db 0 ; no more evolutions
+	db 1, STEALTH_ROCK
 	db 1, MUD_SLAP ; Smog → TM move
 	db 6, EMBER
 	db 8, ROCK_THROW
@@ -4187,6 +4209,7 @@ MagcargoEvosAttacks:
 
 Magcargo_AncestorEvosAttacks: 
 	db 0 ; no more evolutions
+	db 1, STEALTH_ROCK
 	db 1, SHELL_SMASH ; evolution move
 	db 1, MINIMIZE
 	db 1, POISON_STING
@@ -4207,6 +4230,7 @@ Magcargo_AncestorEvosAttacks:
 SwinubEvosAttacks:
 	db EVOLVE_LEVEL, 28, PILOSWINE
 	db 0 ; no more evolutions
+	db 1, STEALTH_ROCK
 	db 1, TACKLE
 	db 1, FORESIGHT ; Odor Sleuth → similar move
 	db 5, BITE ; Mud Sport → egg move
@@ -4274,6 +4298,7 @@ MamoswineEvosAttacks:
 
 CorsolaEvosAttacks:
 	db 0 ; no more evolutions
+	db 1, STEALTH_ROCK
 	db 1, TACKLE
 	db 1, DEFENSE_CURL ; Harden → similar move
 	db 4, WATER_GUN ; Bubble → similar move
@@ -4297,6 +4322,7 @@ CorsolaEvosAttacks:
 
 Corsola_GalarianEvosAttacks:
 	db 0 ; no more evolutions
+	db 1, STEALTH_ROCK
 	db 1, TACKLE
 	db 1, DEFENSE_CURL ; Harden → similar move
 	db 4, ASTONISH ; Bubble → similar move
@@ -4366,6 +4392,7 @@ OctilleryEvosAttacks:
 
 MantineEvosAttacks:
 	db 0 ; no more evolutions
+	db 1, BODY_PRESS
 	db 1, GUST ; event move
 	db 1, TACKLE
 	db 1, WATER_GUN ; Bubble → similar move
@@ -4386,6 +4413,7 @@ MantineEvosAttacks:
 
 SkarmoryEvosAttacks:
 	db 0 ; no more evolutions
+	db 1, STEALTH_ROCK
 	db 1, BODY_PRESS
 	db 1, LEER
 	db 1, PECK
@@ -4450,6 +4478,7 @@ HoundoomEvosAttacks:
 PhanpyEvosAttacks:
 	db EVOLVE_LEVEL, 25, DONPHAN
 	db 0 ; no more evolutions
+	db 1, STEALTH_ROCK
 	db 1, FORESIGHT ; Odor Sleuth → similar move
 	db 1, TACKLE
 	db 1, GROWL
@@ -4527,6 +4556,8 @@ WyrdeerEvosAttacks:
 
 MiltankEvosAttacks:
 	db 0 ; no more evolutions
+	db 1, STEALTH_ROCK
+	db 1, BODY_PRESS
 	db 1, TACKLE
 	db 3, GROWL
 	db 5, DEFENSE_CURL
@@ -4643,6 +4674,7 @@ LuxrayEvosAttacks:
 CranidosEvosAttacks:
 	db EVOLVE_LEVEL, 30, RAMPARDOS
 	db 0 ; no more Evolutions
+	db 1, STEALTH_ROCK
 	db 1, HEADBUTT
 	db 1, LEER
 	db 1, FOCUS_ENERGY
@@ -4687,6 +4719,7 @@ RampardosEvosAttacks:
 ShieldonEvosAttacks: ;  
 	db EVOLVE_LEVEL, 30, BASTIODON
 	db 0 ; no more Evolutions
+	db 1, STEALTH_ROCK
 	db 1, TACKLE
 	db 1, PROTECT
 	db 5, ANCIENTPOWER
@@ -4804,6 +4837,7 @@ DrifblimEvosAttacks:
 BronzorEvosAttacks:
 	db EVOLVE_LEVEL, 25, BRONZONG
 	db 0 ; no more Evolutions
+	db 1, STEALTH_ROCK
 	db 1, RAIN_DANCE
 	db 1, CONFUSION
 	db 18, HYPNOSIS
@@ -4852,6 +4886,7 @@ SpiritombEvosAttacks:;encounter at lv 35
 GibleEvosAttacks: ;  
 	db EVOLVE_LEVEL, 24, GABITE
 	db 0 ; no more Evolutions
+	db 1, STEALTH_ROCK
 	db 1, TACKLE
 	db 1, MUD_SLAP
 	db 9, DRAGONBREATH
@@ -4935,6 +4970,7 @@ LucarioEvosAttacks:
 HippopotasEvosAttacks: ; evolution 
 	db EVOLVE_LEVEL, 28, HIPPOWDON
 	db 0 ; no more Evolutions
+	db 1, STEALTH_ROCK
 	db 1, BODY_PRESS
 	db 1, TACKLE
 	db 1, MUD_SLAP
@@ -5472,6 +5508,7 @@ DragoniteEvosAttacks:
 LarvitarEvosAttacks:
 	db EVOLVE_LEVEL, 30, PUPITAR
 	db 0 ; no more evolutions
+	db 1, STEALTH_ROCK
 	db 1, DIG 
 	db 1, BITE
 	db 10, SCREECH
@@ -5602,6 +5639,7 @@ SuicuneEvosAttacks:
 	
 HeatranEvosAttacks:
 	db 0 ; no more evolutions
+	db 1, STEALTH_ROCK
 	db 1, BODY_PRESS
 	db 1, CRUNCH
 	db 1, METAL_CLAW
@@ -5653,6 +5691,7 @@ Ho_OhEvosAttacks: ;ENCOUUNTER AT LEVEL 50
 
 CelebiEvosAttacks: ;ENCOUNTER AT LEVEL 50
 	db 0 ; no more evolutions
+	db 1, STEALTH_ROCK
 	db 1, CONFUSION
 	db 50, ENERGY_BALL 
 	db 50, LEECH_SEED
