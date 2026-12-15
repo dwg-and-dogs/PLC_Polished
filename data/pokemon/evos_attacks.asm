@@ -836,7 +836,7 @@ Growlithe_HisuianEvosAttacks:
 	db 1, GROWL
 	db 1, BITE
 	db 1, ROAR
-	db 7, EMBER
+	db 1, EMBER
 	db 8, LEER
 	db 10, SAFEGUARD ; Odor Sleuth → egg move
 	db 12, BATON_PASS ; Helping Hand → new move
@@ -3500,8 +3500,10 @@ WooperEvosAttacks:
 	db EVOLVE_LEVEL, 20, QUAGSIRE
 	db 0 ; no more evolutions
 	db 1, STEALTH_ROCK
+	db 1, TACKLE
 	db 1, WATER_GUN
 	db 1, LEER ; Tail Whip → similar move
+	db 1, GROWL
 	db 5, MUD_SLAP ; Mud Sport → TM move
 	db 9, SCARY_FACE ; Mud Shot → event move
 	db 15, RECOVER ; Slam → tutor move
@@ -3704,16 +3706,16 @@ FarigirafEvosAttacks:
 PinecoEvosAttacks:
 	db EVOLVE_LEVEL, 25, FORRETRESS
 	db 0 ; no more evolutions
-	db 1, STEALTH_ROCK
+	db 1, FOCUS_ENERGY
 	db 1, TACKLE
 	db 1, PROTECT
-	db 6, FOCUS_ENERGY ; Self-Destruct → TCG move
-	db 9, BUG_BITE
-	db 12, SUBSTITUTE ; Take Down → event move
-	db 17, RAPID_SPIN
-	db 20, DEFENSE_CURL ; Bide → TM move
-	db 23, TAKE_DOWN ; Natural Gift → Take Down
-	db 28, SPIKES
+	db 6, BUG_BITE ; Self-Destruct → TCG move
+	db 9, SUBSTITUTE
+	db 12, RAPID_SPIN ; Take Down → event move
+	db 17, DEFENSE_CURL
+	db 20, SPIKES ; Bide → TM move
+	db 23, BODY_PRESS ; Natural Gift → Take Down
+	db 28, STEALTH_ROCK
 	db 31, REVERSAL ; Payback → new move
 	db 34, EXPLOSION
 	db 39, REFLECT ; Iron Defense → egg move
@@ -3725,19 +3727,16 @@ ForretressEvosAttacks:
 	db 0 ; no more evolutions
 	db 1, BODY_PRESS
 	db 1, STEALTH_ROCK
-	db 1, FLASH_CANNON ; Mirror Shot → TM move ; evolution move
-	db 1, AGILITY ; Autotomize → similar move
-	db 1, TOXIC_SPIKES
+	db 1, FOCUS_ENERGY
 	db 1, TACKLE
 	db 1, PROTECT
-	db 6, FOCUS_ENERGY ; Self-Destruct → TCG move
-	db 9, BUG_BITE
-	db 12, SUBSTITUTE ; Take Down → event move
-	db 17, RAPID_SPIN
-	db 20, DEFENSE_CURL ; Bide → TM move
+	db 6, BUG_BITE ; Self-Destruct → TCG move
+	db 9, SUBSTITUTE
+	db 12, RAPID_SPIN ; Take Down → event move
+	db 17, DEFENSE_CURL
+	db 20, SPIKES ; Bide → TM move
 	db 23, TAKE_DOWN ; Natural Gift → Take Down
-	db 28, SPIKES
-	db 31, BODY_PRESS
+	db 28, STEALTH_ROCK
 	db 32, REVERSAL ; Payback → new move
 	db 36, EXPLOSION
 	db 42, REFLECT ; Iron Defense → egg move
@@ -3750,14 +3749,14 @@ ForretressEvosAttacks:
 DunsparceEvosAttacks:
 	db EVOLVE_LEVEL, 32, DUDUNSPARCE ; preserve pre-evo form
 	db 0 ; no more evolutions
-	db 1, STEALTH_ROCK
+	db 1, ASTONISH
 	db 1, RAGE
 	db 1, DEFENSE_CURL
 	db 3, ROLLOUT
-	db 6, ASTONISH ; Spite → egg move
-	db 8, PURSUIT
-	db 11, SCREECH
-	db 13, MUD_SLAP
+	db 6, PURSUIT ; Spite → egg move
+	db 8, SCREECH
+	db 11, MUD_SLAP
+	db 13, STEALTH_ROCK
 	db 16, FURY_STRIKES ; Yawn → event move (Fury Attack)
 	db 18, ANCIENTPOWER
 	db 21, BODY_SLAM
@@ -4167,7 +4166,6 @@ SlugmaEvosAttacks:
 	db EVOLVE_ITEM, ODD_SOUVENIR, MAGCARGO
 	db EVOLVE_LEVEL, 24, MAGCARGO
 	db 0 ; no more evolutions
-	db 1, STEALTH_ROCK
 	db 1, MUD_SLAP ; Smog → TM move
 	db 6, EMBER
 	db 8, ROCK_THROW
@@ -4233,6 +4231,8 @@ SwinubEvosAttacks:
 	db 1, STEALTH_ROCK
 	db 1, TACKLE
 	db 1, FORESIGHT ; Odor Sleuth → similar move
+	db 1, GROWL
+	db 1, HAZE
 	db 5, BITE ; Mud Sport → egg move
 	db 8, ICE_SHARD ; Powder Snow → Ice Shard
 	db 11, MUD_SLAP

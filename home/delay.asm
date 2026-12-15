@@ -30,17 +30,6 @@ DelayFrames::
 
 SFXDelayFrame::
 DelayFrame::
-; Wait for one frame
-	ldh a, [rLY]
-	ldh [hDelayFrameLY], a
-	ld a, TRUE
-	ldh [hVBlankOccurred], a
-
-; Wait for the next VBlank, halting to conserve battery
-.halt
-	halt ; rgbasm adds a nop after this instruction by default
-	ldh a, [hVBlankOccurred]
-	and a
-	jr nz, .halt
-	ret
+; Wait for one frame (the code is in home/battle.asm; this section is full)
+	jp _DelayFrame
 

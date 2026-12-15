@@ -636,6 +636,7 @@ HitConfusion:
 .enemy
 	ld c, $1
 	call TakeOpponentDamage
+	farcall DK_ConfusionHit
 	jmp BattleCommand_raisesub
 
 BattleCommand_checkobedience:
@@ -2612,6 +2613,13 @@ FailText_CheckOpponentProtect:
 
 BattleCommand_criticaltext:
 ; Prints the message for critical hits.
+
+	; DraftKingdras scoring counts critical hits (1; 2 is a one-hit KO move)
+	ld a, [wCriticalHit]
+	dec a
+	jr nz, .not_crit
+	farcall DK_CountCrit
+.not_crit
 
 ; If there is no message to be printed, wait 20 frames.
 	ld a, [wCriticalHit]

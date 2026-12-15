@@ -185,3 +185,5 @@ SpecialsPointers::
 	add_special PetraRewardMenu
 	add_special PetraChooseBoxMon
 	add_special PetraGiveReward
+	add_special Special_DraftKingdrasBattle
+	add_special Special_DraftKingdras

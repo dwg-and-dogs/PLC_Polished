@@ -10,36 +10,36 @@ GoldenrodGameCorner_MapScriptHeader:
 	def_coord_events
 
 	def_bg_events
-	bg_event  6,  6, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
-	bg_event  6,  7, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
-	bg_event  6,  8, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
-	bg_event  6,  9, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
-	bg_event  6, 10, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
-	bg_event  6, 11, BGEVENT_RIGHT, GoldenrodGameCornerSlotsMachineScript
-	bg_event  7,  6, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
-	bg_event  7,  7, BGEVENT_READ, GoldenrodGameCornerLuckySlotsMachineScript
-	bg_event  7,  8, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
-	bg_event  7,  9, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
-	bg_event  7, 10, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
-	bg_event  7, 11, BGEVENT_LEFT, GoldenrodGameCornerSlotsMachineScript
-	bg_event 12,  6, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
-	bg_event 12,  7, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
-	bg_event 12,  8, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
-	bg_event 12,  9, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
-	bg_event 12, 10, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
-	bg_event 12, 11, BGEVENT_RIGHT, GoldenrodGameCornerSlotsMachineScript
-	bg_event 13,  6, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
-	bg_event 13,  7, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
-	bg_event 13,  8, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
-	bg_event 13,  9, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
-	bg_event 13, 10, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
-	bg_event 13, 11, BGEVENT_LEFT, GoldenrodGameCornerSlotsMachineScript
-	bg_event 18,  6, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
-	bg_event 18,  7, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
-	bg_event 18,  8, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
-	bg_event 18,  9, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
-	bg_event 18, 10, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
-	bg_event 18, 11, BGEVENT_RIGHT, GoldenrodGameCornerSlotsMachineScript
+	bg_event  6,  6, BGEVENT_READ, GoldenrodGameCornerDraftKingdrasScript
+	bg_event  6,  7, BGEVENT_READ, GoldenrodGameCornerDraftKingdrasScript
+	bg_event  6,  8, BGEVENT_READ, GoldenrodGameCornerDraftKingdrasScript
+	bg_event  6,  9, BGEVENT_READ, GoldenrodGameCornerDraftKingdrasScript
+	bg_event  6, 10, BGEVENT_READ, GoldenrodGameCornerDraftKingdrasScript
+	bg_event  6, 11, BGEVENT_RIGHT, GoldenrodGameCornerDraftKingdrasScript
+	bg_event  7,  6, BGEVENT_READ, GoldenrodGameCornerDraftKingdrasScript
+	bg_event  7,  7, BGEVENT_READ, GoldenrodGameCornerDraftKingdrasScript
+	bg_event  7,  8, BGEVENT_READ, GoldenrodGameCornerDraftKingdrasScript
+	bg_event  7,  9, BGEVENT_READ, GoldenrodGameCornerDraftKingdrasScript
+	bg_event  7, 10, BGEVENT_READ, GoldenrodGameCornerDraftKingdrasScript
+	bg_event  7, 11, BGEVENT_LEFT, GoldenrodGameCornerDraftKingdrasScript
+	bg_event 12,  6, BGEVENT_READ, GoldenrodGameCornerDraftKingdrasScript
+	bg_event 12,  7, BGEVENT_READ, GoldenrodGameCornerDraftKingdrasScript
+	bg_event 12,  8, BGEVENT_READ, GoldenrodGameCornerDraftKingdrasScript
+	bg_event 12,  9, BGEVENT_READ, GoldenrodGameCornerDraftKingdrasScript
+	bg_event 12, 10, BGEVENT_READ, GoldenrodGameCornerDraftKingdrasScript
+	bg_event 12, 11, BGEVENT_RIGHT, GoldenrodGameCornerDraftKingdrasScript
+	bg_event 13,  6, BGEVENT_READ, GoldenrodGameCornerDraftKingdrasScript
+	bg_event 13,  7, BGEVENT_READ, GoldenrodGameCornerDraftKingdrasScript
+	bg_event 13,  8, BGEVENT_READ, GoldenrodGameCornerDraftKingdrasScript
+	bg_event 13,  9, BGEVENT_READ, GoldenrodGameCornerDraftKingdrasScript
+	bg_event 13, 10, BGEVENT_READ, GoldenrodGameCornerDraftKingdrasScript
+	bg_event 13, 11, BGEVENT_LEFT, GoldenrodGameCornerDraftKingdrasScript
+	bg_event 18,  6, BGEVENT_READ, GoldenrodGameCornerDraftKingdrasScript
+	bg_event 18,  7, BGEVENT_READ, GoldenrodGameCornerDraftKingdrasScript
+	bg_event 18,  8, BGEVENT_READ, GoldenrodGameCornerDraftKingdrasScript
+	bg_event 18,  9, BGEVENT_READ, GoldenrodGameCornerDraftKingdrasScript
+	bg_event 18, 10, BGEVENT_READ, GoldenrodGameCornerDraftKingdrasScript
+	bg_event 18, 11, BGEVENT_RIGHT, GoldenrodGameCornerDraftKingdrasScript
 	bg_event 12,  1, BGEVENT_LEFT, GoldenrodGameCornerLeftTheirDrinkScript
 
 	def_object_events
@@ -256,24 +256,59 @@ GoldenrodGameCornerPokefanFScript:
 GoldenrodGameCornerLeftTheirDrinkScript:
 	jumptext GoldenrodGameCornerLeftTheirDrinkText
 
-GoldenrodGameCornerSlotsMachineScript:
-	random 6
-	ifequal 0, GoldenrodGameCornerLuckySlotsMachineScript
-	refreshscreen
-	setval FALSE
-	special Special_SlotMachine
-	endtext
+GoldenrodGameCornerDraftKingdrasScript:
+	opentext
+	writetext GoldenrodGameCornerDraftKingdrasIntroText
+	waitbutton
+	checkkeyitem COIN_CASE
+	iffalse_jumpopenedtext GoldenrodGameCornerPrizeVendorNoCoinCaseText
+	checkcoins DK_MIN_BET
+	ifequal HAVE_LESS, .NotEnoughCoins
+	writetext GoldenrodGameCornerDraftKingdrasPlayText
+	yesorno
+	iffalse_endtext
+	closetext
+	special Special_DraftKingdras
+	reloadmap
+	end
 
-GoldenrodGameCornerLuckySlotsMachineScript:
-	refreshscreen
-	setval TRUE
-	special Special_SlotMachine
-	endtext
+.NotEnoughCoins:
+	jumpopenedtext GoldenrodGameCornerDraftKingdrasNoCoinsText
 
 GoldenrodGameCornerCardFlipMachineScript:
 	refreshscreen
 	special Special_CardFlip
 	endtext
+
+GoldenrodGameCornerDraftKingdrasIntroText:
+	text "Fantasy #mon"
+	line "Battling is here!"
+
+	para "Bet on your"
+	line "favorite #mon"
+	cont "to win with"
+	cont "DraftKingdras!"
+
+	para "Draft 3 #mon"
+	line "from either side"
+	cont "of a battle."
+
+	para "They score points"
+	line "even if their"
+	cont "trainer loses!"
+
+	para "Outscore the House"
+	line "to win your bet!"
+	done
+
+GoldenrodGameCornerDraftKingdrasPlayText:
+	text "Play a round?"
+	done
+
+GoldenrodGameCornerDraftKingdrasNoCoinsText:
+	text "You need at least"
+	line "50 coins to play."
+	done
 
 GoldenrodGameCornerPrizeVendorIntroText:
 	text "Welcome!"
@@ -330,8 +365,8 @@ GoldenrodGameCornerPrizeVendorNoCoinCaseText:
 
 GoldenrodGameCornerFisherText:
 	text "Today's payday!"
-	line "Time to celebrate"
-	cont "with some slots!"
+	line "It's all going to"
+	cont "DraftKingdras!"
 
 	para "…You know, #mon"
 	line "get a Pay Day too."
@@ -366,38 +401,49 @@ Text_GoldenrodGameCornerTutorTaught:
 
 GoldenrodGameCornerPharmacistText:
 	text "I always play this"
-	line "slot machine. It"
+	line "machine."
 
-	para "pays out more than"
-	line "others, I think."
+	para "I swear it drafts"
+	line "better than the"
+	cont "others!"
 	done
 
 GoldenrodGameCornerPokefanM1Text:
-	text "I just love this"
-	line "new slot machine."
+	text "I just love"
+	line "DraftKingdras."
 
 	para "It's more of a"
 	line "challenge than the"
-	cont "ones in Celadon."
+	cont "slots in Celadon."
 	done
 
 GoldenrodGameCornerCooltrainerMText:
-	text "Life is a gamble."
-	line "I'm going to flip"
-	cont "cards till I drop!"
+	text "You just know"
+	line "some trainers in"
+	para "DraftKingdras are"
+	line "betting against"
+	cont "their #mon."
+	
+	para "But players keep"
+	line "paying, so Silph"
+	cont "doesn't care."
 	done
 
 GoldenrodGameCornerPokefanFText:
-	text "Card flip…"
+	text "DraftKingdras is"
+	line "a futures"
+	cont "market, NOT"
+	cont "gambling."
 
-	para "I prefer it over"
-	line "the slots because"
-
-	para "it's easier to"
-	line "figure the odds."
-
-	para "But the payout is"
-	line "much lower."
+	para "If you depend on"
+	line "battle income,"
+	para "it's a hedge for"
+	line "bad luck."
+	
+	para "Please do not"
+	line "investigate the"
+	para "average earnings"
+	line "of drafters!"
 	done
 
 GoldenrodGameCornerCooltrainerFText:
@@ -406,23 +452,27 @@ GoldenrodGameCornerCooltrainerFText:
 	done
 
 GoldenrodGameCornerPokefanM2Text:
-	text "I couldn't win at"
-	line "the slots, and I"
+	text "I went all in on"
+	line "DraftKingdras…"
 
-	para "blew it on card"
-	line "flipping…"
+	para "and my picks all"
+	line "fainted first."
+	
+	para "What will I tell"
+	line "my family?"
 	done
 
 GoldenrodGameCornerPokefanM3Text:
-	text "Wahahah! The coins"
-	line "keep rolling in!"
+	text "I'm just gonna"
+	line "play one more."
 	done
 
 GoldenrodGameCornerLeftTheirDrinkText:
-	text "Someone left their"
-	line "drink."
-
-	para "It smells sweet."
+	text "I miss the slots."
+	
+	para "Fantasy #mon"
+	line "battling is bad"
+	cont "for the game!"
 	done
 
 GameCornerSwaggerScript:

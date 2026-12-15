@@ -1,6 +1,8 @@
 ; Battle animation command interpreter.
 
 PlayBattleAnim:
+	call CheckDraftSkip
+	ret nz ; no animations while a draft battle skips to the end
 	ld hl, rIE
 	set LCD_STAT, [hl]
 

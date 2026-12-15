@@ -425,6 +425,11 @@ Breeder5Script:
 
 BreederQuestionText:
 	text "All variants?"
+	
+	para "Game will pause"
+	line "for about a min,"
+	
+	para "don't worry."
 	done
 
 BreederQuestionAllText:
@@ -432,6 +437,11 @@ BreederQuestionAllText:
 
 	para "Fills up most"
 	line "of your PC."
+	
+	para "Your game will"
+	line "pause for about"
+	cont "a minute, don't"
+	cont "worry."
 	done
 
 BreederQuestionRandomText:

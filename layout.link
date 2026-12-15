@@ -273,6 +273,7 @@ WRAMX $7
 SRAM $0
 	"Scratch"
 	"SRAM Bank 0"
+	"SRAM Draft Kingdras"
 	org $b200
 	"Backup Save"
 

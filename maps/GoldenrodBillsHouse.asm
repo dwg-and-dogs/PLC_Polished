@@ -74,14 +74,14 @@ BillsMomBagFullText:
 
 BillsSisterText:
     text "Gramps is always"
-    line "on DraftKingdra."
+    line "on DraftKingdras."
     done
 	
 BillsGrandpaText:
 	text "Hey, kid, want"
 	line "to know how I"
 	para "always win at"
-	line "the slots?"
+	line "DraftKingdras?"
 	
 	para "Practice!"
 	done

@@ -197,6 +197,8 @@ BattleTurn:
 .loop
 	call CheckContestBattleOver
 	ret c
+	call DraftCheckTurnLimit
+	ret c
 
 	xor a
 	ld [wBattlePlayerAction], a
@@ -211,6 +213,7 @@ BattleTurn:
 	call SetEnemyTurn
 	call CheckLockedIn
 	jr nz, .skip_ai_move
+	call DraftPrepareAIView
 	call SwapIllusionAIView
 	farcall AIChooseMove
 	farcall AI_MaybeSwitch
@@ -221,6 +224,11 @@ BattleTurn:
 	call CheckLockedIn
 	jr nz, .skip_iteration
 .loop1
+	call IsDraftBattle
+	jr nz, .not_draft
+	call DraftPlayerAction
+	jr .skip_iteration
+.not_draft
 	call BattleMenu
 	ret c
 	ld a, [wBattleEnded]
@@ -501,6 +509,81 @@ CheckLockedIn:
 	and 1 << SUBSTATUS_RECHARGE | 1 << SUBSTATUS_CHARGED | 1 << SUBSTATUS_RAMPAGE | 1 << SUBSTATUS_ROLLOUT
 	ret
 
+IsDraftBattle:
+; Returns z in a DraftKingdras spectator battle.
+	ld a, [wInBattleTowerBattle]
+	cp DRAFT_BATTLE
+	ret
+
+DraftCheckTurnLimit:
+; Returns carry if a draft battle just hit its turn limit.
+	call IsDraftBattle
+	jr nz, .no
+	call UpdateBattleMonInParty
+	call UpdateEnemyMonInParty
+	farjp DK_CheckTurnLimit
+.no
+	and a
+	ret
+
+DraftPrepareAIView:
+	call IsDraftBattle
+	ret nz
+	farjp DK_PrepareAIView
+
+DraftBeforeMove:
+	call IsDraftBattle
+	ret nz
+	farjp DK_BeforeMove
+
+DraftAfterMove:
+	call IsDraftBattle
+	ret nz
+	farjp DK_AfterMove
+
+DraftVersusScreen:
+	call IsDraftBattle
+	ret nz
+	farjp DK_VersusScreen
+
+DraftInitBattleDisplay:
+; InitBattleDisplay without the trainers: an empty field and a text box,
+; and the mons come straight out.
+	hlcoord 0, 12
+	lb bc, 4, 18
+	call Textbox
+	call LoadStandardFont
+	call _LoadBattleFontsHPBar
+	call InitBattleDisplay.BlankBGMap
+	xor a
+	ldh [hMapAnims], a
+	ldh [hSCX], a
+	ldh [hSCY], a
+	ld a, SCREEN_HEIGHT_PX
+	ldh [hWY], a
+	ldh [rWY], a
+	ld a, $1
+	ldh [hBGMapMode], a
+	call ApplyTilemapInVBlank
+	call HideSprites
+	ld a, CGB_BATTLE_COLORS
+	call GetCGBLayout
+	jmp SetPalettes
+
+DraftPlayerAction:
+; The AI picks Team 1's move or switch.
+	farcall DK_ChoosePlayerAction
+	ld a, [wBattlePlayerAction]
+	and a
+	ret nz
+	ld a, [wCurPlayerMove]
+	cp STRUGGLE
+	ret z
+	call SetPlayerTurn
+	ld a, [wCurMoveNum]
+	ld c, a
+	jmp SetChoiceLock
+
 ParsePlayerAction:
 	ld a, [wBattlePlayerAction]
 	and a
@@ -517,7 +600,7 @@ ParsePlayerAction:
 .using_move
 	ld a, [wBattleType]
 	cp BATTLETYPE_GHOST
-	jr z, .lavender_ghost
+	jp z, .lavender_ghost
 
 	call SetPlayerTurn
 	call CheckLockedIn
@@ -527,6 +610,8 @@ ParsePlayerAction:
 	jr z, .reset_rage
 	and a
 	jr nz, .reset_bide
+	call IsDraftBattle
+	jr z, .setmovedata ; the AI already chose
 	xor a
 	ld [wMoveSelectionMenuType], a
 	inc a ; ld a, ACROBATICS
@@ -710,6 +795,7 @@ GetMoveEffect:
 	ret
 
 PerformMove:
+	call DraftBeforeMove
 	xor a
 	ld [wDamageTaken], a
 	ld [wDamageTaken + 1], a
@@ -729,6 +815,7 @@ PerformMove:
 	jr z, .end_protect
 	farcall DoTurn
 .end_protect
+	call DraftAfterMove
 	ld a, BATTLE_VARS_SUBSTATUS2
 	call GetBattleVarAddr
 	res SUBSTATUS_IN_ABILITY, [hl]
@@ -1052,6 +1139,10 @@ GetBothSwitchTarget:
 
 GetPlayerSwitchTarget:
 ; Returns switch target in a
+	call IsDraftBattle
+	jr nz, .not_draft
+	farjp DK_GetPlayerSwitchTarget
+.not_draft
 	call LoadStandardMenuHeader
 	call SetUpBattlePartyMenu_NoLoop
 	call ForcePickSwitchMonInBattle
@@ -2245,6 +2336,8 @@ WinTrainerBattle:
 	ld a, [wInBattleTowerBattle]
 	and a
 	jr z, .not_battle_tower
+	cp DRAFT_BATTLE
+	jr z, .draft_battle
 
 	call EmptyBattleTextbox
 	ld c, $3
@@ -2256,6 +2349,16 @@ WinTrainerBattle:
 	inc hl
 	or [hl]
 	ret nz
+	call ClearTileMap
+	jmp ClearBGPalettes
+
+.draft_battle
+	; Pay Day money doesn't go to the spectator
+	xor a
+	ld hl, wPayDayMoney
+	ld [hli], a
+	ld [hli], a
+	ld [hl], a
 	call ClearTileMap
 	jmp ClearBGPalettes
 
@@ -2625,10 +2728,14 @@ LostBattle:
 	ld c, 40
 	call BattleDelayFrames
 
+	call IsDraftBattle
+	jr z, .draft_battle
+
 	call EmptyBattleTextbox
 	ld c, 2
 	farcall BattleTowerText
 	call WaitPressAorB_BlinkCursor
+.draft_battle
 	call ClearTileMap
 	jmp ClearBGPalettes
 
@@ -2740,8 +2847,11 @@ SlideEnemyPicOut:
 	ld a, 8
 	; fallthrough
 SlideBattlePicOut:
-	ldh [hMapObjectIndexBuffer], a
 	ld c, a
+	call IsDraftBattle
+	ret z ; no trainers on the field in a draft battle
+	ld a, c
+	ldh [hMapObjectIndexBuffer], a
 .loop
 	push bc
 	push hl
@@ -7828,6 +7938,14 @@ UserSentOutText:
 	and a
 	jr nz, Function_BattleTextEnemySentOut
 
+	call IsDraftBattle
+	jr nz, .not_draft
+	; "Hiker Russ sent out X!", not "Go! X!": Team 1 isn't the player's
+	farcall DK_BufferTeam1Name
+	ld hl, DraftTeam1SentOutText
+	jmp BattleTextbox
+.not_draft
+
 	ld a, [wLinkMode]
 	and a
 	jr z, .not_linked
@@ -7915,6 +8033,12 @@ TextJump_BattleMonNick01:
 	text_end
 
 WithdrawPkmnText:
+	call IsDraftBattle
+	jr nz, .not_draft
+	farcall DK_BufferTeam1Name
+	ld hl, DraftTeam1WithdrewText
+	jmp BattleTextbox
+.not_draft
 	ld hl, .WithdrawPkmnText
 	jmp BattleTextbox
 
@@ -7983,6 +8107,14 @@ TextJump_GoodComeBack:
 
 TextJump_ComeBack:
 	text_far Text_ComeBack
+	text_end
+
+DraftTeam1SentOutText:
+	text_far DK_Team1SentOutText
+	text_end
+
+DraftTeam1WithdrewText:
+	text_far DK_Team1WithdrewText
 	text_end
 
 HandleSafariAngerEatingStatus:
@@ -8250,6 +8382,7 @@ BattleIntro:
 .skip_music
 	farcall ShowLinkBattleParticipants
 	farcall FindFirstAliveMonAndStartBattle
+	call DraftVersusScreen
 	call DisableSpriteUpdates
 	farcall ClearBattleRAM
 	call InitEnemy
@@ -8258,8 +8391,14 @@ BattleIntro:
 	call GetCGBLayout
 	ld hl, rLCDC
 	res 6, [hl] ; win tilemap 0
+	call IsDraftBattle
+	jr z, .draft
 	call InitBattleDisplay
 	call BattleStartMessage
+	jr .display_done
+.draft
+	call DraftInitBattleDisplay
+.display_done
 	ld hl, rLCDC
 	set 6, [hl] ; win tilemap 1
 	xor a
@@ -8332,9 +8471,12 @@ InitEnemyTrainer:
 	ldh [hGraphicStartTile], a
 	dec a
 	ld [wEnemyItemState], a
+	call IsDraftBattle
+	jr z, .no_pic ; the versus screen showed the trainers
 	hlcoord 12, 0
 	lb bc, 7, 7
 	predef PlaceGraphic
+.no_pic
 	ld a, -1
 	ld [wCurOTMon], a
 	ld a, TRAINER_BATTLE

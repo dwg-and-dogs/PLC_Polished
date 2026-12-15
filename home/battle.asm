@@ -911,8 +911,83 @@ CheckFastBattle::
 	xor a
 	ret
 
+IsDraftSkipping::
+; Returns nz if a DraftKingdras battle is skipping to the end.
+	ld a, [wInBattleTowerBattle]
+	cp DRAFT_BATTLE
+	jr nz, .no
+	ld a, [wDraftSkip]
+	and a
+	ret
+.no
+	xor a
+	ret
+
+_DelayFrame::
+; Wait for one frame. While a DraftKingdras battle skips to the end, don't:
+; the battle runs as fast as the CPU allows and the screen lags behind.
+; Loops that wait for VBlank to finish a transfer still work, they just
+; spin instead of halting.
+	call IsDraftSkipping
+	ret nz
+	ldh a, [rLY]
+	ldh [hDelayFrameLY], a
+	ld a, TRUE
+	ldh [hVBlankOccurred], a
+
+; Wait for the next VBlank, halting to conserve battery
+.halt
+	halt ; rgbasm adds a nop after this instruction by default
+	ldh a, [hVBlankOccurred]
+	and a
+	jr nz, .halt
+	ret
+
+CheckDraftSkip::
+; Returns nz if a DraftKingdras battle is skipping to the end.
+; Pressing Start during one starts the skip.
+	ld a, [wInBattleTowerBattle]
+	cp DRAFT_BATTLE
+	jr nz, .no
+	ld a, [wDraftSkip]
+	and a
+	ret nz
+	; Battle animations use a VBlank mode that doesn't read the joypad,
+	; so check the button directly too.
+	ld a, R_BUTTONS
+	ldh [rJOYP], a
+rept 4
+	ldh a, [rJOYP]
+endr
+	cpl
+	and START
+	push af
+	ld a, $30
+	ldh [rJOYP], a
+	pop af
+	jr nz, .skip
+	; hJoypadSum keeps every press VBlank has seen since the battle started
+	; (hJoyDown isn't updated during battle), so a short tap counts too
+	ldh a, [hJoypadSum]
+	and START
+	ret z
+.skip
+	push hl
+	ld hl, wOptions1
+	res BATTLE_EFFECTS, [hl]
+	pop hl
+	ld a, 1
+	ld [wDraftSkip], a
+	and a
+	ret
+.no
+	xor a
+	ret
+
 BattleDelayFrames::
 ; DelayFrames, but c is halved (rounded up) in Fast battle mode.
+	call CheckDraftSkip
+	ret nz
 	call CheckFastBattle
 	jmp z, DelayFrames
 	srl c
@@ -924,6 +999,8 @@ BattleDelayFrame::
 ; DelayFrame, but only every other call waits in Fast battle mode,
 ; so frame-stepped animations run at 2x. Music is driven by the
 ; VBlank interrupt, so its tempo is unaffected.
+	call CheckDraftSkip
+	ret nz
 	call CheckFastBattle
 	jmp z, DelayFrame
 	ldh a, [hFastBattleToggle]

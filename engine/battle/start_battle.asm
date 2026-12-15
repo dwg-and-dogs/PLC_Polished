@@ -32,7 +32,14 @@ FindFirstAliveMonAndStartBattle:
 	add hl, de
 	ld a, [hl]
 	ld [wBattleMonLevel], a
+	ld a, [wInBattleTowerBattle]
+	cp DRAFT_BATTLE
+	jr z, .draft
 	farcall DoBattleTransition
+	jr .transition_done
+.draft
+	farcall DK_StartWithoutTransition ; straight to the versus screen
+.transition_done
 	farcall _LoadBattleFontsHPBar
 	ld a, 1
 	ldh [hBGMapMode], a

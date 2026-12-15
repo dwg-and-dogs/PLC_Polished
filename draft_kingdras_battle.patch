@@ -1,0 +1,5874 @@
+diff --git a/constants/battle_tower_constants.asm b/constants/battle_tower_constants.asm
+index 90a1e446d..8bf25237d 100755
+--- a/constants/battle_tower_constants.asm
++++ b/constants/battle_tower_constants.asm
+@@ -59,3 +59,54 @@ BATTLETOWER_MODEMASK      EQU %00001000
+ 
+ BATTLETOWER_TRAINERMASK   EQU %00000111
+ BATTLETOWER_SWAPMASK      EQU %00111000
++
++; DraftKingdras (engine/events/draft_kingdras.asm)
++DRAFT_BATTLE     EQU 2 ; wInBattleTowerBattle value for a spectator battle
++DRAFT_TEAM_SIZE  EQU 3
++DRAFT_LEVEL      EQU 50
++DRAFT_TURN_LIMIT EQU 30
++DRAFT_TEXT_WAIT  EQU 30 ; frames each battle message stays up
++DK_REC_SIZE      EQU 11 ; species, form, item, 4 moves, 3 DVs, personality
++DK_POOL_SIZE     EQU 7  ; species, form, gender kind, 4 moves
++
++; gender kinds in data/events/draft_kingdras_data.asm
++	const_def
++	const DK_RANDOM_GENDER
++	const DK_MALE
++	const DK_FEMALE
++	const DK_GENDERLESS
++
++; scoring stats per mon (sDK_Stats)
++	const_def
++	const DK_STAT_DAMAGE    ; HP bar pixels (48 = 100%) of damage dealt, 2 bytes
++	const_skip
++	const DK_STAT_KOS
++	const DK_STAT_OHKOS     ; KOs on a target that had full HP
++	const DK_STAT_CRITS
++	const DK_STAT_STATUS
++	const DK_STAT_VOLATILE
++	const DK_STAT_CONFUSION_KO
++DK_STAT_SIZE EQU const_value
++
++; target state snapshot: HP (2), max HP (2), status, substatus 1-4, wrap, disable, encore
++DK_SNAP_SIZE EQU 12
++
++; score categories, revealed in this order
++	const_def
++	const DK_CAT_DAMAGE   ; +1 per 25% of a target's max HP dealt
++	const DK_CAT_STATUS   ; +1 per status or volatile status inflicted
++	const DK_CAT_BIG_HITS ; +1 per critical hit and per KO from full HP
++	const DK_CAT_WIN      ; +1 for being on the winning team
++	const DK_CAT_WIPEOUTS ; -1 for fainting, -6 more for a confusion self-KO
++	const DK_CAT_KOS      ; +6 per KO
++DK_NUM_CATEGORIES EQU const_value
++
++DK_KO_POINTS EQU 6
++DK_CONFUSION_KO_POINTS EQU 6
++DK_DAMAGE_PIXELS_PER_POINT EQU 12 ; 48 / 4
++
++; DraftKingdras betting
++DK_MIN_BET          EQU 50
++DK_BET_STEP         EQU 50  ; Left/Right
++DK_MAX_COINS        EQU 50000 ; the Coin Case limit (GiveCoins)
++DK_BET_BIG_STEP     EQU 500 ; Up/Down (SELECT: all in, up to all your coins)
+diff --git a/data/events/draft_kingdras_bars.asm b/data/events/draft_kingdras_bars.asm
+new file mode 100644
+index 000000000..afabe9329
+--- /dev/null
++++ b/data/events/draft_kingdras_bars.asm
+@@ -0,0 +1,54 @@
++; Score bar tiles for the DraftKingdras results (written by hand-run script, see
++; DK_BarTile in engine/events/draft_kingdras_ui.asm). Index = X * 25 + a * 5 + b.
++DK_BarTilesGFX:
++	db $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
++	db $00, $00, $00, $00, $00, $c0, $00, $c0, $00, $c0, $00, $c0, $00, $00, $00, $00
++	db $00, $00, $00, $00, $00, $f0, $00, $f0, $00, $f0, $00, $f0, $00, $00, $00, $00
++	db $00, $00, $00, $00, $00, $fc, $00, $fc, $00, $fc, $00, $fc, $00, $00, $00, $00
++	db $00, $00, $00, $00, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $00, $00, $00
++	db $00, $00, $00, $00, $c0, $00, $c0, $00, $c0, $00, $c0, $00, $00, $00, $00, $00
++	db $00, $00, $00, $00, $c0, $00, $c0, $00, $c0, $00, $c0, $00, $00, $00, $00, $00
++	db $00, $00, $00, $00, $c0, $30, $c0, $30, $c0, $30, $c0, $30, $00, $00, $00, $00
++	db $00, $00, $00, $00, $c0, $3c, $c0, $3c, $c0, $3c, $c0, $3c, $00, $00, $00, $00
++	db $00, $00, $00, $00, $c0, $3f, $c0, $3f, $c0, $3f, $c0, $3f, $00, $00, $00, $00
++	db $00, $00, $00, $00, $f0, $00, $f0, $00, $f0, $00, $f0, $00, $00, $00, $00, $00
++	db $00, $00, $00, $00, $f0, $00, $f0, $00, $f0, $00, $f0, $00, $00, $00, $00, $00
++	db $00, $00, $00, $00, $f0, $00, $f0, $00, $f0, $00, $f0, $00, $00, $00, $00, $00
++	db $00, $00, $00, $00, $f0, $0c, $f0, $0c, $f0, $0c, $f0, $0c, $00, $00, $00, $00
++	db $00, $00, $00, $00, $f0, $0f, $f0, $0f, $f0, $0f, $f0, $0f, $00, $00, $00, $00
++	db $00, $00, $00, $00, $fc, $00, $fc, $00, $fc, $00, $fc, $00, $00, $00, $00, $00
++	db $00, $00, $00, $00, $fc, $00, $fc, $00, $fc, $00, $fc, $00, $00, $00, $00, $00
++	db $00, $00, $00, $00, $fc, $00, $fc, $00, $fc, $00, $fc, $00, $00, $00, $00, $00
++	db $00, $00, $00, $00, $fc, $00, $fc, $00, $fc, $00, $fc, $00, $00, $00, $00, $00
++	db $00, $00, $00, $00, $fc, $03, $fc, $03, $fc, $03, $fc, $03, $00, $00, $00, $00
++	db $00, $00, $00, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $00, $00, $00, $00
++	db $00, $00, $00, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $00, $00, $00, $00
++	db $00, $00, $00, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $00, $00, $00, $00
++	db $00, $00, $00, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $00, $00, $00, $00
++	db $00, $00, $00, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $00, $00, $00, $00
++	db $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00, $00
++	db $00, $00, $00, $00, $c0, $c0, $c0, $c0, $c0, $c0, $c0, $c0, $00, $00, $00, $00
++	db $00, $00, $00, $00, $f0, $f0, $f0, $f0, $f0, $f0, $f0, $f0, $00, $00, $00, $00
++	db $00, $00, $00, $00, $fc, $fc, $fc, $fc, $fc, $fc, $fc, $fc, $00, $00, $00, $00
++	db $00, $00, $00, $00, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $00, $00, $00, $00
++	db $00, $00, $00, $00, $c0, $00, $c0, $00, $c0, $00, $c0, $00, $00, $00, $00, $00
++	db $00, $00, $00, $00, $c0, $00, $c0, $00, $c0, $00, $c0, $00, $00, $00, $00, $00
++	db $00, $00, $00, $00, $f0, $30, $f0, $30, $f0, $30, $f0, $30, $00, $00, $00, $00
++	db $00, $00, $00, $00, $fc, $3c, $fc, $3c, $fc, $3c, $fc, $3c, $00, $00, $00, $00
++	db $00, $00, $00, $00, $ff, $3f, $ff, $3f, $ff, $3f, $ff, $3f, $00, $00, $00, $00
++	db $00, $00, $00, $00, $f0, $00, $f0, $00, $f0, $00, $f0, $00, $00, $00, $00, $00
++	db $00, $00, $00, $00, $f0, $00, $f0, $00, $f0, $00, $f0, $00, $00, $00, $00, $00
++	db $00, $00, $00, $00, $f0, $00, $f0, $00, $f0, $00, $f0, $00, $00, $00, $00, $00
++	db $00, $00, $00, $00, $fc, $0c, $fc, $0c, $fc, $0c, $fc, $0c, $00, $00, $00, $00
++	db $00, $00, $00, $00, $ff, $0f, $ff, $0f, $ff, $0f, $ff, $0f, $00, $00, $00, $00
++	db $00, $00, $00, $00, $fc, $00, $fc, $00, $fc, $00, $fc, $00, $00, $00, $00, $00
++	db $00, $00, $00, $00, $fc, $00, $fc, $00, $fc, $00, $fc, $00, $00, $00, $00, $00
++	db $00, $00, $00, $00, $fc, $00, $fc, $00, $fc, $00, $fc, $00, $00, $00, $00, $00
++	db $00, $00, $00, $00, $fc, $00, $fc, $00, $fc, $00, $fc, $00, $00, $00, $00, $00
++	db $00, $00, $00, $00, $ff, $03, $ff, $03, $ff, $03, $ff, $03, $00, $00, $00, $00
++	db $00, $00, $00, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $00, $00, $00, $00
++	db $00, $00, $00, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $00, $00, $00, $00
++	db $00, $00, $00, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $00, $00, $00, $00
++	db $00, $00, $00, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $00, $00, $00, $00
++	db $00, $00, $00, $00, $ff, $00, $ff, $00, $ff, $00, $ff, $00, $00, $00, $00, $00
++DK_BarTilesGFXEnd:
+diff --git a/data/events/draft_kingdras_data.asm b/data/events/draft_kingdras_data.asm
+new file mode 100644
+index 000000000..197f79358
+--- /dev/null
++++ b/data/events/draft_kingdras_data.asm
+@@ -0,0 +1,354 @@
++; Generated by tools/gen_draft_kingdras.py. Do not edit by hand.
++
++DK_SpeciesPool:
++; species, form, gender, 4 moves (last 4 non-banned level-up moves at Lv50)
++	db TYPHLOSION, PLAIN_FORM, DK_RANDOM_GENDER, SWIFT, DIG, REVERSAL, FLAMETHROWER
++	db DECIDUEYE, PLAIN_FORM, DK_RANDOM_GENDER, FALSE_SWIPE, AIR_SLASH, PETAL_DANCE, PHANTOM_FORCE
++	db SAMUROTT, PLAIN_FORM, DK_RANDOM_GENDER, AQUA_TAIL, HEADBUTT, HYDRO_PUMP, ICICLE_CRASH
++	db NOCTOWL, PLAIN_FORM, DK_RANDOM_GENDER, REFLECT, AIR_SLASH, EXTRASENSORY, HYPER_VOICE
++	db FURRET, PLAIN_FORM, DK_RANDOM_GENDER, SUCKER_PUNCH, AMNESIA, BATON_PASS, SLASH
++	db RAICHU, PLAIN_FORM, DK_RANDOM_GENDER, QUICK_ATTACK, THUNDERBOLT, REVERSAL, WILD_CHARGE
++	db LEDIAN, PLAIN_FORM, DK_RANDOM_GENDER, AGILITY, BUG_BUZZ, AIR_SLASH, DOUBLE_EDGE
++	db ARIADOS, PLAIN_FORM, DK_RANDOM_GENDER, AGILITY, PIN_MISSILE, PSYCHIC_M, POISON_JAB
++	db GOLEM, PLAIN_FORM, DK_RANDOM_GENDER, ROCK_SLIDE, EARTHQUAKE, EXPLOSION, DOUBLE_EDGE
++	db CROBAT, PLAIN_FORM, DK_RANDOM_GENDER, LEECH_LIFE, HAZE, VENOSHOCK, AIR_SLASH
++	db CLEFABLE, PLAIN_FORM, DK_RANDOM_GENDER, BODY_SLAM, MOONBLAST, BELLY_DRUM, EXTRASENSORY
++	db TOGEKISS, PLAIN_FORM, DK_RANDOM_GENDER, AURA_SPHERE, AIR_SLASH, PLAY_ROUGH, FUTURE_SIGHT
++	db DUDUNSPARCE, PLAIN_FORM, DK_RANDOM_GENDER, EARTHQUAKE, AIR_SLASH, HEX, ENDURE
++	db AMPHAROS, PLAIN_FORM, DK_RANDOM_GENDER, THUNDERBOLT, SAFEGUARD, DAZZLINGLEAM, LIGHT_SCREEN
++	db QUAGSIRE, PLAIN_FORM, DK_RANDOM_GENDER, AMNESIA, BELLY_DRUM, EARTHQUAKE, HAZE
++	db GENGAR, PLAIN_FORM, DK_RANDOM_GENDER, SHADOW_BALL, DREAM_EATER, DARK_PULSE, DESTINY_BOND
++	db STEELIX, PLAIN_FORM, DK_RANDOM_GENDER, IRON_HEAD, DIG, STONE_EDGE, DOUBLE_EDGE
++	db VICTREEBEL, PLAIN_FORM, DK_RANDOM_GENDER, SLEEP_POWDER, RAZOR_LEAF, SUCKER_PUNCH, SWORDS_DANCE
++	db JUMPLUFF, PLAIN_FORM, DK_RANDOM_GENDER, U_TURN, GIGA_DRAIN, ENCORE, AGILITY
++	db PARASECT, PLAIN_FORM, DK_RANDOM_GENDER, SPORE, SLASH, GROWTH, GIGA_DRAIN
++	db POLIWRATH, PLAIN_FORM, DK_RANDOM_GENDER, BULK_UP, CLOSE_COMBAT, DYNAMICPUNCH, EARTH_POWER
++	db POLITOED, PLAIN_FORM, DK_RANDOM_GENDER, FURY_STRIKES, PERISH_SONG, SWAGGER, HYPER_VOICE
++	db GYARADOS, PLAIN_FORM, DK_RANDOM_GENDER, CRUNCH, HYDRO_PUMP, DRAGON_DANCE, HURRICANE
++	db SLOWBRO, PLAIN_FORM, DK_RANDOM_GENDER, HEADBUTT, SAFEGUARD, AMNESIA, PSYCHIC_M
++	db SLOWKING, PLAIN_FORM, DK_RANDOM_GENDER, TRICK_ROOM, SURF, PSYCHIC_M, NASTY_PLOT
++	db VILEPLUME, PLAIN_FORM, DK_RANDOM_GENDER, DARK_PULSE, MOONBLAST, PETAL_DANCE, SOLAR_BEAM
++	db BELLOSSOM, PLAIN_FORM, DK_RANDOM_GENDER, GROWTH, MOONBLAST, PETAL_DANCE, PLAY_ROUGH
++	db ALAKAZAM, PLAIN_FORM, DK_RANDOM_GENDER, PSYCHIC_M, CALM_MIND, CONFUSE_RAY, FUTURE_SIGHT
++	db FORRETRESS, PLAIN_FORM, DK_RANDOM_GENDER, EXPLOSION, REFLECT, GYRO_BALL, DOUBLE_EDGE
++	db NIDOQUEEN, PLAIN_FORM, DK_FEMALE, POISON_STING, BODY_SLAM, EARTH_POWER, CLOSE_COMBAT
++	db NIDOKING, PLAIN_FORM, DK_MALE, POISON_STING, THRASH, EARTH_POWER, MEGAHORN
++	db YANMEGA, PLAIN_FORM, DK_RANDOM_GENDER, BUG_BUZZ, U_TURN, SCREECH, HURRICANE
++	db SUNFLORA, PLAIN_FORM, DK_RANDOM_GENDER, EARTH_POWER, SOLAR_BEAM, DOUBLE_EDGE, SEED_BOMB
++	db EXEGGUTOR, PLAIN_FORM, DK_RANDOM_GENDER, LOW_KICK, ZEN_HEADBUTT, POWER_WHIP, PETAL_DANCE
++	db SUDOWOODO, PLAIN_FORM, DK_RANDOM_GENDER, DOUBLE_EDGE, STONE_EDGE, CLOSE_COMBAT, IRON_HEAD
++	db SCIZOR, PLAIN_FORM, DK_RANDOM_GENDER, DEFENSE_CURL, X_SCISSOR, CRUNCH, IRON_HEAD
++	db KLEAVOR, PLAIN_FORM, DK_RANDOM_GENDER, ANCIENTPOWER, X_SCISSOR, DOUBLE_EDGE, STONE_EDGE
++	db MINSIR, PLAIN_FORM, DK_RANDOM_GENDER, SWORDS_DANCE, THRASH, SUCKER_PUNCH, MEGAHORN
++	db HERACROSS, PLAIN_FORM, DK_RANDOM_GENDER, TAKE_DOWN, MEGAHORN, CLOSE_COMBAT, REVERSAL
++	db WEEZING, PLAIN_FORM, DK_RANDOM_GENDER, GYRO_BALL, SLUDGE_BOMB, EXPLOSION, DESTINY_BOND
++	db MUK, PLAIN_FORM, DK_RANDOM_GENDER, SCARY_FACE, SCREECH, GUNK_SHOT, PAIN_SPLIT
++	db MAGNEZONE, PLAIN_FORM, DK_GENDERLESS, FLASH_CANNON, EXPLOSION, HIDDEN_POWER, AGILITY
++	db ELECTRODE, PLAIN_FORM, DK_GENDERLESS, LIGHT_SCREEN, EXPLOSION, THUNDER, BUG_BUZZ
++	db AMBIPOM, PLAIN_FORM, DK_RANDOM_GENDER, BATON_PASS, IRON_TAIL, DOUBLE_EDGE, AGILITY
++	db GRANBULL, PLAIN_FORM, DK_RANDOM_GENDER, HEADBUTT, ROAR, RAGE, PLAY_ROUGH
++	db NINETALES, PLAIN_FORM, DK_RANDOM_GENDER, SAFEGUARD, EXTRASENSORY, FLAMETHROWER, FIRE_BLAST
++	db ARCANINE, PLAIN_FORM, DK_RANDOM_GENDER, CRUNCH, OUTRAGE, PLAY_ROUGH, FLARE_BLITZ
++	db WYRDEER, PLAIN_FORM, DK_RANDOM_GENDER, CALM_MIND, DOUBLE_KICK, ZEN_HEADBUTT, MEGAHORN
++	db AZUMARILL, PLAIN_FORM, DK_RANDOM_GENDER, PLAY_ROUGH, SCARY_FACE, DOUBLE_EDGE, CLOSE_COMBAT
++	db ANNIHILAPE, PLAIN_FORM, DK_RANDOM_GENDER, THRASH, CLOSE_COMBAT, OUTRAGE, PHANTOM_FORCE
++	db MACHAMP, PLAIN_FORM, DK_RANDOM_GENDER, THRASH, CLOSE_COMBAT, BULK_UP, CROSS_CHOP
++	db HITMONLEE, PLAIN_FORM, DK_MALE, FORESIGHT, FOCUS_ENERGY, REVERSAL, ENDURE
++	db HITMONCHAN, PLAIN_FORM, DK_MALE, ICE_PUNCH, FIRE_PUNCH, FOCUS_ENERGY, DYNAMICPUNCH
++	db HITMONTOP, PLAIN_FORM, DK_MALE, AGILITY, GYRO_BALL, FORESIGHT, PROTECT
++	db FARIGIRAF, PLAIN_FORM, DK_RANDOM_GENDER, CRUNCH, BATON_PASS, NASTY_PLOT, PSYCHIC_M
++	db TAUROS, PLAIN_FORM, DK_MALE, FOCUS_ENERGY, TAKE_DOWN, ZEN_HEADBUTT, SWAGGER
++	db MILTANK, PLAIN_FORM, DK_FEMALE, SEISMIC_TOSS, GYRO_BALL, HEAL_BELL, REVERSAL
++	db MAGMORTAR, PLAIN_FORM, DK_RANDOM_GENDER, CONFUSE_RAY, FIRE_PUNCH, FOCUS_BLAST, FLAMETHROWER
++	db JYNX, PLAIN_FORM, DK_FEMALE, PSYBEAM, AVALANCHE, BODY_SLAM, NASTY_PLOT
++	db ELECTIVIRE, PLAIN_FORM, DK_RANDOM_GENDER, THUNDERPUNCH, SCREECH, CROSS_CHOP, THUNDERBOLT
++	db XATU, PLAIN_FORM, DK_RANDOM_GENDER, PSYCHIC_M, DRILL_PECK, HAZE, FUTURE_SIGHT
++	db OVERQWIL, PLAIN_FORM, DK_RANDOM_GENDER, CRUNCH, TAKE_DOWN, AQUA_TAIL, POISON_JAB
++	db TENTACRUEL, PLAIN_FORM, DK_RANDOM_GENDER, VENOSHOCK, SCREECH, HEX, SLUDGE_BOMB
++	db SHUCKLE, PLAIN_FORM, DK_RANDOM_GENDER, ROCK_BLAST, BUG_BITE, ROCK_SLIDE, REVERSAL
++	db CORSOLA, PLAIN_FORM, DK_RANDOM_GENDER, POWER_GEM, MIRROR_COAT, EARTH_POWER, REVERSAL
++	db OCTILLERY, PLAIN_FORM, DK_RANDOM_GENDER, FLAMETHROWER, ICE_BEAM, SEED_BOMB, GUNK_SHOT
++	db LANTURN, PLAIN_FORM, DK_RANDOM_GENDER, PSYBEAM, REVERSAL, THUNDERBOLT, TAKE_DOWN
++	db TANGROWTH, PLAIN_FORM, DK_RANDOM_GENDER, BODY_SLAM, PAIN_SPLIT, SWORDS_DANCE, BATON_PASS
++	db VAPOREON, PLAIN_FORM, DK_RANDOM_GENDER, HAZE, SCALD, DOUBLE_EDGE, HYDRO_PUMP
++	db JOLTEON, PLAIN_FORM, DK_RANDOM_GENDER, THUNDER_WAVE, THUNDERBOLT, DOUBLE_EDGE, THUNDER
++	db FLAREON, PLAIN_FORM, DK_RANDOM_GENDER, SCARY_FACE, FLAMETHROWER, DOUBLE_EDGE, FLARE_BLITZ
++	db ESPEON, PLAIN_FORM, DK_RANDOM_GENDER, REFLECT, PSYCHIC_M, DOUBLE_EDGE, POWER_GEM
++	db UMBREON, PLAIN_FORM, DK_RANDOM_GENDER, SCREECH, SUCKER_PUNCH, DOUBLE_EDGE, MEAN_LOOK
++	db LEAFEON, PLAIN_FORM, DK_RANDOM_GENDER, GIGA_DRAIN, SWORDS_DANCE, SEED_BOMB, DOUBLE_EDGE
++	db GLACEON, PLAIN_FORM, DK_RANDOM_GENDER, MIRROR_COAT, ICE_BEAM, DOUBLE_EDGE, BLIZZARD
++	db SYLVEON, PLAIN_FORM, DK_RANDOM_GENDER, LIGHT_SCREEN, MOONBLAST, DOUBLE_EDGE, PLAY_ROUGH
++	db KINGDRA, PLAIN_FORM, DK_RANDOM_GENDER, FOCUS_ENERGY, OUTRAGE, AGILITY, DRAGON_PULSE
++	db GLISCOR, PLAIN_FORM, DK_RANDOM_GENDER, SCREECH, X_SCISSOR, KNOCK_OFF, SWORDS_DANCE
++	db MAMOSWINE, PLAIN_FORM, DK_RANDOM_GENDER, ROCK_BLAST, BULLDOZE, THRASH, EARTHQUAKE
++	db URSALUNA, PLAIN_FORM, DK_RANDOM_GENDER, PLAY_ROUGH, SLASH, EARTHQUAKE, DOUBLE_EDGE
++	db DONPHAN, PLAIN_FORM, DK_RANDOM_GENDER, BODY_PRESS, SCARY_FACE, EARTHQUAKE, GIGA_IMPACT
++	db MANTINE, PLAIN_FORM, DK_RANDOM_GENDER, AGILITY, AIR_SLASH, MIRROR_COAT, HYDRO_PUMP
++	db SKARMORY, PLAIN_FORM, DK_RANDOM_GENDER, SLASH, SCREECH, AIR_SLASH, DRILL_PECK
++	db RAPIDASH, PLAIN_FORM, DK_RANDOM_GENDER, AGILITY, FIRE_BLAST, EXTREMESPEED, FLARE_BLITZ
++	db RHYPERIOR, PLAIN_FORM, DK_RANDOM_GENDER, DOUBLE_EDGE, TAKE_DOWN, STONE_EDGE, EARTHQUAKE
++	db HONCHKROW, PLAIN_FORM, DK_RANDOM_GENDER, WING_ATTACK, SWAGGER, NASTY_PLOT, NIGHT_SLASH
++	db HOUNDOOM, PLAIN_FORM, DK_RANDOM_GENDER, FEINT_ATTACK, DESTINY_BOND, WILL_O_WISP, FLAMETHROWER
++	db MAGCARGO, PLAIN_FORM, DK_RANDOM_GENDER, BODY_PRESS, PAIN_SPLIT, AMNESIA, BODY_SLAM
++	db WEAVILE, PLAIN_FORM, DK_RANDOM_GENDER, SCREECH, NIGHT_SLASH, X_SCISSOR, CRUNCH
++	db SNEASLER, PLAIN_FORM, DK_RANDOM_GENDER, SLASH, SWORDS_DANCE, X_SCISSOR, CLOSE_COMBAT
++	db MISMAGIUS, PLAIN_FORM, DK_RANDOM_GENDER, DESTINY_BOND, SHADOW_BALL, PERISH_SONG, DAZZLINGLEAM
++	db PORYGON_Z, PLAIN_FORM, DK_GENDERLESS, PAIN_SPLIT, BARRIER, THUNDERBOLT, TRI_ATTACK
++	db BLISSEY, PLAIN_FORM, DK_FEMALE, CHARM, HEAL_BELL, BODY_SLAM, LIGHT_SCREEN
++	db LAPRAS, PLAIN_FORM, DK_RANDOM_GENDER, FUTURE_SIGHT, SAFEGUARD, HYDRO_PUMP, OUTRAGE
++	db SNORLAX, PLAIN_FORM, DK_RANDOM_GENDER, OUTRAGE, BELLY_DRUM, CRUNCH, CLOSE_COMBAT
++	db MEGANIUM, PLAIN_FORM, DK_RANDOM_GENDER, BODY_SLAM, SAFEGUARD, PLAY_ROUGH, SOLAR_BEAM
++	db FERALIGATR, PLAIN_FORM, DK_RANDOM_GENDER, ANCIENTPOWER, SLASH, SCREECH, THRASH
++	db STARAPTOR, PLAIN_FORM, DK_RANDOM_GENDER, CLOSE_COMBAT, DRILL_PECK, DOUBLE_EDGE, BRAVE_BIRD
++	db LUXRAY, PLAIN_FORM, DK_RANDOM_GENDER, WILD_CHARGE, IRON_TAIL, PLAY_ROUGH, OUTRAGE
++	db RAMPARDOS, PLAIN_FORM, DK_RANDOM_GENDER, ROCK_SLIDE, DOUBLE_EDGE, BULLDOZE, STONE_EDGE
++	db BASTIODON, PLAIN_FORM, DK_RANDOM_GENDER, IRON_HEAD, COUNTER, MIRROR_COAT, STONE_EDGE
++	db DRIFBLIM, PLAIN_FORM, DK_RANDOM_GENDER, DESTINY_BOND, WILL_O_WISP, EXPLOSION, AMNESIA
++	db BRONZONG, PLAIN_FORM, DK_GENDERLESS, GYRO_BALL, FUTURE_SIGHT, PSYCHIC_M, THUNDER
++	db SPIRITOMB, PLAIN_FORM, DK_RANDOM_GENDER, DREAM_EATER, SHADOW_BALL, PHANTOM_FORCE, NASTY_PLOT
++	db LUCARIO, PLAIN_FORM, DK_RANDOM_GENDER, SWORDS_DANCE, REVERSAL, AURA_SPHERE, DRAGON_PULSE
++	db HIPPOWDON, PLAIN_FORM, DK_RANDOM_GENDER, CRUNCH, BODY_PRESS, EARTHQUAKE, DOUBLE_EDGE
++	db TOXICROAK, PLAIN_FORM, DK_RANDOM_GENDER, POISON_JAB, NASTY_PLOT, SLUDGE_BOMB, CLOSE_COMBAT
++	db ABOMASNOW, PLAIN_FORM, DK_RANDOM_GENDER, RAZOR_LEAF, ICICLE_CRASH, SEED_BOMB, BLIZZARD
++	db DUSKNOIR, PLAIN_FORM, DK_RANDOM_GENDER, SHADOW_BALL, WILL_O_WISP, DARK_PULSE, PSYCHIC_M
++	db GLALIE, PLAIN_FORM, DK_RANDOM_GENDER, ICY_WIND, BITE, CRUNCH, ICICLE_CRASH
++	db FROSLASS, PLAIN_FORM, DK_FEMALE, SPIKES, ICE_BEAM, SHADOW_BALL, WILL_O_WISP
++	db ROTOM, PLAIN_FORM, DK_GENDERLESS, THUNDER_WAVE, THUNDERBOLT, SHADOW_BALL, THUNDER
++	db AVALUGG, PLAIN_FORM, DK_RANDOM_GENDER, TAKE_DOWN, ICICLE_CRASH, ROCK_SLIDE, CRUNCH
++	db BASCULEGION, PLAIN_FORM, DK_MALE, CRUNCH, PHANTOM_FORCE, ZEN_HEADBUTT, DOUBLE_EDGE
++	db BRAVIARY, PLAIN_FORM, DK_MALE, PSYBEAM, AIR_SLASH, PSYCHIC_M, BRAVE_BIRD
++	db GARDEVOIR, PLAIN_FORM, DK_FEMALE, FUTURE_SIGHT, MOONBLAST, ENERGY_BALL, DREAM_EATER
++	db GALLADE, PLAIN_FORM, DK_MALE, SWORDS_DANCE, ZEN_HEADBUTT, SEED_BOMB, NIGHT_SLASH
++	db GOODRA, PLAIN_FORM, DK_RANDOM_GENDER, WATER_PULSE, CURSE, SCALD, IRON_TAIL
++	db ZOROARK, PLAIN_FORM, DK_RANDOM_GENDER, TRANSFORM, SHADOW_BALL, NASTY_PLOT, EXTRASENSORY
++	db GARCHOMP, PLAIN_FORM, DK_RANDOM_GENDER, SLASH, METAL_CLAW, DRAGON_CLAW, EARTHQUAKE
++	db DRAGONITE, PLAIN_FORM, DK_RANDOM_GENDER, AGILITY, DRAGONBREATH, AQUA_TAIL, BARRIER
++	db TYRANITAR, PLAIN_FORM, DK_RANDOM_GENDER, THRASH, DARK_PULSE, ANCIENTPOWER, CRUNCH
++	db RAICHU, ALOLAN_FORM, DK_RANDOM_GENDER, QUICK_ATTACK, THUNDERBOLT, PSYCHIC_M, REVERSAL
++	db NINETALES, ALOLAN_FORM, DK_RANDOM_GENDER, ICY_WIND, EXTRASENSORY, ICE_BEAM, BLIZZARD
++	db GOLEM, ALOLAN_FORM, DK_RANDOM_GENDER, ROCK_SLIDE, WILD_CHARGE, EXPLOSION, DOUBLE_EDGE
++	db MUK, ALOLAN_FORM, DK_RANDOM_GENDER, CRUNCH, SCREECH, GUNK_SHOT, PAIN_SPLIT
++	db EXEGGUTOR, ALOLAN_FORM, DK_RANDOM_GENDER, DRAGON_PULSE, ZEN_HEADBUTT, POWER_WHIP, OUTRAGE
++	db RAPIDASH, GALARIAN_FORM, DK_RANDOM_GENDER, AGILITY, PSYCHIC_M, EXTREMESPEED, MOONBLAST
++	db SLOWBRO, GALARIAN_FORM, DK_RANDOM_GENDER, ZEN_HEADBUTT, SAFEGUARD, AMNESIA, PSYCHIC_M
++	db SLOWKING, GALARIAN_FORM, DK_RANDOM_GENDER, ZEN_HEADBUTT, NASTY_PLOT, SWAGGER, PSYCHIC_M
++	db WEEZING, GALARIAN_FORM, DK_RANDOM_GENDER, GYRO_BALL, PLAY_ROUGH, EXPLOSION, DESTINY_BOND
++	db CORSOLA, GALARIAN_FORM, DK_RANDOM_GENDER, POWER_GEM, MIRROR_COAT, EARTH_POWER, GIGA_DRAIN
++	db ARCANINE, HISUIAN_FORM, DK_RANDOM_GENDER, ROCK_SLIDE, OUTRAGE, STONE_EDGE, FLARE_BLITZ
++	db ELECTRODE, HISUIAN_FORM, DK_GENDERLESS, LIGHT_SCREEN, EXPLOSION, THUNDER, ENERGY_BALL
++	db TYPHLOSION, HISUIAN_FORM, DK_RANDOM_GENDER, SWIFT, DIG, INFERNAL_PARADE, FLAMETHROWER
++	db SAMUROTT, HISUIAN_FORM, DK_RANDOM_GENDER, HEADBUTT, CEASELESS_EDGE, HYDRO_PUMP, CRUNCH
++	db DECIDUEYE, HISUIAN_FORM, DK_RANDOM_GENDER, FALSE_SWIPE, TRIPLE_ARROWS, PETAL_DANCE, AIR_SLASH
++DK_NUM_POOL EQU 137
++
++DK_LeaderTeams:
++; per leader: count, then species, form, gender, 4 moves, nickname (normal difficulty party,
++; banned moves replaced with the mon's own level-up moves)
++	dw .Falkner
++	dw .Whitney
++	dw .Morty
++	dw .Chuck
++	dw .Jasmine
++	dw .Pryce
++	dw .Clair
++.Falkner
++	db 4
++	db MANTINE, PLAIN_FORM, DK_RANDOM_GENDER, WATER_PULSE, HURRICANE, HYDRO_PUMP, MIRROR_COAT
++	dk_nick "Catalina"
++	db NOCTOWL, PLAIN_FORM, DK_RANDOM_GENDER, AERIAL_ACE, HURRICANE, HYPER_VOICE, EXTRASENSORY
++	dk_nick "Hawker"
++	db XATU, PLAIN_FORM, DK_RANDOM_GENDER, CALM_MIND, PSYBEAM, FUTURE_SIGHT, HAZE
++	dk_nick "Nighthawk"
++	db JUMPLUFF, PLAIN_FORM, DK_RANDOM_GENDER, HURRICANE, SLEEP_POWDER, LEECH_SEED, AGILITY
++	dk_nick "Bodenseed"
++.Whitney
++	db 4
++	db NIDOQUEEN, PLAIN_FORM, DK_FEMALE, BODY_SLAM, BULLDOZE, CLOSE_COMBAT, EARTH_POWER
++	dk_nick "BriarRose"
++	db MILTANK, PLAIN_FORM, DK_FEMALE, ROLLOUT, DEFENSE_CURL, BODY_SLAM, REVERSAL
++	dk_nick "UddrDefeat"
++	db FURRET, PLAIN_FORM, DK_RANDOM_GENDER, AGILITY, HEADBUTT, DIG, SLASH
++	dk_nick "Ursula"
++	db SNORLAX, PLAIN_FORM, DK_RANDOM_GENDER, ROLLOUT, DEFENSE_CURL, RAGE, CLOSE_COMBAT
++	dk_nick "Scorn"
++.Morty
++	db 5
++	db MISMAGIUS, PLAIN_FORM, DK_RANDOM_GENDER, NASTY_PLOT, MOONBLAST, SHADOW_BALL, DAZZLINGLEAM
++	dk_nick "Melisandre"
++	db PARASECT, PLAIN_FORM, DK_RANDOM_GENDER, SPORE, X_SCISSOR, GIGA_DRAIN, NIGHT_SHADE
++	dk_nick "Aspority"
++	db WYRDEER, PLAIN_FORM, DK_RANDOM_GENDER, ZEN_HEADBUTT, DOUBLE_EDGE, AGILITY, DOUBLE_KICK
++	dk_nick "NecroDancr"
++	db GENGAR, PLAIN_FORM, DK_RANDOM_GENDER, HEX, HYPNOSIS, SHADOW_BALL, DREAM_EATER
++	dk_nick "Jung-Gar"
++	db ANNIHILAPE, PLAIN_FORM, DK_RANDOM_GENDER, CLOSE_COMBAT, SHADOW_CLAW, BULLDOZE, ROCK_SLIDE
++	dk_nick "DownNSnout"
++.Chuck
++	db 5
++	db GALLADE, PLAIN_FORM, DK_MALE, ZEN_HEADBUTT, KARATE_CHOP, BULK_UP, THUNDERPUNCH
++	dk_nick "PsyChop"
++	db TOXICROAK, PLAIN_FORM, DK_RANDOM_GENDER, SLASH, SWORDS_DANCE, POISON_JAB, SUCKER_PUNCH
++	dk_nick "Dart"
++	db POLIWRATH, PLAIN_FORM, DK_RANDOM_GENDER, SURF, HYPNOSIS, DYNAMICPUNCH, BODY_SLAM
++	dk_nick "TadSwole"
++	db ELECTIVIRE, PLAIN_FORM, DK_RANDOM_GENDER, WILD_CHARGE, THUNDERPUNCH, KARATE_CHOP, HIDDEN_POWER
++	dk_nick "PunchThru"
++	db STARAPTOR, PLAIN_FORM, DK_RANDOM_GENDER, DOUBLE_EDGE, BRAVE_BIRD, CLOSE_COMBAT, DRILL_PECK
++	dk_nick "FethrWeght"
++.Jasmine
++	db 6
++	db MAGNEZONE, PLAIN_FORM, DK_GENDERLESS, THUNDER, VOLT_SWITCH, FLASH_CANNON, AGILITY
++	dk_nick "Polaris"
++	db STEELIX, PLAIN_FORM, DK_RANDOM_GENDER, STONE_EDGE, EARTHQUAKE, IRON_TAIL, DOUBLE_EDGE
++	dk_nick "ShinyHulud"
++	db SKARMORY, PLAIN_FORM, DK_RANDOM_GENDER, TOXIC, STEEL_WING, DRILL_PECK, AIR_SLASH
++	dk_nick "Blackbird"
++	db RHYPERIOR, PLAIN_FORM, DK_RANDOM_GENDER, ROCK_SLIDE, EARTHQUAKE, MEGAHORN, BODY_SLAM
++	dk_nick "Wrecker"
++	db AMPHAROS, PLAIN_FORM, DK_RANDOM_GENDER, THUNDERBOLT, POWER_GEM, DAZZLINGLEAM, DRAGON_PULSE
++	dk_nick "Amphy"
++	db LUCARIO, PLAIN_FORM, DK_RANDOM_GENDER, NASTY_PLOT, AURA_SPHERE, SWIFT, HIDDEN_POWER
++	dk_nick "Stainless"
++.Pryce
++	db 5
++	db GLALIE, PLAIN_FORM, DK_RANDOM_GENDER, SPIKES, EXPLOSION, ICY_WIND, ICICLE_CRASH
++	dk_nick "Betelgeuse"
++	db LAPRAS, PLAIN_FORM, DK_RANDOM_GENDER, CALM_MIND, SURF, THUNDERBOLT, ICE_BEAM
++	dk_nick "Cetus"
++	db GYARADOS, PLAIN_FORM, DK_RANDOM_GENDER, WATERFALL, THRASH, FLY, HIDDEN_POWER
++	dk_nick "Draco"
++	db MAMOSWINE, PLAIN_FORM, DK_RANDOM_GENDER, ICICLE_CRASH, EARTHQUAKE, STOMP, HIDDEN_POWER
++	dk_nick "UrsaMajor"
++	db JYNX, PLAIN_FORM, DK_FEMALE, CALM_MIND, PSYCHIC_M, ICE_BEAM, HIDDEN_POWER
++	dk_nick "Andromeda"
++.Clair
++	db 3
++	db GYARADOS, PLAIN_FORM, DK_RANDOM_GENDER, EARTHQUAKE, STRENGTH, WATERFALL, FLY
++	dk_nick "AdaGyros"
++	db KINGDRA, PLAIN_FORM, DK_RANDOM_GENDER, DRAGON_DANCE, OUTRAGE, WATERFALL, DRAGON_PULSE
++	dk_nick "DarkGin"
++	db TAUROS, PLAIN_FORM, DK_MALE, EARTHQUAKE, DOUBLE_EDGE, FLAME_CHARGE, IRON_HEAD
++	dk_nick "RoastU"
++DK_NUM_LEADERS EQU 7
++
++DK_TMPool:
++; TM and tutor moves for the random move slot (no HMs, no banned moves;
++; SWAGGER has its own weight)
++	db DYNAMICPUNCH, DRAGON_CLAW, CURSE, CALM_MIND, ROAR, TOXIC, BULK_UP, VENOSHOCK
++	db HIDDEN_POWER, HONE_CLAWS, ICE_BEAM, BLIZZARD, HYPER_BEAM, LIGHT_SCREEN, PROTECT, GIGA_DRAIN
++	db SAFEGUARD, BULLDOZE, SOLAR_BEAM, IRON_TAIL, THUNDERBOLT, THUNDER, EARTHQUAKE, RETURN
++	db DIG, PSYCHIC_M, SHADOW_BALL, ROCK_SMASH, REFLECT, FLASH_CANNON, FLAMETHROWER, SLUDGE_BOMB
++	db FIRE_BLAST, SWIFT, AERIAL_ACE, FACADE, FLAME_CHARGE, THIEF, STEEL_WING, ROCK_SLIDE
++	db DAZZLINGLEAM, LEECH_LIFE, FOCUS_BLAST, ENERGY_BALL, FALSE_SWIPE, SCALD, X_SCISSOR, WILD_CHARGE
++	db DARK_PULSE, DRAGON_PULSE, DRAIN_PUNCH, WILL_O_WISP, ACROBATICS, WATER_PULSE, EXPLOSION, SHADOW_CLAW
++	db POISON_JAB, AVALANCHE, GIGA_IMPACT, U_TURN, STONE_EDGE, VOLT_SWITCH, THUNDER_WAVE, GYRO_BALL
++	db SWORDS_DANCE, AGILITY, AQUA_TAIL, BATON_PASS, BODY_SLAM, CHARM, COUNTER, DEFENSE_CURL
++	db DOUBLE_EDGE, DREAM_EATER, EARTH_POWER, ENDURE, FIRE_PUNCH, HEADBUTT, HYPER_VOICE, ICE_PUNCH
++	db ICY_WIND, IRON_HEAD, KNOCK_OFF, PAY_DAY, ROLLOUT, SEED_BOMB, SEISMIC_TOSS, SKILL_SWAP
++	db SLEEP_TALK, SUCKER_PUNCH, THUNDERPUNCH, TRICK, TRICK_ROOM, ZAP_CANNON, ZEN_HEADBUTT
++DK_NUM_TM_POOL EQU 95
++
++DK_ItemPool:
++	db LUM_BERRY, SITRUS_BERRY, SALAC_BERRY, LIECHI_BERRY, PETAYA_BERRY, CUSTAP_BERRY, STARF_BERRY, PERSIM_BERRY
++	db ORAN_BERRY, NO_ITEM, LIFE_ORB, ASSAULT_VEST, BERSERK_GENE, KINGS_ROCK, QUICK_CLAW, FOCUS_BAND
++	db FOCUS_SASH, SCOPE_LENS, CHOICE_BAND, CHOICE_SCARF, CHOICE_SPECS, ROCKY_HELMET, SHELL_BELL, WEAK_POLICY
++	db RED_CARD, EJECT_BUTTON, SCOPE_LENS, TOXIC_ORB, FLAME_ORB, IRON_BALL, LAGGING_TAIL, AIR_BALLOON
++
++DK_TrainerClasses:
++; class, gender, how many names (shortest first) still fit after the class name
++	db YOUNGSTER, DK_MALE, 29 ; Youngster
++	db BUG_CATCHER, DK_MALE, 28 ; Bug Catcher
++	db CAMPER, DK_MALE, 29 ; Camper
++	db PICNICKER, DK_FEMALE, 20 ; Picnicker
++	db FISHER, DK_MALE, 29 ; Fisherman
++	db BIRD_KEEPER, DK_MALE, 28 ; Bird Keeper
++	db HIKER, DK_MALE, 29 ; Hiker
++	db POKEFANM, DK_MALE, 29 ; #fan
++	db POKEFANF, DK_FEMALE, 20 ; #fan
++	db OFFICERM, DK_MALE, 29 ; Officer
++	db OFFICERF, DK_FEMALE, 20 ; Officer
++	db POKEMANIAC, DK_MALE, 29 ; #Maniac
++	db COSPLAYER, DK_FEMALE, 20 ; Cosplayer
++	db SUPER_NERD, DK_MALE, 29 ; Super Nerd
++	db LASS, DK_FEMALE, 20 ; Lass
++	db BEAUTY, DK_FEMALE, 20 ; Beauty
++	db BUG_MANIAC, DK_MALE, 29 ; Bug Maniac
++	db RUIN_MANIAC, DK_MALE, 28 ; Ruin Maniac
++	db FIREBREATHER, DK_MALE, 22 ; Firebreather
++	db JUGGLER, DK_MALE, 29 ; Juggler
++	db SCHOOLBOY, DK_MALE, 29 ; Schoolboy
++	db SCHOOLGIRL, DK_FEMALE, 19 ; Schoolgirl
++	db PSYCHIC_T, DK_MALE, 29 ; Psychic
++	db GENTLEMAN, DK_MALE, 29 ; Gentleman
++	db RICH_BOY, DK_MALE, 29 ; Rich Boy
++	db BREEDER, DK_FEMALE, 20 ; Breeder
++	db COWGIRL, DK_FEMALE, 20 ; Cowgirl
++	db SAILOR, DK_MALE, 29 ; Sailor
++	db SWIMMERM, DK_MALE, 29 ; Scavenger
++	db SCIENTIST, DK_MALE, 29 ; Scientist
++	db BOARDER, DK_MALE, 29 ; Boarder
++	db SKIER, DK_FEMALE, 20 ; Skier
++	db BLACKBELT_T, DK_MALE, 29 ; Black Belt
++	db BATTLE_GIRL, DK_FEMALE, 19 ; Battle Girl
++	db ENGINEER, DK_MALE, 29 ; Engineer
++	db ARTIST, DK_FEMALE, 20 ; Artist
++	db AROMA_LADY, DK_FEMALE, 19 ; Aroma Lady
++	db SIGHTSEERM, DK_MALE, 29 ; Sightseer
++	db SIGHTSEERF, DK_FEMALE, 20 ; Sightseer
++	db COOLTRAINERM, DK_MALE, 28 ; Ace Trainer
++	db COOLTRAINERF, DK_FEMALE, 19 ; Ace Trainer
++	db VETERANM, DK_MALE, 29 ; Veteran
++	db VETERANF, DK_FEMALE, 20 ; Veteran
++DK_NUM_CLASSES EQU 43
++
++DK_MaleNames:
++	db "Ben@"
++	db "MrZ@"
++	db "Pat@"
++	db "Ray@"
++	db "Sal@"
++	db "Sam@"
++	db "Adam@"
++	db "Doug@"
++	db "Eric@"
++	db "Jack@"
++	db "Jake@"
++	db "Jose@"
++	db "Kyle@"
++	db "Pete@"
++	db "Russ@"
++	db "Aaron@"
++	db "Benji@"
++	db "Henry@"
++	db "Jerry@"
++	db "Larry@"
++	db "Scott@"
++	db "Tyler@"
++	db "Alexie@"
++	db "Braden@"
++	db "Darude@"
++	db "Dennis@"
++	db "Gregor@"
++	db "Justin@"
++	db "Frankie@"
++DK_FemaleNames:
++	db "Nan@"
++	db "Barb@"
++	db "Bera@"
++	db "Liza@"
++	db "Mary@"
++	db "Carol@"
++	db "Donna@"
++	db "Emily@"
++	db "Jenny@"
++	db "Karla@"
++	db "Linda@"
++	db "Lissa@"
++	db "Patty@"
++	db "Sadie@"
++	db "Sally@"
++	db "Susan@"
++	db "Beatty@"
++	db "Jessie@"
++	db "Maggie@"
++	db "Ashleigh@"
+diff --git a/data/events/draft_kingdras_vs.asm b/data/events/draft_kingdras_vs.asm
+new file mode 100644
+index 000000000..5aa597664
+--- /dev/null
++++ b/data/events/draft_kingdras_vs.asm
+@@ -0,0 +1,12 @@
++; Big "VS" for the DraftKingdras versus screen (4x2 tiles, column-major).
++; Made from gfx/font/bold.png, scaled 2x and outlined.
++DK_VersusGFX:
++	db $fc, $fc, $fc, $84, $fc, $84, $fc, $84, $fc, $84, $fc, $84, $ff, $87, $ff, $81
++	db $81, $ff, $e0, $ff, $20, $3f, $38, $3f, $08, $0f, $0e, $0f, $02, $03, $03, $03
++	db $3f, $3f, $3f, $21, $3f, $21, $3f, $21, $3f, $21, $3f, $21, $ff, $e1, $ff, $81
++	db $81, $ff, $07, $ff, $05, $fd, $1d, $fd, $11, $f1, $71, $f1, $40, $c0, $c0, $c0
++	db $7f, $7f, $7f, $40, $ff, $c0, $ff, $0f, $f9, $09, $f9, $09, $ff, $0f, $ff, $c0
++	db $40, $7f, $7f, $7f, $f8, $f8, $08, $f8, $0f, $ff, $c0, $ff, $40, $7f, $7f, $7f
++	db $e0, $e0, $e0, $20, $f8, $38, $f8, $08, $f8, $08, $f8, $f8, $f8, $f8, $f8, $08
++	db $0e, $fe, $c2, $fe, $42, $7e, $42, $7e, $c2, $fe, $0e, $fe, $08, $f8, $f8, $f8
++DK_VersusGFXEnd:
+diff --git a/data/events/special_pointers.asm b/data/events/special_pointers.asm
+index 466647fd6..41aefd244 100644
+--- a/data/events/special_pointers.asm
++++ b/data/events/special_pointers.asm
+@@ -185,3 +185,5 @@ SpecialsPointers::
+ 	add_special PetraRewardMenu
+ 	add_special PetraChooseBoxMon
+ 	add_special PetraGiveReward
++	add_special Special_DraftKingdrasBattle
++	add_special Special_DraftKingdras
+diff --git a/engine/battle/core.asm b/engine/battle/core.asm
+index cb693456f..4817fd430 100644
+--- a/engine/battle/core.asm
++++ b/engine/battle/core.asm
+@@ -197,6 +197,8 @@ BattleTurn:
+ .loop
+ 	call CheckContestBattleOver
+ 	ret c
++	call DraftCheckTurnLimit
++	ret c
+ 
+ 	xor a
+ 	ld [wBattlePlayerAction], a
+@@ -211,6 +213,7 @@ BattleTurn:
+ 	call SetEnemyTurn
+ 	call CheckLockedIn
+ 	jr nz, .skip_ai_move
++	call DraftPrepareAIView
+ 	call SwapIllusionAIView
+ 	farcall AIChooseMove
+ 	farcall AI_MaybeSwitch
+@@ -221,6 +224,11 @@ BattleTurn:
+ 	call CheckLockedIn
+ 	jr nz, .skip_iteration
+ .loop1
++	call IsDraftBattle
++	jr nz, .not_draft
++	call DraftPlayerAction
++	jr .skip_iteration
++.not_draft
+ 	call BattleMenu
+ 	ret c
+ 	ld a, [wBattleEnded]
+@@ -501,6 +509,81 @@ CheckLockedIn:
+ 	and 1 << SUBSTATUS_RECHARGE | 1 << SUBSTATUS_CHARGED | 1 << SUBSTATUS_RAMPAGE | 1 << SUBSTATUS_ROLLOUT
+ 	ret
+ 
++IsDraftBattle:
++; Returns z in a DraftKingdras spectator battle.
++	ld a, [wInBattleTowerBattle]
++	cp DRAFT_BATTLE
++	ret
++
++DraftCheckTurnLimit:
++; Returns carry if a draft battle just hit its turn limit.
++	call IsDraftBattle
++	jr nz, .no
++	call UpdateBattleMonInParty
++	call UpdateEnemyMonInParty
++	farjp DK_CheckTurnLimit
++.no
++	and a
++	ret
++
++DraftPrepareAIView:
++	call IsDraftBattle
++	ret nz
++	farjp DK_PrepareAIView
++
++DraftBeforeMove:
++	call IsDraftBattle
++	ret nz
++	farjp DK_BeforeMove
++
++DraftAfterMove:
++	call IsDraftBattle
++	ret nz
++	farjp DK_AfterMove
++
++DraftVersusScreen:
++	call IsDraftBattle
++	ret nz
++	farjp DK_VersusScreen
++
++DraftInitBattleDisplay:
++; InitBattleDisplay without the trainers: an empty field and a text box,
++; and the mons come straight out.
++	hlcoord 0, 12
++	lb bc, 4, 18
++	call Textbox
++	call LoadStandardFont
++	call _LoadBattleFontsHPBar
++	call InitBattleDisplay.BlankBGMap
++	xor a
++	ldh [hMapAnims], a
++	ldh [hSCX], a
++	ldh [hSCY], a
++	ld a, SCREEN_HEIGHT_PX
++	ldh [hWY], a
++	ldh [rWY], a
++	ld a, $1
++	ldh [hBGMapMode], a
++	call ApplyTilemapInVBlank
++	call HideSprites
++	ld a, CGB_BATTLE_COLORS
++	call GetCGBLayout
++	jmp SetPalettes
++
++DraftPlayerAction:
++; The AI picks Team 1's move or switch.
++	farcall DK_ChoosePlayerAction
++	ld a, [wBattlePlayerAction]
++	and a
++	ret nz
++	ld a, [wCurPlayerMove]
++	cp STRUGGLE
++	ret z
++	call SetPlayerTurn
++	ld a, [wCurMoveNum]
++	ld c, a
++	jmp SetChoiceLock
++
+ ParsePlayerAction:
+ 	ld a, [wBattlePlayerAction]
+ 	and a
+@@ -517,7 +600,7 @@ ParsePlayerAction:
+ .using_move
+ 	ld a, [wBattleType]
+ 	cp BATTLETYPE_GHOST
+-	jr z, .lavender_ghost
++	jp z, .lavender_ghost
+ 
+ 	call SetPlayerTurn
+ 	call CheckLockedIn
+@@ -527,6 +610,8 @@ ParsePlayerAction:
+ 	jr z, .reset_rage
+ 	and a
+ 	jr nz, .reset_bide
++	call IsDraftBattle
++	jr z, .setmovedata ; the AI already chose
+ 	xor a
+ 	ld [wMoveSelectionMenuType], a
+ 	inc a ; ld a, ACROBATICS
+@@ -710,6 +795,7 @@ GetMoveEffect:
+ 	ret
+ 
+ PerformMove:
++	call DraftBeforeMove
+ 	xor a
+ 	ld [wDamageTaken], a
+ 	ld [wDamageTaken + 1], a
+@@ -729,6 +815,7 @@ PerformMove:
+ 	jr z, .end_protect
+ 	farcall DoTurn
+ .end_protect
++	call DraftAfterMove
+ 	ld a, BATTLE_VARS_SUBSTATUS2
+ 	call GetBattleVarAddr
+ 	res SUBSTATUS_IN_ABILITY, [hl]
+@@ -1052,6 +1139,10 @@ GetBothSwitchTarget:
+ 
+ GetPlayerSwitchTarget:
+ ; Returns switch target in a
++	call IsDraftBattle
++	jr nz, .not_draft
++	farjp DK_GetPlayerSwitchTarget
++.not_draft
+ 	call LoadStandardMenuHeader
+ 	call SetUpBattlePartyMenu_NoLoop
+ 	call ForcePickSwitchMonInBattle
+@@ -2245,6 +2336,8 @@ WinTrainerBattle:
+ 	ld a, [wInBattleTowerBattle]
+ 	and a
+ 	jr z, .not_battle_tower
++	cp DRAFT_BATTLE
++	jr z, .draft_battle
+ 
+ 	call EmptyBattleTextbox
+ 	ld c, $3
+@@ -2259,6 +2352,16 @@ WinTrainerBattle:
+ 	call ClearTileMap
+ 	jmp ClearBGPalettes
+ 
++.draft_battle
++	; Pay Day money doesn't go to the spectator
++	xor a
++	ld hl, wPayDayMoney
++	ld [hli], a
++	ld [hli], a
++	ld [hl], a
++	call ClearTileMap
++	jmp ClearBGPalettes
++
+ .not_battle_tower
+ 	ld a, [wBattleType]
+ 	cp BATTLETYPE_CANLOSE
+@@ -2625,10 +2728,14 @@ LostBattle:
+ 	ld c, 40
+ 	call BattleDelayFrames
+ 
++	call IsDraftBattle
++	jr z, .draft_battle
++
+ 	call EmptyBattleTextbox
+ 	ld c, 2
+ 	farcall BattleTowerText
+ 	call WaitPressAorB_BlinkCursor
++.draft_battle
+ 	call ClearTileMap
+ 	jmp ClearBGPalettes
+ 
+@@ -2740,8 +2847,11 @@ SlideEnemyPicOut:
+ 	ld a, 8
+ 	; fallthrough
+ SlideBattlePicOut:
+-	ldh [hMapObjectIndexBuffer], a
+ 	ld c, a
++	call IsDraftBattle
++	ret z ; no trainers on the field in a draft battle
++	ld a, c
++	ldh [hMapObjectIndexBuffer], a
+ .loop
+ 	push bc
+ 	push hl
+@@ -7828,6 +7938,14 @@ UserSentOutText:
+ 	and a
+ 	jr nz, Function_BattleTextEnemySentOut
+ 
++	call IsDraftBattle
++	jr nz, .not_draft
++	; "Hiker Russ sent out X!", not "Go! X!": Team 1 isn't the player's
++	farcall DK_BufferTeam1Name
++	ld hl, DraftTeam1SentOutText
++	jmp BattleTextbox
++.not_draft
++
+ 	ld a, [wLinkMode]
+ 	and a
+ 	jr z, .not_linked
+@@ -7915,6 +8033,12 @@ TextJump_BattleMonNick01:
+ 	text_end
+ 
+ WithdrawPkmnText:
++	call IsDraftBattle
++	jr nz, .not_draft
++	farcall DK_BufferTeam1Name
++	ld hl, DraftTeam1WithdrewText
++	jmp BattleTextbox
++.not_draft
+ 	ld hl, .WithdrawPkmnText
+ 	jmp BattleTextbox
+ 
+@@ -7985,6 +8109,14 @@ TextJump_ComeBack:
+ 	text_far Text_ComeBack
+ 	text_end
+ 
++DraftTeam1SentOutText:
++	text_far DK_Team1SentOutText
++	text_end
++
++DraftTeam1WithdrewText:
++	text_far DK_Team1WithdrewText
++	text_end
++
+ HandleSafariAngerEatingStatus:
+ 	ld hl, wSafariMonEating
+ 	ld a, [hl]
+@@ -8250,6 +8382,7 @@ BattleIntro:
+ .skip_music
+ 	farcall ShowLinkBattleParticipants
+ 	farcall FindFirstAliveMonAndStartBattle
++	call DraftVersusScreen
+ 	call DisableSpriteUpdates
+ 	farcall ClearBattleRAM
+ 	call InitEnemy
+@@ -8258,8 +8391,14 @@ BattleIntro:
+ 	call GetCGBLayout
+ 	ld hl, rLCDC
+ 	res 6, [hl] ; win tilemap 0
++	call IsDraftBattle
++	jr z, .draft
+ 	call InitBattleDisplay
+ 	call BattleStartMessage
++	jr .display_done
++.draft
++	call DraftInitBattleDisplay
++.display_done
+ 	ld hl, rLCDC
+ 	set 6, [hl] ; win tilemap 1
+ 	xor a
+@@ -8332,9 +8471,12 @@ InitEnemyTrainer:
+ 	ldh [hGraphicStartTile], a
+ 	dec a
+ 	ld [wEnemyItemState], a
++	call IsDraftBattle
++	jr z, .no_pic ; the versus screen showed the trainers
+ 	hlcoord 12, 0
+ 	lb bc, 7, 7
+ 	predef PlaceGraphic
++.no_pic
+ 	ld a, -1
+ 	ld [wCurOTMon], a
+ 	ld a, TRAINER_BATTLE
+diff --git a/engine/battle/effect_commands.asm b/engine/battle/effect_commands.asm
+index 91d1ce338..217a4c8d3 100644
+--- a/engine/battle/effect_commands.asm
++++ b/engine/battle/effect_commands.asm
+@@ -636,6 +636,7 @@ HitConfusion:
+ .enemy
+ 	ld c, $1
+ 	call TakeOpponentDamage
++	farcall DK_ConfusionHit
+ 	jmp BattleCommand_raisesub
+ 
+ BattleCommand_checkobedience:
+@@ -2613,6 +2614,13 @@ FailText_CheckOpponentProtect:
+ BattleCommand_criticaltext:
+ ; Prints the message for critical hits.
+ 
++	; DraftKingdras scoring counts critical hits (1; 2 is a one-hit KO move)
++	ld a, [wCriticalHit]
++	dec a
++	jr nz, .not_crit
++	farcall DK_CountCrit
++.not_crit
++
+ ; If there is no message to be printed, wait 20 frames.
+ 	ld a, [wCriticalHit]
+ 	and a
+diff --git a/engine/battle/start_battle.asm b/engine/battle/start_battle.asm
+index e4ae45d78..27d6d0789 100644
+--- a/engine/battle/start_battle.asm
++++ b/engine/battle/start_battle.asm
+@@ -32,7 +32,14 @@ FindFirstAliveMonAndStartBattle:
+ 	add hl, de
+ 	ld a, [hl]
+ 	ld [wBattleMonLevel], a
++	ld a, [wInBattleTowerBattle]
++	cp DRAFT_BATTLE
++	jr z, .draft
+ 	farcall DoBattleTransition
++	jr .transition_done
++.draft
++	farcall DK_StartWithoutTransition ; straight to the versus screen
++.transition_done
+ 	farcall _LoadBattleFontsHPBar
+ 	ld a, 1
+ 	ldh [hBGMapMode], a
+diff --git a/engine/battle_anims/anim_commands.asm b/engine/battle_anims/anim_commands.asm
+index 3dd9befc2..8b7d2ac65 100644
+--- a/engine/battle_anims/anim_commands.asm
++++ b/engine/battle_anims/anim_commands.asm
+@@ -1,6 +1,8 @@
+ ; Battle animation command interpreter.
+ 
+ PlayBattleAnim:
++	call CheckDraftSkip
++	ret nz ; no animations while a draft battle skips to the end
+ 	ld hl, rIE
+ 	set LCD_STAT, [hl]
+ 
+diff --git a/engine/events/draft_kingdras.asm b/engine/events/draft_kingdras.asm
+new file mode 100644
+index 000000000..a800fd5ac
+--- /dev/null
++++ b/engine/events/draft_kingdras.asm
+@@ -0,0 +1,1447 @@
++; DraftKingdras: Goldenrod Game Corner fantasy draft.
++; Two 3-mon teams fight while the player watches. Team 1 uses the player's
++; party slots and Team 2 the enemy trainer's, and the enemy AI plays both
++; sides (see DK_ChoosePlayerAction). wInBattleTowerBattle = DRAFT_BATTLE
++; reuses the Battle Tower rules: no EXP, items, money, whiteout or obedience.
++
++Special_DraftKingdrasBattle:
++; Test entry: two random teams, one battle.
++	call DK_GenerateTeams
++	; fallthrough
++
++DK_RunBattle:
++; Runs one spectator battle with the teams in sDK_Teams. hScriptVar = 0 if
++; Team 1 won, 1 if Team 2 won, 2 on a draw. The player's party and options
++; are restored afterwards, and sDK_Points holds the scores.
++	; Back up the party and battle options. Nothing here is saved to the
++	; file, so turning the game off mid-battle loses nothing.
++	ld a, BANK(sDK_PartyBackup)
++	call GetSRAMBank
++	ld hl, wPartyCount
++	ld de, sDK_PartyBackup
++	ld bc, wPartyMonNicknamesEnd - wPartyCount
++	rst CopyBytes
++	ld a, [wOptions1]
++	ld [sDK_Options1], a
++	ld a, [wOptions2]
++	ld [sDK_Options2], a
++	ld a, [wOptions3]
++	ld [sDK_Options3], a
++	call CloseSRAM
++
++	; Set mode (no "will you switch?" prompts), instant text, and fast
++	; battle effects, whatever the player's own options are
++	ld hl, wOptions2
++	res BATTLE_SWITCH, [hl]
++	res BATTLE_PREDICT, [hl]
++	ld hl, wOptions1
++	ld a, [hl]
++	and ~TEXT_DELAY_MASK
++	or INST_TEXT | (1 << BATTLE_EFFECTS)
++	ld [hl], a
++	ld hl, wOptions3
++	set FAST_BATTLE_F, [hl]
++
++	; Team 1 is built in the OT party, then moved to the player's party
++	xor a
++	call DK_LoadTeamToOT
++	ld hl, wOTPartyCount
++	ld de, wPartyCount
++	ld bc, wPartyMonNicknamesEnd - wPartyCount
++	rst CopyBytes
++
++	ld a, 1
++	call DK_LoadTeamToOT
++
++	; Level, Exp, stats and full HP for both teams
++	ld a, DRAFT_LEVEL
++	farcall BT_SetLevel
++
++	; Team 2's trainer
++	ld a, BANK(sDK_TrainerClasses)
++	call GetSRAMBank
++	ld a, [sDK_TrainerClasses + 1]
++	ld [wOtherTrainerClass], a
++	ld hl, sDK_TrainerNames + NAME_LENGTH
++	ld de, wOTPlayerName
++	ld bc, NAME_LENGTH
++	rst CopyBytes
++	call CloseSRAM
++	ld a, 1
++	ld [wOtherTrainerID], a
++
++	xor a
++	ld [wBattleType], a ; BATTLETYPE_NORMAL
++	ld [wLinkMode], a
++	ld [wDraftSkip], a
++	ldh [hJoypadSum], a
++	ld a, (1 << 7) | 1
++	ld [wBattleScriptFlags], a
++	ld a, DRAFT_BATTLE
++	ld [wInBattleTowerBattle], a
++
++	; clear the scoring stats
++	ld a, BANK(sDK_Stats)
++	call GetSRAMBank
++	ld hl, sDK_Stats
++	ld bc, sDK_StatsEnd - sDK_Stats
++	xor a
++	rst ByteFill
++	call CloseSRAM
++
++	predef StartBattle
++
++	xor a
++	ld [wInBattleTowerBattle], a
++	ld [wDraftSkip], a
++	ld a, [wBattleResult]
++	and $3f
++	ldh [hScriptVar], a
++	call DK_ScoreBattle
++
++	; Restore the player's party and options
++	ld a, BANK(sDK_PartyBackup)
++	call GetSRAMBank
++	ld hl, sDK_PartyBackup
++	ld de, wPartyCount
++	ld bc, wPartyMonNicknamesEnd - wPartyCount
++	rst CopyBytes
++	ld a, [sDK_Options1]
++	ld [wOptions1], a
++	ld a, [sDK_Options2]
++	ld [wOptions2], a
++	ld a, [sDK_Options3]
++	ld [wOptions3], a
++	jmp CloseSRAM
++
++DK_LoadTeamToOT:
++; Clears the OT party and fills it with team a (0 or 1) from sDK_Teams.
++	push af
++	ld hl, wOTPartyCount
++	ld bc, wOTPartyDataEnd - wOTPartyCount
++	xor a
++	rst ByteFill
++	ld a, -1
++	ld [wOTPartySpecies], a
++
++	ld a, BANK(sDK_Teams)
++	call GetSRAMBank
++	pop af
++	push af
++	ld hl, sDK_Nicknames
++	ld bc, MON_NAME_LENGTH * DRAFT_TEAM_SIZE
++	rst AddNTimes
++	ld d, h
++	ld e, l
++	pop af
++	ld hl, sDK_Teams
++	ld bc, DK_REC_SIZE * DRAFT_TEAM_SIZE
++	rst AddNTimes
++	ld b, DRAFT_TEAM_SIZE
++.loop
++	push bc
++	call DK_AppendOTMon
++	pop bc
++	dec b
++	jr nz, .loop
++	jmp CloseSRAM
++
++DK_AppendOTMon:
++; Appends the DK_REC_SIZE record at hl, with the nickname at de, to the OT
++; party. hl and de end past them.
++; Record: species, form, item, 4 moves, 3 DV bytes, personality.
++	push de
++	push hl
++	ld hl, wOTPartySpecies
++	ld a, [wOTPartyCount]
++	ld c, a
++	ld b, 0
++	add hl, bc
++	pop de
++	ld a, [de]
++	ld [hli], a
++	ld [hl], -1
++
++	; de = mon struct, hl = record
++	ld hl, wOTPartyMon1
++	ld a, [wOTPartyCount]
++	call GetPartyLocation
++	push de
++	ld d, h
++	ld e, l
++	pop hl
++
++	ld bc, 1
++	ld a, MON_SPECIES
++	call .Copy
++	ld bc, 1
++	ld a, MON_FORM
++	call .Copy
++	ld bc, 1
++	ld a, MON_ITEM
++	call .Copy
++	ld bc, NUM_MOVES
++	ld a, MON_MOVES
++	call .Copy
++
++	push hl
++	ld hl, MON_MOVES
++	add hl, de
++	push de
++	push hl
++	ld hl, MON_PP
++	add hl, de
++	ld d, h
++	ld e, l
++	pop hl
++	predef FillPP
++	pop de
++	pop hl
++
++	ld bc, 3
++	ld a, MON_DVS
++	call .Copy
++	ld bc, 1
++	ld a, MON_PERSONALITY
++	call .Copy
++
++	push hl
++	ld hl, MON_HAPPINESS
++	add hl, de
++	ld [hl], 255
++
++	; Nickname
++	ld hl, wOTPartyMonNicknames
++	ld a, [wOTPartyCount]
++	call SkipNames
++	ld d, h
++	ld e, l
++	pop bc ; end of record
++	pop hl ; nickname
++	push bc
++	ld bc, MON_NAME_LENGTH
++	rst CopyBytes
++	ld d, h
++	ld e, l
++
++	ld hl, wOTPartyCount
++	inc [hl]
++	pop hl
++	ret
++
++.Copy:
++; Copies bc bytes from hl to de+a. Preserves de, advances hl.
++	push de
++	add e
++	ld e, a
++	adc d
++	sub e
++	ld d, a
++	rst CopyBytes
++	pop de
++	ret
++
++; Battle hooks (called from engine/battle/core.asm when in a draft battle)
++
++DK_PrepareAIView:
++; The AI on both sides sees every move of the mon it faces.
++	ld hl, wBattleMonMoves
++	ld de, wPlayerUsedMoves
++	ld bc, NUM_MOVES
++	rst CopyBytes
++	ret
++
++DK_ChoosePlayerAction:
++; Runs the enemy AI for Team 1 by mirroring the battle state.
++; Sets wBattlePlayerAction (0 = move, 1 = switch), wPlayerSwitchTarget,
++; wCurMoveNum and wCurPlayerMove.
++	xor a
++	ld [wBattlePlayerAction], a
++	ld [wPlayerSwitchTarget], a
++	ld hl, DK_ChoosePlayerAction_RunAI
++	call DK_KeepAIScratch
++	call SetPlayerTurn
++
++	ld a, [wPlayerSwitchTarget]
++	and a
++	jr z, .use_move
++	ld a, 1
++	ld [wBattlePlayerAction], a
++	ret
++
++.use_move
++	farcall CheckUsableMoves
++	jr z, .has_moves
++	ld a, STRUGGLE
++	ld [wCurPlayerMove], a
++	ret
++
++.has_moves
++	ld a, [wCurMoveNum]
++	cp NUM_MOVES
++	jr nc, .find_usable
++	farcall CheckUsableMove
++	jr z, .got_move
++.find_usable
++	ld c, 0
++.find_loop
++	ld a, c
++	ld [wCurMoveNum], a
++	push bc
++	farcall CheckUsableMove
++	pop bc
++	jr z, .got_move
++	inc c
++	ld a, c
++	cp NUM_MOVES
++	jr c, .find_loop
++	xor a
++	ld [wCurMoveNum], a
++.got_move
++	ld a, [wCurMoveNum]
++	ld c, a
++	ld b, 0
++	ld hl, wBattleMonMoves
++	add hl, bc
++	ld a, [hl]
++	ld [wCurPlayerMove], a
++	ret
++
++DK_ChoosePlayerAction_RunAI:
++	call DK_SwapSides
++	call DK_PrepareAIView
++	farcall AIChooseMove
++	farcall AI_MaybeSwitch
++	jmp DK_SwapSides
++
++DK_GetPlayerSwitchTarget:
++; Team 1 picks its next mon (faint, U-turn, Baton Pass...) with the
++; enemy AI's switch scoring, on the mirrored battle state.
++	ld hl, .run_ai
++	jr DK_KeepAIScratch
++
++.run_ai
++	call DK_SwapSides
++	farcall GetSwitchScores
++	call DK_SwapSides
++	ld a, [wEnemySwitchMonParam]
++	inc a ; switch targets are 1-indexed
++	ld [wPlayerSwitchTarget], a
++	ret
++
++DK_KeepAIScratch:
++; Calls hl, keeping the enemy AI's own switch state, which it still
++; needs at the end of the turn.
++	ld a, [wEnemyAISwitchScore]
++	ld b, a
++	ld a, [wEnemySwitchMonParam]
++	ld c, a
++	ld a, [wEnemySwitchMonIndex]
++	push bc
++	push af
++	call _hl_
++	pop af
++	ld [wEnemySwitchMonIndex], a
++	pop bc
++	ld a, b
++	ld [wEnemyAISwitchScore], a
++	ld a, c
++	ld [wEnemySwitchMonParam], a
++	ret
++
++DK_SwapSides:
++; Swaps every player/enemy battle variable pair in DK_SwapTable.
++	ld hl, DK_SwapTable
++.loop
++	ld a, [hli]
++	ld e, a
++	ld a, [hli]
++	ld d, a
++	or e
++	ret z
++	ld a, [hli]
++	ld c, a
++	ld a, [hli]
++	ld b, a
++	ld a, [hli]
++	push hl
++	ld h, b
++	ld l, c
++.swap
++	push af
++	ld a, [de]
++	ld b, [hl]
++	ld [hli], a
++	ld a, b
++	ld [de], a
++	inc de
++	pop af
++	dec a
++	jr nz, .swap
++	pop hl
++	jr .loop
++
++dk_swap: MACRO
++	dw \1, \2
++	db \3
++ENDM
++
++DK_SwapTable:
++	dk_swap wEnemyMoveStruct, wPlayerMoveStruct, wPlayerMoveStruct - wEnemyMoveStruct
++	dk_swap wEnemyMonNickname, wBattleMonNickname, MON_NAME_LENGTH
++	dk_swap wBattleMon, wEnemyMon, wBattleMonStructEnd - wBattleMon
++	dk_swap wPlayerSubStatus1, wEnemySubStatus1, wEnemySubStatus1 - wPlayerSubStatus1
++	dk_swap wPlayerAbility, wEnemyAbility, wEnemyAbility - wPlayerAbility
++	dk_swap wPlayerIllusion, wEnemyIllusion, 1
++	dk_swap wPlayerSelectedMove, wEnemySelectedMove, 1
++	dk_swap wPlayerMetronomeCount, wEnemyMetronomeCount, 1
++	dk_swap wPlayerSwitchTarget, wEnemySwitchTarget, 1
++	dk_swap wPlayerStatLevels, wEnemyStatLevels, wEnemyStatLevels - wPlayerStatLevels
++	dk_swap wPlayerTurnsTaken, wEnemyTurnsTaken, 1
++	dk_swap wPlayerSubstituteHP, wEnemySubstituteHP, 2
++	dk_swap wCurPlayerMove, wCurEnemyMove, 1
++	dk_swap wCurMoveNum, wCurEnemyMoveNum, 1
++	dk_swap wLastPlayerCounterMove, wLastEnemyCounterMove, 1
++	dk_swap wPlayerHazards, wEnemyHazards, 1
++	dk_swap wPlayerScreens, wEnemyScreens, wPlayerGuards + 1 - wPlayerScreens
++	dk_swap wLastPlayerMove, wLastEnemyMove, 1
++	dk_swap wPlayerFutureSightCount, wEnemyFutureSightCount, 1
++	dk_swap wPlayerFutureSightDamage, wEnemyFutureSightDamage, 2
++	dk_swap wPlayerTrappingMove, wEnemyTrappingMove, 1
++	dk_swap wPlayerWrapCount, wEnemyWrapCount, 1
++	dk_swap wPlayerCharging, wEnemyCharging, 1
++	dk_swap wTempBattleMonSpecies, wTempEnemyMonSpecies, 1
++	dk_swap wCurBattleMon, wCurOTMon, 1
++	dk_swap wPartyCount, wOTPartyCount, wPartyMons - wPartyCount
++	dk_swap wPartyMon1, wOTPartyMon1, PARTYMON_STRUCT_LENGTH * 3
++	dk_swap wPartyMon4, wOTPartyMon4, PARTYMON_STRUCT_LENGTH * 3
++	dw 0
++
++	assert wPartyMons - wPartyCount == wOTPartyMons - wOTPartyCount
++	assert wEnemyMonStructEnd - wEnemyMon == wBattleMonStructEnd - wBattleMon
++	assert wEnemyScreens - wPlayerScreens == wEnemyGuards - wPlayerGuards
++
++DK_CheckTurnLimit:
++; After DRAFT_TURN_LIMIT turns, the team with more HP left (in HP bar
++; pixels) wins. Returns carry if the battle ended.
++	ld a, [wTotalBattleTurns]
++	cp DRAFT_TURN_LIMIT
++	ccf
++	ret nc
++
++	ld hl, wPartyMon1
++	ld a, [wPartyCount]
++	call DK_SumHPPixels
++	push bc
++	ld hl, wOTPartyMon1
++	ld a, [wOTPartyCount]
++	call DK_SumHPPixels
++	pop de
++	; de = Team 1, bc = Team 2
++	ld a, d
++	cp b
++	jr nz, .compare
++	ld a, e
++	cp c
++.compare
++	ld a, DRAW
++	jr z, .got_result
++	ld a, WIN
++	jr nc, .got_result
++	ld a, LOSE
++.got_result
++	ld [wBattleResult], a
++	ld a, 1
++	ld [wBattleEnded], a
++	ld hl, DK_TimeUpText
++	call BattleTextbox
++	scf
++	ret
++
++DK_SumHPPixels:
++; bc = sum of HP bar pixels (0-48 each) for a mons at hl.
++	ld bc, 0
++	and a
++	ret z
++.loop
++	push af
++	push hl
++	push bc
++	ld de, MON_HP
++	add hl, de
++	ld a, [hli]
++	ld b, a
++	ld a, [hli]
++	ld c, a
++	ld a, [hli]
++	ld d, a
++	ld e, [hl]
++	predef ComputeHPBarPixels
++	pop bc
++	ld a, e
++	add c
++	ld c, a
++	adc b
++	sub c
++	ld b, a
++	pop hl
++	ld de, PARTYMON_STRUCT_LENGTH
++	add hl, de
++	pop af
++	dec a
++	jr nz, .loop
++	ret
++
++DK_TimeUpText:
++	text "Time's up!"
++	line "Judging by HP…"
++	prompt
++
++; Moves and items that stall or flood the screen with text are never given
++; to draft teams (decided with the user, Dec 2026).
++
++DK_IsBannedMove:
++; Returns carry if move a is banned. Preserves a.
++	push hl
++	push bc
++	ld hl, DK_BannedMoves
++	ld b, DK_BannedMoves.End - DK_BannedMoves
++	jr DK_IsInList
++
++DK_IsBannedItem:
++; Returns carry if item a is banned. Preserves a.
++	push hl
++	push bc
++	ld hl, DK_BannedItems
++	ld b, DK_BannedItems.End - DK_BannedItems
++	; fallthrough
++DK_IsInList:
++; (move and item IDs use the whole byte, so the lists have no terminator)
++	cp [hl]
++	jr z, .found
++	inc hl
++	dec b
++	jr nz, DK_IsInList
++	and a
++	pop bc
++	pop hl
++	ret
++
++.found
++	scf
++	pop bc
++	pop hl
++	ret
++
++DK_BannedMoves:
++	; evasion and accuracy
++	db DOUBLE_TEAM, MINIMIZE, SMOKESCREEN, FLASH, MUD_SLAP, OCTAZOOKA
++	; healing
++	db RECOVER, ROOST, REST, FRESH_SNACK, HEALINGLIGHT
++	; weather
++	db SANDSTORM, HAIL, RAIN_DANCE, SUNNY_DAY
++	; other stalling and text-heavy moves
++	db SUBSTITUTE, ATTRACT
++.End
++
++DK_BannedItems:
++	db LEFTOVERS, BRIGHTPOWDER
++.End
++
++; Scoring
++
++DK_InDraft:
++; Returns z in a draft battle.
++	ld a, [wInBattleTowerBattle]
++	cp DRAFT_BATTLE
++	ret
++
++DK_UserIndex:
++; a = 0-5 for the mon whose turn it is (hBattleTurn)
++	ldh a, [hBattleTurn]
++	and a
++	jr nz, DK_EnemyIndex
++DK_PlayerIndex:
++	ld a, [wCurBattleMon]
++	ret
++
++DK_TargetIndex:
++	ldh a, [hBattleTurn]
++	and a
++	jr z, DK_EnemyIndex
++	jr DK_PlayerIndex
++
++DK_EnemyIndex:
++	ld a, [wCurOTMon]
++	add DRAFT_TEAM_SIZE
++	ret
++
++DK_StatsFor:
++; hl = sDK_Stats entry for mon a. SRAM must be open.
++	ld hl, sDK_Stats
++	ld bc, DK_STAT_SIZE
++	rst AddNTimes
++	ret
++
++DK_ReadTargetState:
++; Copies the target's state (DK_SNAP_SIZE bytes) to de.
++	ldh a, [hBattleTurn]
++	and a
++	jr nz, .player
++	ld hl, wEnemyMonHP
++	ld bc, 4 ; HP, max HP
++	rst CopyBytes
++	ld a, [wEnemyMonStatus]
++	ld [de], a
++	inc de
++	ld hl, wEnemySubStatus1
++	ld bc, 4
++	rst CopyBytes
++	ld a, [wEnemyWrapCount]
++	ld [de], a
++	inc de
++	ld a, [wEnemyDisableCount]
++	ld [de], a
++	inc de
++	ld a, [wEnemyEncoreCount]
++	ld [de], a
++	ret
++
++.player
++	ld hl, wBattleMonHP
++	ld bc, 4
++	rst CopyBytes
++	ld a, [wBattleMonStatus]
++	ld [de], a
++	inc de
++	ld hl, wPlayerSubStatus1
++	ld bc, 4
++	rst CopyBytes
++	ld a, [wPlayerWrapCount]
++	ld [de], a
++	inc de
++	ld a, [wPlayerDisableCount]
++	ld [de], a
++	inc de
++	ld a, [wPlayerEncoreCount]
++	ld [de], a
++	ret
++
++	assert wEnemyMonMaxHP == wEnemyMonHP + 2
++	assert wBattleMonMaxHP == wBattleMonHP + 2
++
++DK_BeforeMove:
++	ld a, BANK(sDK_SnapBefore)
++	call GetSRAMBank
++	call DK_TargetIndex
++	ld [sDK_SnapTarget], a
++	ld de, sDK_SnapBefore
++	call DK_ReadTargetState
++	jmp CloseSRAM
++
++DK_AfterMove:
++; Credits the user with what its move did to the target: damage (no
++; overkill), KOs, status and volatile status.
++	ld a, BANK(sDK_SnapAfter)
++	call GetSRAMBank
++	; skip if the target changed during the move
++	call DK_TargetIndex
++	ld hl, sDK_SnapTarget
++	cp [hl]
++	jmp nz, CloseSRAM
++	ld de, sDK_SnapAfter
++	call DK_ReadTargetState
++
++	call DK_UserIndex
++	call DK_StatsFor
++	push hl
++
++	; damage = HP before - HP after, if positive
++	ld a, [sDK_SnapBefore + 1]
++	ld hl, sDK_SnapAfter + 1
++	sub [hl]
++	ld c, a
++	ld a, [sDK_SnapBefore]
++	dec hl
++	sbc [hl]
++	ld b, a
++	jr c, .no_damage
++	or c
++	jr z, .no_damage
++	ld a, [sDK_SnapBefore + 2]
++	ld d, a
++	ld a, [sDK_SnapBefore + 3]
++	ld e, a
++	predef ComputeHPBarPixels
++	pop hl
++	push hl
++	ld a, [hl]
++	add e
++	ld [hli], a
++	jr nc, .no_damage
++	inc [hl]
++.no_damage
++	pop hl
++	push hl
++
++	; KO: the target had HP before and has none after
++	ld a, [sDK_SnapBefore]
++	ld b, a
++	ld a, [sDK_SnapBefore + 1]
++	or b
++	jr z, .no_ko
++	ld a, [sDK_SnapAfter]
++	ld b, a
++	ld a, [sDK_SnapAfter + 1]
++	or b
++	jr nz, .no_ko
++	ld bc, DK_STAT_KOS
++	add hl, bc
++	inc [hl]
++	inc hl ; DK_STAT_OHKOS
++	; from full HP?
++	ld a, [sDK_SnapBefore]
++	ld b, a
++	ld a, [sDK_SnapBefore + 2]
++	cp b
++	jr nz, .no_ko
++	ld a, [sDK_SnapBefore + 1]
++	ld b, a
++	ld a, [sDK_SnapBefore + 3]
++	cp b
++	jr nz, .no_ko
++	inc [hl]
++.no_ko
++	pop hl
++	push hl
++
++	; status: none before, some after
++	ld a, [sDK_SnapBefore + 4]
++	and a
++	jr nz, .no_status
++	ld a, [sDK_SnapAfter + 4]
++	and a
++	jr z, .no_status
++	ld bc, DK_STAT_STATUS
++	add hl, bc
++	inc [hl]
++.no_status
++	pop hl
++
++	; volatile statuses: newly set substatus bits...
++	ld bc, DK_STAT_VOLATILE
++	add hl, bc
++	ld de, DK_VolatileMasks
++	ld bc, sDK_SnapBefore + 5 ; substatus 1
++.substatus_loop
++	ld a, [de]
++	and a
++	jr z, .counters
++	push de
++	ld d, a
++	ld a, [bc] ; before
++	cpl
++	ld e, a
++	push hl
++	ld hl, DK_SNAP_SIZE
++	add hl, bc
++	ld a, [hl] ; after
++	pop hl
++	and e
++	and d
++.count_bits
++	and a
++	jr z, .next_substatus
++	inc [hl]
++	ld d, a
++	dec a
++	and d ; clear the lowest set bit
++	jr .count_bits
++.next_substatus
++	pop de
++	inc de
++	inc bc
++	jr .substatus_loop
++
++.counters
++	; ...and the wrap, disable and encore counters starting
++	ld e, 3
++.counter_loop
++	ld a, [bc]
++	and a
++	jr nz, .next_counter
++	push hl
++	ld hl, DK_SNAP_SIZE
++	add hl, bc
++	ld a, [hl]
++	pop hl
++	and a
++	jr z, .next_counter
++	inc [hl]
++.next_counter
++	inc bc
++	dec e
++	jr nz, .counter_loop
++	jmp CloseSRAM
++
++DK_VolatileMasks:
++; substatus 1-4 bits that count as a volatile status
++	db 1 << SUBSTATUS_IN_LOVE | 1 << SUBSTATUS_PERISH | 1 << SUBSTATUS_CURSE
++	db 1 << SUBSTATUS_CANT_RUN
++	db 1 << SUBSTATUS_CONFUSED
++	db 1 << SUBSTATUS_LEECH_SEED
++	db 0
++
++DK_CountCrit:
++	call DK_InDraft
++	ret nz
++	ld de, DK_STAT_CRITS
++	jr DK_IncUserStat
++
++DK_ConfusionHit:
++; Marks a confusion self-KO.
++	call DK_InDraft
++	ret nz
++	ldh a, [hBattleTurn]
++	and a
++	ld hl, wBattleMonHP
++	jr z, .got_hp
++	ld hl, wEnemyMonHP
++.got_hp
++	ld a, [hli]
++	or [hl]
++	ret nz
++	ld de, DK_STAT_CONFUSION_KO
++	; fallthrough
++DK_IncUserStat:
++	ld a, BANK(sDK_Stats)
++	call GetSRAMBank
++	call DK_UserIndex
++	call DK_StatsFor
++	add hl, de
++	inc [hl]
++	jmp CloseSRAM
++
++DK_ScoreBattle:
++; After the battle: turns sDK_Stats into sDK_Points. a = battle result.
++	ld b, a
++	ld a, BANK(sDK_Points)
++	call GetSRAMBank
++	ld a, b
++	and $f
++	ld [sDK_ScoreResult], a
++	xor a
++	ld [sDK_ScoreIndex], a
++.loop
++	call DK_ScoreMon
++	ld hl, sDK_ScoreIndex
++	inc [hl]
++	ld a, [hl]
++	cp DRAFT_TEAM_SIZE * 2
++	jr c, .loop
++	jmp CloseSRAM
++
++DK_ScoreMon:
++	; de = points, hl = stats
++	ld a, [sDK_ScoreIndex]
++	ld hl, sDK_Points
++	ld bc, DK_NUM_CATEGORIES
++	rst AddNTimes
++	ld d, h
++	ld e, l
++	ld a, [sDK_ScoreIndex]
++	call DK_StatsFor
++
++	; damage: one point per 12 HP bar pixels (25%)
++	ld a, [hli]
++	ld c, a
++	ld a, [hli]
++	ld b, a
++	push hl
++	ld h, b
++	ld l, c
++	ld bc, -DK_DAMAGE_PIXELS_PER_POINT
++	ld a, -1
++.divide
++	inc a
++	add hl, bc
++	jr c, .divide
++	pop hl
++	ld [de], a ; DK_CAT_DAMAGE
++	inc de
++
++	ld a, [hli] ; KOs
++	ld b, a
++	ld a, [hli] ; KOs from full HP
++	ld c, a
++	ld a, [hli] ; crits
++	add c
++	push af
++	ld a, [hli] ; status
++	ld c, a
++	ld a, [hli] ; volatile
++	add c
++	ld [de], a ; DK_CAT_STATUS
++	inc de
++	pop af
++	ld [de], a ; DK_CAT_BIG_HITS
++	inc de
++	ld c, [hl] ; confusion self-KOs
++	push bc
++
++	; win bonus
++	ld a, [sDK_ScoreIndex]
++	cp DRAFT_TEAM_SIZE
++	ld b, WIN
++	jr c, .got_side
++	ld b, LOSE
++.got_side
++	ld a, [sDK_ScoreResult]
++	cp b
++	ld a, 1
++	jr z, .won
++	xor a
++.won
++	ld [de], a ; DK_CAT_WIN
++	inc de
++
++	; wipeouts: -1 for fainting, -6 more for a confusion self-KO
++	push de
++	ld a, [sDK_ScoreIndex]
++	call DK_GetPartyHP
++	pop de
++	pop bc
++	ld a, h
++	or l
++	ld a, 0
++	jr nz, .alive
++	dec a
++.alive
++	inc c
++	dec c
++	jr z, .no_confusion_ko
++	sub DK_CONFUSION_KO_POINTS
++.no_confusion_ko
++	ld [de], a ; DK_CAT_WIPEOUTS
++	inc de
++
++	; KOs
++	ld a, b
++	add a
++	add b
++	add a ; x6
++	ld [de], a ; DK_CAT_KOS
++	ret
++
++	assert DK_KO_POINTS == 6
++
++DK_GetPartyHP:
++; a = mon index 0-5. Returns its HP in hl, low byte also in a.
++	cp DRAFT_TEAM_SIZE
++	ld hl, wPartyMon1HP
++	jr c, .got_party
++	sub DRAFT_TEAM_SIZE
++	ld hl, wOTPartyMon1HP
++.got_party
++	call GetPartyLocation
++	ld a, [hli]
++	ld l, [hl]
++	ld h, a
++	ld a, l
++	ret
++
++; Random teams
++
++DK_GenerateTeams:
++; Fills sDK_Teams, sDK_Nicknames, sDK_TrainerClasses and sDK_TrainerNames
++; with two random teams. Each is a random modern trainer with either three
++; mons from one Johto gym leader's party (half the time) or three mons
++; from DK_SpeciesPool. No species+form appears twice.
++	ld a, BANK(sDK_Teams)
++	call GetSRAMBank
++	ld hl, sDK_Teams
++	ld bc, sDK_GenEnd - sDK_Teams
++	xor a
++	rst ByteFill
++
++.team_loop
++	call DK_RandomTrainer
++	; the two trainers face off on the versus screen: different classes
++	; and names
++	ld a, [sDK_GenTeam]
++	and a
++	jr z, .trainer_ok
++	call DK_SameTrainers
++	jr c, .team_loop
++.trainer_ok
++	call Random
++	and 1
++	ld [sDK_GenLeader], a
++	jr z, .slots
++	; pick a leader and clear the picks
++	ld a, DK_NUM_LEADERS
++	call RandomRange
++	ld [sDK_GenLeaderIndex], a
++	ld a, -1
++	ld hl, sDK_GenPicks
++	ld [hli], a
++	ld [hli], a
++	ld [hl], a
++
++.slots
++	xor a
++	ld [sDK_GenSlot], a
++.slot_loop
++	call DK_GenerateMon
++	ld hl, sDK_GenSlot
++	inc [hl]
++	ld a, [hl]
++	cp DRAFT_TEAM_SIZE
++	jr c, .slot_loop
++
++	ld hl, sDK_GenTeam
++	inc [hl]
++	ld a, [hl]
++	cp 2
++	jr c, .team_loop
++	jmp CloseSRAM
++
++DK_SameTrainers:
++; Returns carry if both teams' trainers have the same class or name.
++	ld a, [sDK_TrainerClasses]
++	ld hl, sDK_TrainerClasses + 1
++	cp [hl]
++	scf
++	ret z
++	ld hl, sDK_TrainerNames
++	ld de, sDK_TrainerNames + NAME_LENGTH
++.loop
++	ld a, [de]
++	cp [hl]
++	jr nz, .different
++	inc de
++	inc hl
++	cp "@"
++	jr nz, .loop
++	scf
++	ret
++.different
++	and a
++	ret
++
++DK_CurRecord:
++; hl = record for sDK_GenTeam/sDK_GenSlot, de = its nickname
++	ld a, [sDK_GenTeam]
++	ld c, a
++	add a
++	add c ; *3
++	ld c, a
++	ld a, [sDK_GenSlot]
++	add c
++	push af
++	ld hl, sDK_Nicknames
++	ld bc, MON_NAME_LENGTH
++	rst AddNTimes
++	ld d, h
++	ld e, l
++	pop af
++	ld hl, sDK_Teams
++	ld bc, DK_REC_SIZE
++	rst AddNTimes
++	ret
++
++DK_GenerateMon:
++	ld a, [sDK_GenLeader]
++	and a
++	jr nz, .leader
++
++.random
++	ld a, DK_NUM_POOL
++	call RandomRange
++	ld hl, DK_SpeciesPool
++	ld bc, DK_POOL_SIZE
++	rst AddNTimes
++	call DK_IsDuplicate
++	jr c, .random
++	push hl
++	call DK_CurRecord
++	pop bc
++	call DK_WriteMon
++.random_name
++	; nickname = species name
++	ld a, [hl]
++	ld [wNamedObjectIndex], a
++	push de
++	call GetPokemonName
++	pop de
++	ld hl, wStringBuffer1
++	ld bc, MON_NAME_LENGTH
++	rst CopyBytes
++	ret
++
++.leader
++	; hl = this leader's party
++	ld a, [sDK_GenLeaderIndex]
++	ld hl, DK_LeaderTeams
++	add a
++	ld c, a
++	ld b, 0
++	add hl, bc
++	ld a, [hli]
++	ld h, [hl]
++	ld l, a
++.pick
++	push hl
++	ld a, [hl]
++	call RandomRange
++	; not picked yet?
++	ld hl, sDK_GenPicks
++	cp [hl]
++	jr z, .again
++	inc hl
++	cp [hl]
++	jr z, .again
++	inc hl
++	cp [hl]
++	jr z, .again
++	; mark it
++	ld c, a
++	ld a, [sDK_GenSlot]
++	ld e, a
++	ld d, 0
++	ld hl, sDK_GenPicks
++	add hl, de
++	ld [hl], c
++	pop hl
++	inc hl
++	ld a, c
++	ld bc, DK_POOL_SIZE + MON_NAME_LENGTH
++	rst AddNTimes
++	call DK_IsDuplicate ; a leader mon can match one on the other team
++	jr nc, .leader_ok
++	; leave the other team's copy; take a random mon instead
++	jr .random
++.again
++	pop hl
++	jr .pick
++.leader_ok
++	push hl
++	call DK_CurRecord
++	pop bc
++	call DK_WriteMon
++	; nickname from the party data, or the species name if it has none
++	ld h, b
++	ld l, c
++	ld bc, DK_POOL_SIZE
++	add hl, bc
++	ld a, [hl]
++	cp "@"
++	jr z, .species_name
++	ld bc, MON_NAME_LENGTH
++	rst CopyBytes
++	ret
++
++.species_name
++	call DK_CurRecord
++	jr .random_name
++
++DK_IsDuplicate:
++; Returns carry if the pool entry at hl (species, form) is already in a
++; team. Preserves hl.
++	push hl
++	ld a, [hli]
++	ld b, a
++	ld c, [hl]
++	ld hl, sDK_Teams
++	ld e, DRAFT_TEAM_SIZE * 2
++.loop
++	ld a, [hl]
++	cp b
++	jr nz, .next
++	inc hl
++	ld a, [hld]
++	and FORM_MASK
++	cp c
++	jr z, .found
++.next
++	ld a, DK_REC_SIZE
++	add l
++	ld l, a
++	adc h
++	sub l
++	ld h, a
++	dec e
++	jr nz, .loop
++	pop hl
++	and a
++	ret
++.found
++	pop hl
++	scf
++	ret
++
++DK_WriteMon:
++; Writes the record at hl from the pool entry at bc (species, form, gender
++; kind, 4 moves) plus a random item, DVs, ability and nature, then puts a
++; random TM or tutor move in it. Preserves bc, de, hl.
++	push bc
++	push de
++	push hl
++	ld d, h
++	ld e, l
++	ld h, b
++	ld l, c
++	ld a, [hli] ; species
++	ld [de], a
++	inc de
++	ld a, [hli] ; form
++	ld c, a
++	ld a, [hli] ; gender kind
++	call DK_GenderBit
++	or c
++	ld [de], a
++	inc de
++	; item
++	push hl
++	call Random
++	and 31
++	ld c, a
++	ld b, 0
++	ld hl, DK_ItemPool
++	add hl, bc
++	ld a, [hl]
++	ld [de], a
++	inc de
++	pop hl
++	; moves
++	ld bc, NUM_MOVES
++	rst CopyBytes
++	; DVs
++	ld b, 3
++.dvs
++	call Random
++	ld [de], a
++	inc de
++	dec b
++	jr nz, .dvs
++	; personality: ability slot 1-3, nature
++	ld a, 3
++	call RandomRange
++	inc a
++	swap a
++	add a ; ability slot << 5
++	ld b, a
++	ld a, NUM_NATURES
++	call RandomRange
++	or b
++	ld [de], a
++
++	pop hl
++	push hl
++	call DK_AddRandomMove
++	pop hl
++	pop de
++	pop bc
++	ret
++
++DK_GenderBit:
++; a = gender kind from the generated data. Returns MALE or FEMALE.
++	cp DK_FEMALE
++	jr z, .female
++	and a ; DK_RANDOM_GENDER
++	jr nz, .male
++	call Random
++	and FEMALE
++	ret
++.female
++	ld a, FEMALE
++	ret
++.male
++	xor a ; MALE
++	ret
++
++DK_AddRandomMove:
++; Puts one TM or tutor move in a random move slot (an empty slot first) of
++; the mon at record hl. About 3 in 16 mons get Swagger; the rest get a move
++; picked evenly from the DK_TMPool moves that their base stats' TM/tutor
++; list allows and that they don't know yet. Preserves hl.
++	call Random
++	and $f
++	cp 3
++	jr nc, .from_list
++	ld a, SWAGGER
++	call DK_CanAddMove
++	ld a, SWAGGER
++	jr c, DK_PutMove
++.from_list
++	; count the candidates
++	ld bc, 0 ; b = pool index, c = count
++	ld de, DK_TMPool
++.count_loop
++	ld a, [de]
++	push de
++	push bc
++	call DK_CanAddMove
++	pop bc
++	pop de
++	jr nc, .count_next
++	inc c
++.count_next
++	inc de
++	inc b
++	ld a, b
++	cp DK_NUM_TM_POOL
++	jr c, .count_loop
++	ld a, c
++	and a
++	ret z
++	; take a random one of them
++	call RandomRange
++	ld c, a
++	ld de, DK_TMPool
++.find_loop
++	ld a, [de]
++	push de
++	push bc
++	call DK_CanAddMove
++	pop bc
++	pop de
++	jr nc, .find_next
++	ld a, c
++	and a
++	jr z, .found
++	dec c
++.find_next
++	inc de
++	jr .find_loop
++.found
++	ld a, [de]
++	; fallthrough
++
++DK_PutMove:
++; Puts move a in record hl: the first empty move slot, else a random one.
++; Preserves hl.
++	push hl
++	ld b, a
++	inc hl
++	inc hl
++	inc hl
++	ld c, NUM_MOVES
++.empty_loop
++	ld a, [hl]
++	and a
++	jr z, .put
++	inc hl
++	dec c
++	jr nz, .empty_loop
++	pop hl
++	push hl
++	ld a, NUM_MOVES
++	call RandomRange
++	add 3
++	ld e, a
++	ld d, 0
++	add hl, de
++.put
++	ld [hl], b
++	pop hl
++	ret
++
++DK_CanAddMove:
++; Returns carry if the mon at record hl can learn move a (its base stats'
++; TM/tutor list) and doesn't know it yet. Preserves hl.
++	push hl
++	ld [wPutativeTMHMMove], a
++	ld b, a
++	inc hl
++	inc hl
++	inc hl
++	ld c, NUM_MOVES
++.known_loop
++	ld a, [hli]
++	cp b
++	jr z, .no
++	dec c
++	jr nz, .known_loop
++	pop hl
++	push hl
++	ld a, [hli]
++	ld [wCurPartySpecies], a
++	ld a, [hl]
++	and FORM_MASK
++	ld [wCurForm], a
++	farcall CanLearnTMHMMove
++	pop hl
++	ld a, c
++	and a
++	ret z
++	scf
++	ret
++
++.no
++	pop hl
++	and a
++	ret
++
++DK_RandomTrainer:
++; Picks a class and a name for team sDK_GenTeam.
++	ld a, DK_NUM_CLASSES
++	call RandomRange
++	ld hl, DK_TrainerClasses
++	ld bc, 3
++	rst AddNTimes
++	ld a, [hli]
++	ld c, a
++	ld a, [sDK_GenTeam]
++	ld e, a
++	ld d, 0
++	push hl
++	ld hl, sDK_TrainerClasses
++	add hl, de
++	ld [hl], c
++	pop hl
++	ld a, [hli] ; gender
++	ld b, [hl]  ; names that fit
++	ld hl, DK_MaleNames
++	cp DK_FEMALE
++	jr nz, .got_list
++	ld hl, DK_FemaleNames
++.got_list
++	ld a, b
++	call RandomRange
++	and a
++	jr z, .got_name
++	ld b, a
++.skip
++	ld a, [hli]
++	cp "@"
++	jr nz, .skip
++	dec b
++	jr nz, .skip
++.got_name
++	push hl
++	ld a, [sDK_GenTeam]
++	ld hl, sDK_TrainerNames
++	ld bc, NAME_LENGTH
++	rst AddNTimes
++	ld d, h
++	ld e, l
++	pop hl
++.copy
++	ld a, [hli]
++	ld [de], a
++	inc de
++	cp "@"
++	jr nz, .copy
++	ret
++
++dk_nick: MACRO
++; One byte per character, like a name typed by the player: ngrams (one byte
++; for "nd", "ow"...) would make the battle HUD misjudge a 10-letter name.
++	for _i, 1, STRLEN(\1) + 1
++		db STRSUB(\1, _i, 1)
++	endr
++	ds MON_NAME_LENGTH - STRLEN(\1), "@"
++ENDM
++
++INCLUDE "data/events/draft_kingdras_data.asm"
+diff --git a/engine/events/draft_kingdras_ui.asm b/engine/events/draft_kingdras_ui.asm
+new file mode 100644
+index 000000000..6fc060fd2
+--- /dev/null
++++ b/engine/events/draft_kingdras_ui.asm
+@@ -0,0 +1,2634 @@
++; DraftKingdras screens: pay to pick first, the draft, the bet, the battle
++; and the score reveal. Called from the Goldenrod Game Corner with
++; `special Special_DraftKingdras` followed by `reloadmap`.
++
++; Screen palettes. Palette 7 is PAL_BG_TEXT (Textbox uses it), so plain text
++; and the front pic (colors 1-2, like pokepic) share it.
++DK_PAL_HEADER EQU 0
++DK_PAL_TEAM1  EQU 1
++DK_PAL_TEAM2  EQU 2
++DK_PAL_DIM    EQU 3
++DK_PAL_YOU    EQU 4
++DK_PAL_TYPE2  EQU 5
++DK_PAL_TYPE1  EQU 6
++DK_PAL_TEXT   EQU PAL_BG_TEXT
++; on the bet and results screens
++DK_PAL_YOU_BAND  EQU 1
++DK_PAL_AI_BAND   EQU 2
++DK_PAL_YOU_BARS  EQU 3
++DK_PAL_AI_BARS   EQU 4
++DK_PAL_GREEN     EQU 5
++DK_PAL_RED       EQU 6
++DK_PAL_T1_TEXT   EQU 5 ; bet screen (DK_LineupPals): trainer names in team colors
++DK_PAL_T2_TEXT   EQU 6
++DK_LINEUP_NAME_TILES EQU 8 ; trainer names on the bet screen, cols 12-19
++
++DK_TYPE1_TILE EQU $40
++DK_TYPE2_TILE EQU $44
++
++; owners in sDK_Owners
++DK_FREE EQU 0
++DK_YOU  EQU 1
++DK_AI   EQU 2
++
++Special_DraftKingdras:
++	; Needs a Coin Case and coins for the smallest bet
++	ld a, COIN_CASE
++	ld [wCurKeyItem], a
++	call CheckKeyItem
++	jr nc, .no_coin_case
++	ld hl, DK_MIN_BET
++	call DK_CheckCoins
++	jr c, .no_coins
++
++	farcall FadeOutPalettes
++	call ClearSprites
++	call DisableSpriteUpdates
++	call DK_LoadFonts
++
++	call DK_CoinFlipScreen
++	call DK_GenerateTeams
++	call DK_DraftScreen
++	call DK_BetScreen
++	call DK_Battle
++	call DK_LoadFonts
++	call DK_RevealScreen
++	ld a, TRUE
++	ldh [hScriptVar], a
++	ret
++
++.no_coin_case
++	ld hl, DK_NoCoinCaseText
++	jr .print
++.no_coins
++	ld hl, DK_NeedCoinsText
++.print
++	call PrintText
++	xor a
++	ldh [hScriptVar], a
++	ret
++
++DK_NoCoinCaseText:
++	text "You need a Coin"
++	line "Case to play."
++	prompt
++
++DK_NeedCoinsText:
++	text "You need at least"
++	line "50 coins to play."
++	prompt
++
++DK_CheckCoins:
++; Carry if the player has fewer than hl coins. (The coin routines run in
++; another bank, so the amount has to be in RAM.)
++	call DK_AmountToRAM
++	farcall CheckCoins
++	ret
++
++DK_TakeCoins:
++	call DK_AmountToRAM
++	farcall TakeCoins
++	ret
++
++DK_GiveCoins:
++; Coins += hl, up to DK_MAX_COINS. (GiveCoins adds before it checks the
++; cap, so 40,000 + 40,000 would wrap around past 65,535.)
++	ld a, [wCoins + 1]
++	add l
++	ld l, a
++	ld a, [wCoins]
++	adc h
++	ld h, a
++	jr c, .max
++	ld a, LOW(DK_MAX_COINS)
++	sub l
++	ld a, HIGH(DK_MAX_COINS)
++	sbc h
++	jr nc, .store
++.max
++	ld hl, DK_MAX_COINS
++.store
++	ld a, h
++	ld [wCoins], a
++	ld a, l
++	ld [wCoins + 1], a
++	ret
++
++DK_AmountToRAM:
++	ld a, h
++	ld [wDK_TempScore], a
++	ld a, l
++	ld [wDK_TempScore + 1], a
++	ld bc, wDK_TempScore
++	ret
++
++; Screen helpers
++
++DK_LoadFonts:
++	call LoadStandardFont
++	jmp LoadFontsExtra
++
++DK_OpenSRAM:
++	ld a, BANK(sDK_Teams)
++	jmp GetSRAMBank
++
++DK_ClearScreen:
++; Blank tilemap, every tile on the text palette.
++	xor a
++	ldh [hBGMapMode], a
++	call ClearTileMap
++	hlcoord 0, 0, wAttrMap
++	ld bc, SCREEN_WIDTH * SCREEN_HEIGHT
++	ld a, DK_PAL_TEXT
++	rst ByteFill
++	ret
++
++DK_SetPals:
++; Copies 8 BG palettes from hl (this bank) to wBGPals1.
++	ldh a, [rSVBK]
++	push af
++	ld a, BANK(wBGPals1)
++	ldh [rSVBK], a
++	ld de, wBGPals1
++	ld bc, 8 palettes
++	rst CopyBytes
++	pop af
++	ldh [rSVBK], a
++	ret
++
++DK_ShowScreen:
++	call ApplyAttrAndTilemapInVBlank
++	jmp SetPalettes
++
++DK_Band:
++; Fills row b with palette a, all 20 tiles.
++	push af
++	ld a, b
++	hlcoord 0, 0, wAttrMap
++	ld bc, SCREEN_WIDTH
++	rst AddNTimes
++	pop af
++	ld bc, SCREEN_WIDTH
++	rst ByteFill
++	ret
++
++DK_SetAttr:
++; Palette a for c tiles starting at hl (a wTileMap coord).
++	push de
++	ld de, wAttrMap - wTileMap
++	add hl, de
++	pop de
++	ld b, 0
++	rst ByteFill
++	ret
++
++DK_Header:
++; Header row: de = left string, hl = right string (or 0)
++	push hl
++	ld b, 0
++	ld a, DK_PAL_HEADER
++	call DK_Band
++	hlcoord 0, 0
++	rst PlaceString
++	pop de
++	ld a, d
++	or e
++	ret z
++	; right-align (measure by placing it in a buffer, since ngrams like
++	; "I " are one byte but two tiles)
++	push de
++	ld hl, wStringBuffer4
++	rst PlaceString
++	ld a, c
++	sub LOW(wStringBuffer4)
++	ld c, a
++	hlcoord SCREEN_WIDTH, 0
++	ld a, l
++	sub c
++	ld l, a
++	jr nc, .ok
++	dec h
++.ok
++	pop de
++	rst PlaceString
++	ret
++
++DK_GetInput:
++; Waits for a fresh button press (after everything is let go, so a press
++; from the script or a button held through the battle doesn't count).
++; Returns it in a.
++.release
++	call DelayFrame
++	call GetJoypad
++	ldh a, [hJoyDown]
++	and a
++	jr nz, .release
++.loop
++	call DelayFrame
++	call GetJoypad
++	ldh a, [hJoyPressed]
++	and a
++	jr z, .loop
++	ret
++
++DK_WaitAB:
++; Waits for A or B.
++.loop
++	call DK_GetInput
++	and A_BUTTON | B_BUTTON
++	jr z, .loop
++	ret
++
++DK_TextLines:
++; Text box at the bottom with two lines: de = line 1, bc = line 2.
++	push bc
++	push de
++	hlcoord 0, 12
++	lb bc, 4, 18
++	call Textbox
++	pop de
++	hlcoord 1, 14
++	rst PlaceString
++	pop de
++	hlcoord 1, 16
++	rst PlaceString
++	ret
++
++DK_PrintSigned:
++; Prints signed byte a at hl: "-7", "12". With carry set, positives get "+".
++	jr nc, .no_plus
++	bit 7, a
++	jr nz, .no_plus
++	and a
++	jr z, .no_plus
++	ld [hl], "+"
++	inc hl
++.no_plus
++	bit 7, a
++	jr z, .positive
++	ld [hl], "-"
++	inc hl
++	cpl
++	inc a
++.positive
++	ld [wTextDecimalByte], a
++	ld de, wTextDecimalByte
++	lb bc, PRINTNUM_LEFTALIGN | 1, 3
++	jmp PrintNum
++
++DK_PrintCoins:
++; Coins at hl, right-aligned in 5 digits.
++	ld de, wCoins
++	lb bc, 2, 5
++	jmp PrintNum
++
++DK_NameOf:
++; de = nickname of mon a (0-5) in SRAM. SRAM must be open.
++	ld hl, sDK_Nicknames
++	ld bc, MON_NAME_LENGTH
++	rst AddNTimes
++	ld d, h
++	ld e, l
++	ret
++
++DK_RecordOf:
++; hl = record of mon a (0-5). SRAM must be open.
++	ld hl, sDK_Teams
++	ld bc, DK_REC_SIZE
++	rst AddNTimes
++	ret
++
++DK_RowOf:
++; a = screen row of mon a on the draft board (2-4, 6-8).
++	cp DRAFT_TEAM_SIZE
++	jr c, .team1
++	inc a
++.team1
++	add 2
++	ret
++
++DK_LoadMonBaseData:
++; Base data for mon a (0-5). Leaves wCurPartySpecies/wCurSpecies/wCurForm
++; and wTempMonPersonality/Form set. Opens and closes SRAM.
++	push af
++	call DK_OpenSRAM
++	pop af
++	call DK_RecordOf
++	ld a, [hli]
++	ld [wCurPartySpecies], a
++	ld [wCurSpecies], a
++	ld a, [hl]
++	ld [wTempMonForm], a
++	and SPECIESFORM_MASK
++	ld [wCurForm], a
++	ld de, DK_REC_SIZE - 2 ; personality
++	add hl, de
++	ld a, [hl]
++	ld [wTempMonPersonality], a
++	call CloseSRAM
++	jmp GetBaseData
++
++DK_GetBST:
++; hl = sum of wBaseStats.
++	ld hl, 0
++	ld de, wBaseStats
++	ld c, 6
++.loop
++	ld a, [de]
++	inc de
++	add l
++	ld l, a
++	jr nc, .no_carry
++	inc h
++.no_carry
++	dec c
++	jr nz, .loop
++	ret
++
++DK_PlaceString:
++; PlaceString with SRAM open for de (opens and closes it).
++	push hl
++	call DK_OpenSRAM
++	pop hl
++	rst PlaceString
++	jmp CloseSRAM
++
++; Pay to pick first
++
++DK_CoinFlipScreen:
++; A coin flip decides who picks first: the box flips between YOU and AI,
++; slowing down, and lands on the result.
++	call Random
++	and 1
++	push af
++	call DK_OpenSRAM
++	pop af
++	ld [sDK_PlayerFirst], a
++	call CloseSRAM
++
++	call DK_ClearScreen
++	ld hl, DK_DraftPals
++	call DK_SetPals
++	ld de, DK_TitleString
++	ld hl, DK_3v3String
++	call DK_Header
++
++	; Kingdra
++	ld a, KINGDRA
++	ld [wCurPartySpecies], a
++	ld [wCurSpecies], a
++	ld a, PLAIN_FORM
++	ld [wCurForm], a
++	ld [wTempMonForm], a
++	xor a
++	ld [wTempMonPersonality], a
++	call GetBaseData
++	ld bc, wTempMonPersonality
++	farcall LoadPokemonPalette
++	hlcoord 6, 1
++	call PrepMonFrontpic
++
++	; coins
++	hlcoord 0, 8
++	lb bc, 1, 18
++	call Textbox
++	hlcoord 1, 9
++	ld de, DK_CoinsString
++	rst PlaceString
++	hlcoord 14, 9
++	call DK_PrintCoins
++
++	ld de, DK_CoinFlipString1
++	ld bc, DK_CoinFlipString2
++	call DK_TextLines
++	hlcoord 13, 3
++	lb bc, 1, 5
++	call Textbox
++
++	; Flip: the face shown alternates; the wait grows each flip. The last
++	; flip (even count, starting from the result's opposite) lands on the
++	; result.
++	call DK_OpenSRAM
++	ld a, [sDK_PlayerFirst]
++	push af
++	call CloseSRAM
++	pop af
++	xor 1
++	ld [wDK_AnimStep], a ; face shown
++	ld hl, DK_CoinFlipDelays
++.flip
++	ld a, [hli]
++	and a
++	jr z, .landed
++	push hl
++	push af
++	ld a, [wDK_AnimStep]
++	xor 1
++	ld [wDK_AnimStep], a
++	call .face
++	call DK_ShowScreen
++	ld de, SFX_STOP_SLOT
++	call PlaySFX
++	pop af
++	ld c, a
++	call DelayFrames
++	pop hl
++	jr .flip
++
++.landed
++	ld de, SFX_TWINKLE
++	call PlaySFX
++	ld a, [wDK_AnimStep]
++	and a
++	ld de, DK_AIFirstString1
++	ld bc, DK_AIFirstString2
++	jr z, .got_result
++	ld de, DK_YouFirstString1
++	ld bc, DK_YouFirstString2
++.got_result
++	call DK_TextLines
++	call DK_ShowScreen
++	call WaitSFX
++	jmp DK_WaitAB
++
++.face
++	hlcoord 14, 4
++	ld a, " "
++	ld [hli], a
++	ld [hli], a
++	ld [hli], a
++	ld [hli], a
++	ld [hl], a
++	ld a, [wDK_AnimStep]
++	and a
++	ld de, DK_AIString
++	hlcoord 14, 4
++	jr z, .place
++	ld de, DK_YouCapsString
++	hlcoord 15, 4
++.place
++	rst PlaceString
++	ret
++
++DK_CoinFlipDelays:
++; frames per flip; an odd count of flips, so it lands on the result
++	db 3, 3, 3, 3, 4, 4, 5, 6, 7, 9, 11, 14, 18, 24, 32
++	db 0
++
++; The draft
++
++DK_DraftScreen:
++	call DK_OpenSRAM
++	xor a
++	ld [sDK_PickNum], a
++	ld [sDK_Cursor], a
++	ld hl, sDK_Owners
++	ld bc, DRAFT_TEAM_SIZE * 2
++	rst ByteFill
++	call CloseSRAM
++
++.next_pick
++	call DK_OpenSRAM
++	ld a, [sDK_PickNum]
++	cp DRAFT_TEAM_SIZE * 2
++	jmp nc, CloseSRAM
++	; whose pick?
++	ld c, a
++	ld a, [sDK_PlayerFirst]
++	and a
++	ld hl, DK_PickOrderAIFirst
++	jr z, .got_order
++	ld hl, DK_PickOrderYouFirst
++.got_order
++	ld b, 0
++	add hl, bc
++	ld a, [hl]
++	call CloseSRAM
++	cp DK_YOU
++	jp z, .player_pick
++
++	; AI pick
++	ld hl, DK_AIPicksString
++	call DK_DrawBoard
++	call DK_ShowScreen
++	call DK_AIChoose
++	ld [wDK_InfoMon], a
++	ld c, DK_AI
++	call DK_SetOwner
++	ld hl, DK_AIPicksString
++	call DK_DrawBoard
++	call DK_OpenSRAM
++	ld a, [wDK_InfoMon]
++	call DK_NameOf
++	ld h, d
++	ld l, e
++	ld de, wStringBuffer2
++	ld bc, MON_NAME_LENGTH
++	rst CopyBytes
++	call CloseSRAM
++	ld de, DK_AIDraftedString
++	ld bc, wStringBuffer2
++	call DK_TextLines
++	call DK_ShowScreen
++	call DK_WaitAB
++	call DK_NextPick
++	jmp .next_pick
++
++.player_pick
++	; cursor on a free mon
++	call DK_FixCursor
++.redraw
++	ld hl, DK_YourPickString
++	call DK_DrawBoard
++	call DK_GetCursor
++	call DK_DrawInfo
++	call DK_ShowScreen
++.input
++	call DK_GetInput
++	bit A_BUTTON_F, a
++	jr nz, .draft_it
++	bit SELECT_F, a
++	jr nz, .rules
++	bit D_UP_F, a
++	jr nz, .up
++	bit D_DOWN_F, a
++	jr z, .input
++	ld c, 1
++	jr .move
++.up
++	ld c, -1
++.move
++	call DK_OpenSRAM
++	ld a, [sDK_Cursor]
++	add c
++	cp DRAFT_TEAM_SIZE * 2
++	jr c, .in_range
++	ld a, 0
++	bit 7, c
++	jr z, .in_range
++	ld a, DRAFT_TEAM_SIZE * 2 - 1
++.in_range
++	ld [sDK_Cursor], a
++	call CloseSRAM
++	jr .redraw
++
++.rules
++	call DK_RulesScreen
++	jr .redraw
++
++.draft_it
++	call DK_GetCursor
++	ld [wDK_InfoMon], a
++	call DK_OwnerOf
++	and a
++	jr nz, .input ; already drafted
++	ld a, [wDK_InfoMon]
++	ld c, DK_YOU
++	call DK_SetOwner
++	call DK_NextPick
++	jmp .next_pick
++
++DK_PickOrderYouFirst:
++	db DK_YOU, DK_AI, DK_AI, DK_YOU, DK_YOU, DK_AI
++DK_PickOrderAIFirst:
++	db DK_AI, DK_YOU, DK_YOU, DK_AI, DK_AI, DK_YOU
++
++DK_NextPick:
++	call DK_OpenSRAM
++	ld hl, sDK_PickNum
++	inc [hl]
++	jmp CloseSRAM
++
++DK_GetCursor:
++	call DK_OpenSRAM
++	ld a, [sDK_Cursor]
++	push af
++	call CloseSRAM
++	pop af
++	ret
++
++DK_SetOwner:
++; Owner c for mon a.
++	push af
++	call DK_OpenSRAM
++	pop af
++	ld hl, sDK_Owners
++	ld e, a
++	ld d, 0
++	add hl, de
++	ld [hl], c
++	jmp CloseSRAM
++
++DK_FixCursor:
++; Moves the cursor down to the next free mon.
++	call DK_OpenSRAM
++	ld b, DRAFT_TEAM_SIZE * 2
++.loop
++	ld a, [sDK_Cursor]
++	ld e, a
++	ld d, 0
++	ld hl, sDK_Owners
++	add hl, de
++	ld a, [hl]
++	and a
++	jmp z, CloseSRAM
++	ld a, e
++	inc a
++	cp DRAFT_TEAM_SIZE * 2
++	jr c, .ok
++	xor a
++.ok
++	ld [sDK_Cursor], a
++	dec b
++	jr nz, .loop
++	jmp CloseSRAM
++
++DK_AIChoose:
++; Returns in a the free mon with the best base stat total plus a little
++; luck (0-63).
++	xor a
++	ld [wDK_BestScore], a
++	ld [wDK_BestScore + 1], a
++	ld [wDK_Best], a
++	ld [wDK_AIIndex], a
++.loop
++	ld a, [wDK_AIIndex]
++	call DK_OwnerOf
++	and a
++	jr nz, .next
++	ld a, [wDK_AIIndex]
++	call DK_LoadMonBaseData
++	call DK_GetBST
++	ld a, 64
++	call RandomRange
++	add l
++	ld l, a
++	jr nc, .no_carry
++	inc h
++.no_carry
++	ld a, [wDK_BestScore]
++	cp h
++	jr c, .better
++	jr nz, .next
++	ld a, [wDK_BestScore + 1]
++	cp l
++	jr nc, .next
++.better
++	ld a, h
++	ld [wDK_BestScore], a
++	ld a, l
++	ld [wDK_BestScore + 1], a
++	ld a, [wDK_AIIndex]
++	ld [wDK_Best], a
++.next
++	ld hl, wDK_AIIndex
++	inc [hl]
++	ld a, [hl]
++	cp DRAFT_TEAM_SIZE * 2
++	jr c, .loop
++	ld a, [wDK_Best]
++	ret
++
++DK_DrawBoard:
++; The two teams, header with hl = right string.
++	push hl
++	call DK_ClearScreen
++	ld hl, DK_DraftPals
++	call DK_SetPals
++	ld hl, DK_PickNumTemplate
++	ld de, wStringBuffer3
++	ld bc, DK_PickNumTemplateEnd - DK_PickNumTemplate
++	rst CopyBytes
++	call DK_OpenSRAM
++	ld a, [sDK_PickNum]
++	inc a
++	add "0"
++	ld [wStringBuffer3 + 5], a
++	call CloseSRAM
++	pop hl
++	ld de, wStringBuffer3
++	call DK_Header
++
++	xor a
++	call DK_DrawTeamBand
++	ld a, 1
++	call DK_DrawTeamBand
++
++	xor a
++.loop
++	push af
++	call DK_DrawBoardRow
++	pop af
++	inc a
++	cp DRAFT_TEAM_SIZE * 2
++	jr c, .loop
++	ret
++
++DK_PickNumTemplate:
++	db "Pick ?/6@"
++DK_PickNumTemplateEnd:
++
++DK_DrawTeamBand:
++; Band for team a (0 or 1) on row 1 or 5: " Class Name"
++	push af
++	ld b, 1
++	and a
++	ld a, DK_PAL_TEAM1
++	jr z, .got
++	ld b, 5
++	ld a, DK_PAL_TEAM2
++.got
++	push bc
++	call DK_Band
++	pop bc
++	pop af
++	push bc
++	call DK_TrainerString
++	pop bc
++	ld a, b
++	hlcoord 1, 0
++	ld bc, SCREEN_WIDTH
++	rst AddNTimes
++	ld de, wStringBuffer3
++	rst PlaceString
++	ret
++
++DK_TrainerString:
++; wStringBuffer3 = "Class Name" for team a.
++	push af
++	call DK_OpenSRAM
++	pop af
++	push af
++	ld hl, sDK_TrainerClasses
++	ld e, a
++	ld d, 0
++	add hl, de
++	ld c, [hl]
++	call CloseSRAM
++	farcall GetTrainerClassName ; wStringBuffer1
++	ld hl, wStringBuffer1
++	ld de, wStringBuffer3
++.copy_class
++	ld a, [hli]
++	cp "@"
++	jr z, .space
++	ld [de], a
++	inc de
++	jr .copy_class
++.space
++	ld a, " "
++	ld [de], a
++	inc de
++	pop af
++	push de
++	call DK_OpenSRAM_A
++	pop de
++	ld hl, sDK_TrainerNames
++	ld bc, NAME_LENGTH
++	rst AddNTimes
++.copy_name
++	ld a, [hli]
++	ld [de], a
++	inc de
++	cp "@"
++	jr nz, .copy_name
++	jmp CloseSRAM
++
++DK_DrawBoardRow:
++; Mon a: cursor, name, owner tag.
++	ld [wDK_AIIndex], a
++	call DK_RowOf
++	hlcoord 0, 0
++	ld bc, SCREEN_WIDTH
++	rst AddNTimes
++	ld a, l
++	ld [wDK_RowPtr], a
++	ld a, h
++	ld [wDK_RowPtr + 1], a
++	; cursor
++	call DK_GetCursor
++	ld b, a
++	ld a, [wDK_AIIndex]
++	cp b
++	jr nz, .no_cursor
++	call .row
++	inc hl
++	ld [hl], "▶"
++.no_cursor
++	; name
++	call DK_OpenSRAM
++	ld a, [wDK_AIIndex]
++	call DK_NameOf
++	call .row
++	inc hl
++	inc hl
++	rst PlaceString
++	ld a, [wDK_AIIndex]
++	ld e, a
++	ld d, 0
++	ld hl, sDK_Owners
++	add hl, de
++	ld a, [hl]
++	ld [wDK_RowOwnerTmp], a
++	call CloseSRAM
++	ld a, [wDK_RowOwnerTmp]
++	and a
++	ret z
++	; drafted: dim name and a tag
++	call .row
++	inc hl
++	inc hl
++	ld a, DK_PAL_DIM
++	ld c, MON_NAME_LENGTH - 1
++	call DK_SetAttr
++	ld a, [wDK_RowOwnerTmp]
++	cp DK_YOU
++	jr nz, .ai
++	call .row
++	ld de, 15
++	add hl, de
++	ld a, DK_PAL_YOU
++	ld c, 5
++	call DK_SetAttr
++	call .row
++	ld de, 16
++	add hl, de
++	ld de, DK_YouTagString
++	rst PlaceString
++	ret
++
++.ai
++	call .row
++	ld de, 15
++	add hl, de
++	ld a, DK_PAL_DIM
++	ld c, 5
++	call DK_SetAttr
++	call .row
++	ld de, 15
++	add hl, de
++	ld de, DK_AITagString
++	rst PlaceString
++	ret
++
++.row
++	ld a, [wDK_RowPtr]
++	ld l, a
++	ld a, [wDK_RowPtr + 1]
++	ld h, a
++	ret
++
++DK_DrawInfo:
++; Info panel for mon a: band, pic, types, BST, moves, ability, item.
++	ld [wDK_InfoMon], a
++	; band in the team's color
++	cp DRAFT_TEAM_SIZE
++	ld a, DK_PAL_TEAM1
++	jr c, .got_pal
++	ld a, DK_PAL_TEAM2
++.got_pal
++	ld b, 9
++	call DK_Band
++	ld a, [wDK_InfoMon]
++	call DK_OpenSRAM_A
++	call DK_NameOf
++	hlcoord 1, 9
++	rst PlaceString
++	call CloseSRAM
++
++	ld a, [wDK_InfoMon]
++	call DK_LoadMonBaseData
++	; pic
++	ld bc, wTempMonPersonality
++	farcall LoadPokemonPalette
++	hlcoord 0, 10
++	call PrepMonFrontpic
++
++	; types
++	ld a, [wBaseType1]
++	ld de, vTiles2 tile DK_TYPE1_TILE
++	ld hl, wBGPals1 palette DK_PAL_TYPE1 + 6
++	call DK_LoadTypeIcon
++	hlcoord 8, 10
++	ld a, DK_TYPE1_TILE
++	ld b, DK_PAL_TYPE1
++	call DK_PlaceTypeIcon
++	ld a, [wBaseType2]
++	ld b, a
++	ld a, [wBaseType1]
++	cp b
++	jr z, .one_type
++	ld a, b
++	ld de, vTiles2 tile DK_TYPE2_TILE
++	ld hl, wBGPals1 palette DK_PAL_TYPE2 + 6
++	call DK_LoadTypeIcon
++	hlcoord 12, 10
++	ld a, DK_TYPE2_TILE
++	ld b, DK_PAL_TYPE2
++	call DK_PlaceTypeIcon
++.one_type
++
++	; level and BST
++	hlcoord 8, 11
++	ld de, DK_LevelBSTString
++	rst PlaceString
++	call DK_GetBST
++	ld a, h
++	ld [wDK_TempScore], a
++	ld a, l
++	ld [wDK_TempScore + 1], a
++	hlcoord 16, 11
++	ld de, wDK_TempScore
++	lb bc, PRINTNUM_LEFTALIGN | 2, 3
++	call PrintNum
++
++	; moves
++	ld c, 0
++.moves
++	push bc
++	ld a, [wDK_InfoMon]
++	call DK_OpenSRAM_A
++	call DK_RecordOf
++	ld de, 3
++	add hl, de
++	pop bc
++	push bc
++	ld b, 0
++	add hl, bc
++	ld a, [hl]
++	push af
++	call CloseSRAM
++	pop af
++	and a
++	jr z, .next_move
++	ld [wNamedObjectIndex], a
++	call GetMoveName
++	pop bc
++	push bc
++	hlcoord 8, 12
++	ld a, c
++	ld bc, SCREEN_WIDTH
++	rst AddNTimes
++	ld de, wStringBuffer1
++	rst PlaceString
++.next_move
++	pop bc
++	inc c
++	ld a, c
++	cp NUM_MOVES
++	jr c, .moves
++
++	; ability
++	ld hl, wTempMonPersonality
++	ld a, [wCurPartySpecies]
++	ld c, a
++	call GetAbility
++	farcall BufferAbility
++	ld de, wStringBuffer1
++	ld b, 17
++	call DK_PlaceFitted
++
++	; item
++	ld a, [wDK_InfoMon]
++	call DK_OpenSRAM_A
++	call DK_RecordOf
++	inc hl
++	inc hl
++	ld a, [hl]
++	push af
++	call CloseSRAM
++	pop af
++	hlcoord 8, 16
++	and a
++	jr z, .no_item
++	ld [wNamedObjectIndex], a
++	push hl
++	call GetItemName
++	pop hl
++	ld de, wStringBuffer1
++	rst PlaceString
++	ret
++.no_item
++	ld de, DK_NoItemString
++	rst PlaceString
++	ret
++
++DK_PlaceFitted:
++; Places string de on row b at column 8, or further left if it would run
++; past the right edge (long ability names like "Neutralizing Gas" go under
++; the pic; it ends on row 16).
++	push bc
++	push de
++	ld hl, wStringBuffer4
++	rst PlaceString
++	ld a, c
++	sub LOW(wStringBuffer4)
++	ld c, a
++	ld a, SCREEN_WIDTH
++	sub c
++	cp 8
++	jr c, .got_col
++	ld a, 8
++.got_col
++	ld c, a
++	pop de
++	pop af ; row
++	push bc
++	hlcoord 0, 0
++	ld bc, SCREEN_WIDTH
++	rst AddNTimes
++	pop bc
++	ld b, 0
++	add hl, bc
++	rst PlaceString
++	ret
++
++DK_OpenSRAM_A:
++; DK_OpenSRAM, keeping a.
++	push af
++	call DK_OpenSRAM
++	pop af
++	ret
++
++DK_LoadTypeIcon:
++; Loads the icon for type a to de and its color to the BG palette color at hl.
++	push af
++	push hl
++	ld hl, TypeIconGFX
++	ld bc, 4 * LEN_1BPP_TILE
++	rst AddNTimes
++	push de
++	ld d, h
++	ld e, l
++	pop hl
++	lb bc, BANK(TypeIconGFX), 4
++	call Request1bpp
++	pop de
++	pop af
++	ld hl, TypeIconPals
++	add a
++	ld c, a
++	ld b, 0
++	add hl, bc
++	ld a, BANK(TypeIconPals)
++	call GetFarWord
++	ldh a, [rSVBK]
++	push af
++	ld a, BANK(wBGPals1)
++	ldh [rSVBK], a
++	ld a, l
++	ld [de], a
++	inc de
++	ld a, h
++	ld [de], a
++	pop af
++	ldh [rSVBK], a
++	ret
++
++DK_PlaceTypeIcon:
++; 4 tiles from a at hl, palette b.
++	push bc
++	ld c, 4
++.loop
++	ld [hli], a
++	inc a
++	dec c
++	jr nz, .loop
++	dec hl
++	dec hl
++	dec hl
++	dec hl
++	pop bc
++	ld a, b
++	ld c, 4
++	jmp DK_SetAttr
++
++; Scoring rules (SELECT on the draft board)
++
++DK_RulesScreen:
++	call DK_ClearScreen
++	ld hl, DK_ResultPals
++	call DK_SetPals
++	ld de, DK_ScoringString
++	ld hl, DK_BackString
++	call DK_Header
++	ld hl, DK_RulesLines
++	ld a, 2
++	ld [wDK_RowY], a
++.loop
++	ld a, [hli]
++	ld e, a
++	ld a, [hli]
++	ld d, a
++	or e
++	jr z, .done
++	push hl
++	ld a, [wDK_RowY]
++	hlcoord 1, 0
++	ld bc, SCREEN_WIDTH
++	rst AddNTimes
++	rst PlaceString
++	ld hl, wDK_RowY
++	inc [hl]
++	inc [hl]
++	pop hl
++	jr .loop
++.done
++	; penalties in red
++	hlcoord 14, 12
++	ld a, DK_PAL_RED
++	ld c, 6
++	call DK_SetAttr
++	hlcoord 14, 14
++	ld a, DK_PAL_RED
++	ld c, 6
++	call DK_SetAttr
++	call DK_ShowScreen
++	jmp DK_WaitAB
++
++DK_RulesLines:
++	dw .damage, .status, .crit, .full_hp, .win, .faint, .confusion, .ko, 0
++.damage    db "Damage     25%: +1@"
++.status    db "Status     each +1@"
++.crit      db "Crit       each +1@"
++.full_hp   db "Full-HP KO      +1@"
++.win       db "Winning team    +1@"
++.faint     db "Fainted         -1@"
++.confusion db "Conf. self-KO   -6@"
++.ko        db "KO              +6@"
++
++; Lineups and bet
++
++DK_BetScreen:
++; Any bet from DK_MIN_BET up to all of the player's coins.
++	call DK_DrawLineups
++	ld a, [wCoins]
++	ld [wDK_MaxBet], a
++	ld a, [wCoins + 1]
++	ld [wDK_MaxBet + 1], a
++	ld hl, DK_MIN_BET
++	call DK_SetBet
++
++.redraw
++	call DK_BetText
++	call DK_ShowScreen
++.input
++	call DK_GetInput
++	ld hl, DK_BET_STEP
++	bit D_RIGHT_F, a
++	jr nz, .more
++	bit D_LEFT_F, a
++	jr nz, .less
++	ld hl, DK_BET_BIG_STEP
++	bit D_UP_F, a
++	jr nz, .more
++	bit D_DOWN_F, a
++	jr nz, .less
++	bit SELECT_F, a
++	jr nz, .all_in
++	bit A_BUTTON_F, a
++	jr nz, .confirm
++	jr .input
++
++.more
++	ld d, h
++	ld e, l
++	call DK_GetBet
++	add hl, de
++	call DK_SetBet
++	jr .redraw
++
++.less
++	ld d, h
++	ld e, l
++	call DK_GetBet
++	ld a, l
++	sub e
++	ld l, a
++	ld a, h
++	sbc d
++	ld h, a
++	jr nc, .less_ok
++	ld hl, 0 ; DK_SetBet raises it to the smallest bet
++.less_ok
++	call DK_SetBet
++	jr .redraw
++
++.all_in
++	ld a, [wDK_MaxBet]
++	ld h, a
++	ld a, [wDK_MaxBet + 1]
++	ld l, a
++	call DK_SetBet
++	jr .redraw
++
++.confirm
++	call DK_OpenSRAM
++	ld a, [wDK_BetAmount]
++	ld [sDK_Bet], a
++	ld a, [wDK_BetAmount + 1]
++	ld [sDK_Bet + 1], a
++	call CloseSRAM
++	ld bc, wDK_BetAmount
++	farcall TakeCoins
++	; the coins left, and the bet stays on screen
++	hlcoord 14, 10
++	ld bc, 5
++	ld a, " "
++	rst ByteFill
++	hlcoord 14, 10
++	call DK_PrintCoins
++	hlcoord 0, 12
++	lb bc, 4, 18
++	call Textbox
++	call DK_GetBet
++	call DK_SetNum
++	hlcoord 1, 13
++	ld de, DK_YourBetString
++	ld bc, DK_CoinsString2
++	call DK_PlaceWithNum
++	hlcoord 1, 15
++	ld de, DK_BattleStartString1
++	rst PlaceString
++	hlcoord 1, 16
++	ld de, DK_BattleStartString2
++	rst PlaceString
++	call DK_ShowScreen
++	jmp DK_WaitAB
++
++DK_GetBet:
++	ld a, [wDK_BetAmount]
++	ld h, a
++	ld a, [wDK_BetAmount + 1]
++	ld l, a
++	ret
++
++DK_SetBet:
++; wDK_BetAmount = hl, kept between DK_MIN_BET and wDK_MaxBet.
++	ld a, h
++	and a
++	jr nz, .not_low
++	ld a, l
++	cp DK_MIN_BET
++	jr nc, .not_low
++	ld hl, DK_MIN_BET
++.not_low
++	ld a, [wDK_MaxBet + 1]
++	sub l
++	ld a, [wDK_MaxBet]
++	sbc h
++	jr nc, .store
++	ld a, [wDK_MaxBet]
++	ld h, a
++	ld a, [wDK_MaxBet + 1]
++	ld l, a
++.store
++	ld a, h
++	ld [wDK_BetAmount], a
++	ld a, l
++	ld [wDK_BetAmount + 1], a
++	ret
++
++DK_GetSavedBet:
++; hl = the bet placed this round.
++	call DK_OpenSRAM
++	ld a, [sDK_Bet]
++	ld h, a
++	ld a, [sDK_Bet + 1]
++	ld l, a
++	jmp CloseSRAM
++
++DK_BetText:
++	hlcoord 0, 12
++	lb bc, 4, 18
++	call Textbox
++	hlcoord 1, 13
++	ld de, DK_BetString
++	rst PlaceString
++	hlcoord 5, 13
++	ld [hl], "◀"
++	hlcoord 13, 13
++	ld [hl], "▶"
++	hlcoord 7, 13
++	ld de, wDK_BetAmount
++	lb bc, 2, 5
++	call PrintNum
++	; even money: a win pays twice the bet
++	call DK_GetBet
++	call DK_SetNumDouble
++	hlcoord 1, 14
++	ld de, DK_WinPaysString
++	ld bc, DK_EmptyString
++	call DK_PlaceWithNum
++	hlcoord 1, 15
++	ld de, DK_BetHelpString1
++	rst PlaceString
++	hlcoord 1, 16
++	ld de, DK_BetHelpString2
++	rst PlaceString
++	ret
++
++DK_PlaceWithNum:
++; At hl: string de, then the number in wDK_Num, then string bc.
++	push bc
++	rst PlaceString
++	ld h, b
++	ld l, c
++	ld de, wDK_Num
++	lb bc, PRINTNUM_LEFTALIGN | 3, 6
++	call PrintNum
++	pop de
++	rst PlaceString
++	ret
++
++DK_SetNum:
++; wDK_Num = hl.
++	xor a
++	ld [wDK_Num], a
++	jr DK_SetNumLow
++
++DK_SetNumDouble:
++; wDK_Num = 2 * hl: a win pays even money, and with up to 50,000 coins bet
++; that needs a third byte.
++	xor a
++	add hl, hl
++	adc a
++	ld [wDK_Num], a
++DK_SetNumLow:
++	ld a, h
++	ld [wDK_Num + 1], a
++	ld a, l
++	ld [wDK_Num + 2], a
++	ret
++
++DK_DrawLineups:
++	call DK_ClearScreen
++	ld hl, DK_LineupPals
++	call DK_SetPals
++	ld de, DK_LineupsString
++	ld hl, DK_PlaceBetString
++	call DK_Header
++	ld b, 1
++	ld a, DK_PAL_YOU_BAND
++	call DK_Band
++	hlcoord 1, 1
++	ld de, DK_YouString
++	rst PlaceString
++	ld b, 5
++	ld a, DK_PAL_AI_BAND
++	call DK_Band
++	hlcoord 1, 5
++	ld de, DK_HouseString
++	rst PlaceString
++	; the mons, by owner
++	ld a, DK_YOU
++	ld b, 2
++	call DK_ListOwnerMons
++	ld a, DK_AI
++	ld b, 6
++	call DK_ListOwnerMons
++	; coins
++	hlcoord 0, 9
++	lb bc, 1, 18
++	call Textbox
++	hlcoord 1, 10
++	ld de, DK_CoinsString
++	rst PlaceString
++	hlcoord 14, 10
++	jmp DK_PrintCoins
++
++DK_ListOwnerMons:
++; Lists owner a's mons from row b: name, and their trainer's name in the
++; team color.
++	ld [wDK_RowOwner], a
++	ld a, b
++	ld [wDK_RowY], a
++	xor a
++	ld [wDK_AIIndex], a
++.loop
++	ld a, [wDK_AIIndex]
++	call DK_OwnerOf
++	ld b, a
++	ld a, [wDK_RowOwner]
++	cp b
++	jr nz, .next
++	ld a, [wDK_RowY]
++	hlcoord 1, 0
++	ld bc, SCREEN_WIDTH
++	rst AddNTimes
++	push hl
++	call DK_OpenSRAM
++	ld a, [wDK_AIIndex]
++	call DK_NameOf
++	pop hl
++	push hl
++	rst PlaceString
++	pop hl
++	ld de, 11
++	add hl, de
++	ld a, [wDK_AIIndex]
++	cp DRAFT_TEAM_SIZE
++	ld a, DK_PAL_T1_TEXT
++	ld e, 0
++	jr c, .got_team
++	ld a, DK_PAL_T2_TEXT
++	ld e, 1
++.got_team
++	push de
++	push hl
++	ld c, DK_LINEUP_NAME_TILES
++	call DK_SetAttr
++	pop hl
++	pop de
++	push hl
++	; expand the name (ngrams) into a buffer, then copy at most
++	; DK_LINEUP_NAME_TILES tiles of it
++	ld a, e
++	ld hl, sDK_TrainerNames
++	ld bc, NAME_LENGTH
++	rst AddNTimes
++	ld d, h
++	ld e, l
++	ld hl, wStringBuffer4
++	rst PlaceString
++	call CloseSRAM
++	ld a, c
++	sub LOW(wStringBuffer4)
++	cp DK_LINEUP_NAME_TILES
++	jr c, .short
++	ld a, DK_LINEUP_NAME_TILES
++.short
++	ld c, a
++	ld b, 0
++	pop de
++	ld hl, wStringBuffer4
++	and a
++	jr z, .no_name
++	rst CopyBytes
++.no_name
++	ld hl, wDK_RowY
++	inc [hl]
++.next
++	ld hl, wDK_AIIndex
++	inc [hl]
++	ld a, [hl]
++	cp DRAFT_TEAM_SIZE * 2
++	jr c, .loop
++	ret
++
++DK_Battle:
++	; Scoring and battle as in Special_DraftKingdrasBattle, with the teams
++	; already drafted. No battle transition (its red Poke Ball squares over
++	; the map): this screen fades to white and the versus screen comes up
++	; (see DK_StartWithoutTransition).
++	farcall FadeOutPalettes
++	call EnableSpriteUpdates
++	jmp DK_RunBattle
++
++DK_StartWithoutTransition:
++; Called from FindFirstAliveMonAndStartBattle instead of DoBattleTransition
++; in a draft battle. Leaves things the way the transition does (BG map
++; anchored at the top left, no scrolling or LY effects, the battle's WRAM
++; bank), with the screen still faded to white.
++	xor a
++	ldh [hBGMapMode], a
++	ldh [hLCDCPointer], a
++	ldh [hLYOverrideStart], a
++	ldh [hLYOverrideEnd], a
++	ldh [hSCX], a
++	ldh [hSCY], a
++	ldh [hBGMapAddress], a
++	ld [wBGMapAnchor], a
++	ld a, HIGH(vBGMap0)
++	ldh [hBGMapAddress + 1], a
++	ld [wBGMapAnchor + 1], a
++	ld a, SCREEN_HEIGHT_PX
++	ldh [hWY], a
++	; white, like the screen it faded from
++	ldh a, [rSVBK]
++	push af
++	ld a, BANK(wBGPals1)
++	ldh [rSVBK], a
++	ld hl, wBGPals1
++	ld bc, 8 palettes
++	ld a, $ff ; RGB 31, 31, 31
++	rst ByteFill
++	pop af
++	ldh [rSVBK], a
++	ld hl, rIE
++	res LCD_STAT, [hl]
++	call DelayFrame
++	ld a, BANK(wEnemyMon)
++	ldh [rSVBK], a
++	ret
++
++; Versus screen (called from BattleIntro at the start of the battle, in
++; place of the trainers sliding in): both trainers, a big "VS" and the
++; sponsor. Then the battle cuts straight to the mons.
++
++DK_VS_PAL_SPONSOR EQU 0 ; gold on navy
++DK_VS_PAL_TEAM1   EQU 1
++DK_VS_PAL_TEAM2   EQU 2
++DK_VS_PAL_PIC1    EQU 3
++DK_VS_PAL_PIC2    EQU 4
++DK_VS_PAL_VS      EQU 5
++DK_VS_PAL_SMALL   EQU 6 ; white on navy
++
++DK_VS_PIC1_TILE EQU $00
++DK_VS_PIC2_TILE EQU $31
++DK_VS_VS_TILE   EQU $62
++
++DK_VS_HOLD      EQU 150 ; frames the finished screen stays up
++DK_VS_MIN_HOLD  EQU 40  ; frames before A or B can cut it short
++
++DK_VersusScreen:
++	xor a
++	ldh [hBGMapMode], a
++	ldh [hSCX], a
++	ldh [hSCY], a
++	ld a, SCREEN_HEIGHT_PX
++	ldh [hWY], a
++	ldh [rWY], a
++	call DK_LoadFonts
++	call DK_ClearScreen
++	ld hl, DK_VersusPals
++	call DK_SetPals
++
++	; trainer pics: Team 1 on the left, mirrored to face Team 2
++	call DK_OpenSRAM
++	ld a, [sDK_TrainerClasses]
++	ld [wTrainerClass], a
++	call CloseSRAM
++	ld de, vTiles2 tile DK_VS_PIC1_TILE
++	farcall GetTrainerPic
++	call DK_OpenSRAM
++	ld a, [sDK_TrainerClasses + 1]
++	ld [wTrainerClass], a
++	call CloseSRAM
++	ld de, vTiles2 tile DK_VS_PIC2_TILE
++	farcall GetTrainerPic
++	ld de, DK_VersusGFX
++	ld hl, vTiles2 tile DK_VS_VS_TILE
++	lb bc, BANK(DK_VersusGFX), (DK_VersusGFXEnd - DK_VersusGFX) / LEN_2BPP_TILE
++	call Request2bpp
++	xor a
++	ldh [hBGMapMode], a
++
++	call DK_OpenSRAM
++	ld a, [sDK_TrainerClasses]
++	ld de, wBGPals1 palette DK_VS_PAL_PIC1 + 2
++	call DK_LoadTrainerColors
++	call DK_OpenSRAM
++	ld a, [sDK_TrainerClasses + 1]
++	ld de, wBGPals1 palette DK_VS_PAL_PIC2 + 2
++	call DK_LoadTrainerColors
++
++	ld a, 1
++	ld [wBoxAlignment], a ; right-aligned = columns mirrored
++	ld a, DK_VS_PIC1_TILE
++	ldh [hGraphicStartTile], a
++	hlcoord 1, 1
++	lb bc, 7, 7
++	predef PlaceGraphic
++	xor a
++	ld [wBoxAlignment], a
++	hlcoord 1, 1
++	ld a, DK_VS_PAL_PIC1 | X_FLIP
++	call .pic_attrs
++	ld a, DK_VS_PIC2_TILE
++	ldh [hGraphicStartTile], a
++	hlcoord 12, 1
++	lb bc, 7, 7
++	predef PlaceGraphic
++	hlcoord 12, 1
++	ld a, DK_VS_PAL_PIC2
++	call .pic_attrs
++
++	; names on their team colors
++	ld b, 9
++	ld a, DK_VS_PAL_TEAM1
++	call DK_Band
++	xor a
++	call DK_TrainerString
++	hlcoord 1, 9
++	ld de, wStringBuffer3
++	rst PlaceString
++	ld b, 10
++	ld a, DK_VS_PAL_TEAM2
++	call DK_Band
++	ld a, 1
++	call DK_TrainerString
++	ld de, wStringBuffer3
++	hlcoord 19, 10
++	call DK_PlaceRightAligned
++	call DK_ShowScreen
++	ld c, 20
++	call .wait
++	jr nz, .done
++
++	; VS
++	ld a, DK_VS_VS_TILE
++	ldh [hGraphicStartTile], a
++	hlcoord 8, 3
++	lb bc, 4, 2
++	predef PlaceGraphic
++	hlcoord 8, 3
++	ld a, DK_VS_PAL_VS
++	ld c, 4
++	call DK_SetAttr
++	hlcoord 8, 4
++	ld a, DK_VS_PAL_VS
++	ld c, 4
++	call DK_SetAttr
++	call ApplyAttrAndTilemapInVBlank
++	ld de, SFX_STRENGTH
++	call PlaySFX
++	ld c, 24
++	call .wait
++	jr nz, .done
++
++	; the sponsor
++	ld a, DK_VS_PAL_SPONSOR
++	ld b, 13
++	call DK_Band
++	ld a, DK_VS_PAL_SMALL
++	ld b, 14
++	call DK_Band
++	ld a, DK_VS_PAL_SPONSOR
++	ld b, 15
++	call DK_Band
++	ld a, DK_VS_PAL_SPONSOR
++	ld b, 16
++	call DK_Band
++	ld de, DK_SponsoredByString
++	ld b, 14
++	call DK_PlaceCentered
++	ld de, DK_SponsorString
++	ld b, 15
++	call DK_PlaceCentered
++	call ApplyAttrAndTilemapInVBlank
++	ld de, SFX_SHINE
++	call PlaySFX
++	ld c, DK_VS_MIN_HOLD
++	call .wait
++	jr nz, .done
++	ld c, DK_VS_HOLD - DK_VS_MIN_HOLD
++	ld b, A_BUTTON | B_BUTTON
++	call .wait_or_button
++
++.done
++	; Cut to a blank white screen; the battle draws the mons from here.
++	; White palettes too, so the battle's own attributes (set before its
++	; palettes) don't flash in this screen's colors.
++	ldh a, [rSVBK]
++	push af
++	ld a, BANK(wBGPals1)
++	ldh [rSVBK], a
++	ld hl, wBGPals1
++	ld bc, 8 palettes
++	ld a, $ff ; RGB 31, 31, 31
++	rst ByteFill
++	pop af
++	ldh [rSVBK], a
++	call DK_ClearScreen
++	jmp DK_ShowScreen
++
++.wait
++; Waits c frames. Returns nz if Start began skipping the battle.
++	ld b, 0
++.wait_or_button
++; Same, but also stops early when a button in b is held.
++	call CheckDraftSkip
++	ret nz
++	call DelayFrame
++	ldh a, [hJoypadDown]
++	and b
++	jr nz, .button
++	dec c
++	jr nz, .wait_or_button
++	xor a
++	ret
++.button
++	xor a
++	ret
++
++.pic_attrs
++; Palette a for the 7x7 pic at hl.
++	ld b, 7
++.attr_row
++	push bc
++	push hl
++	ld c, 7
++	push af
++	call DK_SetAttr
++	pop af
++	pop hl
++	ld bc, SCREEN_WIDTH
++	add hl, bc
++	pop bc
++	dec b
++	jr nz, .attr_row
++	ret
++
++DK_LoadTrainerColors:
++; Copies trainer class a's two colors to the BG palette colors at de, and
++; closes SRAM.
++	push af
++	call CloseSRAM
++	pop af
++	ld l, a
++	ld h, 0
++	add hl, hl
++	add hl, hl
++	ld bc, TrainerPalettes
++	add hl, bc
++	ldh a, [rSVBK]
++	push af
++	ld a, BANK(wBGPals1)
++	ldh [rSVBK], a
++	ld a, BANK(TrainerPalettes)
++	ld bc, 4
++	call FarCopyBytes
++	pop af
++	ldh [rSVBK], a
++	ret
++
++DK_PlaceRightAligned:
++; Places string de so that it ends just before hl.
++	push hl
++	push de
++	ld hl, wStringBuffer4
++	rst PlaceString
++	ld a, c
++	sub LOW(wStringBuffer4)
++	ld c, a
++	pop de
++	pop hl
++	ld a, l
++	sub c
++	ld l, a
++	jr nc, .ok
++	dec h
++.ok
++	rst PlaceString
++	ret
++
++DK_PlaceCentered:
++; Places string de centered on row b.
++	push bc
++	push de
++	ld hl, wStringBuffer4
++	rst PlaceString
++	ld a, c
++	sub LOW(wStringBuffer4)
++	ld c, a
++	ld a, SCREEN_WIDTH
++	sub c
++	srl a
++	ld c, a
++	pop de
++	pop af ; row in a
++	push bc
++	hlcoord 0, 0
++	ld bc, SCREEN_WIDTH
++	rst AddNTimes
++	pop bc
++	ld b, 0
++	add hl, bc
++	rst PlaceString
++	ret
++
++DK_BufferTeam1Name:
++; wStringBuffer3 = "Class Name" of Team 1's trainer (for battle text).
++	xor a
++	jmp DK_TrainerString
++
++DK_Team1SentOutText:
++	text_ram wStringBuffer3
++	line "sent out"
++	cont ""
++	text_ram wBattleMonNickname
++	text "!"
++	done
++
++DK_Team1WithdrewText:
++	text_ram wStringBuffer3
++	line "withdrew"
++	cont ""
++	text_ram wBattleMonNickname
++	text "!"
++	prompt
++
++; Score reveal
++
++DK_RevealScreen:
++	ld de, MUSIC_GAME_CORNER
++	call PlayMusic
++	; bar tiles
++	ld de, DK_BarTilesGFX
++	ld hl, vTiles2
++	lb bc, BANK(DK_BarTilesGFX), (DK_BarTilesGFXEnd - DK_BarTilesGFX) / LEN_2BPP_TILE
++	call Request2bpp
++
++	xor a
++	ld [wDK_Round], a
++.round
++	call DK_DrawResults
++	call DK_AnimateRound
++	call DK_RoundComment
++	call DK_ShowScreen
++	call DK_WaitAB
++	ld hl, wDK_Round
++	inc [hl]
++	ld a, [hl]
++	cp DK_NUM_CATEGORIES
++	jr c, .round
++
++	jmp DK_FinalScreen
++
++DK_OwnerOf:
++; a = owner of mon a. Opens and closes SRAM.
++	push af
++	call DK_OpenSRAM
++	pop af
++	ld hl, sDK_Owners
++	ld e, a
++	ld d, 0
++	add hl, de
++	ld a, [hl]
++	push af
++	call CloseSRAM
++	pop af
++	ret
++
++DK_PointsUpTo:
++; a = signed points of mon a in categories 0 to c-1 (c = 0: none).
++	push bc
++	push af
++	call DK_OpenSRAM
++	pop af
++	ld hl, sDK_Points
++	ld bc, DK_NUM_CATEGORIES
++	rst AddNTimes
++	pop bc
++	push bc
++	xor a
++	inc c
++.loop
++	dec c
++	jr z, .done
++	add [hl]
++	inc hl
++	jr .loop
++.done
++	push af
++	call CloseSRAM
++	pop af
++	pop bc
++	ret
++
++DK_PointsIn:
++; a = signed points of mon a in category c.
++	push bc
++	push af
++	call DK_OpenSRAM
++	pop af
++	ld hl, sDK_Points
++	ld bc, DK_NUM_CATEGORIES
++	rst AddNTimes
++	pop bc
++	push bc
++	ld b, 0
++	add hl, bc
++	ld a, [hl]
++	push af
++	call CloseSRAM
++	pop af
++	pop bc
++	ret
++
++DK_TeamTotal:
++; a = signed total of owner b's mons in categories 0 to c-1.
++	ld e, 0 ; total
++	ld d, 0 ; mon
++.loop
++	push bc
++	push de
++	ld a, d
++	call DK_OwnerOf
++	pop de
++	pop bc
++	cp b
++	jr nz, .next
++	push bc
++	push de
++	ld a, d
++	call DK_PointsUpTo
++	pop de
++	pop bc
++	add e
++	ld e, a
++.next
++	inc d
++	ld a, d
++	cp DRAFT_TEAM_SIZE * 2
++	jr c, .loop
++	ld a, e
++	ret
++
++DK_DrawResults:
++; The results screen before round wDK_Round's points are added.
++	call DK_ClearScreen
++	ld hl, DK_ResultPals
++	call DK_SetPals
++	ld hl, DK_RoundTemplate
++	ld de, wStringBuffer3
++	ld bc, DK_RoundTemplateEnd - DK_RoundTemplate
++	rst CopyBytes
++	ld a, [wDK_Round]
++	inc a
++	add "0"
++	ld [wStringBuffer3], a
++	ld de, DK_ResultsString
++	ld hl, wStringBuffer3
++	call DK_Header
++	; bands
++	ld b, 1
++	ld a, DK_PAL_YOU_BAND
++	call DK_Band
++	hlcoord 1, 1
++	ld de, DK_YouString
++	rst PlaceString
++	ld b, 5
++	ld a, DK_PAL_AI_BAND
++	call DK_Band
++	hlcoord 1, 5
++	ld de, DK_HouseString
++	rst PlaceString
++	ld a, [wDK_Round]
++	ld c, a
++	call DK_PrintTeamTotals
++
++	; rows: each owned mon gets a row
++	ld hl, wDK_RowMon
++	ld bc, SCREEN_HEIGHT
++	ld a, -1
++	rst ByteFill
++	ld a, DK_YOU
++	ld [wDK_RowOwner], a
++	ld a, 2
++	ld [wDK_RowY], a
++	call DK_ResultRows
++	ld a, DK_AI
++	ld [wDK_RowOwner], a
++	ld a, 6
++	ld [wDK_RowY], a
++	call DK_ResultRows
++
++	; category box
++	hlcoord 0, 9
++	lb bc, 1, 18
++	call Textbox
++	ld a, [wDK_Round]
++	ld hl, DK_CategoryNames
++	add a
++	ld e, a
++	ld d, 0
++	add hl, de
++	ld a, [hli]
++	ld d, [hl]
++	ld e, a
++	hlcoord 1, 10
++	rst PlaceString
++	ret
++
++DK_RoundTemplate:
++	db "?/6@"
++DK_RoundTemplateEnd:
++
++DK_PrintTeamTotals:
++; Team totals over categories 0 to c-1, on the bands.
++	push bc
++	hlcoord 16, 1
++	call .clear
++	hlcoord 16, 5
++	call .clear
++	pop bc
++	push bc
++	ld b, DK_YOU
++	call DK_TeamTotal
++	ld [wDK_YouTotal], a
++	hlcoord 16, 1
++	and a
++	call DK_PrintSigned
++	pop bc
++	ld b, DK_AI
++	call DK_TeamTotal
++	ld [wDK_AITotal], a
++	hlcoord 16, 5
++	and a
++	jmp DK_PrintSigned
++
++.clear
++	ld a, " "
++	ld [hli], a
++	ld [hli], a
++	ld [hli], a
++	ld [hl], a
++	ret
++
++DK_ResultRows:
++; Names and starting bars for owner wDK_RowOwner from row wDK_RowY.
++	xor a
++	ld [wDK_AIIndex], a
++.loop
++	ld a, [wDK_AIIndex]
++	call DK_OwnerOf
++	ld b, a
++	ld a, [wDK_RowOwner]
++	cp b
++	jr nz, .next
++	; name
++	ld a, [wDK_RowY]
++	hlcoord 1, 0
++	ld bc, SCREEN_WIDTH
++	rst AddNTimes
++	push hl
++	call DK_OpenSRAM
++	ld a, [wDK_AIIndex]
++	call DK_NameOf
++	pop hl
++	rst PlaceString
++	call CloseSRAM
++	; which mon is on this row
++	ld a, [wDK_RowY]
++	ld e, a
++	ld d, 0
++	ld hl, wDK_RowMon
++	add hl, de
++	ld a, [wDK_AIIndex]
++	ld [hl], a
++	; bar palette
++	ld a, [wDK_RowY]
++	hlcoord 11, 0
++	ld bc, SCREEN_WIDTH
++	rst AddNTimes
++	ld a, [wDK_RowOwner]
++	cp DK_YOU
++	ld a, DK_PAL_YOU_BARS
++	jr z, .got_pal
++	ld a, DK_PAL_AI_BARS
++.got_pal
++	ld c, 6
++	call DK_SetAttr
++	; the bar before this round
++	ld a, [wDK_RowY]
++	ld b, 0
++	call DK_DrawBar
++	ld hl, wDK_RowY
++	inc [hl]
++.next
++	ld hl, wDK_AIIndex
++	inc [hl]
++	ld a, [hl]
++	cp DRAFT_TEAM_SIZE * 2
++	jr c, .loop
++	ret
++
++DK_DrawBar:
++; Bar on row a for its mon: the points before this round, then b units of
++; this round's points (green-ish for gains, red for losses).
++	ld [wDK_BarRow], a
++	ld a, b
++	ld [wDK_BarNew], a
++	ld a, [wDK_BarRow]
++	ld e, a
++	ld d, 0
++	ld hl, wDK_RowMon
++	add hl, de
++	ld a, [hl]
++	push af
++	ld a, [wDK_Round]
++	ld c, a
++	pop af
++	push af
++	call DK_PointsUpTo ; old total
++	; negative totals show an empty bar
++	bit 7, a
++	jr z, .old_ok
++	xor a
++.old_ok
++	ld [wDK_BarOld], a
++	pop af
++	ld a, [wDK_Round]
++	ld c, a
++	; gain or loss this round?
++	ld a, [wDK_BarRow]
++	ld e, a
++	ld d, 0
++	ld hl, wDK_RowMon
++	add hl, de
++	ld a, [hl]
++	call DK_PointsIn
++	bit 7, a
++	ld a, 0 ; X = gain
++	jr z, .got_x
++	; loss: the red part is the end of the old bar
++	ld a, [wDK_BarNew]
++	ld b, a
++	ld a, [wDK_BarOld]
++	sub b
++	jr nc, .loss_ok
++	xor a
++.loss_ok
++	ld [wDK_BarOld], a
++	ld a, 25
++.got_x
++	ld [wDK_BarX], a
++
++	; 6 tiles, 4 units each
++	ld a, [wDK_BarRow]
++	hlcoord 11, 0
++	ld bc, SCREEN_WIDTH
++	rst AddNTimes
++	ld c, 0 ; tile start unit
++.tile
++	ld a, [wDK_BarOld]
++	call .clamp
++	ld d, a ; a
++	ld a, [wDK_BarOld]
++	ld b, a
++	ld a, [wDK_BarNew]
++	add b
++	call .clamp
++	ld e, a ; b
++	ld a, d
++	add a
++	add a
++	add d ; a * 5
++	add e
++	ld b, a
++	ld a, [wDK_BarX]
++	add b
++	ld [hli], a
++	ld a, c
++	add 4
++	ld c, a
++	cp 24
++	jr c, .tile
++	ret
++
++.clamp
++; a = clamp(a - c, 0, 4)
++	sub c
++	jr nc, .not_neg
++	xor a
++	ret
++.not_neg
++	cp 4
++	ret c
++	ld a, 4
++	ret
++
++DK_AnimateRound:
++; Grows (or shrinks) every bar by this round's points, one unit at a time,
++; and prints the +/- on the right.
++	ld a, 1
++	ld [wDK_AnimStep], a
++.step
++	ld c, 0 ; any bar still moving?
++	ld a, 2
++.row
++	push af
++	push bc
++	ld [wDK_BarRow], a
++	call .row_mon
++	jr c, .skip_row
++	ld a, [wDK_Round]
++	ld c, a
++	ld a, b
++	call DK_PointsIn
++	; |points|
++	bit 7, a
++	jr z, .abs
++	cpl
++	inc a
++.abs
++	ld b, a
++	ld a, [wDK_AnimStep]
++	cp b
++	jr c, .moving
++	ld a, b
++	jr .draw
++.moving
++	pop bc
++	inc c
++	push bc
++	ld a, [wDK_AnimStep]
++.draw
++	ld b, a
++	ld a, [wDK_BarRow]
++	call DK_DrawBar
++.skip_row
++	pop bc
++	pop af
++	inc a
++	cp 9
++	jr c, .row
++	push bc
++	call ApplyTilemapInVBlank
++	ld c, 4
++	call DelayFrames
++	pop bc
++	ld hl, wDK_AnimStep
++	inc [hl]
++	ld a, c
++	and a
++	jr nz, .step
++
++	; the +/- numbers
++	ld a, 2
++.numbers
++	push af
++	ld [wDK_BarRow], a
++	call .row_mon
++	jr c, .skip_number
++	ld a, [wDK_Round]
++	ld c, a
++	ld a, b
++	call DK_PointsIn
++	and a
++	jr z, .skip_number
++	push af
++	ld a, [wDK_BarRow]
++	hlcoord 17, 0
++	ld bc, SCREEN_WIDTH
++	rst AddNTimes
++	pop af
++	push af
++	push hl
++	bit 7, a
++	ld a, DK_PAL_GREEN
++	jr z, .got_pal
++	ld a, DK_PAL_RED
++.got_pal
++	ld c, 3
++	call DK_SetAttr
++	pop hl
++	pop af
++	scf
++	call DK_PrintSigned
++.skip_number
++	pop af
++	inc a
++	cp 9
++	jr c, .numbers
++	ld a, [wDK_Round]
++	inc a
++	ld c, a
++	jmp DK_PrintTeamTotals
++
++.row_mon
++; b = mon on row wDK_BarRow; carry if the row is a band or empty.
++	ld a, [wDK_BarRow]
++	cp 5
++	jr z, .none
++	ld e, a
++	ld d, 0
++	ld hl, wDK_RowMon
++	add hl, de
++	ld a, [hl]
++	cp -1
++	jr z, .none
++	ld b, a
++	and a
++	ret
++.none
++	scf
++	ret
++
++
++DK_RoundComment:
++; "You lead!" / "The House leads!" / "All tied up!" and the score.
++	ld a, [wDK_AITotal]
++	ld b, a
++	ld a, [wDK_YouTotal]
++	; signed compare: flip the sign bits
++	xor $80
++	ld c, a
++	ld a, b
++	xor $80
++	cp c
++	ld de, DK_TiedString
++	jr z, .got
++	ld de, DK_YouLeadString
++	jr c, .got
++	ld de, DK_AILeadsString
++.got
++	push de
++	hlcoord 0, 12
++	lb bc, 4, 18
++	call Textbox
++	pop de
++	hlcoord 1, 14
++	rst PlaceString
++	; score line "12 - 5"
++	hlcoord 1, 16
++	ld a, [wDK_YouTotal]
++	and a
++	call DK_PrintSigned
++	ld [hl], "-"
++	inc hl
++	ld a, [wDK_AITotal]
++	and a
++	call DK_PrintSigned
++	call DK_GetSavedBet
++	call DK_SetNum
++	hlcoord 10, 16
++	ld de, DK_BetSpaceString
++	ld bc, DK_EmptyString
++	jmp DK_PlaceWithNum
++
++DK_FinalScreen:
++	call DK_ClearScreen
++	ld hl, DK_ResultPals
++	call DK_SetPals
++	ld de, DK_ResultsString
++	ld hl, DK_FinalString
++	call DK_Header
++	ld b, 1
++	ld a, DK_PAL_YOU_BAND
++	call DK_Band
++	hlcoord 1, 1
++	ld de, DK_YouString
++	rst PlaceString
++	ld b, 5
++	ld a, DK_PAL_AI_BAND
++	call DK_Band
++	hlcoord 1, 5
++	ld de, DK_HouseString
++	rst PlaceString
++	ld c, DK_NUM_CATEGORIES
++	call DK_PrintTeamTotals
++
++	; per-mon totals and the MVP
++	ld a, $80
++	ld [wDK_MVPScore], a ; lowest signed value
++	xor a
++	ld [wDK_MVP], a
++	ld a, 2
++	ld [wDK_RowY], a
++	ld a, DK_YOU
++	call .list
++	ld a, 6
++	ld [wDK_RowY], a
++	ld a, DK_AI
++	call .list
++
++	hlcoord 0, 9
++	lb bc, 1, 18
++	call Textbox
++	hlcoord 1, 10
++	ld de, DK_MVPString
++	rst PlaceString
++	call DK_OpenSRAM
++	ld a, [wDK_MVP]
++	call DK_NameOf
++	hlcoord 5, 10
++	rst PlaceString
++	call CloseSRAM
++	hlcoord 16, 10
++	ld a, [wDK_MVPScore]
++	and a
++	call DK_PrintSigned
++
++	; payout
++	ld a, [wDK_YouTotal]
++	xor $80
++	ld c, a
++	ld a, [wDK_AITotal]
++	xor $80
++	cp c
++	jr z, .tie
++	jr nc, .lose
++	; win: twice the bet
++	call .box
++	call DK_GetSavedBet
++	call DK_SetNum
++	hlcoord 1, 14
++	ld de, DK_YouBetString
++	ld bc, DK_AndString
++	call DK_PlaceWithNum
++	; pay the bet twice (GiveCoins takes two bytes and stops at 50,000)
++	call DK_GetSavedBet
++	push hl
++	call DK_GiveCoins
++	pop hl
++	push hl
++	call DK_GiveCoins
++	pop hl
++	call DK_SetNumDouble
++	hlcoord 1, 16
++	ld de, DK_WonString
++	ld bc, DK_CoinsExclString
++	call DK_PlaceWithNum
++	jr .show
++
++.tie
++	; the bet comes back
++	call .box
++	call DK_GetSavedBet
++	push hl
++	call DK_GiveCoins
++	pop hl
++	call DK_SetNum
++	hlcoord 1, 14
++	ld de, DK_TiedYourString
++	ld bc, DK_EmptyString
++	call DK_PlaceWithNum
++	hlcoord 1, 16
++	ld de, DK_ComeBackString
++	rst PlaceString
++	jr .show
++
++.lose
++	call .box
++	call DK_GetSavedBet
++	call DK_SetNum
++	hlcoord 1, 14
++	ld de, DK_AIWinsString1
++	rst PlaceString
++	hlcoord 1, 16
++	ld de, DK_YouLostString
++	ld bc, DK_PeriodString
++	call DK_PlaceWithNum
++.show
++	call DK_ShowScreen
++	jmp DK_WaitAB
++
++.box
++	hlcoord 0, 12
++	lb bc, 4, 18
++	jmp Textbox
++
++.list
++	ld [wDK_RowOwner], a
++	xor a
++	ld [wDK_AIIndex], a
++.list_loop
++	ld a, [wDK_AIIndex]
++	call DK_OwnerOf
++	ld b, a
++	ld a, [wDK_RowOwner]
++	cp b
++	jr nz, .list_next
++	ld a, [wDK_RowY]
++	hlcoord 1, 0
++	ld bc, SCREEN_WIDTH
++	rst AddNTimes
++	push hl
++	call DK_OpenSRAM
++	ld a, [wDK_AIIndex]
++	call DK_NameOf
++	pop hl
++	rst PlaceString
++	call CloseSRAM
++	ld a, [wDK_AIIndex]
++	ld c, DK_NUM_CATEGORIES
++	call DK_PointsUpTo
++	ld [wDK_TempScore], a
++	; MVP? (signed compare)
++	xor $80
++	ld c, a
++	ld a, [wDK_MVPScore]
++	xor $80
++	cp c
++	jr nc, .not_mvp
++	ld a, [wDK_TempScore]
++	ld [wDK_MVPScore], a
++	ld a, [wDK_AIIndex]
++	ld [wDK_MVP], a
++.not_mvp
++	ld a, [wDK_RowY]
++	hlcoord 16, 0
++	ld bc, SCREEN_WIDTH
++	rst AddNTimes
++	ld a, [wDK_TempScore]
++	and a
++	call DK_PrintSigned
++	ld hl, wDK_RowY
++	inc [hl]
++.list_next
++	ld hl, wDK_AIIndex
++	inc [hl]
++	ld a, [hl]
++	cp DRAFT_TEAM_SIZE * 2
++	jr c, .list_loop
++	ret
++
++DK_DraftPals:
++	RGB 03, 05, 12,  03, 05, 12,  31, 24, 06,  31, 24, 06 ; header
++	RGB 24, 05, 04,  24, 05, 04,  31, 31, 31,  31, 31, 31 ; team 1 band
++	RGB 07, 09, 26,  07, 09, 26,  31, 31, 31,  31, 31, 31 ; team 2 band
++	RGB 31, 31, 31,  20, 20, 20,  15, 15, 15,  15, 15, 15 ; dim text
++	RGB 31, 24, 06,  31, 24, 06,  00, 00, 00,  00, 00, 00 ; YOU tag
++	RGB 31, 31, 31,  31, 31, 31,  31, 31, 31,  00, 00, 00 ; type 2 (color 3 set later)
++	RGB 31, 31, 31,  31, 31, 31,  31, 31, 31,  00, 00, 00 ; type 1
++	RGB 31, 31, 31,  21, 21, 21,  10, 10, 10,  00, 00, 00 ; text + pic
++
++DK_ResultPals:
++	RGB 03, 05, 12,  03, 05, 12,  31, 24, 06,  31, 24, 06 ; header
++	RGB 31, 24, 06,  31, 24, 06,  00, 00, 00,  00, 00, 00 ; YOU band
++	RGB 16, 16, 16,  16, 16, 16,  31, 31, 31,  31, 31, 31 ; AI band
++	RGB 31, 31, 31,  24, 18, 02,  31, 28, 10,  26, 04, 04 ; YOU bars / team 1 text
++	RGB 31, 31, 31,  12, 12, 12,  02, 02, 02,  26, 04, 04 ; AI bars / team 2 text
++	RGB 31, 31, 31,  31, 31, 31,  04, 20, 06,  04, 20, 06 ; green
++	RGB 31, 31, 31,  31, 31, 31,  26, 04, 04,  26, 04, 04 ; red
++	RGB 31, 31, 31,  21, 21, 21,  10, 10, 10,  00, 00, 00 ; text
++
++DK_VersusPals:
++	RGB 03, 05, 12,  03, 05, 12,  31, 24, 06,  31, 24, 06 ; sponsor (gold on navy)
++	RGB 24, 05, 04,  24, 05, 04,  31, 31, 31,  31, 31, 31 ; team 1 band
++	RGB 07, 09, 26,  07, 09, 26,  31, 31, 31,  31, 31, 31 ; team 2 band
++	RGB 31, 31, 31,  20, 20, 20,  10, 10, 10,  00, 00, 00 ; team 1 pic (colors 1-2 set later)
++	RGB 31, 31, 31,  20, 20, 20,  10, 10, 10,  00, 00, 00 ; team 2 pic
++	RGB 31, 31, 31,  31, 24, 06,  26, 04, 04,  00, 00, 00 ; VS
++	RGB 03, 05, 12,  03, 05, 12,  31, 31, 31,  31, 31, 31 ; small text on navy
++	RGB 31, 31, 31,  21, 21, 21,  10, 10, 10,  00, 00, 00 ; text
++
++DK_LineupPals:
++	RGB 03, 05, 12,  03, 05, 12,  31, 24, 06,  31, 24, 06 ; header
++	RGB 31, 24, 06,  31, 24, 06,  00, 00, 00,  00, 00, 00 ; YOU band
++	RGB 16, 16, 16,  16, 16, 16,  31, 31, 31,  31, 31, 31 ; AI band
++	RGB 31, 31, 31,  31, 31, 31,  31, 31, 31,  00, 00, 00 ; unused
++	RGB 31, 31, 31,  31, 31, 31,  31, 31, 31,  00, 00, 00 ; unused
++	RGB 31, 31, 31,  31, 31, 31,  26, 04, 04,  26, 04, 04 ; team 1 (red)
++	RGB 31, 31, 31,  31, 31, 31,  04, 08, 26,  04, 08, 26 ; team 2 (blue)
++	RGB 31, 31, 31,  21, 21, 21,  10, 10, 10,  00, 00, 00 ; text
++
++; Strings
++
++DK_TitleString:          db "DraftKingdras@"
++DK_3v3String:            db "3v3@"
++DK_CoinsString:          db "Coins@"
++DK_CoinFlipString1:      db "Coin flip for@"
++DK_CoinFlipString2:      db "the first pick!@"
++DK_YouFirstString1:      db "You pick first!@"
++DK_YouFirstString2:      db "@"
++DK_AIFirstString1:       db "The House@"
++DK_AIFirstString2:       db "picks first!@"
++DK_YouCapsString:        db "YOU@"
++DK_AIString:             db "HOUSE@"
++DK_YourPickString:       db "YOUR PICK@"
++DK_AIPicksString:        db "HOUSE PICKS@"
++DK_AIDraftedString:      db "The House drafted@"
++DK_YouTagString:         db "YOU@"
++DK_AITagString:          db "HOUSE@"
++DK_LevelBSTString:       db "<LV>50 BST@"
++DK_NoItemString:         db "No item@"
++DK_ScoringString:        db "Scoring@"
++DK_BackString:           db "B: BACK@"
++DK_LineupsString:        db "Lineups@"
++DK_PlaceBetString:       db "PLACE BET@"
++DK_YouString:            db "You@"
++DK_HouseString:          db "House@"
++DK_BetString:            db "Bet@"
++DK_WinPaysString:        db "Win pays @"
++DK_BetHelpString1:       db "◀▶ 50   ▲▼ 500@"
++DK_BetHelpString2:       db "SELECT: all in@"
++DK_YourBetString:        db "Bet: @"
++DK_CoinsString2:         db " coins@"
++DK_BetSpaceString:       db "Bet @"
++DK_EmptyString:          db "@"
++DK_BattleStartString1:   db "Hold A: faster@"
++DK_BattleStartString2:   db "START: skip@"
++DK_SponsoredByString:    db "SPONSORED BY@"
++DK_SponsorString:        db "DRAFTKINGDRAS@"
++DK_ResultsString:        db "Results@"
++DK_FinalString:          db "FINAL@"
++DK_TiedString:           db "All tied up!@"
++DK_YouLeadString:        db "You lead!@"
++DK_AILeadsString:        db "The House leads!@"
++DK_MVPString:            db "MVP@"
++DK_YouBetString:         db "You bet @"
++DK_AndString:            db " and@"
++DK_WonString:            db "won @"
++DK_CoinsExclString:      db " coins!@"
++DK_TiedYourString:       db "Tied! Your @"
++DK_ComeBackString:       db "coins come back.@"
++DK_AIWinsString1:        db "The House wins.@"
++DK_YouLostString:        db "You lost @"
++DK_PeriodString:         db ".@"
++
++DK_CategoryNames:
++; (pointers, since ngrams make the strings' byte lengths differ)
++	dw .damage, .status, .big_hits, .win, .wipeouts, .kos
++.damage:   db "Damage   25%: +1@"
++.status:   db "Status   each +1@"
++.big_hits: db "Big hits crit +1@"
++.win:      db "Win bonus     +1@"
++.wipeouts: db "Wipeouts faint -1@"
++.kos:      db "KOs      each +6@"
++
++INCLUDE "data/events/draft_kingdras_bars.asm"
++INCLUDE "data/events/draft_kingdras_vs.asm"
+diff --git a/home/audio.asm b/home/audio.asm
+index 1ecf29dc7..df9495861 100644
+--- a/home/audio.asm
++++ b/home/audio.asm
+@@ -246,6 +246,14 @@ PlayWaitSFX:
+ Script_waitsfx::
+ WaitSFX::
+ ; infinite loop until sfx is done playing
++; (not while a DraftKingdras battle skips to the end)
++	push af
++	call IsDraftSkipping
++	jr z, .no_skip
++	pop af
++	ret
++.no_skip
++	pop af
+ 
+ 	push hl
+ 	jr .handleLoop
+diff --git a/home/battle.asm b/home/battle.asm
+index 061ebfe34..c88d19b57 100644
+--- a/home/battle.asm
++++ b/home/battle.asm
+@@ -911,8 +911,83 @@ CheckFastBattle::
+ 	xor a
+ 	ret
+ 
++IsDraftSkipping::
++; Returns nz if a DraftKingdras battle is skipping to the end.
++	ld a, [wInBattleTowerBattle]
++	cp DRAFT_BATTLE
++	jr nz, .no
++	ld a, [wDraftSkip]
++	and a
++	ret
++.no
++	xor a
++	ret
++
++_DelayFrame::
++; Wait for one frame. While a DraftKingdras battle skips to the end, don't:
++; the battle runs as fast as the CPU allows and the screen lags behind.
++; Loops that wait for VBlank to finish a transfer still work, they just
++; spin instead of halting.
++	call IsDraftSkipping
++	ret nz
++	ldh a, [rLY]
++	ldh [hDelayFrameLY], a
++	ld a, TRUE
++	ldh [hVBlankOccurred], a
++
++; Wait for the next VBlank, halting to conserve battery
++.halt
++	halt ; rgbasm adds a nop after this instruction by default
++	ldh a, [hVBlankOccurred]
++	and a
++	jr nz, .halt
++	ret
++
++CheckDraftSkip::
++; Returns nz if a DraftKingdras battle is skipping to the end.
++; Pressing Start during one starts the skip.
++	ld a, [wInBattleTowerBattle]
++	cp DRAFT_BATTLE
++	jr nz, .no
++	ld a, [wDraftSkip]
++	and a
++	ret nz
++	; Battle animations use a VBlank mode that doesn't read the joypad,
++	; so check the button directly too.
++	ld a, R_BUTTONS
++	ldh [rJOYP], a
++rept 4
++	ldh a, [rJOYP]
++endr
++	cpl
++	and START
++	push af
++	ld a, $30
++	ldh [rJOYP], a
++	pop af
++	jr nz, .skip
++	; hJoypadSum keeps every press VBlank has seen since the battle started
++	; (hJoyDown isn't updated during battle), so a short tap counts too
++	ldh a, [hJoypadSum]
++	and START
++	ret z
++.skip
++	push hl
++	ld hl, wOptions1
++	res BATTLE_EFFECTS, [hl]
++	pop hl
++	ld a, 1
++	ld [wDraftSkip], a
++	and a
++	ret
++.no
++	xor a
++	ret
++
+ BattleDelayFrames::
+ ; DelayFrames, but c is halved (rounded up) in Fast battle mode.
++	call CheckDraftSkip
++	ret nz
+ 	call CheckFastBattle
+ 	jmp z, DelayFrames
+ 	srl c
+@@ -924,6 +999,8 @@ BattleDelayFrame::
+ ; DelayFrame, but only every other call waits in Fast battle mode,
+ ; so frame-stepped animations run at 2x. Music is driven by the
+ ; VBlank interrupt, so its tempo is unaffected.
++	call CheckDraftSkip
++	ret nz
+ 	call CheckFastBattle
+ 	jmp z, DelayFrame
+ 	ldh a, [hFastBattleToggle]
+diff --git a/home/delay.asm b/home/delay.asm
+index 307bc725d..f74870f02 100644
+--- a/home/delay.asm
++++ b/home/delay.asm
+@@ -30,17 +30,6 @@ DelayFrames::
+ 
+ SFXDelayFrame::
+ DelayFrame::
+-; Wait for one frame
+-	ldh a, [rLY]
+-	ldh [hDelayFrameLY], a
+-	ld a, TRUE
+-	ldh [hVBlankOccurred], a
+-
+-; Wait for the next VBlank, halting to conserve battery
+-.halt
+-	halt ; rgbasm adds a nop after this instruction by default
+-	ldh a, [hVBlankOccurred]
+-	and a
+-	jr nz, .halt
+-	ret
++; Wait for one frame (the code is in home/battle.asm; this section is full)
++	jp _DelayFrame
+ 
+diff --git a/home/joypad.asm b/home/joypad.asm
+index b50c8c021..63affdbff 100644
+--- a/home/joypad.asm
++++ b/home/joypad.asm
+@@ -370,6 +370,9 @@ ButtonSound::
+ 	ld a, [wLinkMode]
+ 	and a
+ 	jr nz, .link
++	ld a, [wInBattleTowerBattle]
++	cp DRAFT_BATTLE
++	jr z, .draft
+ 	call .wait_input
+ 	push de
+ 	ld de, SFX_READ_TEXT_2
+@@ -381,6 +384,21 @@ ButtonSound::
+ 	ld c, 65
+ 	jmp DelayFrames
+ 
++.draft
++; DraftKingdras battles play by themselves; A or B skips ahead,
++; Start skips to the end of the battle.
++	ld c, DRAFT_TEXT_WAIT
++.draft_loop
++	call CheckDraftSkip
++	ret nz
++	call DelayFrame
++	ldh a, [hJoypadDown]
++	and A_BUTTON | B_BUTTON
++	ret nz
++	dec c
++	jr nz, .draft_loop
++	ret
++
+ .wait_input
+ 	ldh a, [hOAMUpdate]
+ 	push af
+diff --git a/layout.link b/layout.link
+index 107fef531..68baefcee 100644
+--- a/layout.link
++++ b/layout.link
+@@ -273,6 +273,7 @@ WRAMX $7
+ SRAM $0
+ 	"Scratch"
+ 	"SRAM Bank 0"
++	"SRAM Draft Kingdras"
+ 	org $b200
+ 	"Backup Save"
+ 
+diff --git a/main.asm b/main.asm
+index e085092a0..237795deb 100644
+--- a/main.asm
++++ b/main.asm
+@@ -589,3 +589,9 @@ INCLUDE "engine/events/petra_challenger.asm"
+ SECTION "Badgepic", ROMX, ALIGN[4] ; tile data is read by GDMA
+ 
+ INCLUDE "engine/events/badgepic.asm"
++
++
++SECTION "Draft Kingdras", ROMX
++
++INCLUDE "engine/events/draft_kingdras.asm"
++INCLUDE "engine/events/draft_kingdras_ui.asm"
+diff --git a/maps/GoldenrodBillsHouse.asm b/maps/GoldenrodBillsHouse.asm
+index c9925e669..c70c8f591 100644
+--- a/maps/GoldenrodBillsHouse.asm
++++ b/maps/GoldenrodBillsHouse.asm
+@@ -74,14 +74,14 @@ BillsMomBagFullText:
+ 
+ BillsSisterText:
+     text "Gramps is always"
+-    line "on DraftKingdra."
++    line "on DraftKingdras."
+     done
+ 	
+ BillsGrandpaText:
+ 	text "Hey, kid, want"
+ 	line "to know how I"
+ 	para "always win at"
+-	line "the slots?"
++	line "DraftKingdras?"
+ 	
+ 	para "Practice!"
+ 	done
+diff --git a/maps/GoldenrodGameCorner.asm b/maps/GoldenrodGameCorner.asm
+index 6681ad534..98135dea4 100644
+--- a/maps/GoldenrodGameCorner.asm
++++ b/maps/GoldenrodGameCorner.asm
+@@ -10,36 +10,36 @@ GoldenrodGameCorner_MapScriptHeader:
+ 	def_coord_events
+ 
+ 	def_bg_events
+-	bg_event  6,  6, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
+-	bg_event  6,  7, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
+-	bg_event  6,  8, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
+-	bg_event  6,  9, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
+-	bg_event  6, 10, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
+-	bg_event  6, 11, BGEVENT_RIGHT, GoldenrodGameCornerSlotsMachineScript
+-	bg_event  7,  6, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
+-	bg_event  7,  7, BGEVENT_READ, GoldenrodGameCornerLuckySlotsMachineScript
+-	bg_event  7,  8, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
+-	bg_event  7,  9, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
+-	bg_event  7, 10, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
+-	bg_event  7, 11, BGEVENT_LEFT, GoldenrodGameCornerSlotsMachineScript
+-	bg_event 12,  6, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
+-	bg_event 12,  7, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
+-	bg_event 12,  8, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
+-	bg_event 12,  9, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
+-	bg_event 12, 10, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
+-	bg_event 12, 11, BGEVENT_RIGHT, GoldenrodGameCornerSlotsMachineScript
+-	bg_event 13,  6, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
+-	bg_event 13,  7, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
+-	bg_event 13,  8, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
+-	bg_event 13,  9, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
+-	bg_event 13, 10, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
+-	bg_event 13, 11, BGEVENT_LEFT, GoldenrodGameCornerSlotsMachineScript
+-	bg_event 18,  6, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
+-	bg_event 18,  7, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
+-	bg_event 18,  8, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
+-	bg_event 18,  9, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
+-	bg_event 18, 10, BGEVENT_READ, GoldenrodGameCornerSlotsMachineScript
+-	bg_event 18, 11, BGEVENT_RIGHT, GoldenrodGameCornerSlotsMachineScript
++	bg_event  6,  6, BGEVENT_READ, GoldenrodGameCornerDraftKingdrasScript
++	bg_event  6,  7, BGEVENT_READ, GoldenrodGameCornerDraftKingdrasScript
++	bg_event  6,  8, BGEVENT_READ, GoldenrodGameCornerDraftKingdrasScript
++	bg_event  6,  9, BGEVENT_READ, GoldenrodGameCornerDraftKingdrasScript
++	bg_event  6, 10, BGEVENT_READ, GoldenrodGameCornerDraftKingdrasScript
++	bg_event  6, 11, BGEVENT_RIGHT, GoldenrodGameCornerDraftKingdrasScript
++	bg_event  7,  6, BGEVENT_READ, GoldenrodGameCornerDraftKingdrasScript
++	bg_event  7,  7, BGEVENT_READ, GoldenrodGameCornerDraftKingdrasScript
++	bg_event  7,  8, BGEVENT_READ, GoldenrodGameCornerDraftKingdrasScript
++	bg_event  7,  9, BGEVENT_READ, GoldenrodGameCornerDraftKingdrasScript
++	bg_event  7, 10, BGEVENT_READ, GoldenrodGameCornerDraftKingdrasScript
++	bg_event  7, 11, BGEVENT_LEFT, GoldenrodGameCornerDraftKingdrasScript
++	bg_event 12,  6, BGEVENT_READ, GoldenrodGameCornerDraftKingdrasScript
++	bg_event 12,  7, BGEVENT_READ, GoldenrodGameCornerDraftKingdrasScript
++	bg_event 12,  8, BGEVENT_READ, GoldenrodGameCornerDraftKingdrasScript
++	bg_event 12,  9, BGEVENT_READ, GoldenrodGameCornerDraftKingdrasScript
++	bg_event 12, 10, BGEVENT_READ, GoldenrodGameCornerDraftKingdrasScript
++	bg_event 12, 11, BGEVENT_RIGHT, GoldenrodGameCornerDraftKingdrasScript
++	bg_event 13,  6, BGEVENT_READ, GoldenrodGameCornerDraftKingdrasScript
++	bg_event 13,  7, BGEVENT_READ, GoldenrodGameCornerDraftKingdrasScript
++	bg_event 13,  8, BGEVENT_READ, GoldenrodGameCornerDraftKingdrasScript
++	bg_event 13,  9, BGEVENT_READ, GoldenrodGameCornerDraftKingdrasScript
++	bg_event 13, 10, BGEVENT_READ, GoldenrodGameCornerDraftKingdrasScript
++	bg_event 13, 11, BGEVENT_LEFT, GoldenrodGameCornerDraftKingdrasScript
++	bg_event 18,  6, BGEVENT_READ, GoldenrodGameCornerDraftKingdrasScript
++	bg_event 18,  7, BGEVENT_READ, GoldenrodGameCornerDraftKingdrasScript
++	bg_event 18,  8, BGEVENT_READ, GoldenrodGameCornerDraftKingdrasScript
++	bg_event 18,  9, BGEVENT_READ, GoldenrodGameCornerDraftKingdrasScript
++	bg_event 18, 10, BGEVENT_READ, GoldenrodGameCornerDraftKingdrasScript
++	bg_event 18, 11, BGEVENT_RIGHT, GoldenrodGameCornerDraftKingdrasScript
+ 	bg_event 12,  1, BGEVENT_LEFT, GoldenrodGameCornerLeftTheirDrinkScript
+ 
+ 	def_object_events
+@@ -256,25 +256,60 @@ GoldenrodGameCornerPokefanFScript:
+ GoldenrodGameCornerLeftTheirDrinkScript:
+ 	jumptext GoldenrodGameCornerLeftTheirDrinkText
+ 
+-GoldenrodGameCornerSlotsMachineScript:
+-	random 6
+-	ifequal 0, GoldenrodGameCornerLuckySlotsMachineScript
+-	refreshscreen
+-	setval FALSE
+-	special Special_SlotMachine
+-	endtext
++GoldenrodGameCornerDraftKingdrasScript:
++	opentext
++	writetext GoldenrodGameCornerDraftKingdrasIntroText
++	waitbutton
++	checkkeyitem COIN_CASE
++	iffalse_jumpopenedtext GoldenrodGameCornerPrizeVendorNoCoinCaseText
++	checkcoins DK_MIN_BET
++	ifequal HAVE_LESS, .NotEnoughCoins
++	writetext GoldenrodGameCornerDraftKingdrasPlayText
++	yesorno
++	iffalse_endtext
++	closetext
++	special Special_DraftKingdras
++	reloadmap
++	end
+ 
+-GoldenrodGameCornerLuckySlotsMachineScript:
+-	refreshscreen
+-	setval TRUE
+-	special Special_SlotMachine
+-	endtext
++.NotEnoughCoins:
++	jumpopenedtext GoldenrodGameCornerDraftKingdrasNoCoinsText
+ 
+ GoldenrodGameCornerCardFlipMachineScript:
+ 	refreshscreen
+ 	special Special_CardFlip
+ 	endtext
+ 
++GoldenrodGameCornerDraftKingdrasIntroText:
++	text "Fantasy #mon"
++	line "Battling is here!"
++
++	para "Bet on your"
++	line "favorite #mon"
++	cont "to win with"
++	cont "DraftKingdras!"
++
++	para "Draft 3 #mon"
++	line "from either side"
++	cont "of a battle."
++
++	para "They score points"
++	line "even if their"
++	cont "trainer loses!"
++
++	para "Outscore the House"
++	line "to win your bet!"
++	done
++
++GoldenrodGameCornerDraftKingdrasPlayText:
++	text "Play a round?"
++	done
++
++GoldenrodGameCornerDraftKingdrasNoCoinsText:
++	text "You need at least"
++	line "50 coins to play."
++	done
++
+ GoldenrodGameCornerPrizeVendorIntroText:
+ 	text "Welcome!"
+ 
+@@ -366,19 +401,20 @@ Text_GoldenrodGameCornerTutorTaught:
+ 
+ GoldenrodGameCornerPharmacistText:
+ 	text "I always play this"
+-	line "slot machine. It"
++	line "machine."
+ 
+-	para "pays out more than"
+-	line "others, I think."
++	para "I swear it drafts"
++	line "better than the"
++	cont "others!"
+ 	done
+ 
+ GoldenrodGameCornerPokefanM1Text:
+-	text "I just love this"
+-	line "new slot machine."
++	text "I just love"
++	line "DraftKingdras."
+ 
+ 	para "It's more of a"
+ 	line "challenge than the"
+-	cont "ones in Celadon."
++	cont "slots in Celadon."
+ 	done
+ 
+ GoldenrodGameCornerCooltrainerMText:
+@@ -388,16 +424,11 @@ GoldenrodGameCornerCooltrainerMText:
+ 	done
+ 
+ GoldenrodGameCornerPokefanFText:
+-	text "Card flip…"
+-
+-	para "I prefer it over"
+-	line "the slots because"
+-
+-	para "it's easier to"
+-	line "figure the odds."
++	text "DraftKingdras…"
+ 
+-	para "But the payout is"
+-	line "much lower."
++	para "It's not all luck."
++	line "Picking the right"
++	cont "#mon pays off!"
+ 	done
+ 
+ GoldenrodGameCornerCooltrainerFText:
+@@ -406,11 +437,11 @@ GoldenrodGameCornerCooltrainerFText:
+ 	done
+ 
+ GoldenrodGameCornerPokefanM2Text:
+-	text "I couldn't win at"
+-	line "the slots, and I"
++	text "I went all in on"
++	line "DraftKingdras…"
+ 
+-	para "blew it on card"
+-	line "flipping…"
++	para "and my picks all"
++	line "fainted first."
+ 	done
+ 
+ GoldenrodGameCornerPokefanM3Text:
+diff --git a/ram/sram.asm b/ram/sram.asm
+index e0c00c475..c830d8e88 100644
+--- a/ram/sram.asm
++++ b/ram/sram.asm
+@@ -152,3 +152,43 @@ sBoxMons1:: pokedb sBoxMons1
+ SECTION "Boxes 8-14", SRAM
+ 
+ sBoxMons2:: pokedb sBoxMons2
++
++
++SECTION "SRAM Draft Kingdras", SRAM
++
++; The player's party while a DraftKingdras battle uses the party slots.
++sDK_PartyBackup:: ds wPartyMonNicknamesEnd - wPartyCount
++sDK_Options1:: db
++sDK_Options2:: db
++sDK_Options3:: db
++
++; The two random teams (DK_GenerateTeams) and its working state
++sDK_Teams:: ds DK_REC_SIZE * DRAFT_TEAM_SIZE * 2
++sDK_Nicknames:: ds MON_NAME_LENGTH * DRAFT_TEAM_SIZE * 2
++sDK_TrainerClasses:: ds 2
++sDK_TrainerNames:: ds NAME_LENGTH * 2
++sDK_GenTeam:: db
++sDK_GenSlot:: db
++sDK_GenLeader:: db
++sDK_GenLeaderIndex:: db
++sDK_GenPicks:: ds DRAFT_TEAM_SIZE
++sDK_GenEnd::
++
++; Scoring stats per mon (Team 1 slots 0-2, Team 2 slots 3-5), see DK_STAT_*
++sDK_Stats:: ds DK_STAT_SIZE * DRAFT_TEAM_SIZE * 2
++sDK_StatsEnd::
++; Target state before and after a move (DK_BeforeMove / DK_AfterMove)
++sDK_SnapTarget:: db
++sDK_SnapBefore:: ds DK_SNAP_SIZE
++sDK_SnapAfter:: ds DK_SNAP_SIZE
++; Points per mon and category (DK_CAT_*), signed, filled after the battle
++sDK_Points:: ds DK_NUM_CATEGORIES * DRAFT_TEAM_SIZE * 2
++sDK_ScoreResult:: db
++sDK_ScoreIndex:: db
++
++; The draft (draft_kingdras_ui.asm)
++sDK_PlayerFirst:: db
++sDK_PickNum:: db
++sDK_Cursor:: db
++sDK_Owners:: ds DRAFT_TEAM_SIZE * 2 ; DK_FREE / DK_YOU / DK_AI
++sDK_Bet:: dw ; big-endian
+diff --git a/ram/wram0.asm b/ram/wram0.asm
+index 1d99c856b..297e3103f 100644
+--- a/ram/wram0.asm
++++ b/ram/wram0.asm
+@@ -664,7 +664,7 @@ wBattleEnded:: db
+ 
+ wAmuletCoin:: db
+ 
+-	ds 1
++wDraftSkip:: db ; nonzero once a DraftKingdras battle is skipping to the end
+ 
+ wDVAndPersonalityBuffer:: ds 5
+ wBattleEnd::
+@@ -811,6 +811,34 @@ wLavaPuzzleSinking:: db
+ wLavaPuzzleBumpCooldown:: db
+ 
+ 
++SECTION UNION "Misc 480", WRAM0
++; DraftKingdras screens (engine/events/draft_kingdras_ui.asm); not used in battle
++	ds 172
++wDK_TempScore:: dw
++wDK_InfoMon:: db
++wDK_AIIndex:: db
++wDK_Best:: db
++wDK_BestScore:: dw
++wDK_MaxBet:: dw ; big-endian, like wCoins
++wDK_BetAmount:: dw
++wDK_Num:: ds 3 ; big-endian, for text (a win can pay up to 100,000)
++wDK_Round:: db
++wDK_RowOwner:: db
++wDK_RowY:: db
++wDK_RowMon:: ds SCREEN_HEIGHT
++wDK_RowPtr:: dw
++wDK_RowOwnerTmp:: db
++wDK_BarRow:: db
++wDK_BarNew:: db
++wDK_BarOld:: db
++wDK_BarX:: db
++wDK_AnimStep:: db
++wDK_YouTotal:: db
++wDK_AITotal:: db
++wDK_MVP:: db
++wDK_MVPScore:: db
++
++
+ SECTION UNION "Misc 480", WRAM0
+ ; Pokedex
+ 	ds 172
+diff --git a/tools/gen_draft_kingdras.py b/tools/gen_draft_kingdras.py
+new file mode 100644
+index 000000000..6f36decd0
+--- /dev/null
++++ b/tools/gen_draft_kingdras.py
+@@ -0,0 +1,328 @@
++#!/usr/bin/env python3
++"""Generate DraftKingdras data from the repo's own species, learnset, trainer and TM data.
++
++Usage: python3 tools/gen_draft_kingdras.py .   (from the repo root)
++Writes data/events/draft_kingdras_data.asm. Run it again after changing learnsets,
++leader parties, the TM list or the lists below.
++"""
++import os, re, sys
++
++root = sys.argv[1] if len(sys.argv) > 1 else '.'
++rd = lambda p: open(os.path.join(root, p), encoding='utf-8', errors='replace').read()
++
++LEVEL = 50
++
++# Moves and items that stall or print a lot of text (decided with the user, Dec 2026).
++# Keep in sync with DK_BannedMoves / DK_BannedItems in engine/events/draft_kingdras.asm.
++BANNED_MOVES = {
++    'DOUBLE_TEAM', 'MINIMIZE', 'SMOKESCREEN', 'FLASH', 'MUD_SLAP', 'OCTAZOOKA',
++    'RECOVER', 'ROOST', 'REST', 'FRESH_SNACK', 'HEALINGLIGHT',
++    'SANDSTORM', 'HAIL', 'RAIN_DANCE', 'SUNNY_DAY',
++    'SUBSTITUTE', 'ATTRACT',
++}
++FAVORED_MOVE = 'SWAGGER'  # given its own weight at runtime, so not in the TM pool
++
++LEGENDARY = {'RAIKOU', 'ENTEI', 'SUICUNE', 'LUGIA', 'HO_OH', 'CELEBI', 'HEATRAN'}
++# Fully evolved, but their level-up moves can't make a working set
++NOT_USABLE = {'UNOWN', 'SMEARGLE', 'WOBBUFFET', 'DITTO', 'EGG'}
++
++JOHTO_LEADERS = ['Falkner', 'Bugsy', 'Whitney', 'Morty', 'Chuck', 'Jasmine', 'Pryce', 'Clair']
++# Leader teams use the fully evolved mons from all three difficulty parties
++# (normal first, then expert, then easy). A leader with fewer than three is left
++# out (Bugsy: only Parasect).
++
++ITEM_POOL = [  # 32 entries, picked with a random number & 31
++    'LUM_BERRY', 'SITRUS_BERRY', 'SALAC_BERRY', 'LIECHI_BERRY', 'PETAYA_BERRY',
++    'CUSTAP_BERRY', 'STARF_BERRY', 'PERSIM_BERRY', 'ORAN_BERRY', 'NO_ITEM',
++    'LIFE_ORB', 'ASSAULT_VEST', 'BERSERK_GENE', 'KINGS_ROCK', 'QUICK_CLAW',
++    'FOCUS_BAND', 'FOCUS_SASH', 'SCOPE_LENS', 'CHOICE_BAND', 'CHOICE_SCARF',
++    'CHOICE_SPECS', 'ROCKY_HELMET', 'SHELL_BELL', 'WEAK_POLICY', 'RED_CARD',
++    'EJECT_BUTTON', 'SCOPE_LENS', 'TOXIC_ORB', 'FLAME_ORB', 'IRON_BALL',
++    'LAGGING_TAIL', 'AIR_BALLOON',
++]
++assert len(ITEM_POOL) == 32
++
++TRAINER_CLASSES = [  # modern classes only (user, Dec 2026)
++    'YOUNGSTER', 'BUG_CATCHER', 'CAMPER', 'PICNICKER', 'FISHER', 'BIRD_KEEPER', 'HIKER',
++    'POKEFANM', 'POKEFANF', 'OFFICERM', 'OFFICERF', 'POKEMANIAC', 'COSPLAYER', 'SUPER_NERD',
++    'LASS', 'BEAUTY', 'BUG_MANIAC', 'RUIN_MANIAC', 'FIREBREATHER', 'JUGGLER', 'SCHOOLBOY',
++    'SCHOOLGIRL', 'PSYCHIC_T', 'GENTLEMAN', 'RICH_BOY', 'BREEDER', 'COWGIRL', 'SAILOR',
++    'SWIMMERM', 'SCIENTIST', 'BOARDER', 'SKIER', 'BLACKBELT_T', 'BATTLE_GIRL', 'ENGINEER',
++    'ARTIST', 'AROMA_LADY', 'SIGHTSEERM', 'SIGHTSEERF', 'COOLTRAINERM', 'COOLTRAINERF',
++    'VETERANM', 'VETERANF',
++]
++CLASS_NAME_ROOM = 18  # "<Class> <Name>" must fit one text line
++
++
++def strip(line):
++    return line.split(';')[0].strip()
++
++
++# --- species constants ---------------------------------------------------
++species = []  # index 0 = species 1
++for line in rd('constants/pokemon_constants.asm').split('\n'):
++    s = strip(line)
++    m = re.match(r'const\s+(\w+)$', s)
++    if m:
++        species.append(m.group(1))
++    if s.startswith('NUM_POKEMON'):
++        break
++# the file starts with const_def 1 and lists species first
++species = species[:species.index('EGG') + 1] if 'EGG' in species else species
++SPECIES_ID = {n: i + 1 for i, n in enumerate(species)}
++
++# --- learnsets -----------------------------------------------------------
++evos = {}
++cur = None
++for line in rd('data/pokemon/evos_attacks.asm').split('\n'):
++    m = re.match(r'(\w+)EvosAttacks:', line)
++    if m:
++        cur = m.group(1)
++        evos[cur] = {'evolves': False, 'moves': [], 'phase': 0}
++        continue
++    s = strip(line)
++    if not cur or not s.startswith('db'):
++        continue
++    args = [a.strip() for a in s[2:].split(',')]
++    e = evos[cur]
++    if e['phase'] == 0:
++        if args == ['0']:
++            e['phase'] = 1
++        else:
++            e['evolves'] = True
++    elif e['phase'] == 1:
++        if args == ['0']:
++            e['phase'] = 2
++        else:
++            e['moves'].append((int(args[0]), args[1]))
++
++pointers = re.findall(r'dw\s+(\w+)EvosAttacks', rd('data/pokemon/evos_attacks_pointers.asm'))
++egg = pointers.index('Egg')
++base_labels = pointers[:egg]
++variant_labels = pointers[egg + 1:]
++
++vf = rd('data/pokemon/variant_forms.asm')
++vf = vf[vf.index('VariantSpeciesAndFormTable'):]
++variants = re.findall(r'dp\s+(\w+),\s*(\w+)', vf)
++assert len(variants) >= len(variant_labels), (len(variants), len(variant_labels))
++
++# --- gender ratios -------------------------------------------------------
++def gender_code(name, label):
++    fn = None
++    for cand in (label.lower(), name.lower()):
++        p = os.path.join(root, 'data/pokemon/base_stats', cand + '.asm')
++        if os.path.exists(p):
++            fn = p
++            break
++    txt = open(fn).read() if fn else ''
++    m = re.search(r'dn\s+(GENDER_\w+)', txt)
++    g = m.group(1) if m else 'GENDER_F50'
++    return {'GENDER_F0': 'DK_MALE', 'GENDER_F100': 'DK_FEMALE', 'GENDER_UNKNOWN': 'DK_GENDERLESS'}.get(g, 'DK_RANDOM_GENDER')
++
++
++def level_moves(label, keep=()):
++    """Last 4 distinct non-banned moves learned by LEVEL, like FillMoves."""
++    out = list(keep)
++    for lvl, mv in evos[label]['moves']:
++        if lvl > LEVEL or mv in BANNED_MOVES or mv in out or mv == 'NO_MOVE':
++            continue
++        out.append(mv)
++        if len(out) > 4:
++            out.pop(0)
++    return out
++
++
++pool = []
++for i, label in enumerate(base_labels):
++    name = species[i]
++    if name in LEGENDARY or name in NOT_USABLE or evos[label]['evolves']:
++        continue
++    pool.append((name, 'PLAIN_FORM', label))
++for (name, form), label in zip(variants, variant_labels):
++    # regional forms only; the "other" forms (Ancestor, Immortal, Bloodmoon) are story forms
++    if form not in ('ALOLAN_FORM', 'GALARIAN_FORM', 'HISUIAN_FORM'):
++        continue
++    if name in LEGENDARY or evos[label]['evolves']:
++        continue
++    pool.append((name, form, label))
++
++# --- Johto gym leaders (normal difficulty) -------------------------------
++parties = rd('data/trainers/parties.asm')
++def parse_party(block):
++    lines = [strip(l) for l in block.split('\n')]
++    lines = [l for l in lines if l.startswith('db')]
++    flags = lines[1]
++    has = lambda f: f in flags
++    mons = []
++    j = 2
++    while j < len(lines):
++        args = [a.strip() for a in re.split(r',(?=(?:[^"]*"[^"]*")*[^"]*$)', lines[j][2:])]
++        sp = args[1]
++        k = 2
++        form = 'PLAIN_FORM'
++        nick = None
++        if has('TRAINERTYPE_ITEM'): k += 1
++        if has('TRAINERTYPE_EVS'): k += 1
++        if has('TRAINERTYPE_DVS'): k += 1
++        if has('TRAINERTYPE_PERSONALITY'):
++            fm = re.search(r'(\w+_FORM)', args[k + 1])
++            if fm: form = fm.group(1)
++            k += 2
++        if has('TRAINERTYPE_NICKNAME'):
++            nick = args[k].strip('"').rstrip('@')
++            k += 1
++        moves = []
++        j += 1
++        if has('TRAINERTYPE_MOVES'):
++            moves = [a.strip() for a in lines[j][2:].split(',')]
++            j += 1
++        mons.append((sp, form, nick, moves))
++    return mons
++
++
++def label_for(name, form):
++    if form == 'PLAIN_FORM':
++        return base_labels[SPECIES_ID[name] - 1]
++    for (n, f), lab in zip(variants, variant_labels):
++        if n == name and f == form:
++            return lab
++    raise KeyError((name, form))
++
++
++leaders = []
++for leader in JOHTO_LEADERS:
++    grp = parties[parties.index(leader + 'Group:'):]
++    blocks = grp.split('db -1')[:3]  # easy, normal, expert
++    picked = []
++    for bi in (1, 2, 0):
++        for sp, form, nick, moves in parse_party(blocks[bi]):
++            if sp in NOT_USABLE or sp in LEGENDARY or evos[label_for(sp, form)]['evolves']:
++                continue
++            if any(p[0] == sp and p[1] == form for p in picked):
++                continue
++            picked.append((sp, form, nick, moves))
++    if len(picked) >= 3:
++        leaders.append((leader, picked))
++
++
++def fix_moves(name, form, moves):
++    keep = [m for m in moves if m not in BANNED_MOVES and m != 'NO_MOVE']
++    if len(keep) < len(moves) or len(keep) < 4:
++        # refill from the mon's own level-up moves, newest first
++        for mv in reversed(level_moves(label_for(name, form))):
++            if len(keep) >= 4:
++                break
++            if mv not in keep:
++                keep.append(mv)
++    return keep[:4]
++
++
++# --- TM / tutor pool -----------------------------------------------------
++tm = rd('data/moves/tmhm_moves.asm')
++tm_moves = re.findall(r'db\s+(\w+)\s*;\s*(TM|HM|MT)\d+', tm)
++tm_pool = [m for m, kind in tm_moves if kind != 'HM' and m not in BANNED_MOVES and m != FAVORED_MOVE]
++
++# --- trainer classes and names -------------------------------------------
++consts = rd('constants/trainer_constants.asm')
++class_order = re.findall(r'^\s*trainerclass\s+(\w+)', consts, re.M)
++class_names = re.findall(r'^\s*li\s+"([^"]*)"', rd('data/trainers/class_names.asm'), re.M)
++# class_names[0] is TRAINER_NONE; class_order[0] is TRAINER_NONE too
++assert class_order[0] == 'TRAINER_NONE', class_order[:3]
++gtxt = rd('data/trainers/genders.asm')
++gbits = []
++for line in gtxt.split('\n'):
++    s = strip(line)
++    if s.startswith('genders'):
++        gbits += [a.strip() for a in s[len('genders'):].split(',')]
++# BTTrainerClassGenders starts at class 1
++
++
++GENDER_FIXES = {'VETERANF': 'FEMALE'}  # the Battle Tower gender table predates this class
++
++
++def class_gender(c):
++    return GENDER_FIXES.get(c) or gbits[class_order.index(c) - 1]
++
++
++def text_len(s):
++    return len(re.sub(r'<PK>|<MN>|<[A-Z]+>', 'x', s))
++
++
++def names_of(group):
++    g = parties[parties.index(group + ':') + len(group) + 1:]
++    g = g[:g.index('Group:')]
++    out = []
++    for n in re.findall(r'db\s+"([^"@]*)@"', g):
++        if n not in out:
++            out.append(n)
++    return sorted(out, key=lambda n: (len(n), n))
++
++
++male_names = names_of('FacilityBrigaderGroup')
++female_names = names_of('FacilityNomadFGroup')
++
++classes = []
++for c in TRAINER_CLASSES:
++    cname = class_names[class_order.index(c)]
++    room = CLASS_NAME_ROOM - text_len(cname) - 1
++    g = class_gender(c)
++    names = female_names if g == 'FEMALE' else male_names
++    count = sum(1 for n in names if len(n) <= room)
++    assert count > 0, c
++    classes.append((c, g, count, cname))
++
++# --- write ---------------------------------------------------------------
++out = []
++w = out.append
++w('; Generated by tools/gen_draft_kingdras.py. Do not edit by hand.\n')
++w('DK_SpeciesPool:')
++w('; species, form, gender, 4 moves (last 4 non-banned level-up moves at Lv%d)' % LEVEL)
++for name, form, label in pool:
++    mv = level_moves(label)
++    mv += ['NO_MOVE'] * (4 - len(mv))
++    w('\tdb %s, %s, %s, %s' % (name, form, gender_code(name, label), ', '.join(mv)))
++w('DK_NUM_POOL EQU %d' % len(pool))
++w('')
++w('DK_LeaderTeams:')
++w('; per leader: count, then species, form, gender, 4 moves, nickname (normal difficulty party,')
++w('; banned moves replaced with the mon\'s own level-up moves)')
++for leader, mons in leaders:
++    w('\tdw .%s' % leader)
++for leader, mons in leaders:
++    w('.%s' % leader)
++    w('\tdb %d' % len(mons))
++    for sp, form, nick, moves in mons:
++        mv = fix_moves(sp, form, moves)
++        mv += ['NO_MOVE'] * (4 - len(mv))
++        w('\tdb %s, %s, %s, %s' % (sp, form, gender_code(sp, label_for(sp, form)), ', '.join(mv)))
++        w('\tdk_nick "%s"' % (nick or ''))
++w('DK_NUM_LEADERS EQU %d' % len(leaders))
++w('')
++w('DK_TMPool:')
++w('; TM and tutor moves for the random move slot (no HMs, no banned moves;')
++w('; %s has its own weight)' % FAVORED_MOVE)
++for i in range(0, len(tm_pool), 8):
++    w('\tdb ' + ', '.join(tm_pool[i:i + 8]))
++w('DK_NUM_TM_POOL EQU %d' % len(tm_pool))
++w('')
++w('DK_ItemPool:')
++for i in range(0, 32, 8):
++    w('\tdb ' + ', '.join(ITEM_POOL[i:i + 8]))
++w('')
++w('DK_TrainerClasses:')
++w('; class, gender, how many names (shortest first) still fit after the class name')
++for c, g, count, cname in classes:
++    w('\tdb %s, %s, %d ; %s' % (c, 'DK_FEMALE' if g == 'FEMALE' else 'DK_MALE', count, cname))
++w('DK_NUM_CLASSES EQU %d' % len(classes))
++w('')
++w('DK_MaleNames:')
++for n in male_names:
++    w('\tdb "%s@"' % n)
++w('DK_FemaleNames:')
++for n in female_names:
++    w('\tdb "%s@"' % n)
++
++path = os.path.join(root, 'data/events/draft_kingdras_data.asm')
++open(path, 'w').write('\n'.join(out) + '\n')
++print('pool', len(pool), 'leaders', [(l, len(m)) for l, m in leaders], 'tm pool', len(tm_pool),
++      'classes', len(classes), 'male names', len(male_names), 'female names', len(female_names))
+diff --git a/tools/gen_draft_kingdras_vs.py b/tools/gen_draft_kingdras_vs.py
+new file mode 100644
+index 000000000..0fe5650c6
+--- /dev/null
++++ b/tools/gen_draft_kingdras_vs.py
+@@ -0,0 +1,56 @@
++"""Builds the big outlined "VS" (4x2 tiles) for the DraftKingdras versus screen.
++
++Usage: python3 tools/gen_draft_kingdras_vs.py .   (from the repo root)
++Writes data/events/draft_kingdras_vs.asm from gfx/font/bold.png (scaled 2x, outlined).
++"""
++import sys
++from PIL import Image
++root = sys.argv[1]
++font = Image.open(root + '/gfx/font/bold.png').convert('L')
++def glyph(code):
++    i = code - 0x80
++    gx, gy = (i % 16) * 8, (i // 16) * 8
++    return [[1 if font.getpixel((gx + x, gy + y)) < 128 else 0 for x in range(8)] for y in range(8)]
++W, H = 32, 16
++fill = [[0] * W for _ in range(H)]
++for code, ox in ((0x95, 1), (0x92, 16)):
++    g = glyph(code)
++    for y in range(8):
++        for x in range(8):
++            if g[y][x]:
++                for dy in (0, 1):
++                    for dx in (0, 1):
++                        X, Y = ox + 2 * x + dx, 1 + 2 * y + dy
++                        if 0 <= X < W and 0 <= Y < H:
++                            fill[Y][X] = 1
++px = [[0] * W for _ in range(H)]
++for y in range(H):
++    for x in range(W):
++        if fill[y][x]:
++            px[y][x] = 1 if y < 8 else 2  # gold top, red bottom
++        elif any(0 <= y + dy < H and 0 <= x + dx < W and fill[y + dy][x + dx]
++                 for dy in (-1, 0, 1) for dx in (-1, 0, 1)):
++            px[y][x] = 3  # black outline
++# tiles in PlaceGraphic order (column-major): 4 columns x 2 rows
++out = ['; Big "VS" for the DraftKingdras versus screen (4x2 tiles, column-major).',
++       '; Made from gfx/font/bold.png, scaled 2x and outlined.',
++       'DK_VersusGFX:']
++for tx in range(4):
++    for ty in range(2):
++        b = []
++        for y in range(8):
++            lo = hi = 0
++            for x in range(8):
++                c = px[ty * 8 + y][tx * 8 + x]
++                lo = (lo << 1) | (c & 1)
++                hi = (hi << 1) | (c >> 1)
++            b += [lo, hi]
++        out.append('\tdb ' + ', '.join('$%02x' % v for v in b))
++out.append('DK_VersusGFXEnd:')
++open(root + '/data/events/draft_kingdras_vs.asm', 'w').write('\n'.join(out) + '\n')
++pal = [(255, 255, 255), (248, 192, 48), (208, 32, 32), (0, 0, 0)]
++img = Image.new('RGB', (W, H))
++for y in range(H):
++    for x in range(W):
++        img.putpixel((x, y), pal[px[y][x]])
++img.resize((W * 10, H * 10), Image.NEAREST).save("/tmp/dk_vs_preview.png")

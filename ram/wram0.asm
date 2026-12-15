@@ -664,7 +664,7 @@ wBattleEnded:: db
 
 wAmuletCoin:: db
 
-	ds 1
+wDraftSkip:: db ; nonzero once a DraftKingdras battle is skipping to the end
 
 wDVAndPersonalityBuffer:: ds 5
 wBattleEnd::
@@ -809,6 +809,34 @@ wLavaPuzzleFrameCounter:: db
 wLavaPuzzleFacing:: db
 wLavaPuzzleSinking:: db
 wLavaPuzzleBumpCooldown:: db
+
+
+SECTION UNION "Misc 480", WRAM0
+; DraftKingdras screens (engine/events/draft_kingdras_ui.asm); not used in battle
+	ds 172
+wDK_TempScore:: dw
+wDK_InfoMon:: db
+wDK_AIIndex:: db
+wDK_Best:: db
+wDK_BestScore:: dw
+wDK_MaxBet:: dw ; big-endian, like wCoins
+wDK_BetAmount:: dw
+wDK_Num:: ds 3 ; big-endian, for text (a win can pay up to 100,000)
+wDK_Round:: db
+wDK_RowOwner:: db
+wDK_RowY:: db
+wDK_RowMon:: ds SCREEN_HEIGHT
+wDK_RowPtr:: dw
+wDK_RowOwnerTmp:: db
+wDK_BarRow:: db
+wDK_BarNew:: db
+wDK_BarOld:: db
+wDK_BarX:: db
+wDK_AnimStep:: db
+wDK_YouTotal:: db
+wDK_AITotal:: db
+wDK_MVP:: db
+wDK_MVPScore:: db
 
 
 SECTION UNION "Misc 480", WRAM0

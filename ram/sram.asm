@@ -152,3 +152,43 @@ sBoxMons1:: pokedb sBoxMons1
 SECTION "Boxes 8-14", SRAM
 
 sBoxMons2:: pokedb sBoxMons2
+
+
+SECTION "SRAM Draft Kingdras", SRAM
+
+; The player's party while a DraftKingdras battle uses the party slots.
+sDK_PartyBackup:: ds wPartyMonNicknamesEnd - wPartyCount
+sDK_Options1:: db
+sDK_Options2:: db
+sDK_Options3:: db
+
+; The two random teams (DK_GenerateTeams) and its working state
+sDK_Teams:: ds DK_REC_SIZE * DRAFT_TEAM_SIZE * 2
+sDK_Nicknames:: ds MON_NAME_LENGTH * DRAFT_TEAM_SIZE * 2
+sDK_TrainerClasses:: ds 2
+sDK_TrainerNames:: ds NAME_LENGTH * 2
+sDK_GenTeam:: db
+sDK_GenSlot:: db
+sDK_GenLeader:: db
+sDK_GenLeaderIndex:: db
+sDK_GenPicks:: ds DRAFT_TEAM_SIZE
+sDK_GenEnd::
+
+; Scoring stats per mon (Team 1 slots 0-2, Team 2 slots 3-5), see DK_STAT_*
+sDK_Stats:: ds DK_STAT_SIZE * DRAFT_TEAM_SIZE * 2
+sDK_StatsEnd::
+; Target state before and after a move (DK_BeforeMove / DK_AfterMove)
+sDK_SnapTarget:: db
+sDK_SnapBefore:: ds DK_SNAP_SIZE
+sDK_SnapAfter:: ds DK_SNAP_SIZE
+; Points per mon and category (DK_CAT_*), signed, filled after the battle
+sDK_Points:: ds DK_NUM_CATEGORIES * DRAFT_TEAM_SIZE * 2
+sDK_ScoreResult:: db
+sDK_ScoreIndex:: db
+
+; The draft (draft_kingdras_ui.asm)
+sDK_PlayerFirst:: db
+sDK_PickNum:: db
+sDK_Cursor:: db
+sDK_Owners:: ds DRAFT_TEAM_SIZE * 2 ; DK_FREE / DK_YOU / DK_AI
+sDK_Bet:: dw ; big-endian

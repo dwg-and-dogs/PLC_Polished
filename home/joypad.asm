@@ -370,6 +370,9 @@ ButtonSound::
 	ld a, [wLinkMode]
 	and a
 	jr nz, .link
+	ld a, [wInBattleTowerBattle]
+	cp DRAFT_BATTLE
+	jr z, .draft
 	call .wait_input
 	push de
 	ld de, SFX_READ_TEXT_2
@@ -380,6 +383,21 @@ ButtonSound::
 .link
 	ld c, 65
 	jmp DelayFrames
+
+.draft
+; DraftKingdras battles play by themselves; A or B skips ahead,
+; Start skips to the end of the battle.
+	ld c, DRAFT_TEXT_WAIT
+.draft_loop
+	call CheckDraftSkip
+	ret nz
+	call DelayFrame
+	ldh a, [hJoypadDown]
+	and A_BUTTON | B_BUTTON
+	ret nz
+	dec c
+	jr nz, .draft_loop
+	ret
 
 .wait_input
 	ldh a, [hOAMUpdate]

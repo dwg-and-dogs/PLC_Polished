@@ -246,6 +246,14 @@ PlayWaitSFX:
 Script_waitsfx::
 WaitSFX::
 ; infinite loop until sfx is done playing
+; (not while a DraftKingdras battle skips to the end)
+	push af
+	call IsDraftSkipping
+	jr z, .no_skip
+	pop af
+	ret
+.no_skip
+	pop af
 
 	push hl
 	jr .handleLoop

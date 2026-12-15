@@ -589,3 +589,9 @@ INCLUDE "engine/events/petra_challenger.asm"
 SECTION "Badgepic", ROMX, ALIGN[4] ; tile data is read by GDMA
 
 INCLUDE "engine/events/badgepic.asm"
+
+
+SECTION "Draft Kingdras", ROMX
+
+INCLUDE "engine/events/draft_kingdras.asm"
+INCLUDE "engine/events/draft_kingdras_ui.asm"
