@@ -1,0 +1,347 @@
+diff --git a/maps/AnarresTower3F.asm b/maps/AnarresTower3F.asm
+index 380c8b6..8db7768 100644
+--- a/maps/AnarresTower3F.asm
++++ b/maps/AnarresTower3F.asm
+@@ -93,10 +93,15 @@ AnarresTower3FEvent:
+ 	applyonemovement ANARRES_TOWER_HOLLIS, step_left
+ 	turnobject ANARRES_TOWER_HOLLIS, UP
+ 	opentext
+-	badgepic GROWTHBADGE
+ 	writetext SilasCongratulates
+ 	waitbutton
++	badgepic GROWTHBADGE
++	writetext ReceivedGrowthBadgeText
++	playsound SFX_GET_BADGE
++	waitsfx
+ 	closebadgepic
++	writetext SilasGrowthBadgeText
++	waitbutton
+ 	verbosegivetmhm HM_CUT
+ 	setevent EVENT_GOT_HM01_CUT
+ 	setevent EVENT_BEAT_HOLLIS
+@@ -291,8 +296,19 @@ SilasCongratulates:
+ 
+ 	para "I grant you the"
+ 	line "Growth Badge."
+-	
+-	para "It symbolizes how"
++	done
++
++ReceivedGrowthBadgeText:
++	text "<PLAYER> received"
++	line "the Growth Badge."
++	done
++
++SilasGrowthBadgeText:
++	text_high
++    text " Silas: "
++	next
++	text_start
++	text "It symbolizes how"
+ 	line "a tree grows, one"
+ 	para "ring over another"
+ 	line "towards the sky."
+diff --git a/maps/EcruteakGym.asm b/maps/EcruteakGym.asm
+index 021fb6c..fc2b7c5 100644
+--- a/maps/EcruteakGym.asm
++++ b/maps/EcruteakGym.asm
+@@ -149,6 +149,8 @@ EcruteakGymMortyScript:
+ 	reloadmapafterbattle
+ 	setevent EVENT_BEAT_MORTY_GYM
+ 	opentext
++	writetext MortyTakeFogBadgeText
++	waitbutton
+ 	badgepic FOGBADGE
+ 	writetext Text_ReceivedFogBadge
+ 	playsound SFX_GET_BADGE
+@@ -191,10 +193,15 @@ MortyWinLossText:
+ 	line "than I thought."
+ 	done
+ 
+-Text_ReceivedFogBadge:
++MortyTakeFogBadgeText:
+ 	text "Take this Fog"
+ 	line "Badge."
+ 	done
++
++Text_ReceivedFogBadge:
++	text "<PLAYER> received"
++	line "the Fog Badge."
++	done
+ 	
+ MortyText_FogBadgeSpeech:
+ 	text "It shows you can"
+diff --git a/maps/GauldenrodTower4F.asm b/maps/GauldenrodTower4F.asm
+index 2683896..ff965f1 100644
+--- a/maps/GauldenrodTower4F.asm
++++ b/maps/GauldenrodTower4F.asm
+@@ -54,10 +54,15 @@ GauldenrodTower4FSandraScript:
+ 	reloadmapafterbattle
+ 	disappear GAULDENRODTOWER4F_CLEFAIRY
+ 	opentext
+-	badgepic SONDERBADGE
+ 	writetext SandraAfterText
+ 	waitbutton
++	badgepic SONDERBADGE
++	writetext ReceivedSonderBadgeText
++	playsound SFX_GET_BADGE
++	waitsfx
+ 	closebadgepic
++	writetext SandraSonderBadgeText
++	waitbutton
+ 	verbosegivetmhm TM_DAZZLINGLEAM
+ 	waitbutton
+ 	setflag ENGINE_CASCADEBADGE
+@@ -168,10 +173,21 @@ SandraAfterText:
+ 	next
+ 	text_start
+ 	text "Take this."
+-	
+-	para "It's the Sonder"
+-	line "Badge. It reminds"
+-	cont "you of everyone's"
++	done
++
++ReceivedSonderBadgeText:
++	text "<PLAYER> received"
++	line "the Sonder Badge."
++	done
++
++SandraSonderBadgeText:
++	text_high
++    text " Sandra: "
++	next
++	text_start
++	text "The Sonder Badge"
++	line "reminds you of"
++	cont "everyone's"
+ 	cont "dignity."
+ 
+ 	para "There is an"
+diff --git a/maps/GrottoedGlacierB2F.asm b/maps/GrottoedGlacierB2F.asm
+index f071e32..d39e281 100644
+--- a/maps/GrottoedGlacierB2F.asm
++++ b/maps/GrottoedGlacierB2F.asm
+@@ -152,9 +152,10 @@ PickupGlacierScene:
+ 	setevent EVENT_BEAT_KANNA
+ 	applyonemovement GLACIER_B2F_ADRINNA, step_up
+ 	opentext
+-	badgepic LEGACYBADGE
+ 	writetext KannaWaterfallText
+ 	waitbutton
++	badgepic LEGACYBADGE
++	writetext ReceivedLegacyBadgeText
+ 	playsound SFX_GET_BADGE
+ 	waitsfx
+ 	setflag ENGINE_MARSHBADGE
+@@ -414,6 +415,11 @@ KannaWaterfallText:
+ 	line "Badge."
+ 	done
+ 
++ReceivedLegacyBadgeText:
++	text "<PLAYER> received"
++	line "the Legacy Badge."
++	done
++
+ KannaTellAmosText:
+ 	text_high
+     text " Petra: " 
+diff --git a/maps/OlivineLighthouse6F.asm b/maps/OlivineLighthouse6F.asm
+index c7a622e..a0b9bdf 100644
+--- a/maps/OlivineLighthouse6F.asm
++++ b/maps/OlivineLighthouse6F.asm
+@@ -151,13 +151,14 @@ Lighthouse6FScene1:
+ 	reloadmapafterbattle
+ 	setevent EVENT_BEAT_CHUCK
+ 	opentext
+-	badgepic STORMBADGE
+ 	writetext GetStormBadgeText
++	waitbutton
++	badgepic STORMBADGE
++	writetext ReceivedStormBadgeText
+ 	playsound SFX_GET_BADGE
+ 	waitsfx
+ 	setflag ENGINE_STORMBADGE
+ 	levelcap LEVEL_CAP_PRYCE
+-	promptbutton
+ 	closebadgepic
+ 	turnobject LIGHTHOUSE_CHUCK, LEFT
+ 	opentext
+@@ -239,6 +240,11 @@ GetStormBadgeText:
+ 	para "You deserve the"
+ 	line "Storm Badge."
+ 	done
++
++ReceivedStormBadgeText:
++	text "<PLAYER> received"
++	line "the Storm Badge."
++	done
+ 	
+ LighthouseJasmineText3:
+ 	text_high
+diff --git a/maps/RadioTower5F.asm b/maps/RadioTower5F.asm
+index beeafaa..5d0b43c 100644
+--- a/maps/RadioTower5F.asm
++++ b/maps/RadioTower5F.asm
+@@ -56,10 +56,15 @@ WhitneyScriptRadioTower5F:
+     startbattle
+     reloadmapafterbattle
+ 	opentext
+-	badgepic PLAINBADGE
+ 	writetext WhitneyAttractText
+ 	waitbutton
++	badgepic PLAINBADGE
++	writetext ReceivedPlainBadgeText
++	playsound SFX_GET_BADGE
++	waitsfx
+ 	closebadgepic
++	writetext WhitneyPlainBadgeText
++	waitbutton
+ 	verbosegivetmhm TM_ATTRACT
+ 	waitbutton
+ 	closetext
+@@ -167,8 +172,19 @@ WhitneyAttractText:
+ 	text "<PLAYER>, please,"
+ 	line "take this TM and"
+ 	cont "the Plain Badge."
+-	
+-	para "You reminded me"
++	done
++
++ReceivedPlainBadgeText:
++	text "<PLAYER> received"
++	line "the Plain Badge."
++	done
++
++WhitneyPlainBadgeText:
++	text_high
++    text " Whitney: "
++	next
++	text_start
++	text "You reminded me"
+ 	line "that I should try"
+ 	cont "to see the good"
+ 	cont "in others."
+diff --git a/maps/RebelsRedoubtB2F.asm b/maps/RebelsRedoubtB2F.asm
+index 7bc8e30..c3ec4e7 100644
+--- a/maps/RebelsRedoubtB2F.asm
++++ b/maps/RebelsRedoubtB2F.asm
+@@ -202,6 +202,8 @@ RedoubtAmosScript:
+ 	startbattle
+ 	reloadmapafterbattle
+ 	opentext
++	writetext AmosTakeVisionBadgeText
++	waitbutton
+ 	badgepic VISIONBADGE
+ 	writetext Text_ReceivedVisionBadge
+ 	playsound SFX_GET_BADGE
+@@ -271,9 +273,9 @@ AmosText_Impressed:
+ 	cont "#mon."
+ 	done
+ 
+-Text_ReceivedVisionBadge:
++AmosTakeVisionBadgeText:
+ 	text_high
+-    text " Amos: " 
++    text " Amos: "
+ 	next
+ 	text_start
+ 	text "As proof of my"
+@@ -281,6 +283,11 @@ Text_ReceivedVisionBadge:
+ 	cont "the Vision Badge."
+ 	done
+ 
++Text_ReceivedVisionBadge:
++	text "<PLAYER> received"
++	line "the Vision Badge."
++	done
++
+ 	
+ AmosText_LegacyBadgeSpeech:
+ 	text_high
+diff --git a/maps/SproutTower3F.asm b/maps/SproutTower3F.asm
+index 2faa552..5cd8bc4 100644
+--- a/maps/SproutTower3F.asm
++++ b/maps/SproutTower3F.asm
+@@ -112,13 +112,14 @@ VioletGymFalknerScript:
+ 	reloadmapafterbattle	
+ 	setevent EVENT_BEAT_FALKNER
+ 	opentext
++	writetext FalknerTakeZephyrBadgeText
++	waitbutton
+ 	badgepic ZEPHYRBADGE
+ 	writetext ReceivedZephyrBadgeText
+ 	playsound SFX_GET_BADGE
+ 	waitsfx
+ 	setflag ENGINE_ZEPHYRBADGE
+ 	levelcap LEVEL_CAP_SYBIL
+-	promptbutton
+ 	closebadgepic
+ 	verbosegivetmhm TM_AERIAL_ACE
+ 	setscene $1 ; incremented for celebi call , dummy 
+@@ -174,12 +175,17 @@ FalknerWinLossText:
+ 	done
+ 
+ 
+-ReceivedZephyrBadgeText:
++FalknerTakeZephyrBadgeText:
+ 	text "Please, take this"
+ 	line "TM and the"
+ 	cont "Zephyr Badge."
+ 	done
+ 
++ReceivedZephyrBadgeText:
++	text "<PLAYER> received"
++	line "the Zephyr Badge."
++	done
++
+ FalknerAfterText:
+ 	text "I'll reconsider"
+ 	line "my approach."
+diff --git a/maps/TinTowerOld3F.asm b/maps/TinTowerOld3F.asm
+index 50417ae..25a5e6e 100644
+--- a/maps/TinTowerOld3F.asm
++++ b/maps/TinTowerOld3F.asm
+@@ -351,15 +351,18 @@ TinTower3FSamsaraScript:
+ 	reloadmapafterbattle
+ 	setevent EVENT_BEAT_SAMSARA
+ 	opentext
++	writetext SamsaraTakeHeavensBadgeText
++	waitbutton
+ 	badgepic HEAVENSBADGE
+-	writetext ReceivedHeavensBadgeText ; 
++	writetext ReceivedHeavensBadgeText
+ 	givetmhm HM_SURF
+ 	playsound SFX_GET_BADGE
+ 	waitsfx
+ 	setflag ENGINE_THUNDERBADGE
+ 	levelcap LEVEL_CAP_DOCKS
+-	promptbutton
+ 	closebadgepic
++	writetext SamsaraHeavensBadgeText
++	waitbutton
+ 	verbosegivetmhm TM_SHADOW_CLAW
+ 	jumpopenedtext SamsaraAfterText
+ 
+@@ -389,11 +392,18 @@ TinTower3FStudyHarderText:
+ 	done
+ 
+ 
+-ReceivedHeavensBadgeText:
++SamsaraTakeHeavensBadgeText:
+ 	text "Now, take this"
+ 	line "Heavens Badge."
+-	
+-	para "It symbolizes the"
++	done
++
++ReceivedHeavensBadgeText:
++	text "<PLAYER> received"
++	line "the Heavens Badge."
++	done
++
++SamsaraHeavensBadgeText:
++	text "It symbolizes the"
+ 	line "duality present"
+ 	cont "in all things."
+ 	
