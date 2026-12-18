@@ -58,10 +58,10 @@ KimonoCabin1Helped:
 	checkevent EVENT_KIMONO_GAVE_VITAMINS
 	iftrue_jumpopenedtext Kimono1HelpedText
 	writetext Kimono11HelpedTextWithVitamins
+	promptbutton
 	verbosegiveitem CARBOS
 	setevent EVENT_KIMONO_GAVE_VITAMINS
-	closetext
-	end
+	endtext
 
 
 Kimono1HelpedText:

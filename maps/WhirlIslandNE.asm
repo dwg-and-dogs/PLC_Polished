@@ -18,11 +18,7 @@ WhirlIslandNE_MapScriptHeader:
 	itemball_event 11, 11, ULTRA_BALL, 1, EVENT_WHIRL_ISLAND_NE_ULTRA_BALL
 
 WhirlIslandsKurtScript:
-	faceplayer
-	opentext
-	writetext KurtWhirlHealText
-	waitbutton
-	closetext
+	showtextfaceplayer KurtWhirlHealText
 	
 	special Special_FadeBlackQuickly
 	special Special_ReloadSpritesNoPalettes

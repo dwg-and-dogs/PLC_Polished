@@ -55,6 +55,7 @@ TreeMonEncounter:
 	xor a
 	ld [wTempWildMonSpecies], a
 	ld [wCurPartyLevel], a
+	ld [wDexNavChainBattle], a
 
 	ld hl, TreeMonMaps
 	call GetTreeMonSet
@@ -63,8 +64,13 @@ TreeMonEncounter:
 	call GetTreeMons
 	jr nc, .no_battle
 
+	push hl
 	call GetTreeMon
+	pop hl
 	jr nc, .no_battle
+
+	; a DexNav chain target in this tree's lists replaces the encounter
+	farcall DexNav_ForceTree
 
 	ld a, BATTLETYPE_TREE
 	ld [wBattleType], a
@@ -82,6 +88,7 @@ RockMonEncounter:
 	xor a
 	ld [wTempWildMonSpecies], a
 	ld [wCurPartyLevel], a
+	ld [wDexNavChainBattle], a ; Rock Smash can't be chained
 
 	ld hl, RockMonMaps
 	call GetTreeMonSet

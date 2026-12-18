@@ -131,11 +131,7 @@ RedoubtKurtScript:
 	special Special_FadeInQuickly
 	special RestartMapMusic
 	
-	opentext
-	writetext KurtHealRedoubtText2
-	waitbutton
-	closetext
-	end
+	jumptext KurtHealRedoubtText2
 
 KurtRedoubtAfterAmosText:
 	text "You did it! Amos"
@@ -219,10 +215,7 @@ RedoubtAmosScript:
 	setevent EVENT_BEAT_NINJA10
 	setevent EVENT_BEAT_NINJA12
 	setevent EVENT_BEAT_NINJA12
-	writetext AmosText_LegacyBadgeSpeech
-	waitbutton
-	closetext
-	end
+	jumpopenedtext AmosText_LegacyBadgeSpeech
 
 
 AmosText_Intro:

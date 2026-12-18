@@ -264,7 +264,7 @@ KeyItemDescriptions:
 	dw CoinCaseDesc
 	dw ItemfinderDesc
 	dw UnownReportDesc
-	dw RainbowWingDesc
+	dw DexNavDesc
 	dw SilverWingDesc
 	dw FlyCallDesc
 	dw GSBallDesc
@@ -1310,9 +1310,9 @@ LostItemDesc:
 	db   "The # Doll lost"
 	next "by the Copycat.@"
 
-RainbowWingDesc:
-	db   "A mystical feather"
-	next "of rainbow colors.@"
+DexNavDesc:
+	db   "Shows the #mon"
+	next "found in this area.@"
 
 SilverWingDesc:
 	db   "A strange, silver-"

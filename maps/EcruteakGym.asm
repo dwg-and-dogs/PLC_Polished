@@ -254,7 +254,6 @@ EcruteakGymBouldersResetScript:
 	checkevent EVENT_BURNED_TOWER_MORTY
 	iffalse_jumpopenedtext MortyIsntHereNowText
 	writetext EG_CallBackBoulderText
-	waitbutton
 	yesorno
 	iffalse .Done
 	closetext
@@ -277,8 +276,7 @@ EcruteakGymBouldersResetScript:
 	writetext EG_BouldersAreBackText
 	waitbutton
 .Done:
-	closetext
-	end
+	endtext
 	
 EG_CallBackBoulderText:
 	text "Call back the"

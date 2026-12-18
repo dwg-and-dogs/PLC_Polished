@@ -1,0 +1,621 @@
+diff --git a/maps/KurtsHouse.asm b/maps/KurtsHouse.asm
+index ddb1fc4ff..3d4043565 100644
+--- a/maps/KurtsHouse.asm
++++ b/maps/KurtsHouse.asm
+@@ -872,397 +872,214 @@ JournalBookScript:
+ 		cont "from start?"
+ 		done
+ 	yesorno
+-	iffalse JournalFromEnd
+-	
+-
+-	writetext JournalText_Intro
+-	waitbutton
+-	writetext KeepReadingJournalText
+-	yesorno
+-	iffalse_jumptext JournalOverText
+-
+-
+-	checkevent EVENT_GOT_A_POKEMON
+-	iffalse_jumptext EndOfJournalText
+-
+-	closetext
+-	refreshscreen
+-	trainerpic RIVAL1
+-	waitbutton
+-	closepokepic
+-	opentext
+-
+-	writetext JournalText_GotAPokemon
+-	waitbutton
+-	writetext KeepReadingJournalText
+-	yesorno
+-	iffalse_jumptext JournalOverText
+-
+-	checkevent EVENT_LOGGERS_ILEX_FOREST
+-	iffalse_jumptext EndOfJournalText
+-
+-	writetext JournalText_BeatCamden
+-	waitbutton
+-	writetext KeepReadingJournalText
+-	yesorno
+-	iffalse_jumptext JournalOverText
+-
+-	checkevent EVENT_ILEX_SHRINE_CELEBI
+-	iffalse_jumptext EndOfJournalText
+-
+-	writetext JournalText_BeatIlexRival
+-	waitbutton
+-	writetext KeepReadingJournalText
+-	yesorno
+-	iffalse_jumptext JournalOverText
+-
+-	checkevent EVENT_BEAT_TAMMY
+-	iffalse_jumptext EndOfJournalText
+-
+-	writetext JournalText_BeatUrsula
+-	waitbutton
+-	writetext KeepReadingJournalText
+-	yesorno
+-	iffalse_jumptext JournalOverText
+-
+-	checkevent EVENT_BEAT_HOLLIS
+-	iffalse_jumptext EndOfJournalText
+-
+-	closetext
+-	refreshscreen
+-	trainerpic HOLLIS
+-	waitbutton
+-	closepokepic
+-	opentext
+-
+-	writetext JournalText_BeatHollis
+-	waitbutton
+-	writetext KeepReadingJournalText
+-	yesorno
+-	iffalse_jumptext JournalOverText
+-
+-	checkevent EVENT_BEAT_SANDRA
+-	iffalse_jumptext EndOfJournalText
+-
+-	closetext
+-	refreshscreen
+-	trainerpic SANDRA
+-	waitbutton
+-	closepokepic
+-	opentext
+-
+-	writetext JournalText_BeatSandraTower
+-	waitbutton
+-	writetext KeepReadingJournalText
+-	yesorno
+-	iffalse_jumptext JournalOverText
+-
+-
+-	checkevent EVENT_BEAT_BOBESH_STADIUM
+-	iffalse_jumptext EndOfJournalText
+-
+-	closetext
+-	refreshscreen
+-	trainerpic BOBESH
+-	waitbutton
+-	closepokepic
+-	opentext
+-
+-	writetext JournalText_BeatBobeshStadium
+-	waitbutton
+-	writetext KeepReadingJournalText
+-	yesorno
+-	iffalse_jumptext JournalOverText
+-
+-	checkevent EVENT_SANDRA_WARPED  
+-	iffalse_jumptext EndOfJournalText
+-
+-	writetext JournalText_SandraWarped
+-	waitbutton
+-	writetext KeepReadingJournalText
+-	yesorno
+-	iffalse_jumptext JournalOverText
+-
+-	checkevent EVENT_GOT_BASEMENT_KEY
+-	iffalse_jumptext EndOfJournalText
+-
+-	writetext JournalText_GotKurtsKey
+-	waitbutton
+-	writetext KeepReadingJournalText
+-	yesorno
+-	iffalse_jumptext JournalOverText
+-
+-	checkevent EVENT_BEAT_WHITNEY
+-	iffalse_jumptext EndOfJournalText
+-
+-	writetext JournalText_BeatWhitney
+-	waitbutton
+-	writetext KeepReadingJournalText
+-	yesorno
+-	iffalse_jumptext JournalOverText
+-
+-
+-	checkevent EVENT_BEAT_FALKNER
+-	iffalse_jumptext EndOfJournalText
+-
+-	writetext JournalText_BeatFalkner
+-	waitbutton
+-	writetext KeepReadingJournalText
+-	yesorno
+-	iffalse_jumptext JournalOverText
+-	
+-	checkevent EVENT_BEAT_KIMONO_GIRL_AKARI
+-	iffalse_jumptext EndOfJournalText
+-	writetext JournalText_BeatEmi
+-	waitbutton
+-	writetext KeepReadingJournalText
+-	yesorno
+-	iffalse_jumptext JournalOverText
+-	
+-	checkevent EVENT_BATTLED_AMOS_GARDEN
+-	iffalse_jumptext EndOfJournalText
+-	
+-	closetext
+-	refreshscreen
+-	trainerpic MEJIMI
+-	waitbutton
+-	closepokepic
+-	opentext
+-	
+-	writetext JournalText_BeatAmosGarden
+-	waitbutton
+-	writetext KeepReadingJournalText
+-	yesorno
+-	iffalse_jumptext JournalOverText
+-
+-	checkevent EVENT_BEAT_SAMSARA 
+-	iffalse_jumptext EndOfJournalText
+-
+-	closetext
+-	refreshscreen
+-	trainerpic SAMSARA
+-	waitbutton
+-	closepokepic
+-	opentext
+-
+-	writetext JournalText_BeatSamsara
+-	waitbutton
+-	writetext KeepReadingJournalText
+-	yesorno
+-	iffalse_jumptext JournalOverText
+-
+-	checkevent EVENT_LANDING_TIME_TRAVELED
+-	iffalse_jumptext EndOfJournalText
+-
+-	closetext
+-	refreshscreen
+-	trainerpic BARBEAU
+-	waitbutton
+-	closepokepic
+-	opentext
+-
+-	writetext JournalText_BarbeauWarpedFromLanding
+-	waitbutton
+-	writetext KeepReadingJournalText
+-	yesorno
+-	iffalse_jumptext JournalOverText
+-
+-	checkevent EVENT_KURT_CAUGHT_LUGIA
+-	iffalse_jumptext EndOfJournalText
+-	writetext JournalText_KurtCatchesLugiaText
+-	waitbutton
+-	writetext KeepReadingJournalText
+-	yesorno
+-	iffalse_jumptext JournalOverText
+-
+-	checkevent EVENT_CIANWOODCITY_EUSINE 
+-	iffalse_jumptext EndOfJournalText
+-	writetext JournalText_WarpedFromCianwood
+-	waitbutton
+-	writetext KeepReadingJournalText
+-	yesorno
+-	iffalse_jumptext JournalOverText
+-
+-	checkevent EVENT_BEAT_KENSEY_PORT
+-	iffalse_jumptext EndOfJournalText
+-
+-	closetext
+-	refreshscreen
+-	trainerpic KENSEY
+-	waitbutton
+-	closepokepic
+-	opentext
+-
+-	writetext JournalText_BeatKenseyDocks
+-	waitbutton
+-	writetext KeepReadingJournalText
+-	yesorno
+-	iffalse_jumptext JournalOverText
+-
+-	checkevent EVENT_BEAT_CHUCK
+-	iffalse_jumptext EndOfJournalText
+-
+-	writetext JournalText_BeatChuck
+-	waitbutton
+-	writetext KeepReadingJournalText
+-	yesorno
+-	iffalse_jumptext JournalOverText
+-
+-	checkevent EVENT_BEAT_PRYCE
+-	iffalse_jumptext EndOfJournalText
+-
+-	writetext JournalText_BeatPryce
+-	waitbutton
+-	writetext KeepReadingJournalText
+-	yesorno
+-	iffalse_jumptext JournalOverText
+-
+-	checkevent EVENT_FOUGHT_LAKE_RIVAL
+-	iffalse_jumptext EndOfJournalText
+-	writetext JournalText_BeatRivalLake
+-	waitbutton
+-	writetext KeepReadingJournalText
+-	yesorno
+-	iffalse_jumptext JournalOverText
+-
+-	checkevent EVENT_BEAT_KANNA
+-	iffalse_jumptext EndOfJournalText
+-
+-	closetext
+-	refreshscreen
+-	trainerpic KANNA
+-	waitbutton
+-	closepokepic
+-	opentext
+-
+-	writetext JournalText_BeatKanna
+-	waitbutton
+-	writetext KeepReadingJournalText
+-	yesorno
+-	iffalse_jumptext JournalOverText
+-
+-	checkevent EVENT_BEAT_AMOS
+-	iffalse_jumptext EndOfJournalText
+-
+-	closetext
+-	refreshscreen
+-	trainerpic AMOS
+-	waitbutton
+-	closepokepic
+-	opentext
+-
+-	writetext JournalText_BeatAmosRedoubt
++	iffalse .LastEntry
++	loadmem wKurtsJournalIndex, 0
++.NextPage
++	callasm KurtsJournal_FindNext
++	ifequal -1, .BlankPages
++	scall .ShowEntry
++	callasm KurtsJournal_WaitTurnPage
++	iftrue .NextPage
++	jumptext JournalOverText
++
++.BlankPages
++	jumptext EndOfJournalText
++
++.LastEntry
++	writethistext
++		text "Here's the last"
++		line "entry."
++		done
+ 	waitbutton
+-	writetext KeepReadingJournalText
+-	yesorno
+-	iffalse_jumptext JournalOverText
+-
+-	checkevent EVENT_BEAT_ADRINNA_MINE
+-	iffalse_jumptext EndOfJournalText
++	callasm KurtsJournal_FindLast
++	scall .ShowEntry
++	waitendtext
+ 
++; hScriptVar = trainer pic (0 = none)
++.ShowEntry
++	iffalse .ShowText
+ 	closetext
+ 	refreshscreen
+-	trainerpic ADRINNA
++	trainerpic 0 ; class in hScriptVar
+ 	waitbutton
+ 	closepokepic
+ 	opentext
+-
+-	writetext JournalText_BeatAdrinnaMine
+-	waitbutton
+-	writetext KeepReadingJournalText
+-	yesorno
+-	iffalse_jumptext JournalOverText
+-
+-	checkevent EVENT_SKIRMISH_STARTED
+-	iffalse_jumptext EndOfJournalText
+-	writetext JournalText_BrassTowerAmbiguous
+-	waitbutton
+-	closetext
++.ShowText
++	callasm KurtsJournal_PrintEntry
+ 	end
+ 
++; One entry per journal page, in story order.
++; "Read from start" shows every unlocked page in order (a page whose
++; event is not set yet is skipped); "last entry" shows the last
++; unlocked page. To add a page, add one line here.
++journal_entry: MACRO
++	dw \1 ; event flag (JOURNAL_ALWAYS = always unlocked)
++	dw \2 ; text
++	db \3 ; trainer pic (0 = none)
++ENDM
++
++JOURNAL_ALWAYS EQU $fffe
++JOURNAL_END    EQU $ffff
++
++KurtsJournalEntries:
++	journal_entry JOURNAL_ALWAYS,              JournalText_Intro,                   0
++	journal_entry EVENT_GOT_A_POKEMON,         JournalText_GotAPokemon,             RIVAL1
++	journal_entry EVENT_LOGGERS_ILEX_FOREST,   JournalText_BeatCamden,              0
++	journal_entry EVENT_ILEX_SHRINE_CELEBI,    JournalText_BeatIlexRival,           0
++	journal_entry EVENT_BEAT_TAMMY,            JournalText_BeatUrsula,              0
++	journal_entry EVENT_BEAT_HOLLIS,           JournalText_BeatHollis,              HOLLIS
++	journal_entry EVENT_BEAT_SANDRA,           JournalText_BeatSandraTower,         SANDRA
++	journal_entry EVENT_BEAT_BOBESH_STADIUM,   JournalText_BeatBobeshStadium,       BOBESH
++	journal_entry EVENT_SANDRA_WARPED,         JournalText_SandraWarped,            0
++	journal_entry EVENT_GOT_BASEMENT_KEY,      JournalText_GotKurtsKey,             0
++	journal_entry EVENT_BEAT_WHITNEY,          JournalText_BeatWhitney,             0
++	journal_entry EVENT_BEAT_FALKNER,          JournalText_BeatFalkner,             0
++	journal_entry EVENT_BEAT_KIMONO_GIRL_AKARI, JournalText_BeatEmi,                0
++	journal_entry EVENT_BATTLED_AMOS_GARDEN,   JournalText_BeatAmosGarden,          MEJIMI
++	journal_entry EVENT_BEAT_SAMSARA,          JournalText_BeatSamsara,             SAMSARA
++	journal_entry EVENT_LANDING_TIME_TRAVELED, JournalText_BarbeauWarpedFromLanding, BARBEAU
++	journal_entry EVENT_KURT_CAUGHT_LUGIA,     JournalText_KurtCatchesLugiaText,    0
++	journal_entry EVENT_CIANWOODCITY_EUSINE,   JournalText_WarpedFromCianwood,      0
++	journal_entry EVENT_BEAT_KENSEY_PORT,      JournalText_BeatKenseyDocks,         KENSEY
++	journal_entry EVENT_BEAT_CHUCK,            JournalText_BeatChuck,               0
++	journal_entry EVENT_BEAT_PRYCE,            JournalText_BeatPryce,               0
++	journal_entry EVENT_FOUGHT_LAKE_RIVAL,     JournalText_BeatRivalLake,           0
++	journal_entry EVENT_BEAT_KANNA,            JournalText_BeatKanna,               KANNA
++	journal_entry EVENT_BEAT_AMOS,             JournalText_BeatAmosRedoubt,         AMOS
++	journal_entry EVENT_BEAT_ADRINNA_MINE,     JournalText_BeatAdrinnaMine,         ADRINNA
++	journal_entry EVENT_SKIRMISH_STARTED,      JournalText_BrassTowerAmbiguous,     0
++	dw JOURNAL_END
++
++; Returns hl = entry number a, de = its event flag.
++KurtsJournal_GetEntry:
++	ld hl, KurtsJournalEntries
++	ld bc, 5
++	rst AddNTimes
++	ld e, [hl]
++	inc hl
++	ld d, [hl]
++	dec hl
++	ret
+ 
+-JournalFromEnd:
+-	writethistext
+-		text "Here's the last"
+-		line "entry."
+-		done
+-	waitbutton
+-	checkevent EVENT_SKIRMISH_STARTED
+-	iftrue_jumptext JournalText_BrassTowerAmbiguous
+-
+-	checkevent EVENT_BEAT_ADRINNA_MINE
+-	iftrue_jumptext JournalText_BeatAdrinnaMine
+-
+-	checkevent EVENT_BEAT_AMOS
+-	iftrue_jumptext JournalText_BeatAmosRedoubt
+-
+-	checkevent EVENT_BEAT_KANNA
+-	iftrue_jumptext JournalText_BeatKanna
+-
+-	checkevent EVENT_FOUGHT_LAKE_RIVAL
+-	iftrue_jumptext JournalText_BeatRivalLake
+-
+-	checkevent EVENT_BEAT_PRYCE
+-	iftrue_jumptext JournalText_BeatPryce
+-
+-	checkevent EVENT_BEAT_CHUCK
+-	iftrue_jumptext JournalText_BeatChuck
+-
+-	checkevent EVENT_BEAT_KENSEY_PORT
+-	iftrue_jumptext JournalText_BeatKenseyDocks
+-
+-	checkevent EVENT_CIANWOODCITY_EUSINE
+-	iftrue_jumptext JournalText_WarpedFromCianwood
+-
+-	checkevent EVENT_KURT_CAUGHT_LUGIA
+-	iftrue_jumptext JournalText_KurtCatchesLugiaText
+-
+-	checkevent EVENT_LANDING_TIME_TRAVELED
+-	iftrue_jumptext JournalText_BarbeauWarpedFromLanding
+-
+-	checkevent EVENT_BEAT_SAMSARA
+-	iftrue_jumptext JournalText_BeatSamsara
+-
+-	checkevent EVENT_BATTLED_AMOS_GARDEN
+-	iftrue_jumptext JournalText_BeatAmosGarden
+-
+-	checkevent EVENT_BEAT_KIMONO_GIRL_AKARI
+-	iftrue_jumptext JournalText_BeatEmi
+-
+-	checkevent EVENT_BEAT_FALKNER
+-	iftrue_jumptext JournalText_BeatFalkner
+-
+-	checkevent EVENT_BEAT_WHITNEY
+-	iftrue_jumptext JournalText_BeatWhitney
+-
+-	checkevent EVENT_GOT_BASEMENT_KEY
+-	iftrue_jumptext JournalText_GotKurtsKey
+-
+-	checkevent EVENT_SANDRA_WARPED
+-	iftrue_jumptext JournalText_SandraWarped
+-
+-	checkevent EVENT_BEAT_BOBESH_STADIUM
+-	iftrue_jumptext JournalText_BeatBobeshStadium
+-
+-	checkevent EVENT_BEAT_SANDRA
+-	iftrue_jumptext JournalText_BeatSandraTower
+-
+-	checkevent EVENT_BEAT_HOLLIS
+-	iftrue_jumptext JournalText_BeatHollis
+-
+-	checkevent EVENT_BEAT_TAMMY
+-	iftrue_jumptext JournalText_BeatUrsula
++; Returns z if entry a is the end marker, c if it's unlocked.
++; Keeps hl = the entry.
++KurtsJournal_CheckEntry:
++	call KurtsJournal_GetEntry
++	ld a, d
++	inc a
++	jr nz, .event ; high byte != $ff
++	ld a, e
++	inc a ; z if JOURNAL_END
++	ret z
++	scf ; JOURNAL_ALWAYS
++	ret
++.event
++	push hl
++	ld b, CHECK_FLAG
++	call EventFlagAction
++	pop hl
++	ld a, c
++	and a
++	jr z, .locked
++	scf ; nz, c
++	ret
++.locked
++	or 1 ; nz, nc
++	ret
+ 
+-	checkevent EVENT_ILEX_SHRINE_CELEBI
+-	iftrue_jumptext JournalText_BeatIlexRival
++; hScriptVar = trainer pic of the entry at hl.
++KurtsJournal_ReturnPic:
++	ld bc, 4
++	add hl, bc
++	ld a, [hl]
++	ldh [hScriptVar], a
++	ret
+ 
+-	checkevent EVENT_LOGGERS_ILEX_FOREST
+-	iftrue_jumptext JournalText_BeatCamden
++; Finds the first unlocked entry at or after wKurtsJournalIndex.
++; hScriptVar = -1 if there is none, else the entry's trainer pic.
++KurtsJournal_FindNext:
++	ld a, [wKurtsJournalIndex]
++.loop
++	ld [wKurtsJournalIndex], a
++	call KurtsJournal_CheckEntry
++	jr z, .none
++	jr c, KurtsJournal_ReturnPic
++	ld a, [wKurtsJournalIndex]
++	inc a
++	jr .loop
++.none
++	ld a, -1
++	ldh [hScriptVar], a
++	ret
+ 
+-	checkevent EVENT_GOT_A_POKEMON
+-	iftrue_jumptext JournalText_GotAPokemon
++; Sets wKurtsJournalIndex to the last unlocked entry.
++; hScriptVar = its trainer pic.
++KurtsJournal_FindLast:
++	xor a
++	ld [wKurtsJournalIndex], a ; the intro is always unlocked
++.loop
++	push af ; entry being checked
++	call KurtsJournal_CheckEntry
++	jr z, .done
++	jr nc, .next
++	pop af
++	push af
++	ld [wKurtsJournalIndex], a
++.next
++	pop af
++	inc a
++	jr .loop
++.done
++	pop af
++	ld a, [wKurtsJournalIndex]
++	call KurtsJournal_GetEntry
++	jr KurtsJournal_ReturnPic
++
++; Prints the text of entry wKurtsJournalIndex, then moves to the next one.
++KurtsJournal_PrintEntry:
++	ld a, [wKurtsJournalIndex]
++	call KurtsJournal_GetEntry
++	inc hl
++	inc hl
++	ld a, [hli]
++	ld h, [hl]
++	ld l, a
++	ld b, BANK(KurtsJournalEntries)
++	call MapTextbox
++	ld hl, wKurtsJournalIndex
++	inc [hl]
++	ret
+ 
+-	jumptext JournalText_Intro
++; Waits with a blinking arrow. A turns the page (hScriptVar = TRUE),
++; B closes the journal (hScriptVar = FALSE).
++KurtsJournal_WaitTurnPage:
++.loop
++	ldh a, [hVBlankCounter]
++	and %00010000
++	ld a, "▼"
++	jr nz, .draw_arrow
++	ld a, [wTileMap + 17 + 17 * SCREEN_WIDTH] ; border tile = no arrow
++.draw_arrow
++	ld [wTileMap + 18 + 17 * SCREEN_WIDTH], a
++	call JoyTextDelay
++	ldh a, [hJoyLast]
++	and A_BUTTON | B_BUTTON
++	jr nz, .pressed
++	ld a, 1
++	ldh [hBGMapMode], a
++	call DelayFrame
++	jr .loop
++
++.pressed
++	and B_BUTTON
++	ld a, FALSE
++	jr nz, .done
++	ld de, SFX_READ_TEXT_2
++	call PlaySFX
++	ld a, TRUE
++.done
++	ldh [hScriptVar], a
++	ret
+ 
+ JournalText_Intro:
+ 	text_high
+@@ -2120,10 +1937,6 @@ JournalText_BrassTowerAmbiguous:
+ 	
+ 	done
+ 
+-KeepReadingJournalText:
+-	text "Keep reading?"
+-	done
+-
+ JournalOverText:
+ 	text "Back to it!"
+ 	done
+diff --git a/ram/wram0.asm b/ram/wram0.asm
+index 297e3103f..c0243e0fc 100644
+--- a/ram/wram0.asm
++++ b/ram/wram0.asm
+@@ -1359,3 +1359,9 @@ wDaysSince:: db
+ 
+ ; Temporary backup for options
+ wOptionsBuffer:: db
++
++
++SECTION "Kurt's Journal", WRAM0
++
++; page of the journey journal in Kurt's House (maps/KurtsHouse.asm)
++wKurtsJournalIndex:: db

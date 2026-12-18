@@ -27,11 +27,7 @@ HawkerTowerText:
 	done
 
 ElderHealsScript:
-	faceplayer
-	opentext
-	writetext ElderHealsText1
-	waitbutton
-	closetext
+	showtextfaceplayer ElderHealsText1
 	
 	special Special_FadeBlackQuickly
 	special Special_ReloadSpritesNoPalettes
@@ -41,11 +37,7 @@ ElderHealsScript:
 	special Special_FadeInQuickly
 	special RestartMapMusic
 	
-	opentext
-	writetext ElderHealsText2
-	waitbutton
-	closetext
-	end		
+	jumptext ElderHealsText2
 	
 ElderHealsText1:
 	text "Leader Falkner"

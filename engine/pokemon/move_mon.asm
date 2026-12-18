@@ -272,6 +272,7 @@ endr
 	ld hl, wDVAndPersonalityBuffer + 2
 	farcall ApplyLegendaryDVs
 	pop hl
+	farcall DexNav_PerfectDV ; boosted DexNav chain mons get one DV of 15
 
 ; Random nature from 0 to 24
 	push hl
@@ -304,6 +305,13 @@ endr
 	jr z, .got_ability
 
 .ability_check
+	; boosted DexNav chain mons: a flat 25% first, then the usual roll
+	farcall DexNav_ChainBoosted
+	jr nc, .normal_ability_check
+	call Random
+	cp 25 percent + 1
+	jr c, .hidden_ability
+.normal_ability_check
 	call Random
 	cp 1 + 5 percent
 	jr c, .hidden_ability
@@ -334,11 +342,16 @@ endr
 	jr z, .not_shiny
 
 .shiny_check
+	; one roll, plus one per 5 in a DexNav chain (up to 20 more)
+	farcall DexNav_ShinyRolls
+	ld c, a
+.shiny_roll
 	call Random
 	and a
-	jr nz, .not_shiny ; 255/256 not shiny
+	jr nz, .next_shiny_roll ; 255/256 not shiny
+	push de
 	ld a, [wCurKeyItem]
-	push af
+	ld e, a
 	ld a, SHINY_CHARM
 	ld [wCurKeyItem], a
 	push hl
@@ -348,21 +361,25 @@ endr
 	pop de
 	pop bc
 	pop hl
-	jr c, .shiny_charm
-	pop af
-	ld [wCurKeyItem], a
+	ld a, e
+	ld [wCurKeyItem], a ; (was restored into wCurItem by mistake)
+	ld d, SHINY_NUMERATOR ; 240/256 still not shiny
+	jr nc, .got_shiny_numerator
+	ld d, CHARMED_SHINY_NUMERATOR ; 208/256 still not shiny
+.got_shiny_numerator
 	call Random
-	cp SHINY_NUMERATOR
-	jr nc, .not_shiny ; 240/256 still not shiny
+	cp d
+	pop de
+	jr c, .shiny
+.next_shiny_roll
+	dec c
+	jr nz, .shiny_roll
+	jr .not_shiny
+
 .shiny
 	ld a, SHINY_MASK
 	jr .got_shininess
-.shiny_charm
-	pop af
-	ld [wCurItem], a
-	call Random
-	cp CHARMED_SHINY_NUMERATOR
-	jr c, .shiny ; 208/256 still not shiny
+
 .not_shiny
 	xor a
 .got_shininess

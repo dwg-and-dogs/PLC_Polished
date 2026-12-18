@@ -25,7 +25,7 @@ Route42_MapScriptHeader:
 	def_object_events
 	object_event  47,  8, SPRITE_EUSINE, SPRITEMOVEDATA_STANDING_UP, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route42EusineScript, EVENT_EUSINE_ROUTE_42
 	object_event  26,  10, SPRITE_BLACK_BELT, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_COMMAND, jumptextfaceplayer, Route42CharcoalKilnBossText, -1
-	object_event  29,  9, SPRITE_FARFETCH_D, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, Route42FarfetchdScript, -1
+	object_event  29,  9, SPRITE_FARFETCH_D, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, Route42FarfetchdText, -1
 	object_event  13,  7, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 0, GenericTrainerFisherArnold, -1; husbands that fish together
 	object_event  13,  8, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 0, GenericTrainerFisherKyle, -1	;
 	object_event  52,   9, SPRITE_AROMA_LADY, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 0, GenericTrainerAromaLadyHeather, -1	;
@@ -58,7 +58,6 @@ MissingMachinePartScript:
 	writetext Route42_MachinePartText
 	waitbutton
 	verbosegivekeyitem MACHINE_PART
-	waitbutton
 	writetext Route42_MachinePartText_2
 	waitbutton
 	closetext
@@ -110,16 +109,12 @@ PumiceHarpEntrance:
 	changeblock 46, 6, $0F
 	turnobject ROUTE_42_EUSINE, LEFT
 	showemote EMOTE_SHOCK, ROUTE_42_EUSINE, 30
-	opentext
-	writetext PumiceHarpEntranceText3
-	waitbutton
-	closetext
+	showtext PumiceHarpEntranceText3
 	applyonemovement PLAYER, step_up
 	disappear PLAYER 
 	warpfacing UP, ENTEIS_CAVERN, 11, 17
 .NoHarp:
-	closetext
-	end
+	endtext
 
 PumiceHarpEntranceText1:
 	text "The obsidian wall"
@@ -224,9 +219,6 @@ EusineFoughtEnteiText:
 	line "There is beauty"
 	cont "in the sublime!"
 	done
-
-Route42FarfetchdScript:
-	jumptextfaceplayer Route42FarfetchdText
 
 Route42FarfetchdText:
 	text "Farfetch'd: Kwaa!"

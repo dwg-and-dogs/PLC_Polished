@@ -422,10 +422,7 @@ EmperorsGardenKenseyScene:
 	closetext
 	applymovement EMPERORS_GARDEN_ADRINNA_3, AdrinnaMoves3
 	pause 15
-	opentext
-	writetext EG_FamiliarSmellText
-	waitbutton
-	closetext
+	showtext EG_FamiliarSmellText
 	applymovement EMPERORS_GARDEN_ADRINNA_3, AdrinnaMoves4
 	disappear EMPERORS_GARDEN_ADRINNA_3
 	playsound SFX_WARP_TO
@@ -548,10 +545,8 @@ EmperorsGardenAdrinnaScene:
 	dontrestartmapmusic
 	reloadmap	
 	showtext EG_AdrinnaText2
-	closetext
 	opentext
 	verbosegivekeyitem SILVER_WING
-	waitbutton
 	showtext EG_AdrinnaText3
 	playsound SFX_WARP_TO
 	applyonemovement EMPERORS_GARDEN_ADRINNA_4, teleport_from

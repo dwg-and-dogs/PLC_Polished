@@ -258,15 +258,19 @@ GoldenrodGameCornerLeftTheirDrinkScript:
 
 GoldenrodGameCornerDraftKingdrasScript:
 	opentext
+	writetext GoldenrodGameCornerDraftKingdrasReadMoreText
+	yesorno
+	iffalse .Play ; jump right in
 	writetext GoldenrodGameCornerDraftKingdrasIntroText
 	waitbutton
+	writetext GoldenrodGameCornerDraftKingdrasPlayText
+	yesorno
+	iffalse_endtext
+.Play:
 	checkkeyitem COIN_CASE
 	iffalse_jumpopenedtext GoldenrodGameCornerPrizeVendorNoCoinCaseText
 	checkcoins DK_MIN_BET
 	ifequal HAVE_LESS, .NotEnoughCoins
-	writetext GoldenrodGameCornerDraftKingdrasPlayText
-	yesorno
-	iffalse_endtext
 	closetext
 	special Special_DraftKingdras
 	reloadmap
@@ -279,6 +283,11 @@ GoldenrodGameCornerCardFlipMachineScript:
 	refreshscreen
 	special Special_CardFlip
 	endtext
+
+GoldenrodGameCornerDraftKingdrasReadMoreText:
+	text "DraftKingdras!"
+	line "Read more?"
+	done
 
 GoldenrodGameCornerDraftKingdrasIntroText:
 	text "Fantasy #mon"

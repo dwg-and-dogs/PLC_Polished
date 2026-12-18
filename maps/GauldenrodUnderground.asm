@@ -149,10 +149,7 @@ GauldenrodUndergroundNPC5Script:
 	setevent EVENT_GAULDENROD_TUNNELERS
 	closetext
 	applymovement GAULDENRODUNDERGROUND_NPC3, GauldenrodUndergroundNPC5Movement
-	opentext
-	writetext GauldenrodUndergroundNPC5Text
-	waitbutton
-	closetext
+	showtext GauldenrodUndergroundNPC5Text
 	applymovement GAULDENRODUNDERGROUND_NPC3, GauldenrodUndergroundNPCLeaveMovement
 	applymovement GAULDENRODUNDERGROUND_NPC4, GauldenrodUndergroundNPCLeaveMovement
 	disappear GAULDENRODUNDERGROUND_NPC3
@@ -161,10 +158,7 @@ GauldenrodUndergroundNPC5Script:
 	applymovement GAULDENRODUNDERGROUND_NPC2, GauldenrodUndergroundNPCLeaveMovement
 	disappear GAULDENRODUNDERGROUND_NPC1
 	disappear GAULDENRODUNDERGROUND_NPC2
-	opentext
-	writetext GauldenrodUndergroundNPC5Text2
-	waitbutton
-	closetext
+	showtext GauldenrodUndergroundNPC5Text2
 	applymovement GAULDENRODUNDERGROUND_NPC5, GauldenrodUndergroundNPC5LeaveMovement
 	disappear GAULDENRODUNDERGROUND_NPC5
 	end

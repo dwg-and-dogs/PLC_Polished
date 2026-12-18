@@ -70,10 +70,7 @@ MahoganyGymPryceScript:
 	setevent EVENT_GOT_TM_CALM_MIND 
 	writetext PryceText_CalmMindText
 	promptbutton
-	promptbutton
-	writetext PryceText_MeetYouAtTheLake
-	closetext
-	end
+	jumpopenedtext PryceText_MeetYouAtTheLake
 
 PryceText_Intro: ; done 
 	text "I heard about the"

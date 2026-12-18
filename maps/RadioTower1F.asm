@@ -36,9 +36,7 @@ BackupFlyGiverScript:
 		done
 	waitbutton
 	verbosegivekeyitem FLY_CALL 
-    promptbutton
-	closetext
-	end
+	endtext
 
 BackupFlyText0:
 	text "What happened to"

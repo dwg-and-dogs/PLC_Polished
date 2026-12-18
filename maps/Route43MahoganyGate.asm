@@ -144,11 +144,7 @@ CynthiaScript:
 	startbattle
 	reloadmapafterbattle	
 	setevent EVENT_BEAT_CYNTHIA
-	opentext
-	writetext BeatCynthiaText
-	waitbutton
-	closetext
-	end
+	jumptext BeatCynthiaText
 	
 CynthiaPreBattleText:
 	text "So you have seen"

@@ -28,10 +28,7 @@ ManiasDollText:
 
 
 ManiaHealerScript:
-	opentext
-	writetext ManiaHealingDoll
-	waitbutton
-	closetext
+	showtext ManiaHealingDoll
 	
 	blackoutmod CIANWOOD_CITY
 
@@ -43,11 +40,7 @@ ManiaHealerScript:
 	special Special_FadeInQuickly
 	special RestartMapMusic
 	
-	opentext
-	writetext ManiaHealed
-	waitbutton
-	closetext
-	end
+	jumptext ManiaHealed
 
 
 ManiaHealingDoll:
@@ -65,7 +58,6 @@ ManiaHealed:
 ManiaWarpScript:
 	opentext
 	writetext ManiaWarpDollText1
-	promptbutton
 	yesorno
 	iffalse_jumptext ManiaWarpDollNoText
 

@@ -56,7 +56,7 @@ GoldenrodCity_MapScriptHeader:
 	object_event 36, 24, SPRITE_BEAUTY, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, 0, 						OBJECTTYPE_COMMAND, jumptextfaceplayer, GoldenrodCityBeautyText, -1
 	object_event 11, 18, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BROWN, 	OBJECTTYPE_COMMAND, jumptextfaceplayer, GoldenrodCityPokefanMText, -1
 	object_event 38, 17, SPRITE_SCHOOLBOY, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 2, -1, -1, 0, 			OBJECTTYPE_COMMAND, jumptextfaceplayer, GoldenrodCityYoungster1Text, -1
-	object_event 16, 16, SPRITE_BATTLE_GIRL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, GoldenrodCityCooltrainerF1Script, -1
+	object_event 16, 16, SPRITE_BATTLE_GIRL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_COMMAND, jumptextfaceplayer, GoldenrodCityCooltrainerF1Text, -1
 	object_event 25, 17, SPRITE_SCHOOLBOY, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_RED, 			OBJECTTYPE_SCRIPT, 0, GoldenrodCityYoungster2Script, -1
 	object_event 20, 10, SPRITE_GRAMPS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, -1,PAL_NPC_GREEN, 	OBJECTTYPE_SCRIPT, 0, GoldenrodCityGramps1Script, -1
 	object_event 15, 27, SPRITE_GRAMPS, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, -1, 0,				OBJECTTYPE_COMMAND, jumptextfaceplayer, GoldenrodCityGrampsText, -1
@@ -146,9 +146,6 @@ MoveTutor:
 
 .NotEnoughMoney:
 	jumpopenedtext GoldenrodCityMoveTutorYouDontHaveEnoughCoinsText
-
-GoldenrodCityCooltrainerF1Script:
-	jumptextfaceplayer GoldenrodCityCooltrainerF1Text
 
 GoldenrodCityYoungster2Script:
 	faceplayer

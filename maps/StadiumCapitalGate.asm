@@ -62,11 +62,7 @@ StadiumGateBrigader2:
 	
 
 MovedStadiumGateScript:
-	opentext
-	writetext StadiumGateYesSamsaraText
-	waitbutton
-	closetext
-	end
+	jumptext StadiumGateYesSamsaraText
 	
 
 StadiumGateCheckBadgeText:

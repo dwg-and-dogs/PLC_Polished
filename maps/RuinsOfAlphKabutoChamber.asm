@@ -189,8 +189,7 @@ RuinsOfAlphKabutoChamberScientistScript:
 	iffalse .TryToGiveUnown2
 	writetext RuinsOfAlphKabutoChamberScientistTremorText
 	promptbutton
-	closetext
-	end
+	endtext
 
 .TryToGiveUnown2:
 	writetext Scientist_TakeThisUnown

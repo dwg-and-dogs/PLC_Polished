@@ -18,11 +18,8 @@ CapitalCullGate_MapScriptHeader:
 
 
 	def_object_events
-	object_event 3, 4, SPRITE_NOMAD_F, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CapitalCullNomadFNPCScript, -1
+	object_event 3, 4, SPRITE_NOMAD_F, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_COMMAND, jumptextfaceplayer, CapitalCullGateNPCText, -1
 
-
-CapitalCullNomadFNPCScript:
-	jumptextfaceplayer CapitalCullGateNPCText
 
 CapitalCullGateNPCText:
 	text "We used to roam"

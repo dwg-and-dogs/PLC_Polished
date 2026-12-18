@@ -45,10 +45,7 @@ BrassTowerSwitchScript15F:
 	clearevent EVENT_BRASS_TOWER_LEFT_GUARD
 	appear BRASS_TOWER_15F_LEFT_MISDREAVUS_1
 	appear BRASS_TOWER_15F_LEFT_MISDREAVUS_2	
-	writetext SpiritsChangedText
-	waitbutton
-	closetext
-	end
+	jumpopenedtext SpiritsChangedText
 
 .AskSwitchToLeft:
 	opentext
@@ -60,10 +57,7 @@ BrassTowerSwitchScript15F:
 	disappear BRASS_TOWER_15F_LEFT_MISDREAVUS_2
 	clearevent EVENT_BRASS_TOWER_RIGHT_GUARD
 	appear BRASS_TOWER_15F_RIGHT_GENGAR_1
-	writetext SpiritsChangedText
-	waitbutton
-	closetext
-	end
+	jumpopenedtext SpiritsChangedText
 
 GenericTrainerElderAkira:
     generictrainer ELDER, AKIRA, EVENT_BEAT_ELDER_AKIRA, AkiraSeenText, AkiraBeatenText
@@ -106,10 +100,7 @@ VaporeonGuardianText:
 	done
 
 BrassTower15FChanseyScript:
-	opentext
-	writetext BrassTowerHealQuestion
-	waitbutton
-	closetext
+	showtext BrassTowerHealQuestion
 	special Special_FadeBlackQuickly
 	special Special_ReloadSpritesNoPalettes
 	playmusic MUSIC_HEAL

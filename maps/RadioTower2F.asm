@@ -50,33 +50,21 @@ TrainerGentlemanGregory:
 
 .Script:
     endifjustbattled
-    opentext
-    writetext GentlemanGregoryAfterText
-    waitbutton
-    closetext
-    end
+    jumptext GentlemanGregoryAfterText
 
 TrainerGentlemanPreston:
     trainer GENTLEMAN, PRESTON, EVENT_BEAT_GENTLEMAN_PRESTON, GentlemanPrestonSeenText, GentlemanPrestonBeatenText, 0, .Script
 
 .Script:
     endifjustbattled
-    opentext
-    writetext GentlemanPrestonAfterText
-    waitbutton
-    closetext
-    end
+    jumptext GentlemanPrestonAfterText
 
 TrainerGentlemanEdward:
     trainer GENTLEMAN, EDWARD, EVENT_BEAT_GENTLEMAN_EDWARD, GentlemanEdwardSeenText, GentlemanEdwardBeatenText, 0, .Script
 
 .Script:
     endifjustbattled
-    opentext
-    writetext GentlemanEdwardAfterText
-    waitbutton
-    closetext
-    end
+    jumptext GentlemanEdwardAfterText
 
 GentlemanGregorySeenText:
     text "Hey! Who turned"

@@ -267,6 +267,60 @@ GRASS_WILDDATA_LENGTH EQU 2 + (1 + NUM_GRASSMON * 3) * 3
 WATER_WILDDATA_LENGTH EQU 2 + (1 + NUM_WATERMON * 3) * 1
 FISHGROUP_DATA_LENGTH EQU 2 + 2 * 3
 
+; DexNav (engine/items/dexnav.asm)
+; encounter lists, in wDexNavLists
+	const_def
+	const DEXNAV_WILD     ; 0
+	const DEXNAV_SURF     ; 1
+	const DEXNAV_OLD_ROD  ; 2
+	const DEXNAV_GOOD_ROD ; 3
+	const DEXNAV_SUPER_ROD ; 4
+	const DEXNAV_HEADBUTT ; 5
+	const DEXNAV_ROCK     ; 6
+DEXNAV_NUM_SECTIONS EQU const_value
+DEXNAV_SECTION_CAP EQU 9 ; most species one list can hold (see DexNavSectionCaps)
+DEXNAV_SECTION_LENGTH EQU 1 + DEXNAV_SECTION_CAP * 2 ; count, then species + form pairs
+
+; pages, in wDexNavPageTypes
+	const_def
+	const DEXNAV_PAGE_WILD  ; 0
+	const DEXNAV_PAGE_SURF  ; 1
+	const DEXNAV_PAGE_RODS  ; 2
+	const DEXNAV_PAGE_OTHER ; 3
+DEXNAV_NUM_PAGE_TYPES EQU const_value
+DEXNAV_PAGE_EMPTY EQU $ff
+
+; wDexNavMapFlags: what the current map's tiles and objects allow
+	const_def
+	const DEXNAV_GRASS_F ; tall or long grass
+	const DEXNAV_SURF_F  ; COLL_WATER (surf encounters only happen there)
+	const DEXNAV_FISH_F  ; any tile whose collision type is WATER_TILE
+	const DEXNAV_TREE_F  ; COLL_HEADBUTT_TREE
+	const DEXNAV_ROCK_F  ; a smashrock_event object
+
+; icons on one page, in wDexNavSlots: species, form, col, row, state
+DEXNAV_MAX_SLOTS EQU 9
+	const_def
+	const DEXNAV_SLOT_SPECIES
+	const DEXNAV_SLOT_FORM
+	const DEXNAV_SLOT_COL
+	const DEXNAV_SLOT_ROW
+	const DEXNAV_SLOT_STATE ; DEXNAV_UNSEEN / DEXNAV_SEEN / DEXNAV_CAUGHT
+DEXNAV_SLOT_LENGTH EQU const_value
+	const_def
+	const DEXNAV_UNSEEN
+	const DEXNAV_SEEN
+	const DEXNAV_CAUGHT
+
+; DexNav chains (engine/items/dexnav_chain.asm)
+DEXNAV_CHAIN_MAX       EQU 9999 ; wDexNavChainCount stops here
+DEXNAV_CHAIN_STEP      EQU 5    ; every 5th: a boosted mon and one more shiny roll
+DEXNAV_CHAIN_SHINY_CAP EQU 100  ; extra shiny rolls stop growing here (100 / 5 = 20)
+; wDexNavSignPending
+	const_def 1
+	const DEXNAV_SIGN_COUNT  ; "Chain: n"
+	const DEXNAV_SIGN_BROKEN ; "Chain broken"
+
 ;NUM_ROAMMON_MAPS EQU 16 ; RoamMaps table size (see data/wild/roammon_maps.asm) ; removed this line 03.31.24, seems to be ok 05.03.24
 
 ; treemon sets

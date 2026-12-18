@@ -32,10 +32,7 @@ TinTower5FKimonoGirlScript:
 	iffalse_jumptext TinTower5FDV_Setting_CancelText
 	ifequal 1, .Egg
 	setevent EVENT_SET_DVS_5
-	writetext DVChangeConfirmedText
-	waitbutton
-	closetext
-	end
+	jumpopenedtext DVChangeConfirmedText
 
 .Egg:
 	jumptext TinTower5FDV_Setting_EggText

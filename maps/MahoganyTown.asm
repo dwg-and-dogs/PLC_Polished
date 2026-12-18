@@ -215,14 +215,10 @@ MahoganyKurtScript:
 	writetext KurtMahoganyStoryText
 	waitbutton
 	clearevent EVENT_KURTS_HOUSE_BOOK_5
-	closetext
-	end
+	endtext
 
 DontHearHearStory5:
-	writetext SomeOtherTime_5Text
-	waitbutton
-	closetext
-	end
+	jumpopenedtext SomeOtherTime_5Text
 
 HearAStory_5Text:
 	text "Would you like"

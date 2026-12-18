@@ -216,10 +216,7 @@ GiveMintLeafText:
 	done
 
 IlexExcelsiorV4Script:
-	opentext
-	writetext WeirdTextAzaleaCenter
-	waitbutton
-	closetext
+	showtext WeirdTextAzaleaCenter
 	unowntypeface
 	showtext IlexExcelsiorV4Text
 	restoretypeface

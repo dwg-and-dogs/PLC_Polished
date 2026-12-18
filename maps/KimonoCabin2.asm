@@ -35,11 +35,11 @@ KimonoCabin2SenseScript:
 	checkevent EVENT_GOT_GEODES
 	iftrue .SkipGeodes
 	writetext Kimono2GivesGeode
+	promptbutton
 	verbosegiveitem GEODE
 	setevent EVENT_GOT_GEODES
 .SkipGeodes
-	closetext
-	end
+	endtext
 
 SpookedHedgeHogTryAgain:
 	writetext SpookedHedgehogText
@@ -47,8 +47,7 @@ SpookedHedgeHogTryAgain:
 	moveobject KIMONO_CABIN_2_LARVITAR, 7, 9
 	appear KIMONO_CABIN_2_LARVITAR
 	clearevent EVENT_SPOOKED_HEDGEHOG
-	closetext
-	end	
+	endtext
 	closetext
 
 Kimono2ExplainsTheGameText:
@@ -186,10 +185,7 @@ SpookedHedgehogScript:
 	clearevent EVENT_KIMONO_CABIN_2_LARVITAR_MOVED_2
 	clearevent EVENT_KIMONO_CABIN_2_LARVITAR_MOVED_3
 	clearevent EVENT_KIMONO_CABIN_2_LARVITAR_MOVED_4	
-	opentext
-	writetext HedgehogSpookedText
-	waitbutton
-	closetext
+	showtext HedgehogSpookedText
 	special RestartMapMusic
 	end
 

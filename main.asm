@@ -595,3 +595,9 @@ SECTION "Draft Kingdras", ROMX
 
 INCLUDE "engine/events/draft_kingdras.asm"
 INCLUDE "engine/events/draft_kingdras_ui.asm"
+
+
+SECTION "DexNav", ROMX
+
+INCLUDE "engine/items/dexnav.asm"
+INCLUDE "engine/items/dexnav_chain.asm"

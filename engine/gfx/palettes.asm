@@ -1080,9 +1080,9 @@ if !DEF(MONOCHROME)
 ; UNOWN REPORT
 	RGB 10, 15, 31
 	RGB 22, 18, 08
-; RAINBOW WING
-	RGB 29, 09, 08
-	RGB 17, 24, 13
+; DEXNAV (was RAINBOW WING) ; todo: colors go with the placeholder icon
+	RGB 22, 30, 24 ; screen
+	RGB 26, 10, 06 ; body (Pokedex red)
 ; SILVER WING
 	RGB 21, 24, 30
 	RGB 16, 19, 24

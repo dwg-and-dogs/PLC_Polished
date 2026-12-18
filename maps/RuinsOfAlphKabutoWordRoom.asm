@@ -50,10 +50,7 @@ KabutoWordKimonoGirlScript:
 	iffalse_jumptext AlphRuinsDV_Setting_CancelText
 	ifequal 1, .Egg
 	setevent EVENT_SET_DVS_1
-	writetext DVChangeConfirmedText_AlphRuins
-	waitbutton
-	closetext
-	end
+	jumpopenedtext DVChangeConfirmedText_AlphRuins
 
 .Egg:
 	jumptext AlphRuinsDV_Setting_EggText

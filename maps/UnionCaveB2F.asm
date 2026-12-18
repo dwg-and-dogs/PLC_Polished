@@ -189,12 +189,7 @@ Ruin_maniacPetry2Script:
 	applyonemovement UNIONCAVEB2F_PETRY, step_down
 	turnobject UNIONCAVEB2F_PETRY, UP
 	setevent EVENT_BEAT_RUIN_MANIAC_GLYN
-	opentext
-	writetext RuinManiacGlynnBeatenText
-	waitbutton
-	waitbutton
-	closetext
-	end
+	jumptext RuinManiacGlynnBeatenText
 
 RuinManiacGlynnSeenText:
 	text "You! You're the"

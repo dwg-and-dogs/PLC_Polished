@@ -31,17 +31,11 @@ WesternCapitalCemeteryScene:
 	special Special_ReloadSpritesNoPalettes
 	disappear PLAYER
 
-	opentext
-	writetext Prologue_Text0 ; MEANWHILE, 
-	waitbutton
-	closetext
+	showtext Prologue_Text0 ; MEANWHILE,
 	pause 60
 ;	special Special_FadeInQuickly
 
-	opentext
-	writetext Prologue_Text1 ; FATHER, WHAT 
-	waitbutton
-	closetext
+	showtext Prologue_Text1 ; FATHER, WHAT
 
     playsound SFX_EXIT_BUILDING
     appear WESTERN_CAPITAL_ADRINNA
@@ -70,22 +64,13 @@ WesternCapitalCemeteryScene:
 	waitbutton
 	closetext
 
-	opentext
-	writetext Prologue_Text3
-	waitbutton
-	closetext
+	showtext Prologue_Text3
 	
 	turnobject WESTERN_CAPITAL_MEJIMI, DOWN
 	
-	opentext
-	writetext Prologue_Text4
-	waitbutton
-	closetext	
+	showtext Prologue_Text4
 
-	opentext
-	writetext Prologue_Text5 ; eh adrinna?
-	waitbutton
-	closetext	
+	showtext Prologue_Text5 ; eh adrinna?
 
 	special Special_FadeBlackQuickly
 	

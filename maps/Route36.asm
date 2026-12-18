@@ -71,17 +71,10 @@ Route36MatronScript:
 	special Special_FadeInQuickly
 	special RestartMapMusic
 	
-	opentext
-	writetext Route36MatronHealedText
-	waitbutton
-	closetext
-	end
+	jumptext Route36MatronHealedText
 
 .Refused:
-	writetext Route36MatronRefusedText
-	waitbutton
-	closetext
-	end
+	jumpopenedtext Route36MatronRefusedText
 
 GenericTrainerSchoolboyRoute36:
 	generictrainer SCHOOLBOY, ALAN1, EVENT_BEAT_SCHOOLBOY_ALAN, Route36SchoolboySeenText, Route36SchoolboyBeatenText

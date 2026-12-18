@@ -171,7 +171,6 @@ CianwoodGymResetMankey:
 		cont "the front of the"
 		cont "gym?"
 		done
-	waitbutton
 	yesorno
 	iffalse_jumptext MankeyDisappointedText
 ;	writetext ResetCianwoodGymText

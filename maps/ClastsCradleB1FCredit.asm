@@ -67,10 +67,7 @@ ClastsCradleB1FCreditScene:
 .done2:
 	pause 30
 	special FadeOutPalettes
-	opentext
-	writetext halloffametext_1
-	waitbutton
-	closetext
+	showtext halloffametext_1
 	warphide CREDITS_POKEMON_ALL, 4, 5
 	end
 

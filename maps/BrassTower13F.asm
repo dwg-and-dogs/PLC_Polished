@@ -55,10 +55,7 @@ BrassTowerSwitchScript13F:
 	clearevent EVENT_BRASS_TOWER_LEFT_GUARD
 	appear BRASS_TOWER_13F_LEFT_MISDREAVUS_1
 	appear BRASS_TOWER_13F_LEFT_MISDREAVUS_2	
-	writetext SpiritsChangedText
-	waitbutton
-	closetext
-	end
+	jumpopenedtext SpiritsChangedText
 
 .AskSwitchToLeft:
 	opentext
@@ -71,10 +68,7 @@ BrassTowerSwitchScript13F:
 	clearevent EVENT_BRASS_TOWER_RIGHT_GUARD
 	appear BRASS_TOWER_13F_RIGHT_GENGAR_1
 	appear BRASS_TOWER_13F_RIGHT_GENGAR_2
-	writetext SpiritsChangedText
-	waitbutton
-	closetext
-	end
+	jumpopenedtext SpiritsChangedText
 
 
 BrassTower13FUnownScript:

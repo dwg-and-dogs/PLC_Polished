@@ -42,6 +42,7 @@ Special_DraftKingdras:
 	jr c, .no_coins
 
 	farcall FadeOutPalettes
+.round
 	call ClearSprites
 	call DisableSpriteUpdates
 	call DK_LoadFonts
@@ -53,6 +54,8 @@ Special_DraftKingdras:
 	call DK_Battle
 	call DK_LoadFonts
 	call DK_RevealScreen
+	call DK_PlayAgain
+	jr c, .round
 	ld a, TRUE
 	ldh [hScriptVar], a
 	ret
@@ -231,12 +234,110 @@ DK_GetInput:
 	jr z, .loop
 	ret
 
-DK_WaitAB:
-; Waits for A or B.
+DK_WaitABPlain:
+; Waits for A or B (screens without a text box).
 .loop
 	call DK_GetInput
 	and A_BUTTON | B_BUTTON
 	jr z, .loop
+	ret
+
+DK_WaitAB:
+; Waits for A or B with a blinking ▼ in the corner of the text box at the
+; bottom, like text does. (The tilemap updates itself while it waits.)
+	ld a, 1
+	ldh [hBGMapMode], a
+	hlcoord 18, 17
+	ld [hl], "▼"
+	xor a
+	ld [wDK_Blink], a
+.release
+	call DelayFrame
+	call .blink
+	call GetJoypad
+	ldh a, [hJoyDown]
+	and a
+	jr nz, .release
+.loop
+	call DelayFrame
+	call .blink
+	call GetJoypad
+	ldh a, [hJoyPressed]
+	and A_BUTTON | B_BUTTON
+	jr z, .loop
+	xor a
+	ldh [hBGMapMode], a
+	ret
+
+.blink
+	ld hl, wDK_Blink
+	inc [hl]
+	ld a, [hl]
+	cp 30
+	ret c
+	ld [hl], 0
+	hlcoord 18, 17
+	ld a, [hl]
+	cp "▼"
+	ld a, "─"
+	jr z, .set
+	ld a, "▼"
+.set
+	ld [hl], a
+	ret
+
+DK_PlayAgain:
+; "Play again?" after the final screen. Returns carry for yes. Not asked
+; without enough coins for the smallest bet.
+	ld hl, DK_MIN_BET
+	call DK_CheckCoins
+	jr nc, .ask
+	and a
+	ret
+
+.ask
+	xor a
+	ld [wDK_Choice], a ; yes
+.redraw
+	hlcoord 0, 12
+	lb bc, 4, 18
+	call Textbox
+	hlcoord 1, 14
+	ld de, DK_PlayAgainString
+	rst PlaceString
+	hlcoord 2, 16
+	ld de, DK_YesNoString
+	rst PlaceString
+	ld a, [wDK_Choice]
+	and a
+	hlcoord 1, 16
+	jr z, .cursor
+	hlcoord 8, 16
+.cursor
+	ld [hl], "▶"
+	call ApplyTilemapInVBlank
+.input
+	call DK_GetInput
+	bit A_BUTTON_F, a
+	jr nz, .chosen
+	bit B_BUTTON_F, a
+	jr nz, .no
+	and D_LEFT | D_RIGHT | D_UP | D_DOWN
+	jr z, .input
+	ld a, [wDK_Choice]
+	xor 1
+	ld [wDK_Choice], a
+	jr .redraw
+
+.chosen
+	ld a, [wDK_Choice]
+	and a
+	jr nz, .no
+	scf
+	ret
+
+.no
+	and a
 	ret
 
 DK_TextLines:
@@ -644,8 +745,22 @@ DK_FixCursor:
 	jmp CloseSRAM
 
 DK_AIChoose:
-; Returns in a the free mon with the best base stat total plus a little
-; luck (0-63).
+; Returns in a the House's pick. First choice is the lead (first mon of a
+; team) that should win the opening 1v1 (DK_FavoredLead), while it's free.
+; Otherwise the free mon with the best base stat total plus a little luck
+; (0-63).
+	call DK_FavoredLead
+	cp -1
+	jr z, .by_bst
+	ld b, a
+	push bc
+	call DK_OwnerOf
+	pop bc
+	and a
+	ld a, b
+	ret z ; still free
+
+.by_bst
 	xor a
 	ld [wDK_BestScore], a
 	ld [wDK_BestScore + 1], a
@@ -687,6 +802,217 @@ DK_AIChoose:
 	cp DRAFT_TEAM_SIZE * 2
 	jr c, .loop
 	ld a, [wDK_Best]
+	ret
+
+DK_FavoredLead:
+; The two leads (Team 1's first mon, Team 2's first mon) open the battle
+; against each other. Returns in a the one that should win that 1v1 (0 or
+; DRAFT_TEAM_SIZE), or -1 if neither does. A lead scores a point for being
+; faster (its real Lv50 Speed, with Choice Scarf, Iron Ball and Lagging
+; Tail) and a point for a type super effective against the other lead.
+; More points wins; on a tie, the faster one; on a Speed tie, neither.
+	xor a
+	call DK_LeadInfo
+	ld a, h
+	ld [wDK_LeadSpeed], a
+	ld a, l
+	ld [wDK_LeadSpeed + 1], a
+	ld a, b
+	ld [wDK_LeadTypes], a
+	ld a, c
+	ld [wDK_LeadTypes + 1], a
+	ld a, DRAFT_TEAM_SIZE
+	call DK_LeadInfo
+	ld a, h
+	ld [wDK_LeadSpeed + 2], a
+	ld a, l
+	ld [wDK_LeadSpeed + 3], a
+	ld a, b
+	ld [wDK_LeadTypes + 2], a
+	ld a, c
+	ld [wDK_LeadTypes + 3], a
+
+	; d = Team 1 lead's points, e = Team 2 lead's
+	ld de, 0
+	; Speed: Team 2's - Team 1's
+	ld a, [wDK_LeadSpeed + 3]
+	ld hl, wDK_LeadSpeed + 1
+	sub [hl]
+	ld c, a
+	ld a, [wDK_LeadSpeed + 2]
+	dec hl
+	sbc [hl]
+	ld b, a ; bc = difference, carry if Team 1 is faster
+	jr c, .team1_faster
+	or c
+	jr z, .speed_done ; tie
+	inc e
+	jr .speed_done
+.team1_faster
+	inc d
+.speed_done
+	push bc ; keep the Speed result for a tie
+
+	; types: Team 1's lead attacking Team 2's, then the other way
+	push de
+	ld a, [wDK_LeadTypes + 2]
+	ld d, a
+	ld a, [wDK_LeadTypes + 3]
+	ld e, a
+	ld a, [wDK_LeadTypes]
+	ld b, a
+	ld a, [wDK_LeadTypes + 1]
+	ld c, a
+	call DK_SuperEffective
+	pop de
+	jr nc, .team1_not_se
+	inc d
+.team1_not_se
+	push de
+	ld a, [wDK_LeadTypes]
+	ld d, a
+	ld a, [wDK_LeadTypes + 1]
+	ld e, a
+	ld a, [wDK_LeadTypes + 2]
+	ld b, a
+	ld a, [wDK_LeadTypes + 3]
+	ld c, a
+	call DK_SuperEffective
+	pop de
+	jr nc, .team2_not_se
+	inc e
+.team2_not_se
+	pop bc
+
+	ld a, d
+	cp e
+	jr c, .team2
+	jr nz, .team1
+	; same points: the faster one
+	bit 7, b
+	jr nz, .team1
+	ld a, b
+	or c
+	jr nz, .team2
+	ld a, -1
+	ret
+.team1
+	xor a
+	ret
+.team2
+	ld a, DRAFT_TEAM_SIZE
+	ret
+
+DK_LeadInfo:
+; For mon a: hl = its Speed at Lv50 (with its DVs, nature and speed item),
+; b and c = its types.
+	push af
+	call DK_LoadMonBaseData ; also wTempMonPersonality (nature)
+	call DK_OpenSRAM
+	pop af
+	call DK_RecordOf
+	inc hl
+	inc hl
+	ld a, [hl] ; item
+	ld [wDK_LeadItem], a
+	ld de, 5 ; DVs
+	add hl, de
+	ld de, wTempMonDVs
+	ld bc, 3
+	rst CopyBytes
+	call CloseSRAM
+	ld a, DRAFT_LEVEL
+	ld [wCurPartyLevel], a
+	ld hl, wTempMon + MON_EVS - 1
+	lb bc, 0, STAT_SPD ; no EVs, like the battle
+	farcall CalcPkmnStatC
+	ldh a, [hMultiplicand + 1]
+	ld h, a
+	ldh a, [hMultiplicand + 2]
+	ld l, a
+	ld a, [wDK_LeadItem]
+	cp CHOICE_SCARF
+	jr nz, .not_scarf
+	ld d, h
+	ld e, l
+	srl d
+	rr e
+	add hl, de ; x1.5
+.not_scarf
+	cp IRON_BALL
+	jr nz, .not_iron_ball
+	srl h
+	rr l ; x0.5
+.not_iron_ball
+	cp LAGGING_TAIL
+	jr nz, .got_speed
+	ld hl, 0 ; always moves last
+.got_speed
+	ld a, [wBaseType1]
+	ld b, a
+	ld a, [wBaseType2]
+	ld c, a
+	ret
+
+DK_SuperEffective:
+; Returns carry if attacking type b or c is super effective against a mon
+; with types d and e (the normal type chart, no abilities).
+	push bc
+	ld a, b
+	call DK_TypeEffect
+	pop bc
+	ret c
+	ld a, c
+	; fallthrough
+DK_TypeEffect:
+; Returns carry if attacking type a is super effective (2x or 4x) against
+; types d and e.
+	ld b, a
+	ld c, 0 ; +1 per 2x, -1 per 0.5x, very negative if immune
+	ld hl, TypeMatchups
+.loop
+	call .next_byte
+	cp $ff
+	jr z, .done
+	cp $fe ; (Foresight marker: the rest counts too)
+	jr z, .loop
+	cp b
+	jr nz, .skip_two
+	call .next_byte
+	cp d
+	jr z, .match
+	cp e
+	jr nz, .skip_one
+.match
+	call .next_byte
+	cp SUPER_EFFECTIVE
+	jr nz, .not_super
+	inc c
+	jr .loop
+.not_super
+	cp NO_EFFECT
+	jr nz, .not_immune
+	ld c, $c0
+	jr .loop
+.not_immune
+	dec c ; not very effective
+	jr .loop
+.skip_two
+	inc hl
+.skip_one
+	inc hl
+	jr .loop
+.done
+	; carry if c is 1-$7f
+	ld a, c
+	dec a
+	cp $7f
+	ret
+
+.next_byte
+	ld a, BANK(TypeMatchups)
+	call GetFarByte
+	inc hl
 	ret
 
 DK_DrawBoard:
@@ -895,6 +1221,9 @@ DK_DrawInfo:
 	hlcoord 1, 9
 	rst PlaceString
 	call CloseSRAM
+	hlcoord 11, 9
+	ld de, DK_RulesHintString
+	rst PlaceString
 
 	ld a, [wDK_InfoMon]
 	call DK_LoadMonBaseData
@@ -1144,7 +1473,7 @@ DK_RulesScreen:
 	ld c, 6
 	call DK_SetAttr
 	call DK_ShowScreen
-	jmp DK_WaitAB
+	jmp DK_WaitABPlain
 
 DK_RulesLines:
 	dw .damage, .status, .crit, .full_hp, .win, .faint, .confusion, .ko, 0
@@ -2587,6 +2916,9 @@ DK_AITagString:          db "HOUSE@"
 DK_LevelBSTString:       db "<LV>50 BST@"
 DK_NoItemString:         db "No item@"
 DK_ScoringString:        db "Scoring@"
+DK_RulesHintString:      db "SEL:Rules@"
+DK_PlayAgainString:      db "Play again?@"
+DK_YesNoString:          db "Yes    No@"
 DK_BackString:           db "B: BACK@"
 DK_LineupsString:        db "Lineups@"
 DK_PlaceBetString:       db "PLACE BET@"

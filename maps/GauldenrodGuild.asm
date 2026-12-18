@@ -18,9 +18,9 @@ GauldenrodGuild_MapScriptHeader:
 
 	def_object_events
 	object_event 2, 3, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, GauldenrodGuildMasterBallScript, -1
-	object_event 7, 2, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, GauldenrodGuildNPC1Script, -1
+	object_event 7, 2, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_COMMAND, jumptextfaceplayer, GauldenrodGuildNPC1Text, -1
 	object_event 5, 4, SPRITE_GRAMPS, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, GauldenrodGuildNPC2Script, -1
-	object_event 8, 5, SPRITE_FAT_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, GauldenrodGuildNPC3Script, -1
+	object_event 8, 5, SPRITE_FAT_GUY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_COMMAND, jumptextfaceplayer, GauldenrodGuildNPC3Text, -1
 
 	object_const_def
 	const GUILD_SAGE
@@ -103,10 +103,7 @@ GauldenrodGuildMasterBallScript:
 	writetext TextGaveMasterBall 
 	waitbutton
 	verbosegiveitem MASTER_BALL
-	writetext TextGaveMasterBall2
-	waitbutton
-	closetext
-	end
+	jumpopenedtext TextGaveMasterBall2
 	
 NeedSweetHoneyText: 
     text "I'm working on 2"
@@ -154,9 +151,6 @@ TextGaveMasterBall2:
 	line "would catch it?"
     done
 
-GauldenrodGuildNPC1Script:
-	jumptextfaceplayer GauldenrodGuildNPC1Text
-
 GauldenrodGuildNPC1Text:
 	text "I used to help"
 	line "people repair"
@@ -177,10 +171,7 @@ GauldenrodGuildNPC2Script:
 	writetext GuildNPC2BallsText
 	waitbutton
 .End:
-	writetext GuildNPC2OutroText
-	waitbutton
-	closetext
-	end
+	jumpopenedtext GuildNPC2OutroText
 
 
 GuildNPC2IntroText:
@@ -235,9 +226,6 @@ GuildNPC2BallsText:
 	line "battle."
 	done
 
-
-GauldenrodGuildNPC3Script:
-	jumptextfaceplayer GauldenrodGuildNPC3Text
 
 GauldenrodGuildNPC3Text:
 	text "We used to live a"

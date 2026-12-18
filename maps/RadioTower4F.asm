@@ -26,11 +26,7 @@ RadioTower4FStudio2SignText:
 
 
 RadioTower4FKurtScript:
-    faceplayer
-    opentext
-    writetext RadioTower4FKurtHealText
-    waitbutton
-    closetext
+    showtextfaceplayer RadioTower4FKurtHealText
 
 	playmusic MUSIC_HEAL
 	special HealParty
@@ -39,10 +35,7 @@ RadioTower4FKurtScript:
 	special RestartMapMusic
 
 
-    opentext
-    writetext RadioTower4KurtRemindText
-    waitbutton
-    closetext
+    showtext RadioTower4KurtRemindText
 	setevent EVENT_BEAT_RADIO_TOWER_RIVAL
     end
 
@@ -78,27 +71,16 @@ WhitneysNoteScript:
     giveitem DESTINY_KNOT
     iffalse .BagFull
     setevent EVENT_READ_WHITNEY_RADIO_SCRIPT
-    writetext ReceiveDestinyKnotText
-    waitbutton
-    closetext
-    end
+    jumpopenedtext ReceiveDestinyKnotText
 
 .AlreadyRead:
-    writetext WhitneyRadioText
-    waitbutton
-    closetext
-    end
+    jumpopenedtext WhitneyRadioText
 
 .DeclineRead:
-    waitbutton
-    closetext
-    end
+    waitendtext
 
 .BagFull:
-    writetext RadioTowerBagFullText
-    waitbutton
-    closetext
-    end
+    jumpopenedtext RadioTowerBagFullText
 
 NoticeRadioScriptText:
 	text "It's Whitney's"

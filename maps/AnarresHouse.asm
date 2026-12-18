@@ -165,10 +165,7 @@ AnarresHouseHexManiacScript:
     promptbutton
     checkpoke GASTLY
     iftrue .GiveSpellTag
-    writetext HexManiacNoGastlyText
-    waitbutton
-    closetext
-    end
+    jumpopenedtext HexManiacNoGastlyText
 
 .GiveSpellTag
     writetext HexManiacGiveSpellTagText
@@ -184,10 +181,7 @@ AnarresHouseHexManiacScript:
     promptbutton
     checkpoke NATU
     iftrue .GiveTwistedSpoon
-    writetext HexManiacNoNatuText
-    waitbutton
-    closetext
-    end
+    jumpopenedtext HexManiacNoNatuText
 
 .GiveTwistedSpoon
     writetext HexManiacGiveTwistedSpoonText
@@ -203,10 +197,7 @@ AnarresHouseHexManiacScript:
     promptbutton
     checkpoke MURKROW
     iftrue .GiveBlackGlasses
-    writetext HexManiacNoMurkrowText
-    waitbutton
-    closetext
-    end
+    jumpopenedtext HexManiacNoMurkrowText
 
 .GiveBlackGlasses
     writetext HexManiacGiveBlackGlassesText
@@ -216,16 +207,10 @@ AnarresHouseHexManiacScript:
     setevent EVENT_GAVE_BLACKGLASSES_ANARRES
 
 .AllDone
-    writetext HexManiacThankYouText
-    waitbutton
-    closetext
-    end
+    jumpopenedtext HexManiacThankYouText
 
 .BagFull
-    writetext HexManiacBagFullText
-    waitbutton
-    closetext
-    end
+    jumpopenedtext HexManiacBagFullText
 
 HexManiacIntroText:
     text "I once guided"

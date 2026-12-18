@@ -34,10 +34,7 @@ EusineRaikouScript:
 	iftrue RaikouAppears
 	checkpoke POLITOED
 	iftrue RaikouAppears
-	writetext EusineTextNoRain
-	waitbutton
-	closetext
-	end
+	jumpopenedtext EusineTextNoRain
 
 EusineTextNoRain:
 	text "If only I could"

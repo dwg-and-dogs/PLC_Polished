@@ -50,7 +50,6 @@ FeraligatrLairIntroScript:
 	special MapCallbackSprites_LoadUsedSpritesGFX
 	opentext
 	writetext ReturnToTarnText
-	waitbutton
 	yesorno
 	iffalse_jumptext LairText
 	warp TRANQUIL_TARN, 16, 30

@@ -122,7 +122,6 @@ UnionCaveEggGiverScript:
 	iftrue_jumptext UnionCaveEggGiverGaveEggText
 	opentext
 	writetext UnionCaveEggGiverIntroText
-	waitbutton
 	yesorno
 	iffalse_jumptext UnionCaveEggGiverDeniedText
 	writetext UnionCaveEggGiverChoiceText
@@ -139,20 +138,14 @@ UnionCaveEggGiverScript:
 	giveegg CRANIDOS
 	iffalse_jumpopenedtext .PartyAndBoxFullText 
 	setevent EVENT_GOT_EGG_FROM_SCIENTIST
-	writetext UnionCaveCranidosEggText  
-	waitbutton
-	closetext
-	end
+	jumpopenedtext UnionCaveCranidosEggText
 
 .GiveShieldonEgg:
 	readvar VAR_PARTYCOUNT
 	giveegg SHIELDON
 	iffalse_jumpopenedtext .PartyAndBoxFullText 
 	setevent EVENT_GOT_EGG_FROM_SCIENTIST
-	writetext UnionCaveShieldonEggText
-	waitbutton
-	closetext
-	end
+	jumpopenedtext UnionCaveShieldonEggText
 
 .CaveEggPokemonMenuHeader:
 	db MENU_BACKUP_TILES ; flags

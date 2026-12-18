@@ -112,13 +112,6 @@
 	wildmon 20, TENTACRUEL
 	end_water_wildmons
 
-	def_water_wildmons ROUTE_35
-	db 2 percent ; encounter rate
-	wildmon 20, POLIWAG
-	wildmon 15, POLIWAG
-	wildmon 20, POLIWHIRL
-	end_water_wildmons
-
 	def_water_wildmons ROUTE_39 
 	db 2 percent ; encounter rate
 	wildmon 25, GRIMER
@@ -145,13 +138,6 @@
 	wildmon 35, SLOWPOKE
 	wildmon 35, POLIWHIRL
 	wildmon 35, GYARADOS
-	end_water_wildmons
-
-	def_water_wildmons ROUTE_43
-	db 2 percent ; encounter rate
-	wildmon 30, WOOPER
-	wildmon 30, WOOPER
-	wildmon 35, QUAGSIRE
 	end_water_wildmons
 
 	def_water_wildmons VIOLET_CITY
@@ -208,6 +194,43 @@
 	wildmon 20, SLOWPOKE
 	wildmon 20, SLOWPOKE
 	wildmon 20, TOTODILE
+	end_water_wildmons
+
+; Added for the DexNav exceptions (Dec 2026): maps with surfable water but no table
+
+	def_water_wildmons ECRUTEAK_SHRINE_OUTSIDE ; same as Ecruteak City
+	db 2 percent ; encounter rate
+	wildmon 20, POLIWAG
+	wildmon 15, POLIWAG
+	wildmon 20, POLIWHIRL
+	end_water_wildmons
+
+	def_water_wildmons SLOWPOKE_WELL_B3F ; same as Slowpoke Well B1F, rarely
+	db 1 ; encounter rate: the lowest possible (1/256)
+	wildmon 15, SLOWPOKE
+	wildmon 20, SLOWPOKE
+	wildmon 10, SLOWPOKE
+	end_water_wildmons
+
+	def_water_wildmons WHIRL_ISLAND_B1F ; same as Whirl Island B2F, rarely
+	db 1 ; encounter rate: the lowest possible (1/256)
+	wildmon 20, SEADRA
+	wildmon 25, TENTACRUEL
+	wildmon 30, OCTILLERY
+	end_water_wildmons
+
+	def_water_wildmons WHIRL_ISLAND_B3F ; same as Whirl Island B2F, rarely
+	db 1 ; encounter rate: the lowest possible (1/256)
+	wildmon 20, SEADRA
+	wildmon 25, TENTACRUEL
+	wildmon 30, OCTILLERY
+	end_water_wildmons
+
+	def_water_wildmons WHIRL_ISLAND_SE ; same as Whirl Island B2F, rarely
+	db 1 ; encounter rate: the lowest possible (1/256)
+	wildmon 20, SEADRA
+	wildmon 25, TENTACRUEL
+	wildmon 30, OCTILLERY
 	end_water_wildmons
 
 	db -1 ; end

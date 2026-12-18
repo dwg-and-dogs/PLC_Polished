@@ -100,10 +100,7 @@ GoldenrodDeptStore1FReceptionistScript:
 	promptbutton
 	verbosegiveitem UP_GRADE
 	setevent EVENT_WON_QUIZ
-	writetext RadioTower1FRadioCardWomanTuneInText
-	waitbutton
-	closetext
-	end
+	jumpopenedtext RadioTower1FRadioCardWomanTuneInText
 
 
 .WrongAnswer:

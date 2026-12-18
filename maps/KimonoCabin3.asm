@@ -188,7 +188,6 @@ KimonoCabin3Boulders:
 KimonoCabin3BoulderResetScript:
 	opentext
 	writetext CallBackBoulderText
-	waitbutton
 	yesorno
 	iffalse .Done
 	closetext
@@ -232,8 +231,7 @@ KimonoCabin3BoulderResetScript:
 	writetext BouldersAreBackText
 	waitbutton
 .Done:
-	closetext
-	end
+	endtext
 	
 CallBackBoulderText:
 	text "Call back the"
@@ -258,14 +256,11 @@ KimonoCabin33Script:
 	checkevent EVENT_KIMONO_CABIN_3_JEZEBALLS
 	iftrue .GaveBalls
 	writetext KimonoCabin3GivesJezeballs
+	promptbutton
 	verbosegiveitem JEZE_BALL, 5
 	setevent EVENT_KIMONO_CABIN_3_JEZEBALLS
-	waitbutton
 .GaveBalls:
-	writetext KimonoCabin3Explains1Text
-	waitbutton
-	closetext
-	end
+	jumpopenedtext KimonoCabin3Explains1Text
 
 KimonoCabin3GivesJezeballs:
 	text "Samaria: Whatever"

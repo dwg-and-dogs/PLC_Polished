@@ -195,10 +195,7 @@ HamletDormsKurtScript:
 	jumpopenedtext EHKurtBattleText2
 
 .WCKurtPC
-	writetext KurEHDormsText2
-	waitbutton
-	closetext
-	end
+	jumpopenedtext KurEHDormsText2
 
 KurtEHDormsText:
 	text "<PLAYER>, these"

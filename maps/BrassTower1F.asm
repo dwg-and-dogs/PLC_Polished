@@ -23,7 +23,7 @@ BrassTower1F_MapScriptHeader:
 	object_event 6, 2, SPRITE_KURT, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, TowerKurtScript, -1 ; 
 	object_event   7, 2, SPRITE_MON_ICON, SPRITEMOVEDATA_POKEMON, 0, NATU, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, NatuScriptBT, -1
 
-	object_event 7, 13, SPRITE_AMOS, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, BrassTowerAmosScript, -1 ; done
+	object_event 7, 13, SPRITE_AMOS, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_PURPLE, OBJECTTYPE_COMMAND, jumptextfaceplayer, BrassTowerAmosText1, -1 ; done
 	object_event 9, 13, SPRITE_NINJA, SPRITEMOVEDATA_STANDING_DOWN, 1, 1, -1, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, BrassTowerHealScript, -1 ; done
 
 
@@ -43,14 +43,6 @@ BT_NatuText_1:
 	done
 
 
-BrassTowerAmosScript:
-	faceplayer
-	opentext
-	writetext BrassTowerAmosText1
-	waitbutton
-	closetext
-	end
-
 BrassTowerAmosText1:
 	text_high
     text " Amos: "
@@ -66,11 +58,7 @@ BrassTowerAmosText1:
 	done
 
 BrassTowerHealScript: 
-	faceplayer
-	opentext
-	writetext WantToHealBrassTower
-	waitbutton
-	closetext
+	showtextfaceplayer WantToHealBrassTower
 
 	special Special_FadeBlackQuickly
 	special Special_ReloadSpritesNoPalettes
@@ -80,11 +68,7 @@ BrassTowerHealScript:
 	special Special_FadeInQuickly
 	special RestartMapMusic
 
-	opentext
-	writetext BrassHealedPokemon
-	waitbutton
-	closetext
-	end
+	jumptext BrassHealedPokemon
 
 WantToHealBrassTower:
 	text "Let me heal your"

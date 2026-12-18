@@ -260,10 +260,7 @@ Route35KimonoGirlScript:
 	iffalse_jumptext Route35DV_Setting_CancelText
 	ifequal 1, .Egg
 	setevent EVENT_SET_DVS_2
-	writetext DVChangeConfirmedText_Route35
-	waitbutton
-	closetext
-	end
+	jumpopenedtext DVChangeConfirmedText_Route35
 
 .Egg:
 	jumptext Route35DV_Setting_EggText

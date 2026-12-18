@@ -29,7 +29,7 @@ StadiumGrounds_MapScriptHeader:
 
 	def_object_events
 	object_event 29,  9, SPRITE_BOBESH, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_BEAT_BOBESH_STADIUM
-	object_event 30,  10, SPRITE_SANDRA, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, StadiumGroundsSandraScript, EVENT_BEAT_BOBESH_STADIUM
+	object_event 30,  10, SPRITE_SANDRA, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, SandraInvitesToBoxText, EVENT_BEAT_BOBESH_STADIUM
 	pokemon_event  28, 10, TOXICROAK, -1, -1, PAL_NPC_BLUE, ToxicroakChallengeText, EVENT_TOXICROAK_STADIUM
 	object_event 46, 28, SPRITE_SANDRA, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, StadiumGroundsSandra2Script, EVENT_STADIUM_GROUNDS_SANDRA
 	object_event 4,  26, SPRITE_MON_ICON, SPRITEMOVEDATA_STANDING_DOWN, 0, MEGANIUM, -1, -1, PAL_NPC_ROCK, OBJECTTYPE_SCRIPT, 0, AncientMeganiumScript, EVENT_FOUGHT_MEGANIUM_VARIANT
@@ -114,18 +114,12 @@ StadiumGroundsToxicroakScene:
 	trainerpic BOBESH
 	waitbutton
 	closepokepic
-	opentext
-	writetext BobeshIntroText
-	waitbutton
-	closetext
+	showtext BobeshIntroText
 	showemote EMOTE_SHOCK, PLAYER, 60
 	applymovement PLAYER, PlayerMovesToToxicroak
 	turnobject STADIUMGROUNDS_BOBESH, DOWN
 	turnobject STADIUMGROUNDS_SANDRA, DOWN
-	opentext
-	writetext ToxicroakChallengeText
-	waitbutton
-	closetext
+	showtext ToxicroakChallengeText
 	; cf route 36 
 	loadvar VAR_BATTLETYPE, BATTLETYPE_TRAP
 	loadwildmon TOXICROAK, 20
@@ -179,10 +173,7 @@ StadiumGroundsToxicroakScene:
 	setevent EVENT_TOXICROAK_STADIUM
 	; fallthrough 
 PickupStadiumScene:
-	opentext
-	writetext BobeshBattleText
-	waitbutton
-	closetext
+	showtext BobeshBattleText
 	winlosstext BobeshWinText, 0
 	; START 
 	readdifficultymode
@@ -222,17 +213,11 @@ PickupStadiumScene:
 	waitsfx
 	pause 60
 	setevent EVENT_STADIUM_GROUNDS_SECOND_FLOOD	
-	opentext
-	writetext BobeshDefeatText
-	waitbutton
-	closetext
+	showtext BobeshDefeatText
 	applyonemovement STADIUMGROUNDS_BOBESH, teleport_from
 	disappear STADIUMGROUNDS_BOBESH
 	applyonemovement STADIUMGROUNDS_SANDRA, step_left
-	opentext
-	writetext SandraInvitesToBoxText
-	waitbutton
-	closetext	
+	showtext SandraInvitesToBoxText
 	playmusic MUSIC_HEAL
 	special HealParty
 	pause 60
@@ -247,14 +232,6 @@ PickupStadiumScene:
 
 StadiumGroundsBobeshScript:
 	end ; unable to talk to 
-
-StadiumGroundsSandraScript:
-	faceplayer
-	opentext
-	writetext SandraInvitesToBoxText
-	waitbutton
-	closetext
-	end 
 
 PlayerMovesToToxicroak:
 	step_left
@@ -538,10 +515,7 @@ StadiumGroundsSandra2Script:
 	closetext
 	turnobject STADIUMGROUNDS_SANDRA_2, UP
 	turnobject PLAYER, UP	
-	opentext
-	writetext StadiumGroundsTimeTravel
-	waitbutton
-	closetext
+	showtext StadiumGroundsTimeTravel
 	special Special_CelebiShrineEvent
 	setevent EVENT_SANDRA_WARPED
 	special FadeOutPalettes
@@ -696,10 +670,7 @@ Text_ToWCSign:
 	done
 
 AncientMeganiumScript:  
-	opentext
-	writetext WeirdMeganiumText
-	waitbutton
-	closetext
+	showtext WeirdMeganiumText
 
 ;	refreshscreen
 ;	pokepic MEGANIUM, OTHER_FORM

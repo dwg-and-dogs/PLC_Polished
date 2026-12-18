@@ -607,7 +607,7 @@ NUM_APRICORNS EQU const_value - 1
 	const COIN_CASE    ; 04
 	const ITEMFINDER   ; 05
 	const UNOWNREPORT ; 06
-	const RAINBOW_WING ; 07
+	const DEXNAV       ; 07 (reuses the unused RAINBOW_WING slot so wKeyItems/save layout doesn't change)
 	const SILVER_WING  ; 08
 	const FLY_CALL     ; 09 (reuses the unused CLEAR_BELL slot so wKeyItems/save layout doesn't change)
 	const GS_BALL      ; 0a

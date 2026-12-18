@@ -1222,6 +1222,8 @@ Script_loadtemptrainer:
 	ret
 
 Script_loadwildmon:
+	xor a
+	ld [wDexNavChainBattle], a ; scripted battles aren't DexNav chain encounters
 	ld a, (1 << 7)
 	ld [wBattleScriptFlags], a
 	call GetScriptByte
@@ -1279,6 +1281,7 @@ Script_catchtutorial:
 
 Script_reloadmapafterbattle:
 	farcall PostBattleTasks
+	farcall DexNav_AfterBattle
 	ld hl, wBattleScriptFlags
 	ld d, [hl]
 	xor a

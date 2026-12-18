@@ -8,7 +8,7 @@ KeyItemNames::
 	li "Coin Case"
 	li "Itemfinder"
 	li "Unown Report" 
-	li "Rainbow Wing"
+	li "DexNav"
 	li "Silver Wing"
 	li "Natu Call" ; FLY_CALL (was the unused Clear Bell)
 	li "GS Ball"

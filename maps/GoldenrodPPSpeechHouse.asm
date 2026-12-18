@@ -58,10 +58,7 @@ GoldenrodPokefanMScript:
     promptbutton
     checkpoke ONIX
     iftrue .GiveMetalCoat
-    writetext PokefanMNoOnixText
-    waitbutton
-    closetext
-    end
+    jumpopenedtext PokefanMNoOnixText
 
 .GiveMetalCoat
     writetext PokefanMGiveMetalCoatText
@@ -77,10 +74,7 @@ GoldenrodPokefanMScript:
     promptbutton
     checkpoke SWINUB
     iftrue .GiveNevermeltice
-    writetext PokefanMNoSwinubText
-    waitbutton
-    closetext
-    end
+    jumpopenedtext PokefanMNoSwinubText
 
 .GiveNevermeltice
     writetext PokefanMGiveNevermelticeText
@@ -96,10 +90,7 @@ GoldenrodPokefanMScript:
     promptbutton
     checkpoke YANMA
     iftrue .GiveDragonFang
-    writetext PokefanMNoYanmaText
-    waitbutton
-    closetext
-    end
+    jumpopenedtext PokefanMNoYanmaText
 
 .GiveDragonFang
     writetext PokefanMGiveDragonFangText
@@ -109,16 +100,10 @@ GoldenrodPokefanMScript:
     setevent EVENT_GAVE_DRAGON_FANG_GOLDENROD
 
 .AllDone
-    writetext PokefanMThankYouText
-    waitbutton
-    closetext
-    end
+    jumpopenedtext PokefanMThankYouText
 
 .BagFull
-    writetext PokefanMBagFullText
-    waitbutton
-    closetext
-    end
+    jumpopenedtext PokefanMBagFullText
 
 PokefanMIntroText:
     text "You have a #-"

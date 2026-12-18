@@ -25,10 +25,7 @@ PokefanM_DairyFarmer:
 	opentext
 	checkevent EVENT_MILTANK_SUICUNE
 	iffalse FarmerMScript_SellMilk
-	writetext FarmerText_Rustler
-	waitbutton
-	closetext
-	end
+	jumpopenedtext FarmerText_Rustler
 
 FarmerMScript_SellMilk:
 	opentext

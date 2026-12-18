@@ -11,35 +11,20 @@ GoldenrodMuseum1F_MapScriptHeader:
 	def_coord_events
 
 	def_bg_events
-	bg_event  1,  0, BGEVENT_READ, GoldenrodMuseum1FExhibit1
-	bg_event  9,  0, BGEVENT_READ, GoldenrodMuseum1FExhibit2
+	bg_event  1,  0, BGEVENT_JUMPTEXT, GoldenrodMuseum1FExhibit1Text
+	bg_event  9,  0, BGEVENT_JUMPTEXT, GoldenrodMuseum1FExhibit2Text
 
 	def_object_events
 	object_event  3,  6,  SPRITE_ARTIST, SPRITEMOVEDATA_WANDER, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, MarioScript, -1
 	object_event  1,  2, SPRITE_SLOWPOKETAIL, SPRITEMOVEDATA_ARCH_TREE_DOWN, 0, 0, -1, -1, PAL_NPC_TREE, OBJECTTYPE_COMMAND, end, NULL, -1
 	object_event  2,  2, SPRITE_SLOWPOKETAIL, SPRITEMOVEDATA_ARCH_TREE_UP, 0, 0, -1, -1, PAL_NPC_TREE, OBJECTTYPE_COMMAND, end, NULL, -1
-	object_event  7,  4, SPRITE_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, GoldenrodMuseum1FAttendantScript, -1
-	object_event  5,  2, SPRITE_POKEFAN_M, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, GoldenrodMuseum1FNPC1Script, -1
-	object_event 10,  3, SPRITE_TEACHER, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, GoldenrodMuseum1FNPC2Script, -1
+	object_event  7,  4, SPRITE_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_COMMAND, jumptextfaceplayer, GoldenrodMuseum1FAttendantText, -1
+	object_event  5,  2, SPRITE_POKEFAN_M, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_COMMAND, jumptextfaceplayer, GoldenrodMuseum1FNPC1Text, -1
+	object_event 10,  3, SPRITE_TEACHER, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_COMMAND, jumptextfaceplayer, GoldenrodMuseum1FNPC2Text, -1
 
 	object_const_def
 	const MUSEUM_MARIO
 
-
-GoldenrodMuseum1FAttendantScript:
-    jumptextfaceplayer GoldenrodMuseum1FAttendantText
-
-GoldenrodMuseum1FNPC1Script:
-    jumptextfaceplayer GoldenrodMuseum1FNPC1Text
-
-GoldenrodMuseum1FNPC2Script:
-    jumptextfaceplayer GoldenrodMuseum1FNPC2Text
-
-GoldenrodMuseum1FExhibit1:
-    jumptext GoldenrodMuseum1FExhibit1Text
-
-GoldenrodMuseum1FExhibit2:
-    jumptext GoldenrodMuseum1FExhibit2Text
 
 GoldenrodMuseum1FAttendantText:
     text "Enjoy your visit"

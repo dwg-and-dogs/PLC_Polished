@@ -29,10 +29,7 @@ RuinsOfAlphResearchCenterScientist3Script:
 	opentext
 	checkevent EVENT_GOT_PUMICE_HARP
 	iffalse_jumpopenedtext .RuinsOfAlphResearchCenterScientist3Text
-	writetext ThatsABrandNewHarpText
-	waitbutton
-	closetext
-	end
+	jumpopenedtext ThatsABrandNewHarpText
 
 
 .RuinsOfAlphResearchCenterScientist3Text:

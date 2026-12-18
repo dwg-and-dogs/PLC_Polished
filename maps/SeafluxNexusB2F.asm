@@ -107,7 +107,6 @@ WhirlpoolHMBall:
 	iftrue .Done2
 	opentext
 	verbosegivetmhm HM_WHIRLPOOL
-	waitbutton
 ;SeafluxNexusB2F_MasterSwitch:
 ;	checkevent EVENT_NEXUS_B2F_FALLS_SWITCH
 ;	iftrue_jumptext MasterSwitchSetText

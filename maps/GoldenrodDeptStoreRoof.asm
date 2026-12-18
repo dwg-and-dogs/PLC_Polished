@@ -67,10 +67,7 @@ GoldenrodDeptStoreRoofScientistScript:
 	playsound SFX_TRANSACTION
 	takemoney $0, 5000
 	special PlaceMoneyTopRight
-	writetext GotBalloonsText
-	waitbutton
-	closetext
-	end
+	jumpopenedtext GotBalloonsText
 
 AirBalloonNotEnoughMoney:
 	jumptext NoMoneyTextBalloon
@@ -140,7 +137,6 @@ PokeDollVendingMachine:
 	takemoney $0, 1000
 	playsound SFX_TRANSACTION
 	verbosegiveitem LIGHT_BALL
-	waitbutton
 	sjump .Start
 
 .ThickClub:
@@ -149,7 +145,6 @@ PokeDollVendingMachine:
 	takemoney $0, 3000
 	playsound SFX_TRANSACTION
 	verbosegiveitem THICK_CLUB
-	waitbutton
 	sjump .Start
 
 .BerserkGene:
@@ -158,7 +153,6 @@ PokeDollVendingMachine:
 	takemoney $0, 30000
 	playsound SFX_TRANSACTION
 	verbosegiveitem BERSERK_GENE
-	waitbutton
 	sjump .Start
 
 .NotEnoughMoney:

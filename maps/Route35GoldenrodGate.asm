@@ -107,7 +107,6 @@ RandyScript:
 	waitbutton
 	verbosegiveitem BIG_NUGGET
 	setevent EVENT_GOT_GUYS_NUGGET
-	waitbutton
 	jumpopenedtext GoldenrodGateNoTroubleText
 
 GoldenrodGateNoTroubleText:
@@ -219,14 +218,10 @@ KurtGoldenrodGateScript:
 	writetext KurtGoldenrodGateText
 	waitbutton
 	clearevent EVENT_KURTS_HOUSE_BOOK_2
-	closetext
-	end
+	endtext
 	
 DontHearHearStory2:
-	writetext SomeOtherTime_2Text
-	waitbutton
-	closetext
-	end
+	jumpopenedtext SomeOtherTime_2Text
 
 HearAStory_2Text:
 	text "<PLAYER>, would"

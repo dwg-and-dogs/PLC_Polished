@@ -27,7 +27,7 @@ LakeOfRage_MapScriptHeader:
 
 	def_object_events
 	object_event 17, 4, SPRITE_PRYCE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT,0, LakePryceScript, -1 ;
-	object_event 13, 6, SPRITE_KURT, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, LakeKurtScript, EVENT_LAKE_KURT
+	object_event 13, 6, SPRITE_KURT, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, LakeKurtText2, EVENT_LAKE_KURT
 	object_event 24, 5, SPRITE_RIVAL, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_LAKE_RIVAL
 ;URSALUNA
 	object_event   16,  13, SPRITE_MON_ICON, SPRITEMOVEDATA_POKEMON, 0, URSALUNA, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_LAKE_HURSALUNA
@@ -772,10 +772,7 @@ LakeOfRageKimonoGirlScript:
 	iffalse_jumptext LakeOfRageDV_Setting_CancelText
 	ifequal 1, .Egg
 	setevent EVENT_SET_DVS_6
-	writetext DVChangeConfirmedText_LakeOfRage
-	waitbutton
-	closetext
-	end
+	jumpopenedtext DVChangeConfirmedText_LakeOfRage
 
 .Egg:
 	jumptext LakeOfRageDV_Setting_EggText
@@ -831,14 +828,6 @@ LakeOfRageWhatPotentialText:
 	cont "express?"
 	done
 
-LakeKurtScript:
-	faceplayer
-	opentext
-	writetext LakeKurtText2
-	waitbutton
-	closetext
-	end
-	
 LakeKurtText2:
 	text "Let's ask Pryce"
 	line "to pray to Celebi"

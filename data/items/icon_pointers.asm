@@ -278,7 +278,7 @@ KeyItemIconPointers:
 	dba CoinCaseIcon
 	dba ItemfinderIcon
 	dba UnownReportIcon
-	dba RainbowWingIcon
+	dba DexNavIcon
 	dba SilverWingIcon
 	dba SilverWingIcon ; FLY_CALL (placeholder icon; was ClearBellIcon)
 	dba GSBallIcon

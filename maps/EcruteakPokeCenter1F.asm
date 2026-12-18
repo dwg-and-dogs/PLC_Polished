@@ -79,9 +79,7 @@ EcruteakPokeCenter1fElderText:
 
 
 IlexExcelsiorV1Script:
-	opentext
-	writetext WeirdTextEcruteakCenter
-	closetext
+	showtext WeirdTextEcruteakCenter
 	unowntypeface
 	showtext IlexExcelsiorV1Text
 	restoretypeface

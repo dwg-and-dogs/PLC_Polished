@@ -44,10 +44,7 @@ Route40_KurtScene:
 	turnobject PLAYER, LEFT
 	turnobject ROUTE40_KURT, RIGHT
 	showemote EMOTE_SHOCK, ROUTE40_KURT, 30
-	opentext
-	writetext Route40_KurtText
-	waitbutton
-	closetext
+	showtext Route40_KurtText
 	pause 60 
 	applymovement ROUTE40_KURT, Route40KurtMovesDown
 	disappear ROUTE40_KURT
@@ -329,11 +326,7 @@ Route40SignText:
 	done
 
 Route40MatronScript:
-	faceplayer
-	opentext
-	writetext Route40WantToHeal
-	waitbutton
-	closetext
+	showtextfaceplayer Route40WantToHeal
 	
 	special Special_FadeBlackQuickly
 	special Special_ReloadSpritesNoPalettes
@@ -343,11 +336,7 @@ Route40MatronScript:
 	special Special_FadeInQuickly
 	special RestartMapMusic
 	
-	opentext
-	writetext Route40Healed
-	waitbutton
-	closetext
-	end
+	jumptext Route40Healed
 
 Route40WantToHeal:
 	text "Have you been out"

@@ -40,10 +40,7 @@ WhirlIsland1FKimonoGirlScript:
 	iffalse_jumptext WhirlIslandDV_Setting_CancelText
 	ifequal 1, .Egg
 	setevent EVENT_SET_DVS_4
-	writetext DVChangeConfirmedText_WhirlIsland
-	waitbutton
-	closetext
-	end
+	jumpopenedtext DVChangeConfirmedText_WhirlIsland
 
 .Egg:
 	jumptext WhirlIslandDV_Setting_EggText

@@ -121,9 +121,7 @@ OlivinePokeCenter1FTeacherText:
 	done
 
 IlexExcelsiorV2Script:
-	opentext
-	writetext WeirdTextOlivineCenter
-	closetext
+	showtext WeirdTextOlivineCenter
 	unowntypeface
 	showtext IlexExcelsiorV2Text
 	restoretypeface

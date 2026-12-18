@@ -16,7 +16,7 @@ KajoCabin_MapScriptHeader:
 
 
 	def_object_events
-    object_event 4, 5, SPRITE_SCHOOLGIRL, 	SPRITEMOVEDATA_STANDING_RIGHT, 	0, 0, -1, -1, PAL_NPC_PURPLE, 	OBJECTTYPE_SCRIPT, 0, KajoCabinSchoolgirlScript, EVENT_KAJO_SCHOOLGIRL_CABIN ; should be disappeared until you talk to her dad
+    object_event 4, 5, SPRITE_SCHOOLGIRL, 	SPRITEMOVEDATA_STANDING_RIGHT, 	0, 0, -1, -1, PAL_NPC_PURPLE, 	OBJECTTYPE_COMMAND, jumptextfaceplayer, KajoCabinSchoolgirlText, EVENT_KAJO_SCHOOLGIRL_CABIN ; should be disappeared until you talk to her dad
     object_event 5, 3, SPRITE_POKEFAN_M, 	SPRITEMOVEDATA_STANDING_LEFT, 	0, 0, -1, -1, PAL_NPC_PURPLE, 	OBJECTTYPE_SCRIPT, 0, KajoCabinDadScript, -1 ; 	
 	object_event 1, 5, SPRITE_MATRON, 		SPRITEMOVEDATA_STANDING_RIGHT, 	0, 0, -1, -1, 0, 				OBJECTTYPE_SCRIPT, 0, KaJoHealerScript, -1
     object_event 2, 3, SPRITE_HIKER, 		SPRITEMOVEDATA_STANDING_RIGHT, 	0, 0, -1, -1, PAL_NPC_RED, 	OBJECTTYPE_COMMAND, jumptextfaceplayer, KajoCabinHikerText, -1 ; 	
@@ -54,11 +54,7 @@ KajoCabinHikerText:
 
 
 KaJoHealerScript:
-	faceplayer
-	opentext
-	writetext KaJoWantToHeal
-	waitbutton
-	closetext
+	showtextfaceplayer KaJoWantToHeal
 	
 	special Special_FadeBlackQuickly
 	special Special_ReloadSpritesNoPalettes
@@ -68,11 +64,7 @@ KaJoHealerScript:
 	special Special_FadeInQuickly
 	special RestartMapMusic
 	
-	opentext
-	writetext KaJoHealedPokemon
-	waitbutton
-	closetext
-	end
+	jumptext KaJoHealedPokemon
 
 KaJoWantToHeal:
 	text "It's tough off"
@@ -93,10 +85,7 @@ KajoCabinDadScript:
 	iftrue_jumpopenedtext KajoCabinDadAfterText
 	checkevent EVENT_TALKED_TO_LOST_KAJO_GIRL
 	iftrue .GiveReward
-	writetext KajoCabinDadIntroText
-    waitbutton
-    closetext
-    end
+	jumpopenedtext KajoCabinDadIntroText
 
 .GiveReward
     writetext KajoCabinDadThankYouText
@@ -104,24 +93,10 @@ KajoCabinDadScript:
     verbosegiveitem BRIGHTPOWDER
     iffalse .BagFull
     setevent EVENT_GOT_BRIGHTPOWDER_KAJO
-    writetext KajoCabinDadAfterText
-    waitbutton
-    closetext
-    end
+    jumpopenedtext KajoCabinDadAfterText
 
 .BagFull
-    writetext KajoCabinDadBagFullText
-    waitbutton
-    closetext
-    end
-
-KajoCabinSchoolgirlScript:
-    faceplayer
-    opentext
-    writetext KajoCabinSchoolgirlText
-    waitbutton
-    closetext
-    end
+    jumpopenedtext KajoCabinDadBagFullText
 
 KajoCabinDadIntroText:
     text "We moved to this"

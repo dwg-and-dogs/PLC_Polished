@@ -1,4 +1,5 @@
 HandleNewMap:
+	farcall DexNav_NewMap ; leaving the map ends a DexNav chain
 	call ResetOWMapState
 	call GetCurrentMapSceneID
 	ld a, MAPCALLBACK_NEWMAP

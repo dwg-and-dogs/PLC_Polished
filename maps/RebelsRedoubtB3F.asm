@@ -59,8 +59,7 @@ RedoubtHollisScript:
 	writetext Text_HollisRedoubt2
 	setevent EVENT_BEAT_HOLLIS_REDOUBT
 	promptbutton
-	closetext
-	end
+	endtext
 
 
 HollisRedoubtText_Intro:
@@ -138,8 +137,7 @@ RedoubtSandraScript:
 	writetext Text_SandraRedoubt2
 	setevent EVENT_BEAT_SANDRA_REDOUBT
 	promptbutton
-	closetext
-	end
+	endtext
 
 SandraRedoubtText_Intro:
 	text_high
@@ -228,8 +226,7 @@ RedoubtBarbeauScript:
 	writetext Text_BarbeauRedoubt2
 	setevent EVENT_BEAT_BARBEAU_REDOUBT
 	promptbutton
-	closetext
-	end
+	endtext
 
 BarbeauRedoubtText_Intro:
 	text_high

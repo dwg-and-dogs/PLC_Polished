@@ -42,10 +42,7 @@ CianwoodCoveKurtScript:
 	jumpopenedtext CCoveKurtBattleText2
 
 .KurtPC
-	writetext KurtCCoveDormsText2
-	waitbutton
-	closetext
-	end
+	jumpopenedtext KurtCCoveDormsText2
 	
 KurtCCoveDormsText2:
 	text "We must stop that"

@@ -30,9 +30,9 @@ RuinsOfAlphOutside_MapScriptHeader:
 
 	def_object_events
 	object_event 13, 17, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, RuinsOfAlphNorthScientistScript, -1
-	object_event 15, 14, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, RuinsOfAlphOutsideScientist1Script, EVENT_BEAT_FALKNER ; OK
-	object_event 16, 14, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, RuinsOfAlphOutsideScientist2Script, EVENT_BEAT_FALKNER ; OK
-	object_event 13, 25, SPRITE_SCIENTIST, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, RuinsOfAlphOutsideScientist3Script, -1 ; 
+	object_event 15, 14, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_COMMAND, jumptext, RuinsOfAlphScientist1Text, EVENT_BEAT_FALKNER ; OK
+	object_event 16, 14, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_COMMAND, jumptext, RuinsOfAlphScientist2Text, EVENT_BEAT_FALKNER ; OK
+	object_event 13, 25, SPRITE_SCIENTIST, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_COMMAND, jumptextfaceplayer, RuinsOfAlphScientist3Text, -1 ; 
 	object_event 9, 39, SPRITE_SCHOOLGIRL, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 0, GenericTrainerSchoolgirlEliza, -1;
 	object_event 10, 38, SPRITE_SCHOOLGIRL, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 0, GenericTrainerSchoolgirlMolly, -1;
 	object_event 11, 39, SPRITE_SCHOOLGIRL, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, SchoolgirlPainterScript, -1;
@@ -77,11 +77,7 @@ FisherRalphBeatenText:
 	done
 
 RuinsOfAlphTeacherScript:	
-	faceplayer
-	opentext
-	writetext WantToHeal2
-	waitbutton
-	closetext
+	showtextfaceplayer WantToHeal2
 
 	special Special_FadeBlackQuickly
 	special Special_ReloadSpritesNoPalettes
@@ -91,11 +87,7 @@ RuinsOfAlphTeacherScript:
 	special Special_FadeInQuickly
 	special RestartMapMusic
 
-	opentext
-	writetext AlphHealedPokemon
-	waitbutton
-	closetext
-	end
+	jumptext AlphHealedPokemon
 	
 WantToHeal2:
 	text "We are here on"
@@ -155,9 +147,6 @@ SchoolgirlElizaBeatenText:
 	line "than me."
 	done
 
-RuinsOfAlphOutsideScientist2Script:
-	jumptext RuinsOfAlphScientist2Text
-
 RuinsOfAlphScientist2Text:
 	text "I'm telling you,"
 	line "there's a conn-"
@@ -166,9 +155,6 @@ RuinsOfAlphScientist2Text:
 	cont "the Kimono Girls!"
 	done
 
-RuinsOfAlphOutsideScientist1Script:
-	jumptext RuinsOfAlphScientist1Text
-	
 RuinsOfAlphScientist1Text:
 	text "No, I'm telling"
 	line "you, the Unown"
@@ -181,9 +167,6 @@ RuinsOfAlphScientist1Text:
 	para "#mon we are"
 	line "digging up?"
 	done
-
-RuinsOfAlphOutsideScientist3Script:
-	jumptextfaceplayer RuinsOfAlphScientist3Text
 
 RuinsOfAlphScientist3Text:
 	text "We discovered a"

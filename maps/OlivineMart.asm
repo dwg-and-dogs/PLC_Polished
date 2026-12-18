@@ -55,10 +55,7 @@ AbilityPatchVendorScript:
 	playsound SFX_TRANSACTION
 	takemoney $0, 30000
 	special PlaceMoneyTopRight
-	writetext GotPatchText
-	waitbutton
-	closetext
-	end
+	jumpopenedtext GotPatchText
 
 PatchVendorNotEnoughMoney:
 	jumptext NoMoneyTextPatch

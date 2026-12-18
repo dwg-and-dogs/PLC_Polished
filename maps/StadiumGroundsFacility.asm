@@ -98,7 +98,6 @@ FacilityClerkRetireScript:
 		text "Really, you're"
 		line "ready to end?"
 		done
-	waitbutton
 	yesorno
 	iffalse_jumptext KeepBattlingText
 	waitbutton
@@ -116,16 +115,11 @@ FacilityClerkRetireScript:
 	end
 
 FacilityClerkScript:
-	faceplayer
-	opentext
-	writethistext
+	jumpthistextfaceplayer
 		text "When you're ready,"
 		line "talk to me from"
 		cont "the west."
 		done
-	waitbutton
-	closetext
-	end
 
 StadiumFacility_Pokemon1Event:
 	turnobject STADIUM_FACILITY_CLERK, LEFT
@@ -2380,10 +2374,7 @@ StadiumFacility_Trainers1Event:
 	special RestartMapMusic
 
 	applymovement STADIUM_FACILITY_CLERK, ClerkWalkTowardsMovement
-	opentext
-	writetext StadiumFacilityClerkPostRoundText
-	waitbutton
-	closetext
+	showtext StadiumFacilityClerkPostRoundText
 	setevent EVENT_STADIUM_HEALED
 	setscene $2 
 	applyonemovement PLAYER, step_left
@@ -2609,10 +2600,7 @@ StadiumFacility_Trainers2Event:
 	pause 60
 	special RestartMapMusic
 	applymovement STADIUM_FACILITY_CLERK, ClerkWalkTowardsMovement
-	opentext
-	writetext StadiumFacilityClerkPostRoundText
-	waitbutton
-	closetext
+	showtext StadiumFacilityClerkPostRoundText
 	setevent EVENT_STADIUM_HEALED
 	setscene $4
 	applyonemovement PLAYER, step_left
@@ -2842,10 +2830,7 @@ StadiumFacility_Trainers3Event:
 	special RestartMapMusic
 
 	applymovement STADIUM_FACILITY_CLERK, ClerkWalkTowardsMovement
-	opentext
-	writetext StadiumFacilityClerkPostRoundText
-	waitbutton
-	closetext
+	showtext StadiumFacilityClerkPostRoundText
 	setscene $6
 	setevent EVENT_STADIUM_HEALED
 	applyonemovement PLAYER, step_left
@@ -3074,10 +3059,7 @@ StadiumFacility_Trainers4Event:
 	special RestartMapMusic
 
 	applymovement STADIUM_FACILITY_CLERK, ClerkWalkTowardsMovement
-	opentext
-	writetext StadiumFacilityClerkPostRoundText
-	waitbutton
-	closetext
+	showtext StadiumFacilityClerkPostRoundText
 	setevent EVENT_STADIUM_HEALED
 	setscene $8
 	applyonemovement PLAYER, step_left
@@ -3306,10 +3288,7 @@ StadiumFacility_Trainers5Event:
 	special RestartMapMusic
 
 	applymovement STADIUM_FACILITY_CLERK, ClerkWalkTowardsMovement
-	opentext
-	writetext StadiumFacilityClerkPostRoundText
-	waitbutton
-	closetext
+	showtext StadiumFacilityClerkPostRoundText
 	clearevent EVENT_FACILITY_GOLD_TROPHY
 	opentext
 	writethistext
@@ -3702,10 +3681,7 @@ StadiumFacility_TrainersEndlessEvent:
 
 	special UpdateStadiumStreak
 	applymovement STADIUM_FACILITY_CLERK, ClerkWalkTowardsMovement
-	opentext
-	writetext StadiumFacilityClerkPostRoundText
-	waitbutton
-	closetext
+	showtext StadiumFacilityClerkPostRoundText
 	; Petra comes back every 6th endless set (streak 49, or 50 if she was beaten each time)
 	readmem wPetraSetCounter
 	addval 1
@@ -3776,15 +3752,13 @@ StadiumFacility_PetraOffer:
 	iffalse .ChooseBoxMon
 	special PetraGiveReward ; prints "received" and asks for a nickname
 	iffalse_jumpopenedtext FacilityPetraBoxFullText
-	closetext
-	end
+	endtext
 
 .AskSkip:
 	writetext FacilityPetraSkipRewardText
 	yesorno
 	iffalse .ChooseBoxMon
-	closetext
-	end
+	endtext
 
 ; =================
 ; text

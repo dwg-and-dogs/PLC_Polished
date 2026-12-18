@@ -95,17 +95,11 @@ CelebiCeremonyIntroScript:
 	waitsfx
 	closetext
 	applymovement TINDER_GARDEN_OAK, TGOakMovesBackMovement
-	opentext 
-	writetext KurtLetsBegin
-	waitbutton
-	closetext
+	showtext KurtLetsBegin
 	turnobject TINDER_GARDEN_KURT, UP
 	turnobject TINDER_GARDEN_BLACK_BELT, UP
 	applymovement TINDER_GARDEN_OAK, TGOakBeginMovement 
-	opentext
-	writetext KurtLetsBegin2
-	waitbutton
-	closetext 
+	showtext KurtLetsBegin2
 	pause 60
 	appear TINDER_GARDEN_CELEBI
 	showemote EMOTE_SHOCK, TINDER_GARDEN_KURT, 60
@@ -125,10 +119,7 @@ CelebiCeremonyIntroScript:
 	special Special_FadeInQuickly
 	special RestartMapMusic
 	applymovement TINDER_GARDEN_KURT, TGKurtMovesBeforeOak
-	opentext
-	writetext WasThatCelebiText 
-	waitbutton
-	closetext
+	showtext WasThatCelebiText
 	turnobject TINDER_GARDEN_BLACK_BELT, DOWN
 	applymovement TINDER_GARDEN_OAK, TGOakChecksBalls
 	pause 30
@@ -139,10 +130,7 @@ CelebiCeremonyIntroScript:
 	applymovement TINDER_GARDEN_OAK, TGOakChecksBalls4
 	pause 30
 	showemote EMOTE_SHOCK, TINDER_GARDEN_OAK, 60
-	opentext
-	writetext WasThatCelebiTextOak	
-	waitbutton
-	closetext
+	showtext WasThatCelebiTextOak
 	applymovement TINDER_GARDEN_KURT, TGKurtChecksBalls 
 	pause 30
 	applymovement TINDER_GARDEN_KURT, TGKurtChecksBalls2 
@@ -152,10 +140,7 @@ CelebiCeremonyIntroScript:
 	applymovement TINDER_GARDEN_KURT, TGKurtChecksBalls4 
 	pause 30	
 
-	opentext
-	writetext WasThatCelebiTextKurt
-	waitbutton
-	closetext
+	showtext WasThatCelebiTextKurt
 	setscene $1
 	end
 
@@ -517,6 +502,7 @@ OshawottPokeBallScript:
 	applymovement TINDER_GARDEN_RIVAL, RivalAfterRowletMovement
 	opentext
 	writetext KurtGreatJobText
+	waitbutton
 	turnobject TINDER_GARDEN_KURT, RIGHT
 	writetext KurtDontLoseItText
 	waitbutton
@@ -561,6 +547,7 @@ RowletPokeBallScript:
 	applymovement TINDER_GARDEN_RIVAL, RivalAfterCyndaquilMovement
 	opentext
 	writetext KurtGreatJobText
+	waitbutton
 	turnobject TINDER_GARDEN_KURT, RIGHT
 	writetext KurtDontLoseItText
 	waitbutton

@@ -54,9 +54,7 @@ VioletPokeCenter1FGentlemanText:
 
 
 IlexExcelsiorV6Script:
-	opentext
-	writetext WeirdTextVioletCenter
-	closetext
+	showtext WeirdTextVioletCenter
 	unowntypeface
 	showtext IlexExcelsiorV6Text
 	restoretypeface

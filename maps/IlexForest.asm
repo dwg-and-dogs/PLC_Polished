@@ -30,7 +30,7 @@ IlexForest_MapScriptHeader:
 
 
 	def_object_events 
-	object_event  9, 26, SPRITE_KURT, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, IlexForestKurtScript, EVENT_ILEX_SHRINE_CELEBI
+	object_event  9, 26, SPRITE_KURT, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, RuinsOfAlphText, EVENT_ILEX_SHRINE_CELEBI
 	object_event 11, 27, SPRITE_ENGINEER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, EngineerCamdenScript, EVENT_LOGGERS_ILEX_FOREST
 	object_event 10, 26, SPRITE_BALL_CUT_FRUIT, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, GSBallScript, EVENT_LOGGERS_ILEX_FOREST
 	pokemon_event  9, 27, NATU, -1, -1, PAL_NPC_GREEN, IlexForestShuckleText, EVENT_LOGGERS_ILEX_FOREST
@@ -71,14 +71,6 @@ Callback_IlexForest_Kurt:
 	endcallback
 
 
-IlexForestKurtScript:
-	faceplayer
-	opentext
-	writetext RuinsOfAlphText
-	waitbutton
-	closetext
-	end
-	
 Text_IlexForestMossRock:
 	text "The rock is cover-"
 	line "ed in moss."
@@ -254,11 +246,7 @@ GenericTrainerOfficerMKeith:
 	done
 	
 IlexHealerScript:
-	faceplayer
-	opentext
-	writetext WantToHeal
-	waitbutton
-	closetext
+	showtextfaceplayer WantToHeal
 
 	special Special_FadeBlackQuickly
 	special Special_ReloadSpritesNoPalettes
@@ -268,11 +256,7 @@ IlexHealerScript:
 	special Special_FadeInQuickly
 	special RestartMapMusic
 
-	opentext
-	writetext IlexHealedPokemon
-	waitbutton
-	closetext
-	end
+	jumptext IlexHealedPokemon
 
 	
 IlexForestKurtEngineerScript: 
@@ -282,10 +266,7 @@ IlexForestKurtEngineerScript:
 	applymovement ILEX_FOREST_CAMDEN, CamdenMovesAfterBattle
 	applymovement PLAYER, PlayerMovesBelowKurtMovement 
 	showemote EMOTE_SHOCK, ILEX_FOREST_KURT, 60
-	opentext
-	writetext KurtText1 
-	waitbutton
-	closetext
+	showtext KurtText1
 	applymovement ILEX_FOREST_CAMDEN, CamdenMoves1
 	opentext
 	writetext CamdenText1
@@ -295,10 +276,7 @@ IlexForestKurtEngineerScript:
 	closetext
 	disappear ILEX_GS_BALL
 	applymovement ILEX_FOREST_CAMDEN, CamdenMoves2
-	opentext
-	writetext CamdenText2
-	waitbutton
-	closetext
+	showtext CamdenText2
 	clearevent EVENT_LOGGERS_ILEX_FOREST
 	winlosstext CamdenWinText, 0
 	setlasttalked ILEX_FOREST_CAMDEN
@@ -566,22 +544,13 @@ IlexForestCelebiEventScript:
 	turnobject ILEX_FOREST_KURT, DOWN
 	showemote EMOTE_QUESTION, ILEX_RIVAL, 60
 	playmusic MUSIC_RIVAL_ENCOUNTER
-	opentext
-	writetext IlexRivalWhatDoing
-	waitbutton
-	closetext
+	showtext IlexRivalWhatDoing
 	applymovement ILEX_FOREST_KURT, KurtMovesRival
-	opentext
-	writetext KurtStayOutOfThis
-	waitbutton
-	closetext
+	showtext KurtStayOutOfThis
 	showemote EMOTE_SHOCK, ILEX_RIVAL, 60	
 	applymovement ILEX_RIVAL, RivalWalksToYou
 	turnobject PLAYER, LEFT
-	opentext
-	writetext RivalRespondsToKurt
-	waitbutton
-	closetext
+	showtext RivalRespondsToKurt
 	setevent EVENT_ILEX_FOREST_RIVAL
 	checkevent EVENT_GOT_OSHAWOTT
 	iftrue .Oshawott
@@ -653,10 +622,7 @@ IlexForestCelebiEventScript:
 	setscene $0 ; need to put it here?
 	special DeleteSavedMusic
 	playmusic MUSIC_RIVAL_AFTER
-	opentext
-	writetext RivalLeavesHumiliated
-	waitbutton
-	closetext
+	showtext RivalLeavesHumiliated
 	applymovement ILEX_RIVAL, IlexRivalLeavesMovement
 	disappear ILEX_RIVAL
 	waitsfx
@@ -678,15 +644,11 @@ IlexForestCelebiEventScript:
 	writetext CelebiCallGiftText
 	waitbutton
 	verbosegivekeyitem CELEBI_CALL ; fixed 
-	waitbutton
 	closetext
 	setevent EVENT_SUMMONED_CELEBI_IN_ILEX
 	setevent EVENT_ILEX_SHRINE_CELEBI
 	setevent EVENT_TAMMY_HOLLYS_HOLT
-	opentext
-	writetext YesTimeTravelText0
-	waitbutton
-	closetext
+	showtext YesTimeTravelText0
 	disappear ILEX_CELEBI
 	playsound SFX_WARP_TO
 	special FadeOutPalettes

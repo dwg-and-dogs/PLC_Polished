@@ -58,7 +58,7 @@ ShimmerSaddle_MapScriptHeader:
 	object_event  44, 21, SPRITE_MON_ICON, SPRITEMOVEDATA_POKEMON, 0, ZOROARK, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_SHIMMER_HZ_2 
 	object_event  45, 24, SPRITE_MON_ICON, SPRITEMOVEDATA_POKEMON, 0, MANKEY, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_SHIMMER_MANKEY_2
 ; THIRD SET 
-	object_event  13, 21, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ShimmerSaddleGramps2Script, EVENT_SHIMMER_GRAMPS_2 ;
+	object_event  13, 21, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_COMMAND, jumptextfaceplayer, SaddleGramps2Text, EVENT_SHIMMER_GRAMPS_2 ;
 	object_event  12, 5, SPRITE_MON_ICON, SPRITEMOVEDATA_POKEMON, 0, ZOROARK, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_SHIMMER_HZ_3 ; initialize
 	object_event  12, 3, SPRITE_MATRON, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_SHIMMER_MATRON_2 ;	
 ; boulder 
@@ -401,9 +401,6 @@ ShimmerText4:
 	line "like it…"
 	done
 
-ShimmerSaddleGramps2Script:
-	jumptextfaceplayer SaddleGramps2Text
-	
 SaddleGramps2Text:
 	text "Drat! The boulder"
 	line "blocks the path."

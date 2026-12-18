@@ -23,7 +23,7 @@ StadiumBox_MapScriptHeader:
 	def_object_events
 	object_event  6,  7, SPRITE_ADRINNA, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_STADIUM_BOX_ADRINNA
 	object_event  5,  11, SPRITE_SANDRA, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_STADIUM_BOX_SANDRA
-	object_event  6,  11, SPRITE_KURT, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, StadiumBoxKurtScript, EVENT_STADIUM_BOX_KURT 
+	object_event  6,  11, SPRITE_KURT, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, KurtDialogue2StadiumBox, EVENT_STADIUM_BOX_KURT 
 	itemball_event  8,  2, SCOPE_LENS, 1, EVENT_STADIUM_BOX_SCOPE_LENS
 	itemball_event  2,  2, WIDE_LENS, 1, EVENT_WIDE_LENS
 
@@ -66,10 +66,7 @@ StadiumBoxScene:
 	trainerpic ADRINNA
 	waitbutton
 	closepokepic
-	opentext
-	writetext AdrinnaDialogueStadium
-	waitbutton
-	closetext
+	showtext AdrinnaDialogueStadium
 	playsound SFX_WARP_TO
 	applyonemovement STADIUMBOX_ADRINNA, teleport_from
 	disappear STADIUMBOX_ADRINNA
@@ -178,14 +175,6 @@ SandraDialogue2StadiumBox:
 	line "I will meet you"
 	cont "there."
 	done
-
-StadiumBoxKurtScript:
-	faceplayer
-	opentext
-	writetext KurtDialogue2StadiumBox
-	waitbutton
-	closetext
-	end
 
 AdrinnaDialogueStadium:
 	text_high

@@ -822,6 +822,11 @@ wDK_BestScore:: dw
 wDK_MaxBet:: dw ; big-endian, like wCoins
 wDK_BetAmount:: dw
 wDK_Num:: ds 3 ; big-endian, for text (a win can pay up to 100,000)
+wDK_Blink:: db ; frames until the ▼ blinks
+wDK_Choice:: db ; play again: 0 = yes, 1 = no
+wDK_LeadSpeed:: ds 4 ; DK_FavoredLead: Team 1 lead, Team 2 lead (big-endian)
+wDK_LeadTypes:: ds 4
+wDK_LeadItem:: db
 wDK_Round:: db
 wDK_RowOwner:: db
 wDK_RowY:: db
@@ -837,6 +842,25 @@ wDK_YouTotal:: db
 wDK_AITotal:: db
 wDK_MVP:: db
 wDK_MVPScore:: db
+
+
+SECTION UNION "Misc 480", WRAM0
+; DexNav screen (engine/items/dexnav.asm); not used in battle
+	ds 172
+wDexNavLists:: ds DEXNAV_NUM_SECTIONS * DEXNAV_SECTION_LENGTH
+wDexNavMapFlags:: db
+wDexNavPageTypes:: ds DEXNAV_NUM_PAGE_TYPES
+wDexNavNumPages:: db
+wDexNavPage:: db
+wDexNavNumSlots:: db
+wDexNavCursor:: db
+wDexNavSlots:: ds DEXNAV_MAX_SLOTS * DEXNAV_SLOT_LENGTH
+wDexNavPalMap:: ds 8 ; icon color (PAL_OW_*) -> BG palette, 0 = not loaded yet
+wDexNavNextPal:: db
+wDexNavPalBuffer:: ds 1 palettes
+wDexNavRow:: db
+wDexNavBlock:: db
+wDexNavPerRow:: db
 
 
 SECTION UNION "Misc 480", WRAM0
@@ -1359,3 +1383,9 @@ wDaysSince:: db
 
 ; Temporary backup for options
 wOptionsBuffer:: db
+
+
+SECTION "Kurt's Journal", WRAM0
+
+; page of the journey journal in Kurt's House (maps/KurtsHouse.asm)
+wKurtsJournalIndex:: db

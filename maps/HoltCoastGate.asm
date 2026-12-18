@@ -15,7 +15,7 @@ HoltCoastGate_MapScriptHeader:
 	def_bg_events
 
 	def_object_events
-	object_event 3, 4, SPRITE_VETERAN_F, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, HoltCoastGateNPCScript, -1
+	object_event 3, 4, SPRITE_VETERAN_F, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_COMMAND, jumptextfaceplayer, HoltCoastGateNPCText, -1
 
 
 HoltCoastGateWarpScene:
@@ -25,9 +25,6 @@ HoltCoastGateWarpScene:
 	applyonemovement PLAYER, hide_object
 	warphide WESTERN_CAPITAL_CUTSCENE, 10, 22
 	end
-
-HoltCoastGateNPCScript:
-	jumptextfaceplayer HoltCoastGateNPCText
 
 HoltCoastGateNPCText:
 	text "Will the Emperor"

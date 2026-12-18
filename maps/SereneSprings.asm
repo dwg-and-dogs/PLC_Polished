@@ -127,22 +127,13 @@ StadiumHotSpringsReceptionistScript:
 
 .TeachMove
 	takeitem SILVER_LEAF
-	writetext ReceptionistTaughtText
-	waitbutton
-	closetext
-	end
+	jumpopenedtext ReceptionistTaughtText
 
 .NoPayment
-	writetext ReceptionistNoPaymentText
-	waitbutton
-	closetext
-	end
+	jumpopenedtext ReceptionistNoPaymentText
 
 .Refused
-	writetext ReceptionistRefusedText
-	waitbutton
-	closetext
-	end
+	jumpopenedtext ReceptionistRefusedText
 
 ReceptionistIntroText:
 	text "Welcome to the"
@@ -235,10 +226,7 @@ SereneSpringsSign:
 	done
 
 SereneSpringsSlugmaDigScript:
-	opentext
-	writetext SS_DigScript_Text1
-	waitbutton
-	closetext
+	showtext SS_DigScript_Text1
 	
 	unowntypeface
 	showtext WeirdSoftSpotText_Unown
@@ -249,7 +237,6 @@ SereneSpringsSlugmaDigScript:
 	checkmove DIG
 	iffalse_jumptext SS_DigScript_Text2
 	writetext SS_DigScript_Text3
-	waitbutton
 	yesorno
 	iffalse_jumptext SS_DigScript_Text2
 	writethistext 

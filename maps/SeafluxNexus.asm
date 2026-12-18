@@ -51,8 +51,7 @@ NexusNomadScript:
 	showtext NexusNomadText
 	setevent EVENT_NOMAD_NEXUS
 	clearevent EVENT_NOMAD_ISLANDS_HOUSE
-	closetext
-	end
+	endtext
 	
 NexusNomadText:
 	text "I snuck out here"

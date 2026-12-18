@@ -66,15 +66,11 @@ WhitneyScriptRadioTower5F:
 	writetext WhitneyPlainBadgeText
 	waitbutton
 	verbosegivetmhm TM_ATTRACT
-	waitbutton
 	closetext
     applymovement RADIOTOWER_WHITNEY, WhitneyMoveAsideMovement
 	turnobject RADIOTOWER_KURT, DOWN
 	turnobject PLAYER, UP
-	opentext
-    writetext KurtFinalText
-    waitbutton
-    closetext
+	showtext KurtFinalText
 
 	playmusic MUSIC_HEAL
 	special HealParty
@@ -240,5 +236,4 @@ KurtRadioTower5FScript:
 	opentext
 	writetext KurtFinalText
 	promptbutton
-	closetext
-	end
+	endtext

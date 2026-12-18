@@ -28,8 +28,8 @@ HollysHolt_MapScriptHeader:
 
 
 	def_object_events
-	object_event  9, 25, SPRITE_KURT, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, HollysHoltKurtScript, EVENT_ANARRES_HOLT_GATE
-	object_event  8, 25, SPRITE_HOLLIS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, HollysHoltHollisScript, EVENT_TALKED_TO_HOLLIS
+	object_event  9, 25, SPRITE_KURT, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, HH_KurtHasAPlan, EVENT_ANARRES_HOLT_GATE
+	object_event  8, 25, SPRITE_HOLLIS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, HH_HollisHello2, EVENT_TALKED_TO_HOLLIS
 	object_event 18, 38, SPRITE_TAMMY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, HollysHoltTammyScript, EVENT_TAMMY_HOLLYS_HOLT
 	object_event 17, 37, SPRITE_BREEDER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, HollysHoltNPC6Text, EVENT_TAMMY_HOLLYS_HOLT 
 
@@ -83,36 +83,14 @@ HollysHoltScript1:
 	waitbutton
 	closetext
 	showemote EMOTE_QUESTION, HOLLYS_HOLT_HOLLIS, 60
-	opentext
-	writetext HH_HollisPinecos
-	waitbutton
-	closetext
+	showtext HH_HollisPinecos
 	applymovement HOLLYS_HOLT_HOLLIS, HH_Hollis_Leaves
 	disappear HOLLYS_HOLT_HOLLIS
 	showemote EMOTE_SHOCK, HOLLYS_HOLT_KURT, 60
 	turnobject HOLLYS_HOLT_KURT, RIGHT
-	opentext
-	writetext HH_KurtHasAPlan
-	waitbutton
-	closetext
+	showtext HH_KurtHasAPlan
 	setevent EVENT_TALKED_TO_HOLLIS
 	setscene $1
-	end
-
-HollysHoltKurtScript:
-	faceplayer
-	opentext
-	writetext HH_KurtHasAPlan
-	waitbutton
-	closetext
-	end
-	
-HollysHoltHollisScript:
-	faceplayer
-	opentext
-	writetext HH_HollisHello2
-	waitbutton
-	closetext
 	end
 
 HH_HollisHello:
@@ -483,10 +461,7 @@ PinecoHeadbuttScript1:
 	done
 
 LedianAncestorScript:
-	opentext
-	writetext WeirdLedianText
-	waitbutton
-	closetext
+	showtext WeirdLedianText
 
 	unowntypeface
 	showtext WeirdLedianText_Unown

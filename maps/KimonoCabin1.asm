@@ -47,19 +47,16 @@ KimonoCabin11Script:
 	opentext
 	checkevent EVENT_KIMONO_CABIN_DRATINI
 	iftrue Kimono11HelpingScript
-	writetext Kimono11ThanksForHelpingText
-	waitbutton
-	closetext
-	end
+	jumpopenedtext Kimono11ThanksForHelpingText
 
 Kimono11HelpingScript:
 	checkevent EVENT_KIMONO_GAVE_VITAMINS
 	iftrue_jumpopenedtext Kimono11HelpedText
 	writetext Kimono11HelpedTextWithVitamins
+	promptbutton
 	verbosegiveitem CARBOS
 	setevent EVENT_KIMONO_GAVE_VITAMINS
-	closetext
-	end
+	endtext
 
 Kimono11ThanksForHelpingText:
 	text "Vera: Um, the"

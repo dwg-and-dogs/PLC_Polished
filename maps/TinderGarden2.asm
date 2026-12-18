@@ -67,10 +67,7 @@ TinderGarden2Script:
 	turnobject PLAYER, DOWN
 	
 	showemote EMOTE_HAPPY, TINDER_GARDEN_2_SCHOOLGIRL, 15
-	opentext
-	writetext TG2_Text3
-	waitbutton
-	closetext
+	showtext TG2_Text3
 	
 	pause 120
 	applyonemovement PLAYER, hide_object

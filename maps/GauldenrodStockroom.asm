@@ -14,14 +14,11 @@ GauldenrodStockroom_MapScriptHeader:
 	bg_event  1,  2, BGEVENT_JUMPSTD, apricornbench
 
 	def_object_events
-	object_event 2, 3, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, GauldenrodStockroomNPC1Script, -1
+	object_event 2, 3, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_COMMAND, jumptextfaceplayer, GauldenrodStockroomNPC1Text, -1
 	object_event 5, 2, SPRITE_ELDER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, GauldenrodStockroomNPC2Script, -1
-	object_event 3, 5, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, GauldenrodStockroomNPC3Script, -1
-	object_event 7, 4, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, GauldenrodStockroomNPC4Script, -1
+	object_event 3, 5, SPRITE_HEX_MANIAC, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_COMMAND, jumptextfaceplayer, GauldenrodStockroomNPC3Text, -1
+	object_event 7, 4, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_COMMAND, jumptextfaceplayer, GauldenrodStockroomNPC4Text, -1
 
-
-GauldenrodStockroomNPC1Script:
-	jumptextfaceplayer GauldenrodStockroomNPC1Text
 
 GauldenrodStockroomNPC1Text:
 	text "See that fence?"
@@ -40,8 +37,7 @@ GauldenrodStockroomNPC2Script:
 	promptbutton
 	checkpoke UNOWN
 	iftrue .GiveItem
-	closetext
-	end
+	endtext
 
 .GiveItem
 	writetext GauldenrodStockroomNPC2Text2
@@ -52,15 +48,10 @@ GauldenrodStockroomNPC2Script:
 	writetext GauldenrodStockroomNPC2Text3
 	waitbutton
 .BagFull:
-	closetext
-	end
+	endtext
 
 .GotBelt
-	opentext
-	writetext GauldenrodStockroomNPC2Text3
-	waitbutton
-	closetext
-	end
+	jumptext GauldenrodStockroomNPC2Text3
 
 GauldenrodStockroomNPC2Text1:
 	text "When I was your"
@@ -87,9 +78,6 @@ GauldenrodStockroomNPC2Text3:
 	line "your gifts?"
 	done
 
-GauldenrodStockroomNPC3Script:
-	jumptextfaceplayer GauldenrodStockroomNPC3Text
-
 GauldenrodStockroomNPC3Text:
 	text "It was a rite of"
 	line "passage to go on"
@@ -100,9 +88,6 @@ GauldenrodStockroomNPC3Text:
 	para "I got to a cave"
 	line "and had a vision."
 	done
-
-GauldenrodStockroomNPC4Script:
-	jumptextfaceplayer GauldenrodStockroomNPC4Text
 
 GauldenrodStockroomNPC4Text:
 	text "We used to have a"

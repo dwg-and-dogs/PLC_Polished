@@ -135,10 +135,7 @@ TL_Scene_Part_1_Script:
 	closepokepic
 	pause 30
 	showemote EMOTE_SHOCK, TRADERS_LANDING_KENSEY, 10
-	opentext
-	writetext TL_Text1
-	waitbutton
-	closetext
+	showtext TL_Text1
 
 	refreshscreen
 	trainerpic BARBEAU
@@ -152,8 +149,6 @@ TL_Scene_Part_1_Script:
 	showtext TL_Text4 ; 
 	showemote EMOTE_SHOCK, TRADERS_LANDING_KENSEY, 10
 	showtext TL_Text5
-	waitbutton
-	closetext
 	applymovement TRADERS_LANDING_KENSEY, TL_Move_Kensey_1
 	disappear TRADERS_LANDING_KENSEY
 	turnobject TRADERS_LANDING_BARBEAU_1, DOWN
@@ -507,10 +502,7 @@ LandingEggScript: ;cf the cafe script
 	takemoney $0, 50000
 	special PlaceMoneyTopRight
 	setevent EVENT_GOT_GIBLE_EGG
-	writetext GotBothEggsText
-	waitbutton
-	closetext
-	end
+	jumpopenedtext GotBothEggsText
 
 .SoldEggs:
 	jumptextfaceplayer GotBothEggsText

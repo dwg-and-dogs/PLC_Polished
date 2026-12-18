@@ -26,6 +26,7 @@ GrottoedGlacierB2F_MapScriptHeader:
 	pokemon_event  17, 3, BASCULEGION, -1, -1, PAL_NPC_ROCK, BasculegionText, EVENT_BASCULEGION_SLEEPS
 	pokemon_event  17, 3, BASCULEGION, -1, -1, PAL_NPC_RED, BasculegionText, EVENT_BASCULEGION_LIVES 
 	itemball_event  7, 2, CHOICE_SPECS, 1, EVENT_CHOICE_SPECS
+	smashrock_event  5, 2 ; Rock Smash encounters (RockMonMaps ice set)
 
 	object_const_def
 	const GLACIER_B2F_KANNA

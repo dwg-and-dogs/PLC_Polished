@@ -53,6 +53,8 @@ ClefairyEggMoves:
 AipomEggMoves:
 	db COUNTER
 	db PURSUIT
+	db IRON_TAIL
+	db AGILITY
 	db $ff
 
 VulpixEggMoves:
@@ -100,6 +102,7 @@ OddishEggMoves:
 	db RAZOR_LEAF
 	db HEALINGLIGHT
 	db SWORDS_DANCE
+	db LEECH_SEED
 	db $ff
 
 ParasEggMoves:
@@ -150,6 +153,7 @@ AbraEggMoves:
 	db ENCORE
 	db LIGHT_SCREEN
 	db KNOCK_OFF
+	db CONFUSION
 	db $ff
 
 MachopEggMoves:
@@ -181,9 +185,13 @@ TentacoolEggMoves:
 	db KNOCK_OFF
 	db $ff
 
-GeodudeEggMoves:
 GeodudeAlolanEggMoves:
 	db ROCK_SLIDE
+	db COUNTER
+	db CURSE
+	db ENDURE
+	db SCREECH
+	db ZAP_CANNON
 	db $ff
 	
 StantlerEggMoves:
@@ -191,6 +199,10 @@ StantlerEggMoves:
 	db DOUBLE_KICK
 	db ZEN_HEADBUTT
 	db RAGE
+	db DISABLE
+	db EXTRASENSORY
+	db MEGAHORN
+	db THRASH
 	db $ff
 
 PonytaEggMoves:
@@ -229,6 +241,8 @@ SlowpokeGalarianEggMoves:
 HoppipEggMoves:
 	db ENCORE
 	db SEED_BOMB
+	db AMNESIA
+	db CONFUSION
 	db $ff
 
 GrimerEggMoves:
@@ -262,6 +276,7 @@ OnixEggMoves:
 	db ROCK_SLIDE
 	db EARTHQUAKE
 	db ROCK_BLAST
+	db ROLLOUT
 	db $ff
 
 ExeggcuteEggMoves:
@@ -269,6 +284,10 @@ ExeggcuteEggMoves:
 	db HEALINGLIGHT
 	db ANCIENTPOWER
 	db REFLECT
+	db CURSE
+	db POISONPOWDER
+	db SLEEP_POWDER
+	db STUN_SPORE
 	db $ff
 
 KoffingEggMoves:
@@ -276,6 +295,7 @@ KoffingEggMoves:
 	db SCREECH
 	db DESTINY_BOND
 	db PAIN_SPLIT
+	db CURSE
 	db $ff
 
 RhyhornEggMoves:
@@ -291,12 +311,15 @@ RhyhornEggMoves:
 ChanseyEggMoves:
 	db METRONOME
 	db HEAL_BELL
+	db SEISMIC_TOSS
+	db COUNTER
 	db $ff
 
 TangelaEggMoves:
 	db CONFUSION
 	db AMNESIA ; requires Hoppip
 	db LEECH_SEED
+	db GIGA_DRAIN
 	db $ff
 
 HorseaEggMoves:
@@ -332,6 +355,7 @@ ScytherEggMoves:
 JynxEggMoves:
 	db BULK_UP
 	db NASTY_PLOT
+	db ICE_PUNCH
 	db $ff
 
 PinsirEggMoves:
@@ -339,10 +363,14 @@ PinsirEggMoves:
 	db FURY_STRIKES
 	db QUICK_ATTACK
 	db CLOSE_COMBAT
+	db THRASH
 	db $ff
 
 EeveeEggMoves:
 	db CHARM
+	db CURSE
+	db DOUBLE_KICK
+	db MUD_SLAP
 	db $ff
 
 DratiniEggMoves:
@@ -442,6 +470,7 @@ PikachuEggMoves:
 	db DISARM_VOICE
 	db ENCORE
 	db REVERSAL
+	db ENDURE
 	db $ff
 
 NatuEggMoves:
@@ -468,17 +497,23 @@ MareepEggMoves:
 SudowoodoEggMoves:
 	db DEFENSE_CURL
 	db EXPLOSION
+	db CURSE
+	db HEADBUTT
+	db ROLLOUT
 	db $ff
 
 SunkernEggMoves:
 	db CURSE
 	db LEECH_SEED
+	db ENCORE
+	db ENDURE
 	db $ff
 
 YanmaEggMoves:
 	db FEINT_ATTACK
 	db LEECH_LIFE
 	db REVERSAL
+	db DOUBLE_EDGE
 	db $ff
 
 WooperEggMoves:
@@ -506,6 +541,8 @@ MisdreavusEggMoves:
 	db DESTINY_BOND
 	db NASTY_PLOT
 	db SCREECH
+	db CURSE
+	db SUCKER_PUNCH
 	db $ff
 
 GirafarigEggMoves:
@@ -524,6 +561,7 @@ PinecoEggMoves:
 	db SWIFT
 	db REFLECT
 	db TOXIC_SPIKES
+	db COUNTER
 	db $ff
 
 DunsparceEggMoves:
@@ -577,6 +615,9 @@ HeracrossEggMoves:
 	db ROCK_BLAST
 	db DEFENSE_CURL
 	db PURSUIT
+	db DOUBLE_EDGE
+	db NIGHT_SLASH
+	db SEISMIC_TOSS
 	db $ff
 
 SneaselHisuianEggMoves:
@@ -629,6 +670,8 @@ TeddiursaEggMoves:
 SlugmaEggMoves:
 	db SMOKESCREEN
 	db CURSE
+	db ROLLOUT
+	db EARTH_POWER
 	db $ff
 
 SwinubEggMoves:
@@ -679,6 +722,9 @@ SkarmoryEggMoves:
 	db DRILL_PECK
 	db PURSUIT
 	db BRAVE_BIRD
+	db CURSE
+	db NIGHT_SLASH
+	db ROOST
 	db $ff
 
 HoundourEggMoves:
@@ -716,6 +762,7 @@ ElectabuzzEggMoves:
 	db CROSS_CHOP
 	db KARATE_CHOP
 	db BULK_UP
+	db DYNAMICPUNCH
 	db $ff
 
 MagmarEggMoves:
@@ -733,6 +780,8 @@ MiltankEggMoves:
 	db DIZZY_PUNCH
 	db REVERSAL
 	db SEISMIC_TOSS
+	db CURSE
+	db DOUBLE_EDGE
 	db $ff
 
 LarvitarEggMoves:
@@ -760,6 +809,7 @@ OshawottEggMoves:
 	db AIR_SLASH
 	db NIGHT_SLASH
 	db SCREECH
+	db KNOCK_OFF
 	db $ff
 
 RowletEggMoves:
@@ -804,6 +854,7 @@ DrifloonEggMoves:
 	db $ff
 	
 BronzorEggMoves:
+	db TRICK_ROOM ; stand-in for Gravity (not in this ROM)
 	db $ff
 	
 SpiritombEggMoves:
@@ -826,6 +877,7 @@ HippopotasEggMoves:
 	db BODY_SLAM
 	db RECOVER
 	db CURSE
+	db SLEEP_TALK
 	db $ff
 	
 CroagunkEggMoves:
@@ -833,6 +885,7 @@ CroagunkEggMoves:
 	db COUNTER
 	db CROSS_CHOP
 	db HEADBUTT
+	db DYNAMICPUNCH
 	db $ff
 	
 SnoverEggMoves:
@@ -847,6 +900,7 @@ DuskullEggMoves:
 	db PAIN_SPLIT
 	db DESTINY_BOND
 	db FEINT_ATTACK
+	db HAZE
 	db $ff
 	
 SnoruntEggMoves:
@@ -864,6 +918,7 @@ BergmiteEggMoves:
 	db MIRROR_COAT
 	db HAZE
 	db RECOVER
+	db BARRIER
 	db $ff
 	
 BasculinEggMoves:
@@ -874,6 +929,8 @@ BasculinEggMoves:
 	db $ff
 
 RuffletEggMoves:
+	db ROCK_SMASH
+	db ROOST
 	db $ff
 	
 RaltsEggMoves:
@@ -889,6 +946,7 @@ GoomyEggMoves:
 	db IRON_HEAD
 	db IRON_TAIL
 	db POISON_JAB
+	db COUNTER
 	db $ff
 
 ZoruaEggMoves:
@@ -896,6 +954,7 @@ ZoruaEggMoves:
 	db COUNTER
 	db DARK_PULSE
 	db EXTRASENSORY
+	db SUCKER_PUNCH
 	db $ff
 
 GibleEggMoves:
@@ -909,6 +968,34 @@ GibleEggMoves:
 	db THRASH
 	db $ff
 
+
+; Added Dec 2026 (see egg_move_audit.md)
+GeodudeEggMoves: ; split from GeodudeAlolanEggMoves
+	db ROCK_SLIDE
+	db CURSE
+	db DYNAMICPUNCH
+	db ENDURE
+	db $ff
+
+MagnemiteEggMoves:
+	db EXPLOSION
+	db $ff
+
+TaurosEggMoves:
+	db CURSE
+	db $ff
+
+VoltorbHisuianEggMoves:
+	db LEECH_SEED
+	db $ff
+
+VoltorbEggMoves:
+	db SUPERSONIC ; stand-in for Metal Sound (not in this ROM)
+	db $ff
+
+MagikarpEggMoves:
+	db REVERSAL
+	db $ff
 
 NoEggMoves:
 	db $ff

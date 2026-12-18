@@ -95,7 +95,6 @@ Ruin_maniacPetryScript:
 	writetext RuinManiacPetryAfterBattleText
 	waitbutton
 	verbosegivetmhm TM_ROCK_SMASH
-	waitbutton
 	closetext
 	applyonemovement UNION_CAVE_B1F_PETRY, step_left
 	applyonemovement UNION_CAVE_B1F_PETRY, step_up

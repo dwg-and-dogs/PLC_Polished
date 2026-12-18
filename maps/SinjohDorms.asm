@@ -105,10 +105,7 @@ SinjohDormsKurtScript:
 	jumpopenedtext SCKurtBattleText2
 
 .WCKurtPC
-	writetext KurSCDormsText2
-	waitbutton
-	closetext
-	end
+	jumpopenedtext KurSCDormsText2
 
 KurtSCDormsText:
 	text "<PLAYER>, these"

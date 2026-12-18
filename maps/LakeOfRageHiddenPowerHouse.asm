@@ -109,10 +109,7 @@ BasculegionBlessingText:
 	done
 
 PryceCabinText2:
-	opentext
-	writetext ItsALetterText
-	waitbutton
-	closetext
+	showtext ItsALetterText
 	italictypeface
 	showtext PryceCabinText2Text
 	restoretypeface
@@ -120,10 +117,7 @@ PryceCabinText2:
 	end
 
 PryceCabinText1:
-	opentext
-	writetext ItsALetterText
-	waitbutton
-	closetext
+	showtext ItsALetterText
 	italictypeface
 	showtext PryceCabinText1Text
 	restoretypeface

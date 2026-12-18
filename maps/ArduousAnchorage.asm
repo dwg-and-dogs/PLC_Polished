@@ -49,10 +49,7 @@ AnchorageNomadFText:
 	done
 
 Overqwil1:
-	opentext
-	writetext OverqwilText
-	waitbutton
-	closetext
+	showtext OverqwilText
 
 	loadvar VAR_BATTLETYPE, BATTLETYPE_TRAP
 	loadwildmon OVERQWIL, 30
@@ -64,10 +61,7 @@ Overqwil1:
 	end
 
 Overqwil2:
-	opentext
-	writetext OverqwilText
-	waitbutton
-	closetext
+	showtext OverqwilText
 	loadvar VAR_BATTLETYPE, BATTLETYPE_TRAP
 	loadwildmon OVERQWIL, 30
 	startbattle

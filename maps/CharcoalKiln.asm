@@ -39,16 +39,10 @@ CharcoalKilnGettingReadyTrigger:
 	waitsfx
 	applymovement CHARCOAL_BLACK_BELT, .Movement1
 	pause 60
-	opentext
-	writetext .CharcoalKilnLookingText
-	waitbutton
-	closetext
+	showtext .CharcoalKilnLookingText
 	applymovement CHARCOAL_BLACK_BELT, .Movement2
 	applymovement CHARCOAL_RIVAL, .Movement3
-	opentext
-	writetext .CharcoalKilnSoonText
-	waitbutton
-	closetext
+	showtext .CharcoalKilnSoonText
 	setscene $1
 	setevent EVENT_CHARCOAL_TALKED
 	end

@@ -124,10 +124,7 @@ AnarresDormsKurtScript:
 
 
 .AnarresKurtPC
-	writetext KurAnarresDormsText2
-	waitbutton
-	closetext
-	end
+	jumpopenedtext KurAnarresDormsText2
 
 AnarresDormsKurtAfterHollisText:
 	text "Let's head north"

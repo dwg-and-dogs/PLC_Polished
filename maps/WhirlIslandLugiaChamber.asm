@@ -31,10 +31,7 @@ WhirlIslandKurtLugiaScript:
 	applyonemovement PLAYER, step_up
 	; music
 	showemote EMOTE_BOLT, WHIRLISLANDLUGIACHAMBER_KURT, 60
-	opentext
-	writetext KurtLugiaText1
-	waitbutton
-	closetext
+	showtext KurtLugiaText1
 	appear WHIRLISLANDLUGIACHAMBER_BALL
 	cry LUGIA
 	waitsfx

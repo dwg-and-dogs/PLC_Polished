@@ -143,10 +143,7 @@ LandingDormsKurtScript:
 	jumpopenedtext TLKurtBattleText2
 
 .TLKurtPC
-	writetext KurTLDormsText2
-	waitbutton
-	closetext
-	end
+	jumpopenedtext KurTLDormsText2
 
 KurtTLDormsText:
 	text "<PLAYER>, these"

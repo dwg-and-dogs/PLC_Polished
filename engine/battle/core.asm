@@ -6446,6 +6446,7 @@ endc
 
 .Moves:
 	farcall CheckUniqueWildMove
+	farcall DexNav_EggMove ; boosted DexNav chain mons: an Egg Move in slot 1
 
 	; Fill wild PP
 	ld hl, wOTPartyMon1Moves

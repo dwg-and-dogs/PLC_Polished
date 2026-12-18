@@ -142,10 +142,7 @@ TammyScript:
 	disappear MISTY_BASIN_NICO
 	applymovement MISTY_BASIN_MARTHA, MarthaMovement
 	disappear MISTY_BASIN_MARTHA
-	opentext
-	writetext TammySeeYaText
-	waitbutton
-	closetext
+	showtext TammySeeYaText
 	applymovement MISTY_BASIN_TAMMY, TammyMovementBasin
 	disappear MISTY_BASIN_TAMMY
 	end

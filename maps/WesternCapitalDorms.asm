@@ -110,10 +110,7 @@ WesternCapitalDormsKurtScript:
 	jumpopenedtext WCKurtBattleText2
 
 .WCKurtPC
-	writetext KurWCDormsText2
-	waitbutton
-	closetext
-	end
+	jumpopenedtext KurWCDormsText2
 
 KurtWCDormsText:
 	text "<PLAYER>, these"

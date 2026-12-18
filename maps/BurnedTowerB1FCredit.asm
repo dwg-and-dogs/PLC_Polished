@@ -96,10 +96,7 @@ BURNEDTOWERB1F_CREDITCreditScene:
 	disappear BURNEDTOWERB1F_CREDIT_SUICUNE1
 	pause 60
 	special FadeOutPalettes
-	opentext
-	writetext halloffametext_2
-	waitbutton
-	closetext
+	showtext halloffametext_2
 	warphide CREDITS_POKEMON_ALL, 4, 5
 ;	halloffame
 	end

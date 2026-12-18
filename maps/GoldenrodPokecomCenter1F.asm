@@ -34,9 +34,9 @@ GoldenrodPokecomCenter1F_MapScriptHeader:
 	def_object_events
 	object_event  6,  9, SPRITE_KURT, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, PokecomKurtScript, EVENT_GOT_BASEMENT_KEY
 	object_event  7,  7, SPRITE_BOWING_NURSE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, GoldenrodPokecenter1FNurseScript, -1
-	object_event  1,  9, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, MapNameNPC1Script, -1
-	object_event  9, 10, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, MapNameNPC2Script, -1
-	object_event  3, 12, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, MapNameNPC3Script, -1
+	object_event  1,  9, SPRITE_SUPER_NERD, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_COMMAND, jumptextfaceplayer, MapNameNPC1Text, -1
+	object_event  9, 10, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_COMMAND, jumptextfaceplayer, MapNameNPC2Text, -1
+	object_event  3, 12, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_COMMAND, jumptextfaceplayer, MapNameNPC3Text, -1
 	object_event 12, 10, SPRITE_LINK_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_COMMAND, jumptextfaceplayer, JudgeScriptText, -1
 ;	object_event 12, 10, SPRITE_LINK_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, WonderTradeReceptionistScript, -1
 	object_event  12, 13, SPRITE_BOOK_PAPER_POKEDEX, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, IlexExcelsiorV3Script, -1
@@ -47,11 +47,7 @@ GoldenrodPokecomCenter1F_MapScriptHeader:
 
 
 PokecomKurtScript:
-	faceplayer
-	opentext
-	writetext KurtHasSomeFansText
-	waitbutton
-	closetext
+	showtextfaceplayer KurtHasSomeFansText
 	readvar VAR_FACING
 	; if you're looking up, he has to step right, otherwise just steps down 
 	ifnotequal UP, .KurtLeavesDown
@@ -111,15 +107,6 @@ JudgeMachineScript:
 	special JudgeMachine
 	waitendtext
 
-
-MapNameNPC1Script:
-	jumptextfaceplayer MapNameNPC1Text
-
-MapNameNPC2Script:
-	jumptextfaceplayer MapNameNPC2Text
-
-MapNameNPC3Script:
-	jumptextfaceplayer MapNameNPC3Text
 
 MapNameNPC1Text:
 	text "New technology"
@@ -277,9 +264,7 @@ KurtHasSomeFansText:
     done
 
 IlexExcelsiorV3Script:
-	opentext
-	writetext WeirdTextGoldenrodCenter
-	closetext
+	showtext WeirdTextGoldenrodCenter
 	unowntypeface
 	showtext IlexExcelsiorV3Text
 	restoretypeface

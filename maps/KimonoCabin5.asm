@@ -25,7 +25,7 @@ KimonoCabin5_MapScriptHeader: ; should be like  "BurnedTowerB1F_MapScriptHeader"
 	def_object_events
 	object_event 16,  6, SPRITE_GRANNY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, -1, PAL_NPC_RED,  OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_KIMONO_CABIN_5_GRANNY
 	object_event 17,  0, SPRITE_KIMONO_GIRL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED,  OBJECTTYPE_SCRIPT, 0, KimonoCabin5Lass, -1
-	object_event  9, 16, SPRITE_GRANNY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED,  OBJECTTYPE_SCRIPT, 0, KimonoCabin55Script, -1
+	object_event  9, 16, SPRITE_GRANNY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED,  OBJECTTYPE_COMMAND, jumptextfaceplayer, KimonoCabin5ExplainText, -1
 	pokemon_event  16, 0, EEVEE, -1, -1, PAL_NPC_BROWN, KimonoEeveeText, -1
 	tmhmball_event 6, 8, TM_SUBSTITUTE, EVENT_KIMONO_TM_SUBSTITUTE
 
@@ -53,14 +53,6 @@ KimonoCabin5Callback:
 	endcallback	
 
 
-KimonoCabin55Script:
-	faceplayer
-	opentext
-	writetext KimonoCabin5ExplainText
-	waitbutton
-	closetext
-	end
-	
 	
 KimonoCabin5ExplainText:
 	text "Morphea: I am"

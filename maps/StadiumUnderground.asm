@@ -17,7 +17,7 @@ StadiumUnderground_MapScriptHeader:
 	strengthboulder_event  5, 3, EVENT_BOULDER_IN_STADIUM_UNDERGROUND
 	object_event 11,  2, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, StadiumUndergroundWarpNPCScript, EVENT_BOULDER_IN_STADIUM_UNDERGROUND
 	object_event  3,  4, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, StadiumUndergroundNPC1Script, EVENT_BOULDER_IN_STADIUM_UNDERGROUND
-	object_event  3,  1, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, StadiumUndergroundNPC2Script, EVENT_BOULDER_IN_STADIUM_UNDERGROUND
+	object_event  3,  1, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_COMMAND, jumptextfaceplayer, StadiumUndergroundNPC2Text, EVENT_BOULDER_IN_STADIUM_UNDERGROUND
 	object_event  2,  2, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, StadiumUndergroundHealerScript, EVENT_BOULDER_IN_STADIUM_UNDERGROUND
 	smashrock_event 4, 10
 	smashrock_event 2, 6
@@ -58,10 +58,7 @@ StadiumUndergroundNPC1Script:
 	promptbutton
 	verbosegiveitem PROTECT_PADS
 	setevent EVENT_GOT_PROTECT_PADS_FROM_LIGHTHOUSE_LEADER
-	writetext StadiumUndergroundNPC1GaveItemText
-	waitbutton
-	closetext
-	end
+	jumpopenedtext StadiumUndergroundNPC1GaveItemText
 
 
 StadiumUndergroundNPC1Text:
@@ -102,9 +99,6 @@ StadiumUndergroundNPC1AfterText:
 	cont "stadium."
 	done
 
-StadiumUndergroundNPC2Script:
-	jumptextfaceplayer StadiumUndergroundNPC2Text
-
 StadiumUndergroundNPC2Text:
 	text "Can we really do"
 	line "this? What if we"
@@ -112,11 +106,7 @@ StadiumUndergroundNPC2Text:
 	done
 
 StadiumUndergroundHealerScript:
-	faceplayer
-	opentext
-	writetext StadiumUndergroundHealerText
-	waitbutton
-	closetext
+	showtextfaceplayer StadiumUndergroundHealerText
 
 	special Special_FadeBlackQuickly
 	special Special_ReloadSpritesNoPalettes
@@ -126,11 +116,7 @@ StadiumUndergroundHealerScript:
 	special Special_FadeInQuickly
 	special RestartMapMusic
 
-	opentext
-	writetext StadiumUndergroundHealedText
-	waitbutton
-	closetext
-	end
+	jumptext StadiumUndergroundHealedText
 
 StadiumUndergroundHealerText:
 	text "There may be a"
@@ -153,10 +139,7 @@ StadiumUndergroundWarpNPCScript:
 	iftrue .MovedAside
 	checkevent EVENT_BOULDER_IN_STADIUM_UNDERGROUND
 	iftrue .MovesAside
-	writetext StadiumUndergroundBoulderText
-	waitbutton
-	closetext
-	end 
+	jumpopenedtext StadiumUndergroundBoulderText
 	
 .MovesAside:
 	writetext StadiumUndergroundMovesAsideText
@@ -168,10 +151,7 @@ StadiumUndergroundWarpNPCScript:
 	end
 
 .MovedAside:
-	writetext LetsRescueSandraText
-	waitbutton
-	closetext
-	end
+	jumpopenedtext LetsRescueSandraText
 
 LetsRescueSandraText:
 	text "Let's go save"

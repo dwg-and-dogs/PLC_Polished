@@ -17,7 +17,7 @@ AnarresTower3F_MapScriptHeader:
 
 
 	def_object_events
-	object_event  6,  6, SPRITE_HOLLIS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, AnarresTower3FSilasScript, -1
+	object_event  6,  6, SPRITE_HOLLIS, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, TextSilasAfterBattle, -1
 	object_event  7,  3, SPRITE_TAMMY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, AnarresTower3FTammyScript, EVENT_TAMMY_ANARRES_TOWER
 	object_event  5,  6, SPRITE_AMOS, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, AnarresTower3FAmosScript, EVENT_BEAT_HOLLIS
 
@@ -31,10 +31,7 @@ AnarresTower3FStepRight:
 AnarresTower3FEvent:	
 	applyonemovement PLAYER, step_down
 	turnobject ANARRES_TOWER_AMOS, UP
-	opentext 
-	writetext AmosSaysHelloText
-	waitbutton
-	closetext
+	showtext AmosSaysHelloText
 	applymovement ANARRES_TOWER_AMOS, AmosWalksAwayMovement
 	disappear ANARRES_TOWER_AMOS
 	clearevent EVENT_BEAT_HOLLIS
@@ -350,12 +347,7 @@ TextSilasAfterBattle:
 	done
 
 AnarresTower3FTammyScript:
-	faceplayer
-	opentext
-	writetext .TammyAfterBattleText 
-	waitbutton
-	closetext
-	end
+	jumptextfaceplayer .TammyAfterBattleText
 
 .TammyAfterBattleText:
 	text "Thanks for"
@@ -410,14 +402,6 @@ AmosSaysHelloText:
 	cont "his ideas evolve."
 	done
 
-
-AnarresTower3FSilasScript:
-	faceplayer
-	opentext
-	writetext TextSilasAfterBattle
-	waitbutton
-	closetext
-	end
 
 KleavorText:
 	text "Kleavor:"

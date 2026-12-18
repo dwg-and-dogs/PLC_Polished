@@ -61,9 +61,7 @@ MahoganyPokeCenter1FMatronText:
 	done
 
 IlexExcelsiorV7Script:
-	opentext
-	writetext WeirdTextMahoganyCenter
-	closetext
+	showtext WeirdTextMahoganyCenter
 	unowntypeface
 	showtext IlexExcelsiorV7Text
 	restoretypeface

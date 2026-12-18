@@ -42,10 +42,7 @@ BrassTowerSwitchScript12F:
 	disappear BRASS_TOWER_12F_RIGHT_GENGAR
 	clearevent EVENT_BRASS_TOWER_LEFT_GUARD
 	appear BRASS_TOWER_12F_LEFT_MISDREAVUS
-	writetext SpiritsChangedText
-	waitbutton
-	closetext
-	end
+	jumpopenedtext SpiritsChangedText
 
 .AskSwitchToLeft:
 	opentext
@@ -56,10 +53,7 @@ BrassTowerSwitchScript12F:
 	disappear BRASS_TOWER_12F_LEFT_MISDREAVUS
 	clearevent EVENT_BRASS_TOWER_RIGHT_GUARD
 	appear BRASS_TOWER_12F_RIGHT_GENGAR
-	writetext SpiritsChangedText
-	waitbutton
-	closetext
-	end
+	jumpopenedtext SpiritsChangedText
 
 SwitchSpiritsTextRight:
 	text "Call up the LEFT"

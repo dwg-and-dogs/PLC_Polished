@@ -239,6 +239,7 @@ WRAMX $1
 	"Party"
 	"Game Version"
 	"Basilisk Nickname"
+	"DexNav Chain Battle"
 
 WRAMX $2
 	org $d000

@@ -292,7 +292,7 @@ KeyItemEffects:
 	dw CoinCase           ; COIN_CASE
 	dw Itemfinder         ; ITEMFINDER
 	dw IsntTheTimeMessage ; UNOWN REPORT
-	dw IsntTheTimeMessage ; RAINBOW_WING
+	dw DexNavKeyItem     ; DEXNAV (was RAINBOW_WING)
 	dw IsntTheTimeMessage ; SILVER_WING
 	dw FlyCallKeyItem     ; FLY_CALL
 	dw IsntTheTimeMessage ; GS_BALL
@@ -2066,6 +2066,9 @@ Itemfinder:
 
 FlyCallKeyItem:
 	farjp FlyCallFunction
+
+DexNavKeyItem:
+	farjp DexNav
 
 ExpShareKeyItem:
 ; Toggle the Exp. Share key item on or off.

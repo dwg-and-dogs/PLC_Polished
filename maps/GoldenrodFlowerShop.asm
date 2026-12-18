@@ -10,7 +10,7 @@ GoldenrodFlowerShop_MapScriptHeader:
 	def_coord_events
 
 	def_bg_events
-	bg_event  1,  0, BGEVENT_READ, FlowerShopSeedsSign
+	bg_event  1,  0, BGEVENT_JUMPTEXT, FlowerShopSeedsSignText
 	bg_event  2,  1, BGEVENT_READ, FlowerShopBerryBasin
 	bg_event  3,  1, BGEVENT_READ, FlowerShopBerryBasin
 	bg_event  6,  1, BGEVENT_READ, FlowerShopLogBook
@@ -35,9 +35,6 @@ FlowerShopNPC2Script:
 FlowerShopGloriaScript:
 	jumptextfaceplayer FlowerShopGloriaText
 	end
-
-FlowerShopSeedsSign:
-	jumptext FlowerShopSeedsSignText
 
 FlowerShopBerryBasin:
 	jumptext FlowerShopBerryBasinText

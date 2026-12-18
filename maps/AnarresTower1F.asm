@@ -31,7 +31,6 @@ AnarresTowerResetScript:
 	faceplayer
 	opentext
 	writetext ResetAnarresTowerTrainersText
-	waitbutton
 	yesorno
 	iffalse .ScriptEnds
 	clearevent EVENT_BEAT_BUG_CATCHER_DON
@@ -39,8 +38,7 @@ AnarresTowerResetScript:
 	writetext AnaressTowerTrainersResetText
 	waitbutton	
 .ScriptEnds:
-	closetext
-	end
+	endtext
 
 ResetAnarresTowerTrainersText:
 	text "The guards are"

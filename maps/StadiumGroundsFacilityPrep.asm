@@ -116,7 +116,6 @@ StadiumGroundsFaciltyPrepClerkScript:
 	faceplayer
 	opentext
 	writetext FacilityPrep_ExplainText 
-	waitbutton
 	yesorno
 	iffalse .NoExplain
 	writetext FacilityPrep_ExplainFullText
@@ -146,7 +145,6 @@ StadiumGroundsFaciltyPrepClerkScript:
 	waitbutton
 .NoRecalculation:
 	writetext FacilityPrep_AreYouReadyText
-	waitbutton
 	yesorno
 	iffalse_jumptext FacilityPrep_GetReadyText
 	checkevent EVENT_REACHED_CREDITS_ONCE
@@ -1325,15 +1323,12 @@ TrophyPokemonScript:
 	opentext
 	readmem wStadiumFacilityBestMon    ; script var = best species number
 	getmonname 0, 0                    ; 0 = take species from script var; dest 0 -> wStringBuffer3
-	writethistext
+	jumpthisopenedtext
 		text "   "
 		text_ram wStringBuffer3        ; <- the resolved name, not a party mon
 		line "Expert streak:"
 		text_decimal wBattleTowerTopStreakExpert, 2, 5 ; 
 		done
-	waitbutton
-	closetext
-	end
 	
 GoldTrophyScript:
 	jumpthistext

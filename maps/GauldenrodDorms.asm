@@ -131,10 +131,7 @@ GauldenrodDormsKurtScript:
 	jumpopenedtext GauldenrodKurtBattleText2
 
 .GauldenrodKurtPC
-	writetext KurtGauldenrodDormsText2
-	waitbutton
-	closetext
-	end
+	jumpopenedtext KurtGauldenrodDormsText2
 
 KurtGauldenrodDormsText:
 	text "<PLAYER>. We need"

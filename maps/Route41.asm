@@ -217,11 +217,7 @@ GenericTrainerGentlemanCamus:
 	done
 
 Route41MatronScript:
-	faceplayer
-	opentext
-	writetext Route41WantToHeal
-	waitbutton
-	closetext
+	showtextfaceplayer Route41WantToHeal
 	
 	special Special_FadeBlackQuickly
 	special Special_ReloadSpritesNoPalettes
@@ -231,11 +227,7 @@ Route41MatronScript:
 	special Special_FadeInQuickly
 	special RestartMapMusic
 	
-	opentext
-	writetext Route41Healed
-	waitbutton
-	closetext
-	end
+	jumptext Route41Healed
 
 Route41WantToHeal:
 	text "Did my daughters"

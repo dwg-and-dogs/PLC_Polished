@@ -18,32 +18,20 @@ FirstClassCabin_MapScriptHeader: ;	def_scene_scripts
 
 	def_object_events
 	object_event 1, 4, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, FirstClassCabinGentleman1, EVENT_GENTLEMAN_READ_TRAIN_MAIL
-	object_event 4, 5, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, FirstClassCabinGentleman2, -1
-	object_event 10, 5, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, FirstClassCabinTeacher, -1
+	object_event 4, 5, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_COMMAND, jumptextfaceplayer, FirstClassCabinGentleman2Text, -1
+	object_event 10, 5, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_COMMAND, jumptextfaceplayer, FirstClassCabinTeacherText, -1
 
 	object_const_def
 
-FirstClassCabinGentleman2:
-    jumptextfaceplayer FirstClassCabinGentleman2Text
-	
-FirstClassCabinTeacher:
-    jumptextfaceplayer FirstClassCabinTeacherText
-	
 FirstClassCabinGentleman1:
     faceplayer
     opentext
     checkevent EVENT_GOT_KENYA
     iftrue .GotKenya
-    writetext CabinGentlemanNormalText
-    waitbutton
-    closetext
-    end
+    jumpopenedtext CabinGentlemanNormalText
 
 .GotKenya
-    writetext CabinGentlemanReadMailText
-    waitbutton
-    closetext
-    end
+    jumpopenedtext CabinGentlemanReadMailText
 	
 CabinGentlemanNormalText:
 	text "Looks like I"

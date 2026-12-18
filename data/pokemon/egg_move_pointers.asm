@@ -54,7 +54,7 @@ EggMovePointers::
 	dw NoEggMoves ; Poliwhirl       ; 52
 	dw NoEggMoves ; Poliwrath       ; 53
 	dw NoEggMoves ; Politoed       ; 54
-	dw EggMoves ; Magikarp       ; 55
+	dw MagikarpEggMoves ; Magikarp       ; 55 (was EggMoves, i.e. Snorlax's list)
 	dw NoEggMoves ; Gyarados       ; 56
 	dw SlowpokeEggMoves ; Slowpoke       ; 57
 	dw NoEggMoves ; Slowbro       ; 58
@@ -91,10 +91,10 @@ EggMovePointers::
 	dw NoEggMoves ; Weezing       ; 89
 	dw GrimerEggMoves ; Grimer       ; 90
 	dw NoEggMoves ; Muk       ; 91
-	dw NoEggMoves ; Magnemite       ; 92
+	dw MagnemiteEggMoves ; Magnemite       ; 92
 	dw NoEggMoves ; Magneton       ; 93
 	dw NoEggMoves ; Magnezone       ; 94
-	dw NoEggMoves ; Voltorb       ; 95
+	dw VoltorbEggMoves ; Voltorb       ; 95
 	dw NoEggMoves ; Electrode       ; 96
 	dw AipomEggMoves ; Aipom       ; 97
 	dw NoEggMoves ; Ambipom       ; 98
@@ -119,7 +119,7 @@ EggMovePointers::
 	dw HitmontopEggMoves ; Hitmontop       ; 117
 	dw GirafarigEggMoves ; Girafarig       ; 118
 	dw NoEggMoves ; Farigiraf       ; 119
-	dw NoEggMoves ; Tauros       ; 120
+	dw TaurosEggMoves ; Tauros       ; 120
 	dw MiltankEggMoves ; Miltank       ; 121
 	dw MagmarEggMoves ; Magmar       ; 122
 	dw NoEggMoves ; Magmortar       ; 123
@@ -278,7 +278,7 @@ EggMovePointers::
 
 	dw GrowlitheHisuianEggMoves ; Growlithe_Hisuian       ; 00
 	dw NoEggMoves ; Arcanine_Hisuian       ; 00
-	dw NoEggMoves ; Voltorb_Hisuian       ; 00
+	dw VoltorbHisuianEggMoves ; Voltorb_Hisuian       ; 00
 	dw NoEggMoves ; Electrode_Hisuian       ; 00
 	dw NoEggMoves ; Typhlosion_Hisiin       ; 00
 	dw QwilfishHisuianEggMoves ; Qwilfish_Hisuian       ; 00

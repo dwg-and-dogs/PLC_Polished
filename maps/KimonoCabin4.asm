@@ -90,30 +90,22 @@ Switch00Script:
 .RedStone00:
 	changeblock 0, 0, $86
 	clearevent EVENT_KC4_00
-	waitbutton
-	closetext
-	end
+	waitendtext
 
 .BrownStone00:
 	changeblock 0, 0, $5A
 	clearevent EVENT_KC4_00
-	waitbutton
-	closetext
-	end
+	waitendtext
 
 .GreenStone00:
 	changeblock 0, 0, $87
 	clearevent EVENT_KC4_00
-	waitbutton
-	closetext
-	end
+	waitendtext
 
 .BlueStone00:
 	changeblock 0, 0, $59
 	setevent EVENT_KC4_00 ; correct 
-	waitbutton
-	closetext
-	end
+	waitendtext
 
 Switch10Script: ; red 
 	opentext
@@ -131,30 +123,22 @@ Switch10Script: ; red
 .RedStone10:
 	changeblock 2, 0, $86
 	setevent EVENT_KC4_10
-	waitbutton
-	closetext
-	end
+	waitendtext
 
 .BrownStone10:
 	changeblock 2, 0, $5A
 	clearevent EVENT_KC4_10
-	waitbutton
-	closetext
-	end
+	waitendtext
 
 .GreenStone10:
 	changeblock 2, 0, $87
 	clearevent EVENT_KC4_10
-	waitbutton
-	closetext
-	end
+	waitendtext
 
 .BlueStone10:
 	changeblock 2, 0, $59
 	clearevent EVENT_KC4_10
-	waitbutton
-	closetext
-	end
+	waitendtext
 
 
 Switch20Script: ; brown 
@@ -173,30 +157,22 @@ Switch20Script: ; brown
 .RedStone20:
 	changeblock 4, 0, $51
 	clearevent EVENT_KC4_20
-	waitbutton
-	closetext
-	end
+	waitendtext
 
 .BrownStone20:
 	changeblock 4, 0, $56
 	setevent EVENT_KC4_20
-	waitbutton
-	closetext
-	end
+	waitendtext
 
 .GreenStone20:
 	changeblock 4, 0, $52
 	clearevent EVENT_KC4_20
-	waitbutton
-	closetext
-	end
+	waitendtext
 
 .BlueStone20:
 	changeblock 4, 0, $55
 	clearevent EVENT_KC4_20
-	waitbutton
-	closetext
-	end
+	waitendtext
 
 Switch01Script: ; green
 	opentext
@@ -214,30 +190,22 @@ Switch01Script: ; green
 .RedStone01:
 	changeblock 0, 2, $86
 	clearevent EVENT_KC4_01
-	waitbutton
-	closetext
-	end
+	waitendtext
 
 .BrownStone01:
 	changeblock 0, 2, $5A
 	clearevent EVENT_KC4_01
-	waitbutton
-	closetext
-	end
+	waitendtext
 
 .GreenStone01:
 	changeblock 0, 2, $87
 	setevent EVENT_KC4_01
-	waitbutton
-	closetext
-	end
+	waitendtext
 
 .BlueStone01:
 	changeblock 0, 2, $59
 	clearevent EVENT_KC4_01
-	waitbutton
-	closetext
-	end
+	waitendtext
 
 Switch21Script: ; red
 	opentext
@@ -255,30 +223,22 @@ Switch21Script: ; red
 .RedStone21:
 	changeblock 4, 2, $51
 	setevent EVENT_KC4_21
-	waitbutton
-	closetext
-	end
+	waitendtext
 
 .BrownStone21:
 	changeblock 4, 2, $56
 	clearevent EVENT_KC4_21
-	waitbutton
-	closetext
-	end
+	waitendtext
 
 .GreenStone21:
 	changeblock 4, 2, $52
 	clearevent EVENT_KC4_21
-	waitbutton
-	closetext
-	end
+	waitendtext
 
 .BlueStone21:
 	changeblock 4, 2, $55
 	clearevent EVENT_KC4_21
-	waitbutton
-	closetext
-	end
+	waitendtext
 
 Switch31Script: ; blue
 	opentext
@@ -296,30 +256,22 @@ Switch31Script: ; blue
 .RedStone31:
 	changeblock 6, 2, $51
 	clearevent EVENT_KC4_31
-	waitbutton
-	closetext
-	end
+	waitendtext
 
 .BrownStone31:
 	changeblock 6, 2, $56
 	clearevent EVENT_KC4_31
-	waitbutton
-	closetext
-	end
+	waitendtext
 
 .GreenStone31:
 	changeblock 6, 2, $52
 	clearevent EVENT_KC4_31
-	waitbutton
-	closetext
-	end
+	waitendtext
 
 .BlueStone31:
 	changeblock 6, 2, $55
 	setevent EVENT_KC4_31
-	waitbutton
-	closetext
-	end
+	waitendtext
 
 Switch02Script: ; brown
 	opentext
@@ -337,30 +289,22 @@ Switch02Script: ; brown
 .RedStone02:
 	changeblock 0, 4, $51
 	clearevent EVENT_KC4_02
-	waitbutton
-	closetext
-	end
+	waitendtext
 
 .BrownStone02:
 	changeblock 0, 4, $56
 	setevent EVENT_KC4_02
-	waitbutton
-	closetext
-	end
+	waitendtext
 
 .GreenStone02:
 	changeblock 0, 4, $52
 	clearevent EVENT_KC4_02
-	waitbutton
-	closetext
-	end
+	waitendtext
 
 .BlueStone02:
 	changeblock 0, 4, $55
 	clearevent EVENT_KC4_02
-	waitbutton
-	closetext
-	end
+	waitendtext
 
 Switch12Script: ; blue
 	opentext
@@ -378,30 +322,22 @@ Switch12Script: ; blue
 .RedStone12:
 	changeblock 2, 4, $51
 	clearevent EVENT_KC4_12
-	waitbutton
-	closetext
-	end
+	waitendtext
 
 .BrownStone12:
 	changeblock 2, 4, $56
 	clearevent EVENT_KC4_12
-	waitbutton
-	closetext
-	end
+	waitendtext
 
 .GreenStone12:
 	changeblock 2, 4, $52
 	clearevent EVENT_KC4_12
-	waitbutton
-	closetext
-	end
+	waitendtext
 
 .BlueStone12:
 	changeblock 2, 4, $55
 	setevent EVENT_KC4_12
-	waitbutton
-	closetext
-	end
+	waitendtext
 
 Switch03Script: ; red
 	opentext
@@ -419,30 +355,22 @@ Switch03Script: ; red
 .RedStone03:
 	changeblock 0, 6, $51
 	setevent EVENT_KC4_03
-	waitbutton
-	closetext
-	end
+	waitendtext
 
 .BrownStone03:
 	changeblock 0, 6, $56
 	clearevent EVENT_KC4_03
-	waitbutton
-	closetext
-	end
+	waitendtext
 
 .GreenStone03:
 	changeblock 0, 6, $52
 	clearevent EVENT_KC4_03
-	waitbutton
-	closetext
-	end
+	waitendtext
 
 .BlueStone03:
 	changeblock 0, 6, $55
 	clearevent EVENT_KC4_03
-	waitbutton
-	closetext
-	end
+	waitendtext
 
 Switch13Script: ; green
 	opentext
@@ -460,30 +388,22 @@ Switch13Script: ; green
 .RedStone13:
 	changeblock 2, 6, $51
 	clearevent EVENT_KC4_13
-	waitbutton
-	closetext
-	end
+	waitendtext
 
 .BrownStone13:
 	changeblock 2, 6, $56
 	clearevent EVENT_KC4_13
-	waitbutton
-	closetext
-	end
+	waitendtext
 
 .GreenStone13:
 	changeblock 2, 6, $52
 	setevent EVENT_KC4_13
-	waitbutton
-	closetext
-	end
+	waitendtext
 
 .BlueStone13:
 	changeblock 2, 6, $55
 	clearevent EVENT_KC4_13
-	waitbutton
-	closetext
-	end
+	waitendtext
 
 Switch23Script: ; blue
 	opentext
@@ -501,30 +421,22 @@ Switch23Script: ; blue
 .RedStone23:
 	changeblock 4, 6, $86
 	clearevent EVENT_KC4_23
-	waitbutton
-	closetext
-	end
+	waitendtext
 
 .BrownStone23:
 	changeblock 4, 6, $5A
 	clearevent EVENT_KC4_23
-	waitbutton
-	closetext
-	end
+	waitendtext
 
 .GreenStone23:
 	changeblock 4, 6, $87
 	clearevent EVENT_KC4_23
-	waitbutton
-	closetext
-	end
+	waitendtext
 
 .BlueStone23:
 	changeblock 4, 6, $59
 	setevent EVENT_KC4_23
-	waitbutton
-	closetext
-	end
+	waitendtext
 	
 Switch33Script: ; brown
 	opentext
@@ -542,30 +454,22 @@ Switch33Script: ; brown
 .RedStone33:
 	changeblock 6, 6, $86
 	clearevent EVENT_KC4_33
-	waitbutton
-	closetext
-	end
+	waitendtext
 
 .BrownStone33:
 	changeblock 6, 6, $5A
 	setevent EVENT_KC4_33
-	waitbutton
-	closetext
-	end
+	waitendtext
 
 .GreenStone33:
 	changeblock 6, 6, $87
 	clearevent EVENT_KC4_33
-	waitbutton
-	closetext
-	end
+	waitendtext
 
 .BlueStone33:
 	changeblock 6, 6, $59
 	clearevent EVENT_KC4_33
-	waitbutton
-	closetext
-	end
+	waitendtext
 	
 ; other texts 
 
@@ -651,7 +555,6 @@ KimonoCabin44Script:
 	writetext Kimono4OddSouvenirText
 	waitbutton
 	verbosegiveitem ODD_SOUVENIR
-	waitbutton
 	closetext
 	turnobject KIMONO_CABIN_4_GRANNY, LEFT
 	showemote EMOTE_SHOCK, KIMONO_CABIN_4_GRANNY, 30 

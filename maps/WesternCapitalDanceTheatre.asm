@@ -70,12 +70,8 @@ WC_DanceTheatreNPC2Script:
 	writetext WC_DT_NPC2_Text3
 	waitbutton
 	verbosegivetmhm TM_FLASH_CANNON
-	waitbutton
 	setevent EVENT_GOT_FLASH_CANNON
-	writetext GotFlashCannonText
-	waitbutton
-	closetext
-	end
+	jumpopenedtext GotFlashCannonText
 	
 
 WC_DT_NPC2_Text3:

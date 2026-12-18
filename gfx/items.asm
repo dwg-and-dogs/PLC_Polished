@@ -322,7 +322,7 @@ SuperRodIcon::     INCBIN "gfx/items/super_rod.2bpp.lz"
 CoinCaseIcon::     INCBIN "gfx/items/coin_case.2bpp.lz"
 ItemfinderIcon::   INCBIN "gfx/items/itemfinder.2bpp.lz"
 UnownReportIcon::  INCBIN "gfx/items/unownreport.2bpp.lz"
-RainbowWingIcon::  INCBIN "gfx/items/rainbow_wing.2bpp.lz"
+DexNavIcon::       INCBIN "gfx/items/dexnav.2bpp.lz" ; todo: placeholder art (24x24, 4 shades), replace with a real DexNav icon
 SilverWingIcon::   INCBIN "gfx/items/silver_wing.2bpp.lz"
 ClearBellIcon::    INCBIN "gfx/items/clear_bell.2bpp.lz"
 GSBallIcon::       INCBIN "gfx/items/gs_ball.2bpp.lz"

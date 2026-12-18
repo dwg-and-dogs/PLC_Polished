@@ -155,8 +155,7 @@ GauldenrodTowerBoulderCallback:
 	endcallback
 
 GauldenrodTower3FClefairyDescribe:
-	opentext
-	writethistext
+	jumpthistext
 		text "You have wisdom,"
 		line "but lack the"
 		cont "strength."
@@ -166,15 +165,11 @@ GauldenrodTower3FClefairyDescribe:
 		cont "how to reach"
 		cont "greener pastures?"
 		done
-	waitbutton
-	closetext
-	end
 
 
 GauldenrodTower3FClefairyReset:
 	opentext
 	writetext CallingBackBoulderText
-	waitbutton
 	yesorno
 	iffalse .Done
 	closetext
@@ -184,8 +179,7 @@ GauldenrodTower3FClefairyReset:
 	moveobject GAULDENROD_TOWER_BOULDER, 10, 4
 	appear GAULDENROD_TOWER_BOULDER
 .Done:
-	closetext
-	end
+	endtext
 	
 CallingBackBoulderText:
 	text "Call back the"
@@ -196,13 +190,11 @@ CallingBackBoulderText:
 GauldenrodTower3FClefairyStepLeft:
 	opentext
 	writetext PushBoulderLeftText
-	waitbutton
 	yesorno
 	iffalse .NoMove
 	applyonemovement GAULDENROD_TOWER_BOULDER, step_left
 .NoMove:
-	closetext
-	end
+	endtext
 
 PushBoulderLeftText:
 	text "Move boulder"
@@ -212,13 +204,11 @@ PushBoulderLeftText:
 GauldenrodTower3FClefairyStepDown:
 	opentext
 	writetext PushBoulderDownText
-	waitbutton
 	yesorno
 	iffalse .NoMove
 	applyonemovement GAULDENROD_TOWER_BOULDER, step_down
 .NoMove:
-	closetext
-	end
+	endtext
 
 PushBoulderDownText:
 	text "Move boulder"
@@ -229,13 +219,11 @@ PushBoulderDownText:
 GauldenrodTower3FClefairyStepUp:	
 	opentext
 	writetext PushBoulderUpText
-	waitbutton
 	yesorno
 	iffalse .NoMove
 	applyonemovement GAULDENROD_TOWER_BOULDER, step_up
 .NoMove:
-	closetext
-	end
+	endtext
 
 PushBoulderUpText:
 	text "Move boulder"
@@ -246,13 +234,11 @@ PushBoulderUpText:
 GauldenrodTower3FClefairyStepRight:
 	opentext
 	writetext PushBoulderRightText
-	waitbutton
 	yesorno
 	iffalse .NoMove
 	applyonemovement GAULDENROD_TOWER_BOULDER, step_right
 .NoMove:
-	closetext
-	end
+	endtext
 
 PushBoulderRightText:
 	text "Move boulder"

@@ -48,20 +48,14 @@ OlivineDesal1FScene:
 	pause 30
 	turnobject DESAL_CHUCK, LEFT
 	showemote EMOTE_BOLT, DESAL_CHUCK, 30
-	opentext
-	writetext OlivineDesal_Text_6
-	waitbutton
-	closetext
+	showtext OlivineDesal_Text_6
 	applyonemovement DESAL_CHUCK, step_up
 	playsound SFX_EXIT_BUILDING
 	waitsfx
 	disappear DESAL_CHUCK
 	setevent EVENT_DESAL_1F_CHUCK
 	turnobject DESAL_JASMINE, UP
-	opentext
-	writetext OlivineDesal_Text_7
-	waitbutton
-	closetext
+	showtext OlivineDesal_Text_7
 	applyonemovement DESAL_JASMINE, step_up
 	playsound SFX_EXIT_BUILDING
 	waitsfx

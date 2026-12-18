@@ -1178,7 +1178,14 @@ wApricorns:: ds NUM_APRICORNS ; indexed by apricorn - 1
 
 wFruitTreeFlags:: flag_array NUM_FRUIT_TREES ; cleared every day
 
-	ds 125 - NUM_APRICORNS - (NUM_FRUIT_TREES + 7) / 8 ; unused
+; DexNav chain (engine/items/dexnav_chain.asm); saved, so a chain survives saving
+wDexNavChainSpecies:: db ; 0 = no species picked
+wDexNavChainForm:: db ; SPECIESFORM_MASK bits
+wDexNavChainMapGroup:: db
+wDexNavChainMapNumber:: db
+wDexNavChainCount:: dw ; big-endian; target mons defeated or caught in a row
+
+	ds 125 - NUM_APRICORNS - (NUM_FRUIT_TREES + 7) / 8 - 6 ; unused
 
 wCelebiEvent:: db
 
@@ -1625,3 +1632,10 @@ SECTION "Basilisk Nickname", WRAMX, BANK[1]
 
 ; set by loadbasilisk, copied over the wild mon's name for BATTLETYPE_BASILISK
 wBasiliskNickname:: ds MON_NAME_LENGTH
+
+
+SECTION "DexNav Chain Battle", WRAMX, BANK[1]
+
+; not saved
+wDexNavChainBattle:: db ; nonzero: this wild battle is a DexNav chain encounter
+wDexNavSignPending:: db ; DEXNAV_SIGN_* to show on the next map sign, 0 = landmark

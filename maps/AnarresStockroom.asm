@@ -30,10 +30,7 @@ AnarresStockroom_MapScriptHeader:
 AnarresStockroomTrigger:
 	showemote EMOTE_HAPPY, ANARRES_STOCKROOM_MATRON, 10
 	applyonemovement PLAYER, step_up
-	opentext
-	writetext AnanressStockroomBeforeWalkingText
-	waitbutton
-	closetext
+	showtext AnanressStockroomBeforeWalkingText
 	follow ANARRES_STOCKROOM_MATRON, PLAYER
 	applymovement ANARRES_STOCKROOM_MATRON, Movement_AnarresStockroom
 	stopfollow

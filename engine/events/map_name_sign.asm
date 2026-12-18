@@ -42,6 +42,10 @@ InitMapNameSign::
 
 	call .CheckSpecialMap
 	jr z, .dont_do_map_sign
+
+	; a landmark sign replaces a DexNav chain sign
+	xor a
+	ld [wDexNavSignPending], a
 ;
 ;	ld a, [wCurLandmark]
 ;	cp LUCKY_ISLAND
@@ -287,10 +291,17 @@ LoadMapNameSignGFX:
 	add hl, bc
 	dec e
 	jr nz, .clear_loop
-	; wStringBuffer1 = current landmark name
+	; wStringBuffer1 = current landmark name (or the DexNav chain sign)
+	ld a, [wDexNavSignPending]
+	and a
+	jr z, .landmark
+	farcall DexNav_GetSignText
+	jr .got_name
+.landmark
 	ld a, [wCurLandmark]
 	ld e, a
 	farcall GetLandmarkName
+.got_name
 	; c = length of landmark name
 	ld c, 0
 	push hl

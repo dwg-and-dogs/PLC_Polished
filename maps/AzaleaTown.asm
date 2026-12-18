@@ -385,10 +385,7 @@ PokemonMemoriesNPCScript:
     promptbutton
     checkpoke TEDDIURSA
     iftrue .GiveSilkScarf
-    writetext DontHaveTeddiursaText
-    waitbutton
-    closetext
-    end
+    jumpopenedtext DontHaveTeddiursaText
 
 .GiveSilkScarf:
     writetext GiveSilkScarfText
@@ -405,10 +402,7 @@ PokemonMemoriesNPCScript:
     promptbutton
     checkpoke HOOTHOOT
     iftrue .GiveSharpBeak
-    writetext DontHaveHoothootText
-    waitbutton
-    closetext
-    end
+    jumpopenedtext DontHaveHoothootText
 
 .GiveSharpBeak:
     writetext GiveSharpBeakText
@@ -425,10 +419,7 @@ PokemonMemoriesNPCScript:
     promptbutton
     checkpoke NIDORAN
     iftrue .GivePoisonBarb
-    writetext DontHaveNidoranText
-    waitbutton
-    closetext
-    end
+    jumpopenedtext DontHaveNidoranText
 
 .GivePoisonBarb:
     writetext GivePoisonBarbText
@@ -439,16 +430,10 @@ PokemonMemoriesNPCScript:
     sjump .AllDone
 
 .AllDone:
-    writetext AllDoneText
-    waitbutton
-    closetext
-    end
+    jumpopenedtext AllDoneText
 
 .BagFull:
-    writetext BagFullText
-    waitbutton
-    closetext
-    end
+    jumpopenedtext BagFullText
 
 AzaleaUsedToBeATrainerText: ; works
 	text "Ah, a trainer!"
@@ -549,10 +534,7 @@ AzaleaTownKimonoGirlScript:
 	farscall KimonoHiddenPowerScript
 	iffalse_jumptext AzaleaTownDV_Setting_CancelText
 	ifequal 1, .Egg
-	writetext DVChangeConfirmedTextAzalea
-	waitbutton
-	closetext
-	end
+	jumpopenedtext DVChangeConfirmedTextAzalea
 
 .Egg:
 	jumptext AzaleaTownDV_Setting_EggText

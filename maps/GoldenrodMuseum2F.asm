@@ -24,14 +24,14 @@ GoldenrodMuseum2F_MapScriptHeader:
 	bg_event  0,  7, BGEVENT_READ, AerodactylPuzzleScript
 	bg_event  3,  6, BGEVENT_READ, HoOhPuzzleScript
 	bg_event  3,  7, BGEVENT_READ, HoOhPuzzleScript
-    bg_event 10,  0, BGEVENT_READ, GoldenrodMuseum2FExhibit3
-    bg_event 12,  0, BGEVENT_READ, GoldenrodMuseum2FExhibit4
+    bg_event 10,  0, BGEVENT_JUMPTEXT, GoldenrodMuseum2FExhibit3Text
+    bg_event 12,  0, BGEVENT_JUMPTEXT, GoldenrodMuseum2FExhibit4Text
 
 	def_object_events
     object_event  10,  6, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, GoldenrodMuseum2FScientistScript, -1
-    object_event 11,  2, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 1, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, GoldenrodMuseum2FNPC3Script, -1
-    object_event 12,  2, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, GoldenrodMuseum2FNPC4Script, -1
-    object_event  5,  5, SPRITE_LASS, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_SCRIPT, 0, GoldenrodMuseum2FNPC5Script, -1
+    object_event 11,  2, SPRITE_YOUNGSTER, SPRITEMOVEDATA_STANDING_RIGHT, 1, 1, -1, -1, PAL_NPC_RED, OBJECTTYPE_COMMAND, jumptextfaceplayer, GoldenrodMuseum2FNPC3Text, -1
+    object_event 12,  2, SPRITE_POKEFAN_F, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, -1, PAL_NPC_BLUE, OBJECTTYPE_COMMAND, jumptextfaceplayer, GoldenrodMuseum2FNPC4Text, -1
+    object_event  5,  5, SPRITE_LASS, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_GREEN, OBJECTTYPE_COMMAND, jumptextfaceplayer, GoldenrodMuseum2FNPC5Text, -1
 	
 	object_const_def
 	const GOLDENROD_MUSEUM_2F_SCIENTIST
@@ -143,15 +143,6 @@ UnsolvedPuzzleText:
 	done
 
 
-GoldenrodMuseum2FNPC3Script:
-    jumptextfaceplayer GoldenrodMuseum2FNPC3Text
-
-GoldenrodMuseum2FNPC4Script:
-    jumptextfaceplayer GoldenrodMuseum2FNPC4Text
-
-GoldenrodMuseum2FNPC5Script:
-    jumptextfaceplayer GoldenrodMuseum2FNPC5Text
-
 
 
 
@@ -262,12 +253,6 @@ GiveRageCandyBarText:
     line "will delight even"
 	cont "a picky eater."
     done
-
-GoldenrodMuseum2FExhibit3:
-    jumptext GoldenrodMuseum2FExhibit3Text
-
-GoldenrodMuseum2FExhibit4:
-    jumptext GoldenrodMuseum2FExhibit4Text
 
 GoldenrodMuseum2FNPC3Text:
     text "If I had to do"

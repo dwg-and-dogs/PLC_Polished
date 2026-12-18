@@ -49,16 +49,10 @@ SinjohLeftoversScript:
 	promptbutton
 	verbosegiveitem LEFTOVERS
 	setevent EVENT_GOT_LEFTOVERS
-	writetext LeftiesAfterText
-	waitbutton
-	closetext
-	end
+	jumpopenedtext LeftiesAfterText
 
 .AlreadyGaveLeftovers:
-	writetext LeftiesAfterText
-	waitbutton
-	closetext
-	end
+	jumpopenedtext LeftiesAfterText
 
 
 LeftiesIntroText:

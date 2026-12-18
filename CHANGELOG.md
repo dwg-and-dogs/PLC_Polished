@@ -191,11 +191,13 @@ Compatibility with 1.1 and 1.2:
 
 Gameplay:
 * New abilities: Illusion, Mind's Eye, Sharpness, Gooey, Rough Skin, Heatproof, Flare Boost, Bulletproof, Armor Tail, Cud Chew, Long Reach 
-* New moves: Body Press and Stealth Rock 
+* New moves: Body Press and Stealth Rock. Most Pokemon that learn it by TM in mainline games get it as Lv1 move
 * New Apricorn: "Draco Moult" crafts a ball to better catch Dragon-types
 * Nature-changing NPC at Day-Care: One time will changes nature if it has maximum happiness
-* Revised intro movie 
+* Revised intro movie introduces historic Johto characters 
+* Game corner: "DraftKingdras" replaces Slots game to farm coins. 
 * Badges display when you earn them 
+* DexNav to see what encounters are available. Works similar to Gen 6 mechanically: boosted shiny odds, egg moves, DVs, ... 
 
 QOL: 
 * Full party EXP Share 
@@ -207,23 +209,19 @@ Bugs:
 * Fixed sandstorm and hail stat boosts 
 * Fixed Unnerve working on more than just Berries
 * Fixed a number of protect-related interactions
-* Dialogue and grammar fixes 
+* Dialogu, grammar, scripting fixes 
 * Stadium Facility calling wrong team for Kurt 
 * Many other stale updates from Polished Crystal 
 
 Promo: 
-CNTR Intro movie (2x2)
 
-1 Zoroark's Illusion
-2 Badgepic 
-3 EXP Share On/Off
-4 Hard Level Cap 
-5 Draco ball
-6 Fast Battle Effects
-7 Gallade sharpness
-8 Stealth Rock
-9 Body Press
-10 Farigiraf Armor Tail 
+Zoroark's Illusion
+Stealth Rock
+Body Press
+QOL
+
+MP4s
+
 
 
 

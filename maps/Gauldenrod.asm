@@ -24,13 +24,13 @@ Gauldenrod_MapScriptHeader:
 	coord_event 25, 35, 0, GauldenrodBobeshScene
 	
 	def_bg_events
-	bg_event 15, 15, BGEVENT_READ, GauldenrodTowerSign
+	bg_event 15, 15, BGEVENT_JUMPTEXT, GauldenrodTowerSignText
 	bg_event 26, 16, BGEVENT_READ, GauldenrodCitySign
-	bg_event 28, 22, BGEVENT_READ, GauldenrodBazaarSign
+	bg_event 28, 22, BGEVENT_JUMPTEXT, GauldenrodBazaarSignText
 	bg_event 21, 31, BGEVENT_READ, AmosWantedSign
-	bg_event 32,  6, BGEVENT_READ, GauldenrodGuildSign
-	bg_event 16,  6, BGEVENT_READ, GauldenrodTunnelSign
-	bg_event 22, 22, BGEVENT_READ, GauldenrodNoFishingSign
+	bg_event 32,  6, BGEVENT_JUMPTEXT, GauldenrodGuildSignText
+	bg_event 16,  6, BGEVENT_JUMPTEXT, GauldenrodTunnelSignText
+	bg_event 22, 22, BGEVENT_JUMPTEXT, GauldenrodNoFishingSignText
 	; HIDDEN ITEMS: LANSAT AND GANLON BERRIES
 	bg_event  7, 9, BGEVENT_ITEM + LANSAT_BERRY, EVENT_GAULDENROD_HIDDEN_1
 	bg_event 15, 26, BGEVENT_ITEM + GANLON_BERRY, EVENT_GAULDENROD_HIDDEN_2
@@ -53,9 +53,9 @@ Gauldenrod_MapScriptHeader:
 	object_event 32, 15, SPRITE_LASS, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_GREEN, 				OBJECTTYPE_SCRIPT, 0, GauldenrodNPC3Script, EVENT_GAULDENROD_CIVILIANS
 	object_event 17,  9, SPRITE_MATRON, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_BLUE, 				OBJECTTYPE_SCRIPT, 0, GauldenrodNPC4Script, EVENT_GAULDENROD_CIVILIANS
 	object_event 23, 12, SPRITE_LASS, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_GREEN, 				OBJECTTYPE_SCRIPT, 0, GauldenrodNPC5Script, EVENT_GAULDENROD_CIVILIANS
-	object_event 13,  9, SPRITE_POKEFAN_M, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 2, -1, -1, PAL_NPC_RED, 		OBJECTTYPE_SCRIPT, 0, GauldenrodNPC6Script, EVENT_GAULDENROD_CIVILIANS
-	object_event 19, 17, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN,	OBJECTTYPE_SCRIPT, 0, GauldenrodNPC7Script, EVENT_GAULDENROD_CIVILIANS
-	object_event 12, 17, SPRITE_LASS, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_BLUE, 				OBJECTTYPE_SCRIPT, 0, GauldenrodNPC8Script, EVENT_GAULDENROD_CIVILIANS
+	object_event 13,  9, SPRITE_POKEFAN_M, SPRITEMOVEDATA_WALK_UP_DOWN, 0, 2, -1, -1, PAL_NPC_RED, 		OBJECTTYPE_COMMAND, jumptextfaceplayer, GauldenrodNPC6Text, EVENT_GAULDENROD_CIVILIANS
+	object_event 19, 17, SPRITE_POKEFAN_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN,	OBJECTTYPE_COMMAND, jumptextfaceplayer, GauldenrodNPC7Text, EVENT_GAULDENROD_CIVILIANS
+	object_event 12, 17, SPRITE_LASS, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_BLUE, 				OBJECTTYPE_COMMAND, jumptextfaceplayer, GauldenrodNPC8Text, EVENT_GAULDENROD_CIVILIANS
 	; quest 
 	object_event 14, 13, SPRITE_GRAMPS, SPRITEMOVEDATA_WANDER, 1, 1, -1, -1, PAL_NPC_RED, 				OBJECTTYPE_SCRIPT, 0, GauldenrodNPC9Script, EVENT_GAULDENROD_ELDER ; initialized until after bobesh defeated
 	fruittree_event  36, 7, FRUITTREE_GAULDENROD, RADIANT_OPAL, PAL_NPC_RED
@@ -192,9 +192,6 @@ GauldenrodNPC5Script:
 	done 
 	
 
-GauldenrodNPC6Script:
-	jumptextfaceplayer GauldenrodNPC6Text
-
 GauldenrodNPC6Text:
 	text "I stay away from"
 	line "the stadium. It"
@@ -202,18 +199,12 @@ GauldenrodNPC6Text:
 	line "riled up."
 	done
 
-GauldenrodNPC7Script:
-	jumptextfaceplayer GauldenrodNPC7Text
-
 GauldenrodNPC7Text:
 	text "I always forget my"
 	line "worries watching"
 	para "some battles at"
 	line "the stadium."
 	done
-
-GauldenrodNPC8Script:
-	jumptextfaceplayer GauldenrodNPC8Text
 
 GauldenrodNPC8Text:
 	text "The Tower has work"
@@ -224,9 +215,6 @@ GauldenrodNPC8Text:
 	line "job cleaning"
 	cont "statues."
 	done
-
-GauldenrodTowerSign:
-	jumptext GauldenrodTowerSignText
 
 GauldenrodTowerSignText:
 	text "Gauldenrod Tower:"
@@ -245,9 +233,6 @@ GauldenrodCitySign:
 	line "Overseen by"
 	cont "General Tyrus"
 	done
-
-GauldenrodBazaarSign:
-	jumptext GauldenrodBazaarSignText
 
 GauldenrodBazaarSignText:
 	text "Gauldenrod Bazaar"
@@ -269,9 +254,6 @@ AmosWantedSign:
 	line "Amos."
 	done
 
-GauldenrodGuildSign:
-	jumptext GauldenrodGuildSignText
-	
 GauldenrodGuildSignText:
 	text "Gauldenrod Guild"
 	line "What's old is"
@@ -279,17 +261,11 @@ GauldenrodGuildSignText:
 	done
 
 
-GauldenrodTunnelSign:
-	jumptext GauldenrodTunnelSignText
-	
 GauldenrodTunnelSignText:
 	text "Just a humble"
 	line "abode, nothing"
 	cont "to see here."
 	done
-	
-GauldenrodNoFishingSign:
-	jumptext GauldenrodNoFishingSignText
 	
 GauldenrodNoFishingSignText:
 	text "Posted: No"
@@ -313,53 +289,35 @@ GauldenrodHisuiTraderScript:
 	jumptext GauldenrodHisuiTraderNoThanksText
 
 .AlreadyGotPokemon
-	writetext GauldenrodHisuiTraderRememberText
-	waitbutton
-	closetext
-	end
+	jumpopenedtext GauldenrodHisuiTraderRememberText
 
 .GiveGoomy:
 	givepoke GOOMY, NO_FORM, 5, NO_ITEM
 	iffalse .PartyFull
 	setevent EVENT_GOT_GAULDENROD_POKEMON
-	writetext GauldenrodHisuiTraderGoomyText
-	waitbutton
-	closetext
-	end
+	jumpopenedtext GauldenrodHisuiTraderGoomyText
 
 .GiveGible:
 	givepoke GIBLE, NO_FORM, 5, NO_ITEM
 	iffalse .PartyFull
 	setevent EVENT_GOT_GAULDENROD_POKEMON
-	writetext GauldenrodHisuiTraderGibleText
-	waitbutton
-	closetext
-	end
+	jumpopenedtext GauldenrodHisuiTraderGibleText
 
 .GiveZorua:
 	givepoke ZORUA, NO_FORM, 5, NO_ITEM
 	iffalse .PartyFull
 	setevent EVENT_GOT_GAULDENROD_POKEMON
-	writetext GauldenrodHisuiTraderZoruaText
-	waitbutton
-	closetext
-	end
+	jumpopenedtext GauldenrodHisuiTraderZoruaText
 
 .GiveRiolu:
 	givepoke RIOLU, NO_FORM, 5, NO_ITEM
 	iffalse .PartyFull
 	setevent EVENT_GOT_GAULDENROD_POKEMON
-	writetext GauldenrodHisuiTraderRioluText
-	waitbutton
-	closetext
-	end
+	jumpopenedtext GauldenrodHisuiTraderRioluText
 
 
 .PartyFull:
-	writetext GauldenrodHisuiTraderPartyFullText
-	waitbutton
-	closetext
-	end
+	jumpopenedtext GauldenrodHisuiTraderPartyFullText
 
 .HisuiPokemonMenuHeader:
 	db MENU_BACKUP_TILES ; flags

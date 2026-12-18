@@ -87,10 +87,7 @@ LandingDocksScene:
 	turnobject LANDING_DOCKS_KENSEY, DOWN
 	turnobject LANDING_DOCKS_BARBEAU, DOWN
 	turnobject LANDING_DOCKS_SURGE, DOWN
-	opentext
-	writetext Docks_Text3
-	waitbutton
-	closetext
+	showtext Docks_Text3
 	applymovement LANDING_DOCKS_LUGIA, Docks_LugiaMove1
 	playsound SFX_AEROBLAST
 	waitsfx
@@ -128,15 +125,9 @@ LandingDocksScene:
 	setscene $1
 	; fallthrough 
 PickupDocksScene:
-	opentext
-	writetext Docks_Text8
-	waitbutton
-	closetext
+	showtext Docks_Text8
 	showemote EMOTE_QUESTION, LANDING_DOCKS_BARBEAU, 30
-	opentext 
-	writetext Docks_Text9
-	waitbutton
-	closetext
+	showtext Docks_Text9
 	applyonemovement LANDING_DOCKS_KURT, step_left
 	turnobject LANDING_DOCKS_KURT, UP
 	opentext

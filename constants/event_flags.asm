@@ -696,7 +696,7 @@
 	const EVENT_HOLE_IN_BURNED_TOWER ; unused event
 	const EVENT_KOJI_ALLOWS_YOU_PASSAGE_TO_TIN_TOWER ; unused event
 	const EVENT_FOUGHT_SUICUNE
-	const EVENT_GOT_RAINBOW_WING ; unused event
+	const EVENT_GOT_DEXNAV ; was EVENT_GOT_RAINBOW_WING (unused)
 	const EVENT_HUEY_PROTEIN ; unused event
 	const EVENT_JOEY_HP_UP ; unused event
 	const EVENT_VANCE_CARBOS ; unused event

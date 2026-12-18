@@ -130,22 +130,13 @@ AnarresHoltGateNPCScript:
     verbosegiveitem MYSTIC_WATER
     iffalse .BagFull
     setevent EVENT_GOT_MYSTIC_WATER_ANARRES
-    writetext AnarresHoltGateNPCAfterText
-    waitbutton
-    closetext
-    end
+    jumpopenedtext AnarresHoltGateNPCAfterText
 
 .AlreadyGotItem:
-    writetext AnarresHoltGateNPCRepeatText
-    waitbutton
-    closetext
-    end
+    jumpopenedtext AnarresHoltGateNPCRepeatText
 
 .BagFull:
-    writetext AnarresHoltGateNPCBagFullText
-    waitbutton
-    closetext
-    end
+    jumpopenedtext AnarresHoltGateNPCBagFullText
 
 AnarresHoltGateNPCText:
     text "The Hisuians had"

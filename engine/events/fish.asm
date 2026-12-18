@@ -59,6 +59,10 @@ endr
 	ld h, [hl]
 	ld l, a
 
+	; A DexNav chain target on this rod's list always bites.
+	farcall DexNav_ForceFish
+	ret c
+
 	; Compare the encounter chance to select a Pokemon.
 	call Random
 .loop

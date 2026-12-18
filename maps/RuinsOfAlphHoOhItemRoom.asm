@@ -42,8 +42,7 @@ PumiceHarpScript:
 	writetext StatueDissolvesText
 	waitbutton
 	verbosegivekeyitem PUMICE_HARP
-	closetext
-	end
+	endtext
 	
 LeaveItAloneText:
 	text "Better leave it"

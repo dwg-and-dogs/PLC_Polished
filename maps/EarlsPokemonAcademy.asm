@@ -122,10 +122,7 @@ ElderLiScript:
 	faceplayer
 	checkevent EVENT_BEAT_ELDER_LI
 	iftrue_jumptext ElderLiBeatenText
-	opentext
-	writetext ElderLiSeenText
-	waitbutton
-	closetext
+	showtext ElderLiSeenText
 	winlosstext ElderLiBeatenText, 0
 	; START 
 	readdifficultymode
@@ -143,10 +140,7 @@ ElderLiScript:
 	startbattle
 	reloadmapafterbattle
 	setevent EVENT_BEAT_ELDER_LI
-	opentext
-	writetext ElderLiAfterBattleText
-	waitbutton
-	closetext
+	showtext ElderLiAfterBattleText
 	applyonemovement ACADEMY_LI, step_right	
 	turnobject ACADEMY_LI, LEFT 
 	end

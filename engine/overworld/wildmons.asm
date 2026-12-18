@@ -211,6 +211,7 @@ TryWildEncounter::
 	xor a ; BATTLETYPE_NORMAL
 	ld [wTempWildMonSpecies], a
 	ld [wBattleType], a
+	ld [wDexNavChainBattle], a
 	ld a, 1
 	and a
 	ret
@@ -300,6 +301,8 @@ endr
 ChooseWildEncounter:
 	ld c, $ff
 _ChooseWildEncounter:
+	xor a
+	ld [wDexNavChainBattle], a
 	push bc
 	call LoadWildMonDataPointer
 	pop bc
@@ -322,7 +325,7 @@ _ChooseWildEncounter:
 	jr z, .got_table
 	inc hl
 	inc hl
-	call GetTimeOfDayNotEve
+	call .GetGrassTimeOfDay
 	push bc
 	ld bc, NUM_GRASSMON * 3
 	rst AddNTimes
@@ -331,6 +334,14 @@ _ChooseWildEncounter:
 	ld b, NUM_GRASSMON
 
 .got_table
+	; DexNav chain target in this table? Then it's the only one that comes up
+	; (this overrides forcing a type).
+	farcall DexNav_CheckWildTable
+	jr nc, .no_dexnav_target
+	ld c, 0 ; $ff (no type) after .get_random_mon
+	jr .get_random_mon
+
+.no_dexnav_target
 	; Check if we want to force a type
 	inc c
 	jr z, .get_random_mon
@@ -440,6 +451,29 @@ _ChooseWildEncounter:
 
 	; Check if we're forcing type
 	ld [wCurSpecies], a
+
+	; DexNav chain: roll again until the target comes up
+	ld a, [wDexNavChainBattle]
+	and a
+	jr z, .not_dexnav_roll
+	ld a, [wDexNavChainSpecies]
+	push hl
+	ld hl, wCurSpecies
+	cp [hl]
+	pop hl
+	jr nz, .dexnav_reroll
+	ld a, b
+	and SPECIESFORM_MASK
+	push hl
+	ld hl, wDexNavChainForm
+	cp [hl]
+	pop hl
+	jr z, .not_dexnav_roll
+.dexnav_reroll
+	ld c, 0
+	jmp .get_random_mon
+
+.not_dexnav_roll
 	ld a, b
 	ld [wCurForm], a
 	ld a, [wCurSpecies]
@@ -457,7 +491,7 @@ _ChooseWildEncounter:
 	cp c
 	jr z, .loadwildmon
 	inc c
-	jr nz, .get_random_mon
+	jmp nz, .get_random_mon
 
 .loadwildmon
 	ld a, [wCurForm]
@@ -489,6 +523,38 @@ _ChooseWildEncounter:
 	ld a, 1
 	and a
 	ret
+
+.GetGrassTimeOfDay:
+; GetTimeOfDayNotEve, but in the evening a DexNav chain target that is only on
+; the day list or only on the night list picks that list. hl = morn list.
+	ld a, [wTimeOfDay]
+	cp EVE
+	jr nz, .use_time_of_day
+	ld a, [wDexNavChainSpecies]
+	and a
+	jr z, .use_time_of_day
+	push bc
+	push hl
+	ld bc, DAY * NUM_GRASSMON * 3
+	add hl, bc
+	ld b, NUM_GRASSMON
+	farcall DexNav_CheckWildTable
+	pop hl
+	pop bc
+	ld a, DAY
+	ret c
+	push bc
+	push hl
+	ld bc, NITE * NUM_GRASSMON * 3
+	add hl, bc
+	ld b, NUM_GRASSMON
+	farcall DexNav_CheckWildTable
+	pop hl
+	pop bc
+	ld a, NITE
+	ret c
+.use_time_of_day
+	jmp GetTimeOfDayNotEve
 
 INCLUDE "data/wild/probabilities.asm"
 

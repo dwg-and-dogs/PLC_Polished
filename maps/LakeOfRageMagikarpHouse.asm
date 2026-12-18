@@ -116,11 +116,7 @@ LoRChanseyText:
 
 LakeOfRageHealerScript:
 	blackoutmod LAKE_OF_RAGE
-	faceplayer
-	opentext
-	writetext LoRHealText
-	waitbutton
-	closetext
+	showtextfaceplayer LoRHealText
 	
 	special Special_FadeBlackQuickly
 	special Special_ReloadSpritesNoPalettes
@@ -130,11 +126,7 @@ LakeOfRageHealerScript:
 	special Special_FadeInQuickly
 	special RestartMapMusic
 	
-	opentext
-	writetext LoRHealedText
-	waitbutton
-	closetext
-	end
+	jumptext LoRHealedText
 
 LoRHealText:
 	text "Our cabin is a"

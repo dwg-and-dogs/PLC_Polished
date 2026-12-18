@@ -26,16 +26,12 @@ ScytherBugsyText:
 	done
 
 AzaleaGymStatue:
-	opentext
-	writethistext
+	jumpthistext
 		text "Azalea Gym"
 		line "Leader: Bugsy"
 		para "The expert in"
 		line "bug #mon!"
 		done
-	waitbutton
-	closetext
-	end
 
 DebugRoomPortal:
 	opentext

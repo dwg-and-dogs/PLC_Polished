@@ -31,7 +31,7 @@ WarehouseEntrance_MapScriptHeader:
 	object_event  1, 27, SPRITE_POKEMANIAC, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 2, GenericTrainerPokemaniacIssac, -1
 	object_event  0,  6, SPRITE_POKEMANIAC, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerPokemaniacDonald, -1
 	object_event  1, 18, SPRITE_COSPLAYER, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, -1, 0, OBJECTTYPE_GENERICTRAINER, 3, GenericTrainerCosplayerClara, -1
-	object_event 16, 1, SPRITE_BLACK_BELT, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_SCRIPT, 0, WarehouseEntranceBlackbelt, EVENT_GOT_BASEMENT_KEY
+	object_event 16, 1, SPRITE_BLACK_BELT, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, WarehouseEntranceBlackBeltText, EVENT_GOT_BASEMENT_KEY
 
 	object_const_def
 	const WAREHOUSEENTRANCE_GRAMPS
@@ -574,9 +574,6 @@ GoldenrodUndergroundNoEntryText:
 	line "No Entry"
 	done
 
-WarehouseEntranceBlackbelt:
-	jumptextfaceplayer WarehouseEntranceBlackBeltText
-	
 WarehouseEntranceBlackBeltText:
 	text "Nothing to see!"
 	

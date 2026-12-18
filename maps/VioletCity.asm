@@ -225,10 +225,7 @@ VioletKimonoGirlScript:
 	iffalse_jumptext VioletCityDV_Setting_CancelText
 	ifequal 1, .Egg
 	setevent EVENT_SET_DVS_3
-	writetext DVChangeConfirmedText_VioletCity
-	waitbutton
-	closetext
-	end
+	jumpopenedtext DVChangeConfirmedText_VioletCity
 
 .Egg:
 	jumptext VioletCityDV_Setting_EggText

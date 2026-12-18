@@ -154,12 +154,9 @@ endr
 	giveapricorn DRACOMOULT, 99
 	waitbutton
 .Done:
-	writethistext
+	jumpthisopenedtext
 		text "Enjoy!"
 		done
-	waitbutton
-	closetext
-	end
 
 VendorQuestionAllText:
 	text "I can give you"
@@ -223,9 +220,7 @@ Breeder1Script:
 ;	loadmem wPartyMon6Moves+1, FLAMETHROWER
 ;	loadmem wPartyMon6Moves+2, FLASH
 ;	loadmem wPartyMon6Moves+3, ROCK_SMASH
-	waitbutton
-	closetext
-	end
+	waitendtext
 
 Breeder1QuestionText:
 	text "Lv 200"

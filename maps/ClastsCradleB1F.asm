@@ -88,10 +88,7 @@ CradleScene1_Mejimi:
 ;	special Special_ReloadSpritesNoPalettes
 ;	disappear PLAYER
 
-	opentext
-	writetext CradleCutscene_Text0 ; MEANWHILE, 
-	waitbutton
-	closetext
+	showtext CradleCutscene_Text0 ; MEANWHILE,
 	pause 60
 
 	special Special_FadeOutMusic
@@ -104,10 +101,7 @@ CradleScene1_Mejimi:
 	waitbutton
 	closetext
 	turnobject CRADLE_CUTSCENE_ADRINNA, DOWN
-	opentext
-	writetext CradleCutscene_Text3 
-	waitbutton
-	closetext
+	showtext CradleCutscene_Text3
 
     applymovement CRADLE_CUTSCENE_MEJIMI, CC_MejimiMoves1
 	
@@ -116,10 +110,7 @@ CradleScene1_Mejimi:
 	waitbutton
 	closepokepic
 	
-	opentext
-	writetext CradleCutscene_Text4 ; shoo worker
-	waitbutton
-	closetext
+	showtext CradleCutscene_Text4 ; shoo worker
 
 	applymovement CRADLE_CUTSCENE_WORKER, CC_WorkerMoves1 ; 2 d 1 l 3 d 5 r
 	
@@ -137,7 +128,6 @@ CradleScene1_Mejimi:
 	closetext
 	turnobject CRADLE_CUTSCENE_MEJIMI, LEFT
 	pause 30
-	waitbutton	
 	showemote EMOTE_QUESTION, CRADLE_CUTSCENE_ADRINNA, 30
 	applymovement CRADLE_CUTSCENE_ADRINNA, CC_AdrinnaMoves2; left down face right
 	opentext
@@ -156,10 +146,7 @@ CradleScene1_Mejimi:
 	closetext
 	applymovement CRADLE_CUTSCENE_MEJIMI, CC_MejimiMoves2 ; 4 D 5 raw
 	pause 60
-	opentext
-	writetext CradleCutscene_Text13
-	waitbutton
-	closetext
+	showtext CradleCutscene_Text13
 	pause 60
 	applymovement CRADLE_CUTSCENE_WORKER, CC_MejimiMoves1 ; comes back from mejimi tile 
 	turnobject CRADLE_CUTSCENE_WORKER, LEFT
@@ -547,10 +534,7 @@ Cradle_Scene3Pickup:
 ;	ifequal $1, .Continue2
 ;.Continue2:
 	reloadmapafterbattle
-	opentext
-	writetext CradleAdrinnaText5
-	waitbutton
-	closetext
+	showtext CradleAdrinnaText5
 	setevent EVENT_BEAT_ADRINNA_MINE
 	levelcap LEVEL_CAP_FINAL
 	applyonemovement CRADLE_ADRINNA_2, teleport_from	

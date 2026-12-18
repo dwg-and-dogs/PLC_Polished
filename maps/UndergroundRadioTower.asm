@@ -28,44 +28,28 @@ TrainerBlackbeltKenji:
 
 .Script:
     endifjustbattled
-    opentext
-    writetext BlackbeltKenjiAfterText
-    waitbutton
-    closetext
-    end
+    jumptext BlackbeltKenjiAfterText
 
 TrainerBeautySamantha:
     trainer BEAUTY, SAMANTHA, EVENT_BEAT_BEAUTY_SAMANTHA, BeautySamanthaSeenText, BeautySamanthaBeatenText, 0, .Script
 
 .Script:
     endifjustbattled
-    opentext
-    writetext BeautySamanthaAfterText
-    waitbutton
-    closetext
-    end
+    jumptext BeautySamanthaAfterText
 
 TrainerBeautyCassie:
     trainer BEAUTY, CASSIE, EVENT_BEAT_BEAUTY_CASSIE, BeautyCassieSeenText, BeautyCassieBeatenText, 0, .Script
 
 .Script:
     endifjustbattled
-    opentext
-    writetext BeautyCassieAfterText
-    waitbutton
-    closetext
-    end
+    jumptext BeautyCassieAfterText
 
 TrainerBeautyJulia:
     trainer BEAUTY, JULIA, EVENT_BEAT_BEAUTY_JULIA, BeautyJuliaSeenText, BeautyJuliaBeatenText, 0, .Script
 
 .Script:
     endifjustbattled
-    opentext
-    writetext BeautyJuliaAfterText
-    waitbutton
-    closetext
-    end
+    jumptext BeautyJuliaAfterText
 
 UndergroundRadioTowerKurtScript:
     faceplayer
@@ -88,7 +72,6 @@ UndergroundRadioTowerKurtScript:
     writetext KurtAfterFlyText
 	waitbutton
 	verbosegivekeyitem FLY_CALL 
-    promptbutton
     verbosegivetmhm HM_FLY
 
     setevent EVENT_GOT_FLY_KURT
@@ -102,10 +85,7 @@ UndergroundRadioTowerKurtScript:
     end
 	
 .NotReady
-    writetext KurtNotReadyText
-    waitbutton
-    closetext
-    end
+    jumpopenedtext KurtNotReadyText
 
 
 Vance1Text:

@@ -31,11 +31,7 @@ GauldenrodTower4F_MapScriptHeader:
 	const GAULDENRODTOWER4F_ADRINNA
 
 GauldenrodTower4FSandraScript: 
-	faceplayer
-	opentext
-	writetext SandraIntroText
-	waitbutton
-	closetext
+	showtextfaceplayer SandraIntroText
 	winlosstext SandraWinText, 0
 	; START 
 	readdifficultymode
@@ -64,10 +60,8 @@ GauldenrodTower4FSandraScript:
 	writetext SandraSonderBadgeText
 	waitbutton
 	verbosegivetmhm TM_DAZZLINGLEAM
-	waitbutton
 	setflag ENGINE_CASCADEBADGE
 	levelcap LEVEL_CAP_TYRUS
-	waitbutton
 	closetext
 	applymovement GAULDENRODTOWER4F_BRIGADER, BrigaderApproachMovement
 	turnobject GAULDENRODTOWER4F_SANDRA, RIGHT
@@ -111,10 +105,7 @@ GauldenrodTower4FSandraScript:
 	applymovement GAULDENRODTOWER4F_AMOS, AmosEnterMovement1
 	applymovement GAULDENRODTOWER4F_AMOS, AmosEnterMovement2
 	turnobject PLAYER, LEFT
-	opentext
-	writetext AmosText
-	waitbutton
-	closetext
+	showtext AmosText
 	applymovement GAULDENRODTOWER4F_AMOS, AmosLeaveMovement
 	disappear GAULDENRODTOWER4F_SANDRA
 	disappear GAULDENRODTOWER4F_BRIGADER
@@ -126,10 +117,7 @@ GauldenrodTower4FSandraScript:
 	end
 
 .Refused:
-	writetext SandraRefusedText
-	waitbutton
-	closetext
-	end
+	jumpopenedtext SandraRefusedText
 
 SandraIntroText:
 	text_high

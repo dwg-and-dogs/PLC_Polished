@@ -36,10 +36,7 @@ BrassTowerSwitchScript14F:
 	iffalse_jumpopenedtext NotSwitchingText
 	setevent EVENT_BRASS_TOWER_RIGHT_GUARD
 	clearevent EVENT_BRASS_TOWER_LEFT_GUARD
-	writetext SpiritsChangedText
-	waitbutton
-	closetext
-	end
+	jumpopenedtext SpiritsChangedText
 
 .AskSwitchToLeft:
 	opentext
@@ -48,10 +45,7 @@ BrassTowerSwitchScript14F:
 	iffalse_jumpopenedtext NotSwitchingText
 	setevent EVENT_BRASS_TOWER_LEFT_GUARD
 	clearevent EVENT_BRASS_TOWER_RIGHT_GUARD
-	writetext SpiritsChangedText
-	waitbutton
-	closetext
-	end
+	jumpopenedtext SpiritsChangedText
 
 GenericTrainerElderHiroshi:
     generictrainer ELDER, HIROSHI, EVENT_BEAT_ELDER_HIROSHI, HiroshiSeenText, HiroshiBeatenText

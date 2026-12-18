@@ -17,9 +17,60 @@ RouteKajoRuinsOfAlphGate_MapScriptHeader:
 
 
 	def_object_events
-	object_event  5,  2, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_COMMAND, jumptext, RouteKajoRuinsOfAlphGateOfficerText, -1
+	object_event  5,  2, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, RouteKajoRuinsOfAlphGateOfficerScript, -1
 
 
+RouteKajoRuinsOfAlphGateOfficerScript:
+	faceplayer
+	opentext
+	checkevent EVENT_GOT_DEXNAV
+	iftrue .GotDexNav
+	writetext RouteKajoRuinsOfAlphGateOfficerText
+	waitbutton
+	writetext RouteKajoRuinsOfAlphGateOfficerDexNavText
+	waitbutton
+	countseencaught
+	readvar VAR_DEXCAUGHT
+	ifgreater 49, .GiveDexNav
+	jumpopenedtext RouteKajoRuinsOfAlphGateOfficerNotYetText
+
+.GiveDexNav
+	writetext RouteKajoRuinsOfAlphGateOfficerHereText
+	waitbutton
+	verbosegivekeyitem DEXNAV
+	setevent EVENT_GOT_DEXNAV
+.GotDexNav
+	jumpopenedtext RouteKajoRuinsOfAlphGateOfficerExplainText
+
+RouteKajoRuinsOfAlphGateOfficerDexNavText:
+	text "I chart the wild"
+	line "#mon out here."
+
+	para "Have you caught"
+	line "50 kinds yet?"
+	done
+
+RouteKajoRuinsOfAlphGateOfficerNotYetText:
+	text "Not yet? Come back"
+	line "when you've caught"
+	cont "50 kinds."
+	done
+
+RouteKajoRuinsOfAlphGateOfficerHereText:
+	text "Impressive! Take"
+	line "this, then."
+	done
+
+RouteKajoRuinsOfAlphGateOfficerExplainText:
+	text "The DexNav shows"
+	line "the #mon that"
+
+	para "live wherever you"
+	line "use it."
+
+	para "Ones you haven't"
+	line "seen show as ?."
+	done
 
 RouteKajoRuinsOfAlphGateOfficerText:
 	text "Did you have a"

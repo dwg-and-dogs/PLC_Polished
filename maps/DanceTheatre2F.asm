@@ -35,10 +35,10 @@ TheatreElderScript2F:
 .NoAkari:
 	writetext DanceTheatre2F_EndShowText
 .AfterAkari:
-	waitbutton
 	yesorno
 	iffalse_jumpopenedtext DanceTheatre2F_BreakALeg
 	writetext DanceTheatre2F_TryAgainLaterText
+	waitbutton
 	closetext
 	playsound SFX_WARP_TO
 	special FadeOutPalettes

@@ -75,7 +75,6 @@ TapestryAmos:
 .NoKimonosText:	
 	writetext TapestryAmosText0
 .pickup:
-	waitbutton
 	yesorno
 	iffalse_jumptext TapestryAmosNoText
 	showtext TapestryAmosYesText
@@ -559,10 +558,7 @@ HisuiFemaleDarlaBeatenText:
 
 AncientXatuScript:
 
-	opentext
-	writetext WeirdXatuText
-	waitbutton
-	closetext
+	showtext WeirdXatuText
 
 	
 	unowntypeface

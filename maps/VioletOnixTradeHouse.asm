@@ -86,10 +86,7 @@ VioletHisuiTraderScript:
 	db "Cancel@"
 	
 .NoTail:
-	writetext VioletHisuiTraderNoTailText
-	waitbutton
-	closetext
-	end
+	jumpopenedtext VioletHisuiTraderNoTailText
 
 VioletHisuiNotEnoughMoney:
 	jumpthisopenedtext

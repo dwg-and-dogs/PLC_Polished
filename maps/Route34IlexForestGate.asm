@@ -39,22 +39,13 @@ EggEnthusiastGrannyScript:
     verbosegiveitem LUCKY_EGG
     iffalse .BagFull
     setevent EVENT_GOT_LUCKY_EGG_FROM_GRANNY
-    writetext EggGrannyAfterText
-    waitbutton
-    closetext
-    end
+    jumpopenedtext EggGrannyAfterText
 
 .AlreadyGotEgg
-    writetext EggGrannyRemindText
-    waitbutton
-    closetext
-    end
+    jumpopenedtext EggGrannyRemindText
 
 .BagFull
-    writetext EggGrannyBagFullText
-    waitbutton
-    closetext
-    end
+    jumpopenedtext EggGrannyBagFullText
 
 EggGrannyIntroText:
     text "Oh, dearie! Let me"

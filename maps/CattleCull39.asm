@@ -137,14 +137,10 @@ CattleCullKurtScript:
 	writetext KurtCattleCullStoryText
 	waitbutton
 	clearevent EVENT_KURTS_HOUSE_BOOK_4
-	closetext
-	end
+	endtext
 
 DontHearHearStory4:
-	writetext SomeOtherTime_4Text
-	waitbutton
-	closetext
-	end
+	jumpopenedtext SomeOtherTime_4Text
 
 HearAStory_4Text:
 	text "This reminds me"

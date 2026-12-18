@@ -185,11 +185,7 @@ BrigaderNAME7BeatenText:
 	done
 
 CalmCoastKurtScript:
-	faceplayer
-	opentext
-	writetext CalmCoastKurtText
-	waitbutton
-	closetext
+	showtextfaceplayer CalmCoastKurtText
 	clearevent EVENT_KURTS_HOUSE_BOOK_1
 	end
 
