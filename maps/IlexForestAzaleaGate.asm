@@ -30,6 +30,7 @@ ProfOaksAide1Script:
 		done
 	waitbutton
 	verbosegivekeyitem DEXNAV
+.GotDexnav
 	checkevent EVENT_GOT_NEST_BALLS_FROM_PROF_OAKS_AIDE
 	iftrue .GotItBefore
 	writetext ProfOaksAide1HiText

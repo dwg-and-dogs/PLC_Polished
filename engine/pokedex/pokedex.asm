@@ -341,9 +341,8 @@ Pokedex_UpdateDexEntryScreen:
 	dw DexEntryScreen_Shiny
 
 Pokedex_Page:
-	ld a, [wPokedexStatus]
-	xor $1
-	ld [wPokedexStatus], a
+	call Pokedex_GetSelectedMon
+	farcall Pokedex_NextDexEntryPage
 	call Pokedex_GetSelectedMon
 	ld [wPrevDexEntry], a
 	farcall DisplayDexEntry

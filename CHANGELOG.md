@@ -186,8 +186,8 @@ Minor fixes:
 * Release 1.3.0 
 
 Compatibility with 1.1 and 1.2:
-* Ability patches will be turned into a pokeball, so use them up 
-* Full party EXP Share can be obtained from the aide in Azalea-Ilex Gate if you've already started 
+* Ability patches will be turned into a pokeball, so use the Ability patches before you update 
+* Full party EXP Share and DexNav can be obtained from the aide in Azalea-Ilex Gate if you've already started 
 
 Gameplay:
 * New abilities: Illusion, Mind's Eye, Sharpness, Gooey, Rough Skin, Heatproof, Flare Boost, Bulletproof, Armor Tail, Cud Chew, Long Reach 
@@ -200,10 +200,11 @@ Gameplay:
 
 QOL: 
 * Full party EXP Share 
-* Hard level cap option at Intro menu 
+* Level cap option at Intro menu 
+* Pokedex has an "Evolution" page 
+* Nature-changing NPC at Day-Care: One time will changes nature if it has maximum happiness
 * "Fast" Battle Effects option is ~25% faster. Speeds up animations without desync music. 
 * Badges display when you earn them 
-* Nature-changing NPC at Day-Care: One time will changes nature if it has maximum happiness
 
 Bugs: 
 * PP corruption issue resolved

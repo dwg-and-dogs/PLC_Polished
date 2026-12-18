@@ -218,6 +218,11 @@ INCLUDE "engine/events/hidden_grottoes.asm"
 INCLUDE "engine/pokedex/pokedex_2.asm"
 
 
+SECTION "Pokedex Evolution Page", ROMX
+
+INCLUDE "engine/pokedex/evolution_page.asm"
+
+
 SECTION "Crystal Features 1", ROMX
 
 INCLUDE "engine/events/move_tutor.asm"

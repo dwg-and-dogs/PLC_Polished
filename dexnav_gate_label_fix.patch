@@ -1,0 +1,12 @@
+diff --git a/maps/IlexForestAzaleaGate.asm b/maps/IlexForestAzaleaGate.asm
+index 0d6fa3d..56ea1ee 100644
+--- a/maps/IlexForestAzaleaGate.asm
++++ b/maps/IlexForestAzaleaGate.asm
+@@ -30,6 +30,7 @@ ProfOaksAide1Script:
+ 		done
+ 	waitbutton
+ 	verbosegivekeyitem DEXNAV
++.GotDexnav
+ 	checkevent EVENT_GOT_NEST_BALLS_FROM_PROF_OAKS_AIDE
+ 	iftrue .GotItBefore
+ 	writetext ProfOaksAide1HiText

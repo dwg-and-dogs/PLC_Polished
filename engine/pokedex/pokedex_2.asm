@@ -244,7 +244,11 @@ DisplayDexEntry:
 	ld a, [wPokedexStatus]
 	or a
 	ret z
+	cp 2
+	jr c, .page2
+	farjp DisplayDexEvolutionPage
 
+.page2
 ; Page 2
 	push bc
 	push de
