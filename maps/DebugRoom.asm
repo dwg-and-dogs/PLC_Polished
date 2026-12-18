@@ -137,6 +137,7 @@ endr
 	givekeyitem ITEMFINDER
 	givekeyitem SHINY_CHARM
 	givekeyitem EXP_SHARE_K
+	givekeyitem DEXNAV 
 .Apricorns:
 	writethistext
 		text "All apricorns?"

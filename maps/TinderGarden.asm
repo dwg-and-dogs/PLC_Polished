@@ -86,6 +86,7 @@ CelebiCeremonyIntroScript:
 	writetext CatchAll
 	waitbutton
 	setflag ENGINE_POKEDEX
+	givekeyitem DEXNAV 
 	closetext
 	applymovement TINDER_GARDEN_OAK, TGOakMovesToRivalMovement
 	opentext
@@ -216,7 +217,12 @@ OakText_Pokedex:
 	line "old enough, you"
 	cont "should have this."
 	
-	para "It's a #dex!"
+	para "It's a #dex"
+	line "and a DexNav!"
+	
+	para "The DexNav will"
+	line "help you find"
+	cont "rare #mon."
 	done
 
 

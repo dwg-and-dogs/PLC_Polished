@@ -187,22 +187,23 @@ Minor fixes:
 
 Compatibility with 1.1 and 1.2:
 * Ability patches will be turned into a pokeball, so use them up 
-* Full party EXP Share can be obtained from the aide in Azalea-Ilex Gate  
+* Full party EXP Share can be obtained from the aide in Azalea-Ilex Gate if you've already started 
 
 Gameplay:
 * New abilities: Illusion, Mind's Eye, Sharpness, Gooey, Rough Skin, Heatproof, Flare Boost, Bulletproof, Armor Tail, Cud Chew, Long Reach 
 * New moves: Body Press and Stealth Rock. Most Pokemon that learn it by TM in mainline games get it as Lv1 move
 * New Apricorn: "Draco Moult" crafts a ball to better catch Dragon-types
-* Nature-changing NPC at Day-Care: One time will changes nature if it has maximum happiness
 * Revised intro movie introduces historic Johto characters 
 * Game corner: "DraftKingdras" replaces Slots game to farm coins. 
-* Badges display when you earn them 
 * DexNav to see what encounters are available. Works similar to Gen 6 mechanically: boosted shiny odds, egg moves, DVs, ... 
+* Updated Rival's letter in Charcoal Kiln after credits roll: Preview of V2
 
 QOL: 
 * Full party EXP Share 
 * Hard level cap option at Intro menu 
 * "Fast" Battle Effects option is ~25% faster. Speeds up animations without desync music. 
+* Badges display when you earn them 
+* Nature-changing NPC at Day-Care: One time will changes nature if it has maximum happiness
 
 Bugs: 
 * PP corruption issue resolved

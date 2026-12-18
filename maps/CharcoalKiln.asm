@@ -211,12 +211,31 @@ RivalLetterText:
 	line "be another Part"
 	cont "in their Machine."
 	
-	para "I was made for"
-	line "this. In the"
-	para "still waters of"
-	line "the Dragon's Den"
-	para "my reflection is"
-	line "almost coming"
-	cont "into focus."
+;	para "I was made for"
+;	line "this. In the"
+;	para "still waters of"
+;	line "the Dragon's Den"
+;	para "my reflection is"
+;	line "almost coming"
+;	cont "into focus."
+	
+	para "There's something"
+	line "down here. It's"
+	cont "calling to me to"
+	cont "bring it out of"
+	cont "the unknown,"
+	
+	para "It's like the king"
+	line "of the Dragonair"
+	para "in the Underworld"
+	line "of the Den, truly"
+	para "a Basilisk if one"
+	line "ever existed."
+	
+	para "It's the only"
+	line "thing that can"
+	para "save Johto from"
+	line "its drought."
+	
 	cont "-<RIVAL>"
 	done

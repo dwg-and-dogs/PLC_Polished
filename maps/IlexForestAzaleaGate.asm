@@ -22,6 +22,14 @@ IlexForestAzaleaGate_MapScriptHeader:
 ProfOaksAide1Script:
 	faceplayer
 	opentext
+	checkkeyitem DEXNAV
+	iftrue .GotDexnav
+	writethistext
+		text "<PLAYER>, you're"
+		line "missing this!"
+		done
+	waitbutton
+	verbosegivekeyitem DEXNAV
 	checkevent EVENT_GOT_NEST_BALLS_FROM_PROF_OAKS_AIDE
 	iftrue .GotItBefore
 	writetext ProfOaksAide1HiText
